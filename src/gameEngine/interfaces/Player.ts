@@ -1,0 +1,68 @@
+export interface Player {
+  name: string;
+  age: number;
+  money: number;
+
+  // Base stats
+  currentHealth: number;
+  maxHealth: number;
+  currentMental: number;
+  maxMental: number;
+  currentEnergy: number;
+  maxEnergy: number;
+
+  // Skills
+  learningSkill: number;
+  programmingSkill: number;
+  experience: number;
+  softSkills: number;
+
+  // Job
+  currentCompanyId?: string; // The ID of the current company
+  currentJobId?: string; // The ID of the current job
+  currentJobTenure?: number; // How long the player has been in this job (in weeks)
+  currentJobDuration?: number; // The total duration of the job, if applicable
+
+  specializations: Record<string, number>;
+  // {
+  //   frontEnd: number;
+  //   backEnd: number;
+  //   gameDev: number;
+  //   dataScience: number;
+  //   teamLead: number;
+  //   mobileDev: number;
+  //   devOps: number;
+  // };
+
+  languages: Record<string, number>;
+  //   {
+  //     html: number;
+  //     css: number;
+  //     javaScript: number;
+  //     typeScript: number;
+  //     sql: number;
+  //     python: number;
+  //     java: number;
+  //     cPlusPlus: number;
+  //     cSharp: number;
+  //     php: number;
+  //     go: number;
+  //     rust: number;
+  //   };
+
+  frameworks: Record<string, number>;
+  //   {
+  //     tailwind: number;
+  //     react: number;
+  //     nextJS: number;
+  //     angular: number;
+  //     node: number;
+  //     django: number;
+  //     spring: number;
+  //     reactNative: number;
+  //     swiftUI: number;
+  //     flutter: number;
+  //     laravel: number;
+  //     dotNet: number;
+  //   };
+}
