@@ -1,4 +1,4 @@
-import { COMPANIES, type CompanyModifier } from "../data/companies";
+import { COMPANIES, type Company } from "../data/companies";
 import { JOB_TEMPLATES, type JobTemplate } from "../data/jobs";
 import { getRandomElement } from "../utils/getRandomElement";
 import type { Job } from "./interfaces/Job";
@@ -77,12 +77,14 @@ function getOfferedJobKey(
 export function generateJobOffers(
   player: Player,
   jobTemplates: JobTemplate[],
-  companyModifiers: CompanyModifier[],
-  numberOfOffers: number // TODO: Later the player will be able to affect this number with upgrades.
+  companies: Company[],
+  numberOfOffers: number
 ): Job[] {
   const offers: Job[] = [];
   const offeredJobsThisBatch = new Set<OfferedJobKey>();
 
+  // TODO: Later the player will be able to affect this number with upgrades.
+  const GOOD_FIT_CHANCE = 0.5; // 50% chance
   // Loop to generate the required number of unique offers
   let attempts = 0;
   while (offers.length < numberOfOffers && attempts < numberOfOffers * 2) {
@@ -91,17 +93,20 @@ export function generateJobOffers(
 
     const isRemoteJob = Math.random() > 0.5; // TODO: Later the player will be able to affect this number with upgrades.
 
-    // Based on a random number (that has a 50% chance of landing) get either a good fit job offer for a player OR a random one. TODO: Later the player will be able to affect this number with upgrades.
-    if (Math.random() < 0.5) {
+    if (Math.random() < GOOD_FIT_CHANCE) {
       template = getBestFitTemplate(player, jobTemplates);
     } else {
       template = getRandomElement(jobTemplates);
     }
 
-    const company = getRandomElement(companyModifiers);
+    const company = getRandomElement(companies);
     const jobKey = getOfferedJobKey(template.id, company.id);
 
-    // Check if the job has already been offered
+    const applicantsModifier = isRemoteJob ? 1.2 : 1;
+    const otherApplicants =
+      template.otherApplicants * company.prestige * applicantsModifier;
+
+    // Check if the job has already been offered/generated
     if (!offeredJobsThisBatch.has(jobKey)) {
       // Creation of the new Job object dynamically based on template and company
       const newJob: Job = {
@@ -113,19 +118,8 @@ export function generateJobOffers(
         duration: template.duration ? template.duration : undefined,
         isRemote: isRemoteJob,
         requirements: template.baseRequirements,
-        otherApplicants: isRemoteJob
-          ? (template.otherApplicants *= 1.2 * company.prestige)
-          : template.otherApplicants * company.prestige,
-        statImpact: {
-          mental: template.baseStatImpact.mental * company.statImpactModifier,
-          energy: template.baseStatImpact.energy * company.statImpactModifier,
-          learningSkill:
-            (template.baseStatImpact.learningSkill || 0) +
-            company.learningSkillBonus,
-          softSkills:
-            (template.baseStatImpact.softSkills || 0) *
-            company.statImpactModifier,
-        },
+        otherApplicants: Math.floor(otherApplicants),
+        statImpact: calculateStatImpact(template, company, isRemoteJob),
         promotions: template.basePromotions,
       };
 
@@ -139,7 +133,28 @@ export function generateJobOffers(
   return offers;
 }
 
+export function calculateStatImpact(
+  template: JobTemplate,
+  company: Company,
+  isRemote: boolean
+) {
+  let energyImpact =
+    template.baseStatImpact.energy * company.statImpactModifier;
+  if (isRemote) {
+    energyImpact *= 0.8;
+  }
+
+  return {
+    mental: template.baseStatImpact.mental * company.statImpactModifier,
+    energy: energyImpact,
+    learningSkill:
+      (template.baseStatImpact.learningSkill || 0) + company.learningSkillBonus,
+    softSkills:
+      (template.baseStatImpact.softSkills || 0) * company.statImpactModifier,
+  };
+}
+
 export function lookForJobs(player: Player): Job[] {
-  const availableJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES, 6);
+  const availableJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES, 6); // TODO: Later the player will be able to affect this number with upgrades.
   return availableJobs;
 }

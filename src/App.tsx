@@ -1,9 +1,11 @@
 import { useState } from "react";
-import "./App.css";
 import type { Player } from "./gameEngine/interfaces/Player";
 import type { Job } from "./gameEngine/interfaces/Job";
 import { lookForJobs } from "./gameEngine/jobsGeneration";
 
+// Today is your 18th birthday, and with the money your family gifted you and
+// some of your life savings you decided to buy yourself a computer
+// to start learning how to program.
 function App() {
   const [player, setPlayer] = useState<Player>({
     age: 18,
@@ -38,7 +40,7 @@ function App() {
     },
   });
   const [availableJobs, setAvailableJobs] = useState<Job[]>(
-    lookForJobs(player)
+    lookForJobs(player),
   );
 
   return (

@@ -1,4 +1,4 @@
-export interface CompanyModifier {
+export interface Company {
   id: string;
   name: string;
   salaryModifier: number; // e.g., 1.2 for a 20% bonus
@@ -8,7 +8,7 @@ export interface CompanyModifier {
   prestige: number; // Influences the amount of applicants for their job offers
 }
 
-export const COMPANIES: CompanyModifier[] = [
+export const COMPANIES: Company[] = [
   {
     id: "startup_base",
     name: "EchoTech",
