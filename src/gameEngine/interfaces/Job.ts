@@ -25,10 +25,10 @@ export interface Job {
 
   // Impact on player's stats while working
   statImpact: {
-    health?: number; // Change to physical health per turn
-    mental?: number; // Change to mental health per turn
-    energy?: number; // Change to energy per turn
+    mental: number; // Change to mental health per turn
+    energy: number; // Change to energy per turn
     learningSkill?: number; // Passive learning bonus
+    softSkills?: number; // Passive soft skills bonus
   };
 
   // Optional properties for more complex scenarios

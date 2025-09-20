@@ -1,5 +1,5 @@
-import type { CompanyModifier } from "../data/companies";
-import type { JobTemplate } from "../data/jobs";
+import { COMPANIES, type CompanyModifier } from "../data/companies";
+import { JOB_TEMPLATES, type JobTemplate } from "../data/jobs";
 import { getRandomElement } from "../utils/getRandomElement";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
@@ -89,6 +89,8 @@ export function generateJobOffers(
     // numberOfOffers * 2 is the limit of attempts to generate a new (unique) job offer, set in order to not loop for ever
     let template;
 
+    const isRemoteJob = Math.random() > 0.5; // TODO: Later the player will be able to affect this number with upgrades.
+
     // Based on a random number (that has a 50% chance of landing) get either a good fit job offer for a player OR a random one. TODO: Later the player will be able to affect this number with upgrades.
     if (Math.random() < 0.5) {
       template = getBestFitTemplate(player, jobTemplates);
@@ -103,10 +105,41 @@ export function generateJobOffers(
     if (!offeredJobsThisBatch.has(jobKey)) {
       // Creation of the new Job object dynamically based on template and company
       const newJob: Job = {
-        // TODO: Terminar
+        id: `${template.id}-${company.id}-${Date.now()}`,
+        title: template.title,
+        description: template.description,
+        company: company.name,
+        salary: Math.floor(template.baseSalary * company.salaryModifier),
+        duration: template.duration ? template.duration : undefined,
+        isRemote: isRemoteJob,
+        requirements: template.baseRequirements,
+        otherApplicants: isRemoteJob
+          ? (template.otherApplicants *= 1.2 * company.prestige)
+          : template.otherApplicants * company.prestige,
+        statImpact: {
+          mental: template.baseStatImpact.mental * company.statImpactModifier,
+          energy: template.baseStatImpact.energy * company.statImpactModifier,
+          learningSkill:
+            (template.baseStatImpact.learningSkill || 0) +
+            company.learningSkillBonus,
+          softSkills:
+            (template.baseStatImpact.softSkills || 0) *
+            company.statImpactModifier,
+        },
+        promotions: template.basePromotions,
       };
+
+      offers.push(newJob);
+      offeredJobsThisBatch.add(jobKey);
     }
+
+    attempts++;
   }
 
   return offers;
+}
+
+export function lookForJobs(player: Player): Job[] {
+  const availableJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES, 6);
+  return availableJobs;
 }

@@ -1,35 +1,62 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
+import type { Player } from "./gameEngine/interfaces/Player";
+import type { Job } from "./gameEngine/interfaces/Job";
+import { lookForJobs } from "./gameEngine/jobsGeneration";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [player, setPlayer] = useState<Player>({
+    age: 18,
+    currentHealth: 80,
+    currentMental: 80,
+    currentEnergy: 80,
+    experience: 3,
+    languages: {
+      html: 80,
+      css: 80,
+      javaScript: 90,
+      typeScript: 90,
+    },
+    frameworks: {
+      react: 80,
+      tailwind: 80,
+      nextJS: 70,
+    },
+    learningSkill: 30,
+    maxEnergy: 100,
+    maxHealth: 100,
+    maxMental: 100,
+    money: 1000,
+    name: "Valentin",
+    programmingSkill: 70,
+    softSkills: 50,
+    specializations: {
+      frontEnd: 90,
+      backEnd: 80,
+      devOps: 80,
+      teamLead: 95,
+    },
+  });
+  const [availableJobs, setAvailableJobs] = useState<Job[]>(
+    lookForJobs(player)
+  );
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div>
+      <ul>
+        {availableJobs.map((job) => {
+          return (
+            <li>
+              <h3>{job.title}</h3>
+              <span>Company: {job.company}</span>
+              <p>{job.description}</p>
+              <span>${job.salary}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
-export default App
+export default App;

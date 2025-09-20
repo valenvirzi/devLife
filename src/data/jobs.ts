@@ -62,6 +62,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     description:
       "You're a newcomer to web development, ready to learn the fundamentals. Your job is to assist the team, build basic features, and grow your skills under mentorship. This role is all about gaining foundational knowledge and practical experience.",
     baseSalary: 800,
+    duration: 26,
 
     baseRequirements: {
       minExperience: 0, // Weeks
@@ -252,6 +253,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     description:
       "You'll be building and maintaining API endpoints, handling basic data transactions, and working with server-side logic under the guidance of a senior team member.",
     baseSalary: 800,
+    duration: 26,
     baseRequirements: {
       minExperience: 0,
       minProgrammingSkill: 10,
@@ -317,6 +319,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     description:
       "You'll be building and maintaining API endpoints, handling basic data transactions, and working with server-side logic under the guidance of a senior team member.",
     baseSalary: 800,
+    duration: 26,
     baseRequirements: {
       minExperience: 0,
       minProgrammingSkill: 10,
