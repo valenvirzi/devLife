@@ -1,12 +1,11 @@
 export interface Course {
   id: string;
-  title: string;
+  titlePrefix: string;
   cost: number;
   duration: number;
   progress: number;
   difficulty: number;
   statImpact: {
-    mental: number;
     energy: number;
   };
   skillImpact: {
