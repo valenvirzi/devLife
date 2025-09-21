@@ -18,10 +18,7 @@ export interface Player {
   softSkills: number;
 
   // Job
-  currentCompanyId?: string; // The ID of the current company
-  currentJobId?: string; // The ID of the current job
   currentJobTenure?: number; // How long the player has been in this job (in weeks)
-  currentJobDuration?: number; // The total duration of the job, if applicable
 
   specializations: Record<string, number>;
   // {

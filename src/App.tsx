@@ -8,11 +8,19 @@ import { lookForJobs } from "./gameEngine/jobsGeneration";
 // to start learning how to program.
 function App() {
   const [player, setPlayer] = useState<Player>({
-    age: 18,
+    name: "Valentin",
+    age: 936,
+    money: 1000,
     currentHealth: 80,
+    maxHealth: 100,
     currentMental: 80,
+    maxMental: 100,
     currentEnergy: 80,
-    experience: 3,
+    maxEnergy: 100,
+    learningSkill: 30,
+    programmingSkill: 70,
+    softSkills: 50,
+    experience: 40,
     languages: {
       html: 80,
       css: 80,
@@ -24,14 +32,7 @@ function App() {
       tailwind: 80,
       nextJS: 70,
     },
-    learningSkill: 30,
-    maxEnergy: 100,
-    maxHealth: 100,
-    maxMental: 100,
-    money: 1000,
-    name: "Valentin",
-    programmingSkill: 70,
-    softSkills: 50,
+    currentJobTenure: undefined,
     specializations: {
       frontEnd: 90,
       backEnd: 80,
