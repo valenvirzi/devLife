@@ -1,10 +1,10 @@
 import type { Course } from "./interfaces/Course";
 
-const upgradeableTechs: string[] = [
-  "specializations",
-  "languages",
-  "frameworks",
-];
+// const upgradeableTechs: string[] = [
+//   "specializations",
+//   "languages",
+//   "frameworks",
+// ];
 
 export const LANGUAGES: string[] = [
   "html",
@@ -56,8 +56,12 @@ export const coursePrefixes = {
   ],
 };
 
-// Create a generic factory function
-function generateCourses(technologies: string[], prefixes: string[]): Course[] {
+// Factory function for generating Courses
+function generateCourses(
+  technologies: string[],
+  prefixes: string[],
+  skillCategoryKey: string,
+): Course[] {
   return technologies.flatMap((tech) => {
     return prefixes.map((prefix, index) => ({
       id: `${tech}-${index + 1}`,
@@ -70,8 +74,7 @@ function generateCourses(technologies: string[], prefixes: string[]): Course[] {
         energy: 10 + 2 * (index + 1),
       },
       skillImpact: {
-        // TODO: Find a way to make the "tech" key dynamic and the key inside skillImpact too.
-        languages: { tech: 5 * (index + 1) },
+        [skillCategoryKey]: { [tech]: 5 * (index + 1) },
       },
       bought: false,
       completed: false,
@@ -79,16 +82,25 @@ function generateCourses(technologies: string[], prefixes: string[]): Course[] {
   });
 }
 
-// Use the factory function for each category
-const languagesCourses: Course[] = generateCourses(
-  LANGUAGES,
-  coursePrefixes.languages,
-);
-const frameworksCourses: Course[] = generateCourses(
-  FRAMEWORKS,
-  coursePrefixes.frameworks,
-);
-const specializationsCourses: Course[] = generateCourses(
-  SPECIALIZATIONS,
-  coursePrefixes.specializations,
-);
+// Object with Courses categorized by technology
+export const COURSES: {
+  languagesCourses: Course[];
+  frameworksCourses: Course[];
+  specializationsCourses: Course[];
+} = {
+  languagesCourses: generateCourses(
+    LANGUAGES,
+    coursePrefixes.languages,
+    "languages",
+  ),
+  frameworksCourses: generateCourses(
+    FRAMEWORKS,
+    coursePrefixes.frameworks,
+    "frameworks",
+  ),
+  specializationsCourses: generateCourses(
+    SPECIALIZATIONS,
+    coursePrefixes.specializations,
+    "specializations",
+  ),
+};
