@@ -56,51 +56,78 @@ export const coursePrefixes = {
   ],
 };
 
+interface GenerateConfig {
+  skillCategoryKey: string;
+  isFree?: boolean; // Optional parameter for free courses
+}
+
 // Factory function for generating Courses
 function generateCourses(
   technologies: string[],
   prefixes: string[],
-  skillCategoryKey: string,
+  config: GenerateConfig,
 ): Course[] {
+  const { skillCategoryKey, isFree = false } = config;
+
+  const freeMultiplier = isFree ? 0.5 : 1;
+
   return technologies.flatMap((tech) => {
-    return prefixes.map((prefix, index) => ({
-      id: `${tech}-${index + 1}`,
-      titlePrefix: prefix,
-      cost: 400 * (index + 1),
-      duration: 2 * (index + 1),
-      progress: 0,
-      difficulty: index + 1,
-      statImpact: {
-        energy: 10 + 2 * (index + 1),
-      },
-      skillImpact: {
-        [skillCategoryKey]: { [tech]: 5 * (index + 1) },
-      },
-      bought: false,
-      completed: false,
-    }));
+    return prefixes.map((prefix, index) => {
+      const difficultyFactor = index + 1;
+      return {
+        id: `${tech}-${difficultyFactor}-${isFree ? "free" : "paid"}`,
+        titlePrefix: prefix,
+        cost: isFree ? 0 : 400 * difficultyFactor,
+        duration: 2 * difficultyFactor,
+        progress: 0,
+        difficulty: difficultyFactor,
+        statImpact: {
+          energy: 10 + 2 * difficultyFactor,
+        },
+        skillImpact: {
+          [skillCategoryKey]: { [tech]: 5 * difficultyFactor * freeMultiplier },
+        },
+        bought: false,
+        completed: false,
+      };
+    });
   });
 }
 
 // Object with Courses categorized by technology
-export const COURSES: {
-  languagesCourses: Course[];
-  frameworksCourses: Course[];
-  specializationsCourses: Course[];
-} = {
-  languagesCourses: generateCourses(
-    LANGUAGES,
-    coursePrefixes.languages,
-    "languages",
-  ),
-  frameworksCourses: generateCourses(
-    FRAMEWORKS,
-    coursePrefixes.frameworks,
-    "frameworks",
-  ),
+// Paid courses
+export const COURSES: { [key: string]: Course[] } = {
+  languagesCourses: generateCourses(LANGUAGES, coursePrefixes.languages, {
+    skillCategoryKey: "languages",
+  }),
+  frameworksCourses: generateCourses(FRAMEWORKS, coursePrefixes.frameworks, {
+    skillCategoryKey: "frameworks",
+  }),
   specializationsCourses: generateCourses(
     SPECIALIZATIONS,
     coursePrefixes.specializations,
-    "specializations",
+    {
+      skillCategoryKey: "specializations",
+    },
+  ),
+};
+
+// Free courses
+export const FREE_COURSES: { [key: string]: Course[] } = {
+  languagesCourses: generateCourses(LANGUAGES, coursePrefixes.languages, {
+    skillCategoryKey: "languages",
+    isFree: true,
+  }),
+  frameworksCourses: generateCourses(FRAMEWORKS, coursePrefixes.frameworks, {
+    skillCategoryKey: "frameworks",
+    isFree: true,
+  }),
+  specializationsCourses: generateCourses(
+    SPECIALIZATIONS,
+    coursePrefixes.specializations,
+    {
+      skillCategoryKey: "specializations",
+      isFree: true,
+    },
   ),
 };
