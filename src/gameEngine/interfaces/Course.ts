@@ -13,6 +13,4 @@ export interface Course {
     languages?: Record<string, number>;
     frameworks?: Record<string, number>;
   };
-  bought: boolean;
-  completed: boolean;
 }

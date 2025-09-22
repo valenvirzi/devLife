@@ -84,8 +84,6 @@ function generateCourses(
             [tech]: roundDownTo2(5 * difficultyFactor * freeMultiplier),
           },
         },
-        bought: false,
-        completed: false,
       };
     });
   });

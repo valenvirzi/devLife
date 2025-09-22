@@ -18,7 +18,22 @@ export interface Player {
   softSkills: number;
 
   // Job
-  currentJobTenure?: number; // How long the player has been in this job (in weeks)
+  currentJobId: string | undefined;
+  currentJobTenure: number; // How long the player has been in this job (in weeks)
+
+  // Courses
+  currentCourseId: string | undefined;
+  boughtCoursesIds: string[];
+  completedCoursesIds: string[];
+
+  // Items TODO:
+  ownedItemsIds: string[];
+
+  // Relationships TODO:
+  acquaintancesIds: string[];
+  friendsIds: string[];
+  relativesIds: string[];
+  partnerId: string | undefined;
 
   specializations: Record<string, number>;
   // {
