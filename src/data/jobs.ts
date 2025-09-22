@@ -29,6 +29,7 @@ export interface JobTemplate {
   basePromotions: string[]; // An array of JobTemplate IDs
 }
 
+// TODO: Find a way to refactor this templates into a dynamically generated array.
 export const JOB_TEMPLATES: JobTemplate[] = [
   // frontEnd
   {

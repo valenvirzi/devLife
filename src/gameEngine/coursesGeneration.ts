@@ -1,10 +1,5 @@
+import { roundDownTo2 } from "../utils/roundAuxFunctions";
 import type { Course } from "./interfaces/Course";
-
-// const upgradeableTechs: string[] = [
-//   "specializations",
-//   "languages",
-//   "frameworks",
-// ];
 
 export const LANGUAGES: string[] = [
   "html",
@@ -77,15 +72,17 @@ function generateCourses(
       return {
         id: `${tech}-${difficultyFactor}-${isFree ? "free" : "paid"}`,
         titlePrefix: prefix,
-        cost: isFree ? 0 : 400 * difficultyFactor,
+        cost: isFree ? 0 : Math.floor(400 * difficultyFactor),
         duration: 2 * difficultyFactor,
         progress: 0,
         difficulty: difficultyFactor,
         statImpact: {
-          energy: 10 + 2 * difficultyFactor,
+          energy: 10 + Math.floor(2 * difficultyFactor),
         },
         skillImpact: {
-          [skillCategoryKey]: { [tech]: 5 * difficultyFactor * freeMultiplier },
+          [skillCategoryKey]: {
+            [tech]: roundDownTo2(5 * difficultyFactor * freeMultiplier),
+          },
         },
         bought: false,
         completed: false,

@@ -1,12 +1,13 @@
 import { COMPANIES, type Company } from "../data/companies";
 import { JOB_TEMPLATES, type JobTemplate } from "../data/jobs";
 import { getRandomElement } from "../utils/getRandomElement";
+import { roundDownTo2 } from "../utils/roundAuxFunctions";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 
 function getBestFitTemplate(
   player: Player,
-  templates: JobTemplate[]
+  templates: JobTemplate[],
 ): JobTemplate {
   let bestFitTemplate = templates[0];
   let highestScore = -1;
@@ -18,7 +19,7 @@ function getBestFitTemplate(
     // Score based on minExperience
     currentScore += Math.min(
       100,
-      (player.experience / template.baseRequirements.minExperience) * 100
+      (player.experience / template.baseRequirements.minExperience) * 100,
     );
     maxPossibleScore += 100;
 
@@ -69,7 +70,7 @@ type OfferedJobKey = string;
 // Function to generate the key from the IDs
 function getOfferedJobKey(
   templateId: string,
-  companyId: string
+  companyId: string,
 ): OfferedJobKey {
   return `${templateId}-${companyId}`;
 }
@@ -78,7 +79,7 @@ export function generateJobOffers(
   player: Player,
   jobTemplates: JobTemplate[],
   companies: Company[],
-  numberOfOffers: number
+  numberOfOffers: number,
 ): Job[] {
   const offers: Job[] = [];
   const offeredJobsThisBatch = new Set<OfferedJobKey>();
@@ -136,7 +137,7 @@ export function generateJobOffers(
 export function calculateStatImpact(
   template: JobTemplate,
   company: Company,
-  isRemote: boolean
+  isRemote: boolean,
 ) {
   let energyImpact =
     template.baseStatImpact.energy * company.statImpactModifier;
@@ -145,12 +146,15 @@ export function calculateStatImpact(
   }
 
   return {
-    mental: template.baseStatImpact.mental * company.statImpactModifier,
-    energy: energyImpact,
+    mental: roundDownTo2(
+      template.baseStatImpact.mental * company.statImpactModifier,
+    ),
+    energy: roundDownTo2(energyImpact),
     learningSkill:
       (template.baseStatImpact.learningSkill || 0) + company.learningSkillBonus,
-    softSkills:
+    softSkills: roundDownTo2(
       (template.baseStatImpact.softSkills || 0) * company.statImpactModifier,
+    ),
   };
 }
 
