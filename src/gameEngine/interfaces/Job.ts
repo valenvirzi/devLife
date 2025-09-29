@@ -4,12 +4,13 @@ export interface Job {
   description: string;
   company: string;
   salary: number;
+  salaryModifier: number;
   duration?: number; // Duration of the contract in weeks, optional
   isRemote: boolean;
 
   requirements: {
     minExperience: number;
-    minProgrammingSkill?: number;
+    minProgrammingSkills?: number;
     specializations?: {
       [key: string]: number; // e.g., { frontEnd: 50, backEnd: 30 }
     };
@@ -27,7 +28,7 @@ export interface Job {
   statImpact: {
     mental: number; // Change to mental health per turn
     energy: number; // Change to energy per turn
-    learningSkill?: number; // Passive learning bonus
+    learningSkills?: number; // Passive learning bonus
     softSkills?: number; // Passive soft skills bonus
   };
 

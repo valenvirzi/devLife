@@ -8,7 +8,7 @@ export interface JobTemplate {
   // Base requirements for this job type
   baseRequirements: {
     minExperience: number;
-    minProgrammingSkill: number;
+    minProgrammingSkills: number;
     specializations: Record<string, number>;
     languages: Record<string, number>;
     frameworks: Record<string, number>;
@@ -21,7 +21,7 @@ export interface JobTemplate {
   baseStatImpact: {
     mental: number;
     energy: number;
-    learningSkill: number;
+    learningSkills: number;
     softSkills?: number;
   };
 
@@ -42,7 +42,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
 
     baseRequirements: {
       minExperience: 0,
-      minProgrammingSkill: 0, // No prior skill is needed, this is the very beginning
+      minProgrammingSkills: 0, // No prior skill is needed, this is the very beginning
       specializations: {
         frontEnd: 0,
       },
@@ -53,7 +53,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -2, // Low stress, as you're not responsible for anything critical
       energy: -2, // Less demanding work
-      learningSkill: 5, // Massive learning potential as you're starting from zero
+      learningSkills: 5, // Massive learning potential as you're starting from zero
     },
     basePromotions: ["front_end_dev_trainee"],
   },
@@ -67,7 +67,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
 
     baseRequirements: {
       minExperience: 0, // Weeks
-      minProgrammingSkill: 10,
+      minProgrammingSkills: 10,
       specializations: {
         frontEnd: 10,
       },
@@ -78,7 +78,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -5,
       energy: -5,
-      learningSkill: 3,
+      learningSkills: 3,
     },
     basePromotions: ["front_end_dev_jr"],
   },
@@ -91,7 +91,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
 
     baseRequirements: {
       minExperience: 26, // Weeks (~ 6 Months)
-      minProgrammingSkill: 25, // Higher programming skill required
+      minProgrammingSkills: 25, // Higher programming skill required
       specializations: {
         frontEnd: 30, // A higher level of specialization
       },
@@ -110,7 +110,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -10, // Higher responsibility means more mental strain
       energy: -10, // More demanding work
-      learningSkill: 2, // Slower learning as the job is less about foundational skills and more about production
+      learningSkills: 2, // Slower learning as the job is less about foundational skills and more about production
     },
     basePromotions: ["front_end_dev_mid"], // The career path remains the same
   },
@@ -123,7 +123,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
 
     baseRequirements: {
       minExperience: 156, // Weeks (~ 3 Years)
-      minProgrammingSkill: 50,
+      minProgrammingSkills: 50,
       specializations: {
         frontEnd: 60,
       },
@@ -143,7 +143,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -15,
       energy: -15,
-      learningSkill: 2,
+      learningSkills: 2,
       softSkills: 2,
     },
     basePromotions: ["front_end_dev_senior"],
@@ -157,7 +157,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
 
     baseRequirements: {
       minExperience: 261, // Weeks (~ 5 Years)
-      minProgrammingSkill: 80,
+      minProgrammingSkills: 80,
       specializations: {
         frontEnd: 90,
         backEnd: 20, // A senior FE dev often needs some backend knowledge
@@ -181,7 +181,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -25,
       energy: -20,
-      learningSkill: 1, // Slower learning as they are an expert
+      learningSkills: 1, // Slower learning as they are an expert
       softSkills: 4, // Huge emphasis on soft skills
     },
     basePromotions: ["front_end_dev_lead"],
@@ -195,7 +195,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
 
     baseRequirements: {
       minExperience: 365, // Weeks (~ 7 Years)
-      minProgrammingSkill: 95,
+      minProgrammingSkills: 95,
       specializations: {
         frontEnd: 99,
         backEnd: 40,
@@ -219,7 +219,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -35,
       energy: -30,
-      learningSkill: 0,
+      learningSkills: 0,
       softSkills: 7,
     },
     basePromotions: [],
@@ -235,7 +235,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     duration: 13, // 3 months
     baseRequirements: {
       minExperience: 0,
-      minProgrammingSkill: 0,
+      minProgrammingSkills: 0,
       specializations: { backEnd: 0 },
       languages: { java: 5, sql: 5 },
       frameworks: { spring: 0 },
@@ -244,7 +244,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -2,
       energy: -2,
-      learningSkill: 5,
+      learningSkills: 5,
     },
     basePromotions: ["back_end_dev_trainee_java"],
   },
@@ -257,7 +257,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     duration: 26,
     baseRequirements: {
       minExperience: 0,
-      minProgrammingSkill: 10,
+      minProgrammingSkills: 10,
       specializations: { backEnd: 10 },
       languages: { java: 10, sql: 10, python: 5 },
       frameworks: { spring: 10 },
@@ -266,7 +266,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -5,
       energy: -5,
-      learningSkill: 3,
+      learningSkills: 3,
     },
     basePromotions: ["back_end_dev_jr_java"],
   },
@@ -278,7 +278,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseSalary: 1700,
     baseRequirements: {
       minExperience: 26, // 6 months
-      minProgrammingSkill: 25,
+      minProgrammingSkills: 25,
       specializations: { backEnd: 30 },
       languages: { java: 30, sql: 30, python: 15 },
       frameworks: { spring: 30, django: 15 },
@@ -287,7 +287,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -10,
       energy: -10,
-      learningSkill: 2,
+      learningSkills: 2,
     },
     basePromotions: ["back_end_dev_mid"],
   },
@@ -301,7 +301,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     duration: 13, // 3 months
     baseRequirements: {
       minExperience: 0,
-      minProgrammingSkill: 0,
+      minProgrammingSkills: 0,
       specializations: { backEnd: 0 },
       languages: { python: 5, sql: 5 },
       frameworks: { django: 0 },
@@ -310,7 +310,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -2,
       energy: -2,
-      learningSkill: 5,
+      learningSkills: 5,
     },
     basePromotions: ["back_end_dev_trainee_python"],
   },
@@ -323,7 +323,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     duration: 26,
     baseRequirements: {
       minExperience: 0,
-      minProgrammingSkill: 10,
+      minProgrammingSkills: 10,
       specializations: { backEnd: 10 },
       languages: { python: 10, sql: 10, java: 5 },
       frameworks: { django: 10 },
@@ -332,7 +332,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -5,
       energy: -5,
-      learningSkill: 3,
+      learningSkills: 3,
     },
     basePromotions: ["back_end_dev_jr_python"],
   },
@@ -344,7 +344,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseSalary: 1700,
     baseRequirements: {
       minExperience: 26, // 6 months
-      minProgrammingSkill: 25,
+      minProgrammingSkills: 25,
       specializations: { backEnd: 30 },
       languages: { python: 30, sql: 30, java: 15 },
       frameworks: { django: 30, spring: 15 },
@@ -353,7 +353,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -10,
       energy: -10,
-      learningSkill: 2,
+      learningSkills: 2,
     },
     basePromotions: ["back_end_dev_mid"],
   },
@@ -366,7 +366,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseSalary: 4000,
     baseRequirements: {
       minExperience: 156, // 3 years
-      minProgrammingSkill: 50,
+      minProgrammingSkills: 50,
       specializations: { backEnd: 60, devOps: 10 },
       languages: { sql: 60, java: 50, python: 50, javaScript: 10 },
       frameworks: { spring: 45, django: 45, node: 10 },
@@ -375,7 +375,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -15,
       energy: -15,
-      learningSkill: 2,
+      learningSkills: 2,
       softSkills: 2,
     },
     basePromotions: ["back_end_dev_senior"],
@@ -388,7 +388,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseSalary: 7000,
     baseRequirements: {
       minExperience: 261, // 5 years
-      minProgrammingSkill: 80,
+      minProgrammingSkills: 80,
       specializations: { backEnd: 90, devOps: 40, frontEnd: 15, teamLead: 15 },
       languages: {
         sql: 90,
@@ -403,7 +403,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -25,
       energy: -20,
-      learningSkill: 1,
+      learningSkills: 1,
       softSkills: 4,
     },
     basePromotions: ["back_end_dev_lead"],
@@ -416,7 +416,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseSalary: 11000,
     baseRequirements: {
       minExperience: 365, // 7 years
-      minProgrammingSkill: 95,
+      minProgrammingSkills: 95,
       specializations: { backEnd: 99, devOps: 60, teamLead: 75, frontEnd: 25 },
       languages: {
         sql: 95,
@@ -431,7 +431,7 @@ export const JOB_TEMPLATES: JobTemplate[] = [
     baseStatImpact: {
       mental: -35,
       energy: -30,
-      learningSkill: 0,
+      learningSkills: 0,
       softSkills: 7,
     },
     basePromotions: ["architect"],

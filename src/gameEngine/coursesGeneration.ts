@@ -72,9 +72,10 @@ function generateCourses(
       return {
         id: `${tech}-${difficultyFactor}-${isFree ? "free" : "paid"}`,
         titlePrefix: prefix,
+        category: skillCategoryKey,
+        tech: tech, // For later icon rendering
         cost: isFree ? 0 : Math.floor(400 * difficultyFactor),
         duration: 2 * difficultyFactor,
-        progress: 0,
         difficulty: difficultyFactor,
         statImpact: {
           energy: 10 + Math.floor(2 * difficultyFactor),

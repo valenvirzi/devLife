@@ -116,6 +116,7 @@ export function generateJobOffers(
         description: template.description,
         company: company.name,
         salary: Math.floor(template.baseSalary * company.salaryModifier),
+        salaryModifier: company.salaryModifier,
         duration: template.duration ? template.duration : undefined,
         isRemote: isRemoteJob,
         requirements: template.baseRequirements,
@@ -150,8 +151,9 @@ export function calculateStatImpact(
       template.baseStatImpact.mental * company.statImpactModifier,
     ),
     energy: roundDownTo2(energyImpact),
-    learningSkill:
-      (template.baseStatImpact.learningSkill || 0) + company.learningSkillBonus,
+    learningSkills:
+      (template.baseStatImpact.learningSkills || 0) +
+      company.learningSkillsBonus,
     softSkills: roundDownTo2(
       (template.baseStatImpact.softSkills || 0) * company.statImpactModifier,
     ),

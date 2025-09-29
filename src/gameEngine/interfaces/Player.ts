@@ -4,25 +4,28 @@ export interface Player {
   money: number;
 
   // Base stats
-  currentHealth: number;
-  maxHealth: number;
+  // Current stats
   currentMental: number;
-  maxMental: number;
   currentEnergy: number;
-  maxEnergy: number;
+  // Max stats
+  mentalMax: number;
+  energyMax: number;
+  // Recovery stats
+  mentalRecovery: number;
+  energyRecovery: number;
 
   // Skills
-  learningSkill: number;
-  programmingSkill: number;
-  experience: number;
+  learningSkills: number; // learning rate bonus
+  programmingSkills: number;
   softSkills: number;
+  experience: number;
 
   // Job
-  currentJobId: string | undefined;
+  currentJobId: string | null;
   currentJobTenure: number; // How long the player has been in this job (in weeks)
 
   // Courses
-  currentCourseId: string | undefined;
+  currentCourseId: string | null;
   boughtCoursesIds: string[];
   completedCoursesIds: string[];
 
@@ -33,7 +36,7 @@ export interface Player {
   acquaintancesIds: string[];
   friendsIds: string[];
   relativesIds: string[];
-  partnerId: string | undefined;
+  partnerId: string | null;
 
   specializations: Record<string, number>;
   // {

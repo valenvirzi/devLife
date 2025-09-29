@@ -1,9 +1,10 @@
 export interface Course {
   id: string;
   titlePrefix: string;
+  category: string;
+  tech: string;
   cost: number;
   duration: number;
-  progress: number;
   difficulty: number;
   statImpact: {
     energy: number;
