@@ -1,1 +1,105 @@
-// TODO: Zustand Store
+// src/store/useGameStore.ts
+import { create } from "zustand";
+import type { Player } from "../gameEngine/interfaces/Player";
+import type { Job } from "../gameEngine/interfaces/Job";
+import type { Task } from "../gameEngine/interfaces/Task";
+import type { Course } from "../gameEngine/interfaces/Course";
+
+interface GameState {
+  // GAME STATE
+  player: Player;
+  currentWeek: number;
+  currentJob: Job | null;
+  currentJobTask: Task | null;
+  availableJobs: Job[];
+  currentCourse: Course | null;
+  currentCourseProgress: number;
+
+  // UI/SETTINGS
+  language: string;
+  soundVolume: number;
+  musicVolume: number;
+
+  // Game Logic
+  changePlayerName: (name: string) => void;
+  setPlayer: (player: Player) => void;
+  advanceWeek: () => void;
+  applyToJob: (job: Job) => void;
+
+  // Settings
+  setLanguage: (language: "en" | "es") => void;
+  setSoundVolume: (volume: number) => void;
+  setMusicVolume: (volume: number) => void;
+}
+
+//TODO: Add persistence with zustand middleware
+//TODO: Add a feature to save some job offers as favorites but with the chance of them expiring after each week.
+
+export const useGameStore = create<GameState>((set) => ({
+  // GAME STATE
+  player: {
+    name: "Valentin",
+    age: 936, // In weeks, game's time unit
+    money: 1000,
+    currentMental: 80,
+    mentalMax: 100,
+    currentEnergy: 80,
+    energyMax: 100,
+    mentalRecovery: 5,
+    energyRecovery: 5,
+    learningSkills: 30,
+    programmingSkills: 70,
+    softSkills: 50,
+    experience: 40,
+    languages: {
+      html: 80,
+      css: 80,
+      javaScript: 90,
+      typeScript: 90,
+    },
+    frameworks: {
+      react: 80,
+      tailwind: 80,
+      nextJS: 70,
+    },
+    specializations: {
+      frontEnd: 90,
+      backEnd: 80,
+      devOps: 80,
+      teamLead: 95,
+    },
+    currentJobId: undefined,
+    currentCourseId: undefined,
+    currentJobTenure: undefined,
+    completedCoursesIds: [],
+    ownedItemsIds: [],
+    acquaintancesIds: [],
+    friendsIds: [],
+    relativesIds: [],
+    partnerId: undefined,
+    boughtCoursesIds: [],
+  },
+  currentWeek: 0,
+  currentJob: null,
+  currentJobTask: null,
+  availableJobs: [],
+  currentCourse: null,
+  currentCourseProgress: 0,
+
+  // UI/SETTINGS
+  language: "en",
+  soundVolume: 70,
+  musicVolume: 50,
+
+  // Game Logic
+  changePlayerName: (name) =>
+    set((state) => ({ player: { ...state.player, name } })),
+  setPlayer: (player) => set({ player }),
+  advanceWeek: () => set((state) => ({ currentWeek: state.currentWeek + 1 })),
+  applyToJob: (job) => set({ currentJob: job }),
+
+  // Settings
+  setLanguage: (language) => set({ language }),
+  setSoundVolume: (soundVolume) => set({ soundVolume }),
+  setMusicVolume: (musicVolume) => set({ musicVolume }),
+}));
