@@ -21,11 +21,11 @@ export interface Player {
   experience: number;
 
   // Job
-  currentJobId: string | null;
-  currentJobTenure: number; // How long the player has been in this job (in weeks)
+  currentJobId: string | undefined;
+  currentJobTenure: number | undefined; // How long the player has been in this job (in weeks)
 
   // Courses
-  currentCourseId: string | null;
+  currentCourseId: string | undefined;
   boughtCoursesIds: string[];
   completedCoursesIds: string[];
 
@@ -36,7 +36,7 @@ export interface Player {
   acquaintancesIds: string[];
   friendsIds: string[];
   relativesIds: string[];
-  partnerId: string | null;
+  partnerId: string | undefined;
 
   specializations: Record<string, number>;
   // {

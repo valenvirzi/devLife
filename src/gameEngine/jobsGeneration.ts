@@ -11,6 +11,7 @@ function getBestFitTemplate(
 ): JobTemplate {
   let bestFitTemplate = templates[0];
   let highestScore = -1;
+  const SCORE_MODIFIER = 0.2; // This modifier applies to the final score so that the best fits are not always the same every time.
 
   for (const template of templates) {
     let currentScore = 0;
@@ -52,7 +53,7 @@ function getBestFitTemplate(
     const templateScore = currentScore / maxPossibleScore;
 
     // Addition of a small random element to the score to prevent the same offer from coming up multiple times
-    const finalScore = templateScore + Math.random() * 0.2;
+    const finalScore = templateScore + Math.random() * SCORE_MODIFIER;
 
     // if the final score is higher than the previously obtained high score, replace the high score with the new one, and replace the best fit template with the one that got the highest score so far.
     if (finalScore > highestScore) {
@@ -85,14 +86,16 @@ export function generateJobOffers(
   const offeredJobsThisBatch = new Set<OfferedJobKey>();
 
   // TODO: Later the player will be able to affect this number with upgrades.
-  const GOOD_FIT_CHANCE = 0.5; // 50% chance
+  const REMOTE_JOB_CHANCE = 0.5;
+  // TODO: Later the player will be able to affect this number with upgrades.
+  const GOOD_FIT_CHANCE = 0.5; // Chance to get a job offer that is a good fit for the player's skills versus a random job offer.
   // Loop to generate the required number of unique offers
   let attempts = 0;
   while (offers.length < numberOfOffers && attempts < numberOfOffers * 2) {
     // numberOfOffers * 2 is the limit of attempts to generate a new (unique) job offer, set in order to not loop for ever
     let template;
 
-    const isRemoteJob = Math.random() > 0.5; // TODO: Later the player will be able to affect this number with upgrades.
+    const isRemoteJob = Math.random() > REMOTE_JOB_CHANCE; // TODO: Later the player will be able to affect this number with upgrades.
 
     if (Math.random() < GOOD_FIT_CHANCE) {
       template = getBestFitTemplate(player, jobTemplates);
@@ -140,10 +143,12 @@ export function calculateStatImpact(
   company: Company,
   isRemote: boolean,
 ) {
+  const REMOTE_JOB_ENERGY_MODIFIER = 0.8;
+
   let energyImpact =
     template.baseStatImpact.energy * company.statImpactModifier;
   if (isRemote) {
-    energyImpact *= 0.8;
+    energyImpact *= REMOTE_JOB_ENERGY_MODIFIER;
   }
 
   return {
@@ -161,6 +166,13 @@ export function calculateStatImpact(
 }
 
 export function lookForJobs(player: Player): Job[] {
-  const availableJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES, 6); // TODO: Later the player will be able to affect this number with upgrades.
+  // TODO: Later the player will be able to affect this number with upgrades. Maybe even make it come from the player itself (by modifying the generateJobOffers function)
+  const JOB_OFFERS_TO_GENERATE = 6;
+  const availableJobs = generateJobOffers(
+    player,
+    JOB_TEMPLATES,
+    COMPANIES,
+    JOB_OFFERS_TO_GENERATE,
+  );
   return availableJobs;
 }

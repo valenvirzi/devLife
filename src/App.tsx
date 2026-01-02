@@ -9,16 +9,16 @@ import { lookForJobs } from "./gameEngine/jobsGeneration";
 function App() {
   const [player, setPlayer] = useState<Player>({
     name: "Valentin",
-    age: 936,
+    age: 936, // In weeks, which is the game's time unit
     money: 1000,
-    currentHealth: 80,
-    maxHealth: 100,
     currentMental: 80,
-    maxMental: 100,
+    mentalMax: 100,
     currentEnergy: 80,
-    maxEnergy: 100,
-    learningSkill: 30,
-    programmingSkill: 70,
+    energyMax: 100,
+    mentalRecovery: 5,
+    energyRecovery: 5,
+    learningSkills: 30,
+    programmingSkills: 70,
     softSkills: 50,
     experience: 40,
     languages: {
@@ -32,13 +32,22 @@ function App() {
       tailwind: 80,
       nextJS: 70,
     },
-    currentJobTenure: undefined,
     specializations: {
       frontEnd: 90,
       backEnd: 80,
       devOps: 80,
       teamLead: 95,
     },
+    currentJobId: undefined,
+    currentCourseId: undefined,
+    currentJobTenure: undefined,
+    completedCoursesIds: [],
+    ownedItemsIds: [],
+    acquaintancesIds: [],
+    friendsIds: [],
+    relativesIds: [],
+    partnerId: undefined,
+    boughtCoursesIds: [],
   });
   const [availableJobs, setAvailableJobs] = useState<Job[]>(
     lookForJobs(player),

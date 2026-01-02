@@ -33,8 +33,23 @@ const TASK_NAMES: string[][] = [
 ];
 
 export function generateTask(player: Player, currentJob: Job): Task {
+  const PLAYER_CAPABILITIES_TASK_THRESHOLD_EASY_NORMAL = 30;
+  const PLAYER_CAPABILITIES_TASK_THRESHOLD_NORMAL_HARD = 60;
+
+  const TASK_BASE_DURATION = 2; // in weeks
+  const TASK_BASE_PROGRESS = 25;
+  const TASK_BASE_PROGRESS_MODIFIER = 3;
+  const TASK_STARTING_PROGRESS = 0;
+  const TASK_BASE_PAYMENT = 100;
+  const TASK_PAYMENT_MODIFIER = 3.5;
+
   const playerCapabilities =
-    player.programmingSkills < 30 ? 1 : player.programmingSkills < 60 ? 2 : 3;
+    player.programmingSkills < PLAYER_CAPABILITIES_TASK_THRESHOLD_EASY_NORMAL
+      ? 1
+      : player.programmingSkills <
+          PLAYER_CAPABILITIES_TASK_THRESHOLD_NORMAL_HARD
+        ? 2
+        : 3;
   const taskDifficulty = Math.floor(Math.random() * playerCapabilities) + 1;
   const taskName =
     TASK_NAMES[taskDifficulty - 1][
@@ -42,14 +57,18 @@ export function generateTask(player: Player, currentJob: Job): Task {
     ];
   const generatedTask: Task = {
     name: taskName,
-    duration: 2 * taskDifficulty,
-    requiredProgress: 25 * 3 ** taskDifficulty,
-    currentProgress: 0,
+    duration: TASK_BASE_DURATION * taskDifficulty,
+    requiredProgress:
+      TASK_BASE_PROGRESS * TASK_BASE_PROGRESS_MODIFIER ** taskDifficulty, // TODO: Think about some minigames to add more progress to the tasks. (Possible results: 75, 225 & 675)
+    currentProgress: TASK_STARTING_PROGRESS,
     costPerProgress: currentJob.statImpact.energy,
     rewardMoney:
       Math.round(
-        (100 * currentJob.salaryModifier * 3.5 ** taskDifficulty) / 100,
-      ) * 100,
+        (TASK_BASE_PAYMENT *
+          currentJob.salaryModifier *
+          TASK_PAYMENT_MODIFIER ** taskDifficulty) /
+          100, // Dividing to avoid dealing with decimals in money
+      ) * 100, // Multiplying back to have rounded money values
     difficulty: taskDifficulty,
   };
   return generatedTask;
