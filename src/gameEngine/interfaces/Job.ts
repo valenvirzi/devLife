@@ -2,6 +2,7 @@ export interface Job {
   id: string;
   title: string;
   description: string;
+  seniorityLevel: string;
   company: string;
   salary: number;
   salaryModifier: number;

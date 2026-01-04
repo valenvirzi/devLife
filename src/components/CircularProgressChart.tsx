@@ -1,0 +1,91 @@
+const CircularProgressChart = ({
+  value,
+  projected,
+  max,
+  color,
+  icon,
+  label,
+}: {
+  value: number;
+  projected: number;
+  max: number;
+  color: string;
+  icon: string;
+  label: string;
+}) => {
+  const percentage = (value / max) * 100;
+  const projectedPercentage = (projected / max) * 100;
+  const circumference = 2 * Math.PI * 45;
+  const projectedStrokeDashoffset =
+    circumference - (projectedPercentage / 100) * circumference;
+
+  // Determine if projected is positive or negative change
+  const isPositive = projected >= value;
+  const change = projected - value;
+  const changeSign = change > 0 ? "+" : "";
+
+  return (
+    <div className="flex flex-col items-center gap-2 rounded px-6 py-2">
+      <div className="relative h-36 w-36">
+        <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
+          {/* Background track */}
+          <circle
+            cx="50"
+            cy="50"
+            r="41"
+            fill="none"
+            stroke="black"
+            strokeWidth="16"
+            className="text-muted/30 opacity-15"
+          />
+          {/* Projected value ring (outer, slightly transparent) */}
+          <circle
+            cx="50"
+            cy="50"
+            r="45"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="6"
+            strokeDasharray={circumference}
+            strokeDashoffset={projectedStrokeDashoffset}
+            strokeLinecap="round"
+            className={`transition-all duration-500 ${color} opacity-30`}
+          />
+          {/* Current value ring (inner, full opacity) */}
+          <circle
+            cx="50"
+            cy="50"
+            r="38"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="6"
+            strokeDasharray={2 * Math.PI * 38}
+            strokeDashoffset={
+              2 * Math.PI * 38 - (percentage / 100) * (2 * Math.PI * 38)
+            }
+            strokeLinecap="round"
+            className={`transition-all duration-500 ${color}`}
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <img className={`mb-1 h-6 w-6`} src={icon} />
+          <span className="text-lg font-bold">{Math.round(percentage)}%</span>
+        </div>
+      </div>
+      <div className="text-center">
+        <p className="text-foreground text-sm font-medium">{label}</p>
+        <p className="text-muted-foreground text-sm">
+          {value} / {max}
+        </p>
+        <p
+          className={`mt-1 text-xs font-medium ${isPositive ? "text-green-500" : "text-red-500"}`}
+        >
+          Next week: {changeSign}
+          {change} ({Math.round(projectedPercentage)}%)
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default CircularProgressChart;

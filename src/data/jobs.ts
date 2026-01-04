@@ -6,6 +6,7 @@ export interface JobTemplate {
   description: string;
   baseSalary: number;
   duration?: number; // Duration of the contract in weeks, optional
+  seniorityLevel: string;
 
   // Base requirements for this job type
   baseRequirements: {
@@ -50,7 +51,7 @@ const LEVELS = [
     salaryFactor: 0,
     experienceWeeks: 0,
     progSkill: 0,
-    specializationFactor: 0,
+    specializationFactor: 0.05,
     applicantsFactor: 10,
     duration: 13,
     statImpact: { mental: -2, energy: -2, learningSkills: 5 },
@@ -110,7 +111,7 @@ const LEVELS = [
     salaryFactor: 7.5,
     experienceWeeks: 365,
     progSkill: 95,
-    specializationFactor: 0.99,
+    specializationFactor: 0.95,
     applicantsFactor: 0.15,
     duration: undefined,
     statImpact: { mental: -35, energy: -30, learningSkills: 0, softSkills: 7 },
@@ -132,19 +133,19 @@ const FAMILIES: FamilyDef[] = [
   {
     idPrefix: "front_end_dev",
     titlePrefix: "Front-End Developer",
-    baseSalary: 120,
-    baseSpecializations: { frontEnd: 30 },
-    baseLanguages: { html: 50, css: 40, javaScript: 30, typeScript: 10 },
-    baseFrameworks: { react: 15, tailwind: 10, nextJS: 0 },
+    baseSalary: 150,
+    baseSpecializations: { frontEnd: 100 },
+    baseLanguages: { html: 100, css: 98, javaScript: 95, typeScript: 95 },
+    baseFrameworks: { react: 93, tailwind: 90, nextJS: 90 },
     baseApplicants: 2000,
   },
   {
     idPrefix: "back_end_dev",
     titlePrefix: "Backend Developer",
     baseSalary: 200,
-    baseSpecializations: { backEnd: 30 },
-    baseLanguages: { sql: 30, java: 30, python: 30, javaScript: 10 },
-    baseFrameworks: { spring: 30, django: 30, node: 10 },
+    baseSpecializations: { backEnd: 100 },
+    baseLanguages: { sql: 95, java: 98, python: 98, javaScript: 90 },
+    baseFrameworks: { spring: 92, django: 92, node: 90 },
     baseApplicants: 1800,
   },
 ];
@@ -159,7 +160,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
         const variants = ["java", "python"];
         for (const variant of variants) {
           const id = `${family.idPrefix}_${level.key}_${variant}`;
-          const title = `${family.titlePrefix} (${uppercaseFirstLetterOfString(variant)}) - ${level.title}`;
+          const title = `${family.titlePrefix} (${uppercaseFirstLetterOfString(variant)})`;
           const salary = Math.round(family.baseSalary * level.salaryFactor);
 
           const specializations = multiplyRecord(
@@ -173,7 +174,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
             ),
           };
           // bump the primary language for variant
-          if (variant === "java")
+          if (variant === "java") {
             languages.java = Math.max(
               languages.java || 0,
               Math.round(
@@ -182,7 +183,9 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
                   5,
               ),
             );
-          if (variant === "python")
+            languages.python = Math.max(0, languages.python - 30);
+          }
+          if (variant === "python") {
             languages.python = Math.max(
               languages.python || 0,
               Math.round(
@@ -191,6 +194,8 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
                   5,
               ),
             );
+            languages.java = Math.max(0, languages.java - 30);
+          }
 
           const frameworks = {
             ...multiplyRecord(
@@ -198,7 +203,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
               level.specializationFactor || 0,
             ),
           };
-          if (variant === "java")
+          if (variant === "java") {
             frameworks.spring = Math.max(
               frameworks.spring || 0,
               Math.round(
@@ -206,7 +211,9 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
                   (level.specializationFactor || 0),
               ),
             );
-          if (variant === "python")
+            frameworks.django = Math.max(0, frameworks.django - 30);
+          }
+          if (variant === "python") {
             frameworks.django = Math.max(
               frameworks.django || 0,
               Math.round(
@@ -214,6 +221,8 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
                   (level.specializationFactor || 0),
               ),
             );
+            frameworks.spring = Math.max(0, frameworks.spring - 30);
+          }
 
           templates.push({
             id,
@@ -221,6 +230,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
             description: `${title}`,
             baseSalary: salary,
             duration: level.duration,
+            seniorityLevel: level.title,
             baseRequirements: {
               minExperience: level.experienceWeeks,
               minProgrammingSkills: level.progSkill,
@@ -241,7 +251,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
       } else {
         // front-end (single variant)
         const id = `${family.idPrefix}_${level.key}`;
-        const title = `${family.titlePrefix} - ${level.title}`;
+        const title = `${family.titlePrefix}`;
         const salary =
           Math.round(family.baseSalary * level.salaryFactor) ||
           (level.key === "intern"
@@ -267,6 +277,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
           description: `${title}`,
           baseSalary: salary,
           duration: level.duration,
+          seniorityLevel: level.title,
           baseRequirements: {
             minExperience: level.experienceWeeks,
             minProgrammingSkills: level.progSkill,

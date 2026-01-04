@@ -120,6 +120,7 @@ export function generateJobOffers(
         id: `${template.id}-${company.id}-${Date.now()}`,
         title: template.title,
         description: template.description,
+        seniorityLevel: template.seniorityLevel,
         company: company.name,
         salary: roundUpToNearestMultiple(
           template.baseSalary * company.salaryModifier,
@@ -158,10 +159,10 @@ export function calculateStatImpact(
   }
 
   return {
-    mental: roundDownTo2(
+    mental: Math.round(
       template.baseStatImpact.mental * company.statImpactModifier,
     ),
-    energy: roundDownTo2(energyImpact),
+    energy: Math.round(energyImpact),
     learningSkills:
       (template.baseStatImpact.learningSkills || 0) +
       company.learningSkillsBonus,

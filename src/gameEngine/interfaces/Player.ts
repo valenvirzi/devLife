@@ -2,6 +2,9 @@ export interface Player {
   name: string;
   age: number;
   money: number;
+  level: number;
+  currentXp: number;
+  pendingUpgrades: number;
 
   // Base stats
   // Current stats

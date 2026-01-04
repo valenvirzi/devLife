@@ -1,4 +1,9 @@
+import GameJobCard from "./components/AI_GENERATED_UIs";
+import CircularProgressChart from "./components/CircularProgressChart";
+import ProgressBar from "./components/ProgressBar";
+import TaskProgressBar from "./components/TaskProgressBar";
 import { useGameStore } from "./store/useGameStore";
+import { getXpForNextLevel } from "./utils/xpFormulas";
 
 // Today is your 18th birthday, and with the money your family gifted you and
 // some of your life savings you decided to buy yourself a computer
@@ -6,11 +11,38 @@ import { useGameStore } from "./store/useGameStore";
 function App() {
   const {
     player,
+    currentJob,
+    currentJobTask,
     availableJobs,
     currentWeek,
     changePlayerName,
     updateJobSearchResults,
   } = useGameStore();
+
+  const mainStats = [
+    {
+      label: "Energy",
+      value: player.currentEnergy,
+      projected: Math.min(
+        player.currentEnergy + player.energyRecovery,
+        player.energyMax,
+      ),
+      max: player.energyMax,
+      icon: "../public/energy.svg",
+      color: "text-yellow-300",
+    },
+    {
+      label: "Mental",
+      value: player.currentMental,
+      projected: Math.min(
+        player.currentMental + player.mentalRecovery,
+        player.mentalMax,
+      ),
+      max: player.mentalMax,
+      icon: "../public/mental.svg",
+      color: "text-rose-300",
+    },
+  ];
 
   const handleEdit = () => {
     const newName = prompt("Enter your new name:", player.name);
@@ -24,20 +56,83 @@ function App() {
   };
 
   return (
-    <div>
-      <div className="flex items-center justify-between p-2">
-        <div className="flex items-center gap-2">
-          <h1>Hi {player.name}!</h1>
-          <button
-            className="flex items-center justify-center p-1 hover:cursor-pointer"
-            type="button"
-            onClick={handleEdit}
-          >
-            <img className="w-4" src="../public/edit.svg" alt="Edit" />
-          </button>
+    <div className="bg-gradient-to-r from-slate-800 to-slate-900 text-white">
+      <section className="flex items-stretch justify-between border-b border-slate-700 p-5">
+        <div className="">
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-bold tracking-tight">{player.name}</h1>
+            <button
+              className="flex items-center justify-center p-0.5 hover:cursor-pointer"
+              type="button"
+              onClick={handleEdit}
+            >
+              <img className="w-4" src="../public/edit.svg" alt="Edit" />
+            </button>
+          </div>
+          <div className="mt-1 flex items-center gap-2 font-mono text-sm text-blue-300">
+            <span>Lv.{player.level}</span>
+            <span>
+              Xp:{player.currentXp}/
+              <span className="text-blue-400">
+                {getXpForNextLevel(player.level)}
+              </span>
+            </span>
+          </div>
+          <ProgressBar
+            color="bg-blue-400"
+            height="h-3"
+            percentage={Math.min(
+              100,
+              Math.max(
+                0,
+                (player.currentXp / getXpForNextLevel(player.level)) * 100,
+              ),
+            )}
+          />
         </div>
-        <span>Current week: {currentWeek}</span>
-      </div>
+        <div className="flex flex-col justify-around">
+          <div className="text-right font-mono text-xl font-bold text-emerald-400">
+            ${player.money}
+          </div>
+          <div className="flex items-center gap-2 text-sm text-slate-400">
+            <span>Current week: {currentWeek}</span>
+          </div>
+        </div>
+      </section>
+      <section className="flex p-5">
+        <div className="flex flex-col gap-2 border-r border-slate-700 pr-5">
+          <div>
+            <h3 className="text-base font-medium tracking-wider text-slate-500 uppercase">
+              Your Job
+            </h3>
+            <h2 className="text-xl font-bold tracking-tight text-white">
+              {currentJob?.title}
+              <span className="text-lg opacity-50">
+                {" "}
+                - {currentJob?.seniorityLevel}
+              </span>
+            </h2>
+          </div>
+          <TaskProgressBar
+            current={50}
+            max={currentJobTask?.requiredProgress || 100}
+            taskName={currentJobTask?.name || "Holiday"}
+          />
+        </div>
+        <div className="flex gap-4">
+          {mainStats.map((stat) => (
+            <CircularProgressChart
+              key={stat.label}
+              value={stat.value}
+              projected={stat.projected}
+              max={stat.max}
+              color={stat.color}
+              icon={stat.icon}
+              label={stat.label}
+            />
+          ))}
+        </div>
+      </section>
       <div>
         <div>
           <h2>Available Job Offers:</h2>
@@ -55,17 +150,7 @@ function App() {
         </div>
         <ul className="flex gap-2">
           {availableJobs.map((job) => {
-            return (
-              <li
-                className="flex flex-col items-center gap-1 rounded-md bg-gray-800 p-2 text-yellow-50"
-                key={job.id}
-              >
-                <h3>{job.title}</h3>
-                <span>Company: {job.company}</span>
-                <p>{job.description}</p>
-                <span>${job.salary}/week</span>
-              </li>
-            );
+            return <GameJobCard key={job.id} job={job} />;
           })}
         </ul>
       </div>

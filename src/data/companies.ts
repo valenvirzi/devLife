@@ -75,7 +75,7 @@ export const COMPANIES: Company[] = [
   {
     id: "bigtech_money",
     name: "Webflix",
-    salaryModifier: 2.5,
+    salaryModifier: 2,
     statImpactModifier: 2.2,
     promotionBonusByExperience: 70,
     learningSkillsBonus: 0.6,

@@ -5,6 +5,7 @@ import type { Job } from "../gameEngine/interfaces/Job";
 import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
+import { generateTask } from "../gameEngine/taskGeneration";
 
 interface GameState {
   // GAME STATE
@@ -15,6 +16,7 @@ interface GameState {
   availableJobs: Job[];
   currentCourse: Course | null;
   currentCourseProgress: number;
+  weeklyExpenses: number;
 
   // UI/SETTINGS
   language: string;
@@ -27,6 +29,8 @@ interface GameState {
   advanceWeek: () => void;
   applyToJob: (job: Job) => void;
   updateJobSearchResults: (player: Player) => void;
+  updateCurrentJob: (job: Job | null) => void;
+  generateNewJobTask: () => void;
 
   // Settings
   setLanguage: (language: "en" | "es") => void;
@@ -43,6 +47,9 @@ export const useGameStore = create<GameState>((set) => ({
     name: "Valentin",
     age: 936, // In weeks, game's time unit
     money: 1000,
+    level: 1,
+    currentXp: 0,
+    pendingUpgrades: 0,
     currentMental: 80,
     mentalMax: 100,
     currentEnergy: 80,
@@ -87,6 +94,7 @@ export const useGameStore = create<GameState>((set) => ({
   availableJobs: [],
   currentCourse: null,
   currentCourseProgress: 0,
+  weeklyExpenses: 0,
 
   // UI/SETTINGS
   language: "en",
@@ -103,6 +111,16 @@ export const useGameStore = create<GameState>((set) => ({
     const jobs: Job[] = lookForJobs(player);
     set({ availableJobs: jobs });
   },
+  updateCurrentJob: (job) => set({ currentJob: job }),
+  generateNewJobTask: () =>
+    set((state) => {
+      if (!state.currentJob) {
+        return { currentJobTask: null };
+      } else {
+        const newTask: Task = generateTask(state.player, state.currentJob);
+        return { currentJobTask: newTask };
+      }
+    }),
 
   // Settings
   setLanguage: (language) => set({ language }),
