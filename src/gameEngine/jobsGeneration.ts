@@ -1,7 +1,10 @@
 import { COMPANIES, type Company } from "../data/companies";
 import { JOB_TEMPLATES, type JobTemplate } from "../data/jobs";
 import { getRandomElement } from "../utils/getRandomElement";
-import { roundDownTo2 } from "../utils/roundAuxFunctions";
+import {
+  roundDownTo2,
+  roundUpToNearestMultiple,
+} from "../utils/roundAuxFunctions";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 
@@ -118,7 +121,10 @@ export function generateJobOffers(
         title: template.title,
         description: template.description,
         company: company.name,
-        salary: Math.floor(template.baseSalary * company.salaryModifier),
+        salary: roundUpToNearestMultiple(
+          template.baseSalary * company.salaryModifier,
+          10,
+        ),
         salaryModifier: company.salaryModifier,
         duration: template.duration ? template.duration : undefined,
         isRemote: isRemoteJob,

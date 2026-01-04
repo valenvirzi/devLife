@@ -4,6 +4,7 @@ import type { Player } from "../gameEngine/interfaces/Player";
 import type { Job } from "../gameEngine/interfaces/Job";
 import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
+import { lookForJobs } from "../gameEngine/jobsGeneration";
 
 interface GameState {
   // GAME STATE
@@ -25,6 +26,7 @@ interface GameState {
   setPlayer: (player: Player) => void;
   advanceWeek: () => void;
   applyToJob: (job: Job) => void;
+  updateJobSearchResults: (player: Player) => void;
 
   // Settings
   setLanguage: (language: "en" | "es") => void;
@@ -97,6 +99,10 @@ export const useGameStore = create<GameState>((set) => ({
   setPlayer: (player) => set({ player }),
   advanceWeek: () => set((state) => ({ currentWeek: state.currentWeek + 1 })),
   applyToJob: (job) => set({ currentJob: job }),
+  updateJobSearchResults: (player: Player) => {
+    const jobs: Job[] = lookForJobs(player);
+    set({ availableJobs: jobs });
+  },
 
   // Settings
   setLanguage: (language) => set({ language }),

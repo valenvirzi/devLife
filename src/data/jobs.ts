@@ -1,3 +1,5 @@
+import { uppercaseFirstLetterOfString } from "../utils/uppercaseFirstLetterOfString";
+
 export interface JobTemplate {
   id: string; // e.g., 'front_end_dev_jr'
   title: string;
@@ -57,7 +59,7 @@ const LEVELS = [
   {
     key: "trainee",
     title: "Trainee",
-    salaryFactor: 0.08,
+    salaryFactor: 1,
     experienceWeeks: 0,
     progSkill: 10,
     specializationFactor: 0.1,
@@ -69,7 +71,7 @@ const LEVELS = [
   {
     key: "jr",
     title: "Junior",
-    salaryFactor: 1.5,
+    salaryFactor: 2,
     experienceWeeks: 26,
     progSkill: 25,
     specializationFactor: 0.3,
@@ -81,7 +83,7 @@ const LEVELS = [
   {
     key: "mid",
     title: "Mid-Level",
-    salaryFactor: 3.5,
+    salaryFactor: 4,
     experienceWeeks: 156,
     progSkill: 50,
     specializationFactor: 0.6,
@@ -105,7 +107,7 @@ const LEVELS = [
   {
     key: "lead",
     title: "Lead",
-    salaryFactor: 9.5,
+    salaryFactor: 7.5,
     experienceWeeks: 365,
     progSkill: 95,
     specializationFactor: 0.99,
@@ -130,7 +132,7 @@ const FAMILIES: FamilyDef[] = [
   {
     idPrefix: "front_end_dev",
     titlePrefix: "Front-End Developer",
-    baseSalary: 1500,
+    baseSalary: 120,
     baseSpecializations: { frontEnd: 30 },
     baseLanguages: { html: 50, css: 40, javaScript: 30, typeScript: 10 },
     baseFrameworks: { react: 15, tailwind: 10, nextJS: 0 },
@@ -139,7 +141,7 @@ const FAMILIES: FamilyDef[] = [
   {
     idPrefix: "back_end_dev",
     titlePrefix: "Backend Developer",
-    baseSalary: 1700,
+    baseSalary: 200,
     baseSpecializations: { backEnd: 30 },
     baseLanguages: { sql: 30, java: 30, python: 30, javaScript: 10 },
     baseFrameworks: { spring: 30, django: 30, node: 10 },
@@ -157,7 +159,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
         const variants = ["java", "python"];
         for (const variant of variants) {
           const id = `${family.idPrefix}_${level.key}_${variant}`;
-          const title = `${family.titlePrefix} (${variant.toUpperCase()}) - ${level.title}`;
+          const title = `${family.titlePrefix} (${uppercaseFirstLetterOfString(variant)}) - ${level.title}`;
           const salary = Math.round(family.baseSalary * level.salaryFactor);
 
           const specializations = multiplyRecord(
@@ -216,7 +218,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
           templates.push({
             id,
             title,
-            description: `${title} — auto-generated from compact definitions.`,
+            description: `${title}`,
             baseSalary: salary,
             duration: level.duration,
             baseRequirements: {
@@ -262,7 +264,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
         templates.push({
           id,
           title,
-          description: `${title} — auto-generated from compact definitions.`,
+          description: `${title}`,
           baseSalary: salary,
           duration: level.duration,
           baseRequirements: {
