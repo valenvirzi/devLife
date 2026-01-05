@@ -48,7 +48,7 @@ export const useGameStore = create<GameState>((set) => ({
     age: 936, // In weeks, game's time unit
     money: 1000,
     level: 1,
-    currentXp: 0,
+    currentXp: 40,
     pendingUpgrades: 0,
     currentMental: 80,
     mentalMax: 100,

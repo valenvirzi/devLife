@@ -101,23 +101,36 @@ function App() {
       </section>
       <section className="flex p-5">
         <div className="flex flex-col gap-2 border-r border-slate-700 pr-5">
-          <div>
-            <h3 className="text-base font-medium tracking-wider text-slate-500 uppercase">
-              Your Job
-            </h3>
-            <h2 className="text-xl font-bold tracking-tight text-white">
-              {currentJob?.title}
-              <span className="text-lg opacity-50">
-                {" "}
-                - {currentJob?.seniorityLevel}
-              </span>
-            </h2>
-          </div>
-          <TaskProgressBar
-            current={50}
-            max={currentJobTask?.requiredProgress || 100}
-            taskName={currentJobTask?.name || "Holiday"}
-          />
+          {currentJob ? (
+            <>
+              <div>
+                <h3 className="text-base font-medium tracking-wider text-slate-500 uppercase">
+                  Your Job
+                </h3>
+                <div className="flex justify-between">
+                  <h2 className="text-xl font-bold tracking-tight text-white">
+                    {currentJob?.title}
+                    <span className="text-lg opacity-50">
+                      {" "}
+                      - {currentJob?.seniorityLevel}
+                    </span>
+                  </h2>
+                  {currentJob.isRemote && (
+                    <div className="grid content-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 pb-0.5">
+                      <span className="text-xs leading-none text-emerald-400">
+                        Remote
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+              {currentJobTask && <TaskProgressBar task={currentJobTask} />}
+            </>
+          ) : (
+            <p className="text-sm text-slate-500">
+              You are currently unemployed.
+            </p>
+          )}
         </div>
         <div className="flex gap-4">
           {mainStats.map((stat) => (

@@ -40,8 +40,8 @@ export function generateTask(player: Player, currentJob: Job): Task {
   const TASK_BASE_PROGRESS = 25;
   const TASK_BASE_PROGRESS_MODIFIER = 3;
   const TASK_STARTING_PROGRESS = 0;
-  const TASK_BASE_PAYMENT = 100;
-  const TASK_PAYMENT_MODIFIER = 3.5;
+  const TASK_BASE_EXPERIENCE = 15;
+  const TASK_EXPERIENCE_MODIFIER = 3;
 
   const playerCapabilities =
     player.programmingSkills < PLAYER_CAPABILITIES_TASK_THRESHOLD_EASY_NORMAL
@@ -62,13 +62,13 @@ export function generateTask(player: Player, currentJob: Job): Task {
       TASK_BASE_PROGRESS * TASK_BASE_PROGRESS_MODIFIER ** taskDifficulty, // TODO: Think about some minigames to add more progress to the tasks. (Possible results: 75, 225 & 675)
     currentProgress: TASK_STARTING_PROGRESS,
     costPerProgress: currentJob.statImpact.energy,
-    rewardMoney:
+    rewardExp:
       Math.round(
-        (TASK_BASE_PAYMENT *
+        (TASK_BASE_EXPERIENCE *
           currentJob.salaryModifier *
-          TASK_PAYMENT_MODIFIER ** taskDifficulty) /
-          100, // Dividing to avoid dealing with decimals in money
-      ) * 100, // Multiplying back to have rounded money values
+          TASK_EXPERIENCE_MODIFIER ** taskDifficulty) /
+          10, // Dividing to avoid dealing with decimals in Exp
+      ) * 10, // Multiplying back to have rounded Exp values
     difficulty: taskDifficulty,
   };
   return generatedTask;
@@ -80,6 +80,6 @@ export function generateTask(player: Player, currentJob: Job): Task {
 //   requiredProgress: number;
 //   currentProgress: number;
 //   costPerProgress: number;
-//   rewardMoney: number;
+//   rewardExp: number;
 //   difficulty: number;
 // }

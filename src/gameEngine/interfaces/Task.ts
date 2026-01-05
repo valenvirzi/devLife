@@ -4,6 +4,6 @@ export interface Task {
   requiredProgress: number;
   currentProgress: number;
   costPerProgress: number;
-  rewardMoney: number;
+  rewardExp: number;
   difficulty: number;
 }
