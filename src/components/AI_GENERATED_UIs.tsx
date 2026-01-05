@@ -2,15 +2,6 @@ import type { Job } from "../gameEngine/interfaces/Job";
 import { Brain, Briefcase, Clock, TrendingUp, Users, Zap } from "lucide-react";
 import { useGameStore } from "../store/useGameStore";
 
-// Helper to format currency
-const formatMoney = (amount: number) => {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumSignificantDigits: 3,
-  }).format(amount);
-};
-
 // Helper to render skill tags
 const SkillTag = ({ name, level }: { name: string; level: number }) => (
   <div className="flex items-center justify-between rounded border border-slate-700 bg-slate-800 px-2 py-1 text-xs">
@@ -26,8 +17,7 @@ const GameJobCard = ({ job }: { job: Job }) => {
     updateCurrentJob(job);
     generateNewJobTask();
   };
-  // Calculate total salary with modifier
-  const finalSalary = job.salary * job.salaryModifier;
+
   const isContract = !!job.duration;
 
   return (
@@ -36,19 +26,21 @@ const GameJobCard = ({ job }: { job: Job }) => {
       <div className="border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 px-4 py-3">
         <div className="flex flex-col gap-1">
           <div className="flex items-start justify-between">
-            <span className="text-lg font-medium opacity-50">
-              {job.seniorityLevel}
-            </span>
-            <div className="text-right">
-              <div className="font-mono text-xl font-bold text-emerald-400">
-                {formatMoney(finalSalary)}
-                <span className="text-xs text-slate-500">/week</span>
-              </div>
+            <div className="flex items-center gap-3">
+              <span className="text-lg font-medium opacity-50">
+                {job.seniorityLevel}
+              </span>
               {isContract && (
-                <div className="mt-1 flex items-center justify-end gap-1 text-xs text-amber-400">
-                  <Clock size={12} /> {job.duration} weeks
+                <div className="flex items-center justify-end gap-1 text-xs text-amber-400">
+                  <Clock size={12} /> {job.duration} weeks contract
                 </div>
               )}
+            </div>
+            <div className="text-right">
+              <div className="font-mono text-xl font-bold text-emerald-400">
+                ${job.salary}
+                <span className="text-xs text-slate-500">/week</span>
+              </div>
             </div>
           </div>
           <div>

@@ -52,7 +52,7 @@ const TaskProgressBar = ({
       </div>
 
       <ProgressBar
-        color={"bg-purple-500"}
+        color={"bg-indigo-600"}
         height="h-4"
         percentage={60}
         isComplete={isComplete}
@@ -77,7 +77,9 @@ const TaskProgressBar = ({
             </button>
             <div className="flex items-center">
               <img className="h-6 w-6" src="../public/energy.svg" />
-              <span className="font-medium">{costPerProgress}</span>
+              <span className="font-medium tracking-wide text-yellow-300">
+                {costPerProgress}
+              </span>
             </div>
           </div>
           <span className="text-sm font-medium text-slate-500">

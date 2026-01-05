@@ -23,9 +23,12 @@ function App() {
     {
       label: "Energy",
       value: player.currentEnergy,
-      projected: Math.min(
-        player.currentEnergy + player.energyRecovery,
-        player.energyMax,
+      projected: Math.max(
+        Math.min(
+          player.currentEnergy + player.energyRecovery,
+          player.energyMax,
+        ),
+        0,
       ),
       max: player.energyMax,
       icon: "../public/energy.svg",
@@ -34,9 +37,14 @@ function App() {
     {
       label: "Mental",
       value: player.currentMental,
-      projected: Math.min(
-        player.currentMental + player.mentalRecovery,
-        player.mentalMax,
+      projected: Math.max(
+        Math.min(
+          player.currentMental +
+            player.mentalRecovery +
+            (currentJob?.statImpact.mental || 0),
+          player.mentalMax,
+        ),
+        0,
       ),
       max: player.mentalMax,
       icon: "../public/mental.svg",
