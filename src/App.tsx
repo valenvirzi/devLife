@@ -1,7 +1,7 @@
 import GameJobCard from "./components/AI_GENERATED_UIs";
 import CircularProgressChart from "./components/CircularProgressChart";
 import ProgressBar from "./components/ProgressBar";
-import TaskProgressBar from "./components/TaskProgressBar";
+import JobTask from "./components/JobTask";
 import { useGameStore } from "./store/useGameStore";
 import { getXpForNextLevel } from "./utils/xpFormulas";
 
@@ -107,10 +107,10 @@ function App() {
           </div>
         </div>
       </section>
-      <section className="flex p-5">
-        <div className="flex flex-col gap-2 border-r border-slate-700 pr-5">
+      <section className="flex flex-col gap-5 p-5">
+        <div className="flex flex-col items-center gap-2">
           {currentJob ? (
-            <>
+            <div>
               <div>
                 <h3 className="text-base font-medium tracking-wider text-slate-500 uppercase">
                   Your Job
@@ -132,14 +132,15 @@ function App() {
                   )}
                 </div>
               </div>
-              {currentJobTask && <TaskProgressBar task={currentJobTask} />}
-            </>
+              {currentJobTask && <JobTask task={currentJobTask} />}
+            </div>
           ) : (
             <p className="text-sm text-slate-500">
               You are currently unemployed.
             </p>
           )}
         </div>
+        <hr className="border-slate-700" />
         <div className="flex gap-4">
           {mainStats.map((stat) => (
             <CircularProgressChart

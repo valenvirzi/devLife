@@ -6,6 +6,11 @@ import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
 import { generateTask } from "../gameEngine/taskGeneration";
+import {
+  calculateUpdatedStat,
+  updatedPlayerEnergy,
+} from "../utils/playerStatsFunctions";
+import { addExpToPlayer } from "../utils/playerExpFunctions";
 
 interface GameState {
   // GAME STATE
@@ -31,6 +36,7 @@ interface GameState {
   updateJobSearchResults: (player: Player) => void;
   updateCurrentJob: (job: Job | null) => void;
   generateNewJobTask: () => void;
+  addProgressToCurrentJobTask: (bonusProgress: number) => void;
 
   // Settings
   setLanguage: (language: "en" | "es") => void;
@@ -121,6 +127,49 @@ export const useGameStore = create<GameState>((set) => ({
         return { currentJobTask: newTask };
       }
     }),
+  addProgressToCurrentJobTask: (bonusProgress = 0) => {
+    // TODO: Make bonusProgress come from minigame's result, and possibly from items or perks.
+    set((state) => {
+      if (!state.currentJobTask) {
+        throw new Error("No current job task to work on.");
+      } else if (
+        calculateUpdatedStat(
+          state.player,
+          state.currentJobTask.costPerProgress,
+        ) < 0
+      ) {
+        throw new Error("Not enough energy to work on the task.");
+      } else {
+        const updatedProgress =
+          state.currentJobTask.currentProgress +
+          state.player.programmingSkills +
+          bonusProgress;
+        const updatedEnergy = updatedPlayerEnergy(
+          state.player,
+          state.currentJobTask.costPerProgress,
+        );
+        const isCompleted =
+          updatedProgress >= state.currentJobTask.requiredProgress;
+        const updatedXpPlayer = isCompleted
+          ? addExpToPlayer(state.player, state.currentJobTask.rewardExp)
+          : {};
+
+        return {
+          player: {
+            ...state.player,
+            currentEnergy: updatedEnergy,
+            ...updatedXpPlayer,
+          },
+          currentJobTask: {
+            ...state.currentJobTask,
+            currentProgress: isCompleted
+              ? state.currentJobTask.requiredProgress
+              : updatedProgress,
+          },
+        };
+      }
+    });
+  },
 
   // Settings
   setLanguage: (language) => set({ language }),

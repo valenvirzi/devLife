@@ -1,28 +1,19 @@
 import type { Task } from "../gameEngine/interfaces/Task";
 import ProgressBar from "./ProgressBar";
 
-interface TaskProgressProps {
+interface JobTaskProps {
   task: Task;
 }
 
-const TaskProgressBar = ({
-  task: {
-    name,
-    currentProgress,
-    requiredProgress,
-    rewardExp,
-    duration,
-    costPerProgress,
-  },
-}: TaskProgressProps) => {
+const JobTask = ({ task }: JobTaskProps) => {
   // 1. Calculate percentage and clamp between 0-100
   const percentage = Math.min(
     100,
-    Math.max(0, (currentProgress / requiredProgress) * 100),
+    Math.max(0, (task.currentProgress / task.requiredProgress) * 100),
   );
 
   // 2. Format for display (e.g. 1 decimal place if needed, or integers)
-  const isComplete = currentProgress >= requiredProgress;
+  const isComplete = task.currentProgress >= task.requiredProgress;
   //   const isComplete = true;
 
   return (
@@ -34,16 +25,16 @@ const TaskProgressBar = ({
             Current Task
           </span>
           <h3 className="mt-1 text-lg leading-none font-semibold text-white">
-            {name}
+            {task.name}
           </h3>
         </div>
         <div className="flex flex-col gap-1 text-right">
           <span
             className={`font-mono text-xl font-bold ${isComplete ? "text-emerald-400" : "text-slate-200"}`}
           >
-            {Math.floor(currentProgress)}
+            {Math.floor(task.currentProgress)}
             <span className="mx-1 text-sm text-slate-500">/</span>
-            {requiredProgress}
+            {task.requiredProgress}
           </span>
           <div className="font-mono text-xs text-slate-500">
             {percentage.toFixed(0)}% Complete
@@ -64,7 +55,7 @@ const TaskProgressBar = ({
             Rewards
           </span>
           <span className="font-mono text-lg text-blue-400">
-            +{rewardExp} Exp
+            +{task.rewardExp} Exp
           </span>
         </div>
         <div className="flex flex-col items-center justify-center gap-1">
@@ -78,12 +69,12 @@ const TaskProgressBar = ({
             <div className="flex items-center">
               <img className="h-6 w-6" src="../public/energy.svg" />
               <span className="font-medium tracking-wide text-yellow-300">
-                {costPerProgress}
+                {task.costPerProgress}
               </span>
             </div>
           </div>
           <span className="text-sm font-medium text-slate-500">
-            {duration} weeks left
+            {task.duration} weeks left
           </span>
         </div>
       </div>
@@ -91,4 +82,4 @@ const TaskProgressBar = ({
   );
 };
 
-export default TaskProgressBar;
+export default JobTask;
