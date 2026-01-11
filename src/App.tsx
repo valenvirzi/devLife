@@ -39,7 +39,7 @@ function App() {
               type="button"
               onClick={handleEdit}
             >
-              <img className="w-4" src="../public/edit.svg" alt="Edit" />
+              <img className="w-4" src="/edit.svg" alt="Edit" />
             </button>
           </div>
           <div className="mt-1 flex items-center gap-2 font-mono text-sm text-blue-300">
@@ -78,8 +78,8 @@ function App() {
         <JobSection />
         <hr className="border-slate-700" />
       </section>
-      <div>
-        <div>
+      <div className="p-5">
+        <div className="flex">
           <h2>Available Job Offers:</h2>
           <button
             className="flex items-center justify-center p-1 hover:cursor-pointer"
@@ -88,12 +88,12 @@ function App() {
           >
             <img
               className="w-4"
-              src="../public/update.svg"
+              src="/update.svg"
               alt="Update Job Search"
             />
           </button>
         </div>
-        <ul className="flex gap-2">
+        <ul className="flex flex-col gap-2">
           {availableJobs.map((job) => {
             return <GameJobCard key={job.id} job={job} />;
           })}

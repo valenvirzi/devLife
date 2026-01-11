@@ -77,7 +77,7 @@ const JobTask = ({ task }: JobTaskProps) => {
           >
             <span>{isComplete ? "Claim Rewards" : "Work on the Task"}</span>
             <div className="flex items-center">
-              <img className="h-6 w-6" src="./energy.svg" />
+              <img className="h-6 w-6" src="/energy.svg" />
               <span className="font-medium tracking-wide text-yellow-300">
                 {task.costPerProgress}
               </span>
