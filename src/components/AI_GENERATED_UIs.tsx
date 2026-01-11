@@ -1,6 +1,7 @@
 import type { Job } from "../gameEngine/interfaces/Job";
 import { Brain, Briefcase, Clock, TrendingUp, Users, Zap } from "lucide-react";
 import { useGameStore } from "../store/useGameStore";
+import RemoteTag from "./RemoteTag";
 
 // Helper to render skill tags
 const SkillTag = ({ name, level }: { name: string; level: number }) => (
@@ -50,11 +51,7 @@ const GameJobCard = ({ job }: { job: Job }) => {
             <div className="mt-1 flex items-center gap-2 text-sm text-slate-400">
               <Briefcase size={14} />
               <span>{job.company}</span>
-              {job.isRemote && (
-                <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">
-                  Remote
-                </span>
-              )}
+              {job.isRemote && <RemoteTag />}
             </div>
           </div>
         </div>

@@ -1,9 +1,9 @@
 import GameJobCard from "./components/AI_GENERATED_UIs";
 import ProgressBar from "./components/ProgressBar";
-import JobTask from "./components/JobTask";
 import { useGameStore } from "./store/useGameStore";
 import { getXpForNextLevel } from "./utils/xpFormulas";
 import MainStatsSection from "./components/MainStatsSection";
+import JobSection from "./components/JobSection";
 
 // Today is your 18th birthday, and with the money your family gifted you and
 // some of your life savings you decided to buy yourself a computer
@@ -11,8 +11,6 @@ import MainStatsSection from "./components/MainStatsSection";
 function App() {
   const {
     player,
-    currentJob,
-    currentJobTask,
     availableJobs,
     currentWeek,
     changePlayerName,
@@ -77,49 +75,7 @@ function App() {
       <section className="flex flex-col gap-5 p-5">
         <MainStatsSection />
         <hr className="border-slate-700" />
-
-        <div className="flex flex-col items-center gap-2">
-          {currentJob ? (
-            <div className="flex flex-col gap-2">
-              <div>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-medium tracking-wider text-slate-500 uppercase">
-                    Your Job
-                  </h3>
-                  {currentJob.isRemote && (
-                    <div className="grid content-center rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 pb-1.5">
-                      <span className="text-xs leading-none text-emerald-400">
-                        Remote
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <div className="flex justify-between">
-                  <h2 className="text-lg font-bold tracking-tight text-white">
-                    {currentJob?.title}
-                    <span className="text-lg opacity-50">
-                      {" "}
-                      - {currentJob?.seniorityLevel}
-                    </span>
-                  </h2>
-                </div>
-              </div>
-              {currentJobTask && <JobTask task={currentJobTask} />}
-            </div>
-          ) : (
-            <div className="flex flex-col gap-4">
-              <p className="text-sm text-slate-500">
-                You are currently unemployed.
-              </p>
-              <button
-                className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
-                type="button"
-              >
-                Look for jobs
-              </button>
-            </div>
-          )}
-        </div>
+        <JobSection />
         <hr className="border-slate-700" />
       </section>
       <div>
