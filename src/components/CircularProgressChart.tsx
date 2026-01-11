@@ -22,7 +22,7 @@ const CircularProgressChart = ({
   // Determine if projected is positive or negative change
   const isPositive = projected >= value;
   const change = projected - value;
-  const changeSign = change > 0 ? "+" : "";
+  const changeSign = change > 0 ? "▲" : "▼";
 
   return (
     <div className="flex flex-col items-center gap-2 rounded px-6 py-2">
@@ -80,8 +80,8 @@ const CircularProgressChart = ({
         <p
           className={`mt-1 text-xs font-medium ${isPositive ? "text-green-500" : "text-red-500"}`}
         >
-          Next week: {changeSign}
-          {change} ({Math.round(projectedPercentage)}%)
+          Next week: {Math.round(projectedPercentage)}% ({changeSign}
+          {change})
         </p>
       </div>
     </div>

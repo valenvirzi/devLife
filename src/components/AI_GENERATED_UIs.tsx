@@ -73,9 +73,9 @@ const GameJobCard = ({ job }: { job: Job }) => {
               <Brain size={16} /> Mental
             </div>
             <span
-              className={`font-mono font-bold ${job.statImpact.mental < 0 ? "text-rose-400" : "text-emerald-400"}`}
+              className={`font-mono font-bold ${job.statImpact.mental > 0 ? "text-rose-400" : "text-emerald-400"}`}
             >
-              {job.statImpact.mental > 0 ? "+" : ""}
+              {job.statImpact.mental < 0 ? "+" : "-"}
               {job.statImpact.mental}
             </span>
           </div>
@@ -85,9 +85,9 @@ const GameJobCard = ({ job }: { job: Job }) => {
               <Zap size={16} /> Energy
             </div>
             <span
-              className={`font-mono font-bold ${job.statImpact.energy < 0 ? "text-rose-400" : "text-emerald-400"}`}
+              className={`font-mono font-bold ${job.statImpact.energy > 0 ? "text-rose-400" : "text-emerald-400"}`}
             >
-              {job.statImpact.energy > 0 ? "+" : ""}
+              {job.statImpact.energy < 0 ? "+" : "-"}
               {job.statImpact.energy}
             </span>
           </div>

@@ -108,6 +108,20 @@ function App() {
         </div>
       </section>
       <section className="flex flex-col gap-5 p-5">
+        <div className="flex flex-col gap-4">
+          {mainStats.map((stat) => (
+            <CircularProgressChart
+              key={stat.label}
+              value={stat.value}
+              projected={stat.projected}
+              max={stat.max}
+              color={stat.color}
+              icon={stat.icon}
+              label={stat.label}
+            />
+          ))}
+        </div>
+        <hr className="border-slate-700" />
         <div className="flex flex-col items-center gap-2">
           {currentJob ? (
             <div>
@@ -139,20 +153,6 @@ function App() {
               You are currently unemployed.
             </p>
           )}
-        </div>
-        <hr className="border-slate-700" />
-        <div className="flex gap-4">
-          {mainStats.map((stat) => (
-            <CircularProgressChart
-              key={stat.label}
-              value={stat.value}
-              projected={stat.projected}
-              max={stat.max}
-              color={stat.color}
-              icon={stat.icon}
-              label={stat.label}
-            />
-          ))}
         </div>
       </section>
       <div>
