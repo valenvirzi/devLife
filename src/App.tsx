@@ -1,9 +1,9 @@
 import GameJobCard from "./components/AI_GENERATED_UIs";
-import CircularProgressChart from "./components/CircularProgressChart";
 import ProgressBar from "./components/ProgressBar";
 import JobTask from "./components/JobTask";
 import { useGameStore } from "./store/useGameStore";
 import { getXpForNextLevel } from "./utils/xpFormulas";
+import MainStatsSection from "./components/MainStatsSection";
 
 // Today is your 18th birthday, and with the money your family gifted you and
 // some of your life savings you decided to buy yourself a computer
@@ -18,39 +18,6 @@ function App() {
     changePlayerName,
     updateJobSearchResults,
   } = useGameStore();
-
-  const mainStats = [
-    {
-      label: "Energy",
-      value: player.currentEnergy,
-      projected: Math.max(
-        Math.min(
-          player.currentEnergy + player.energyRecovery,
-          player.energyMax,
-        ),
-        0,
-      ),
-      max: player.energyMax,
-      icon: "../public/energy.svg",
-      color: "text-yellow-300",
-    },
-    {
-      label: "Mental",
-      value: player.currentMental,
-      projected: Math.max(
-        Math.min(
-          player.currentMental +
-            player.mentalRecovery -
-            (currentJob?.statImpact.mental || 0),
-          player.mentalMax,
-        ),
-        0,
-      ),
-      max: player.mentalMax,
-      icon: "../public/mental.svg",
-      color: "text-rose-300",
-    },
-  ];
 
   const handleEdit = () => {
     const newName = prompt("Enter your new name:", player.name);
@@ -108,19 +75,7 @@ function App() {
         </div>
       </section>
       <section className="flex flex-col gap-5 p-5">
-        <div className="flex flex-col gap-4">
-          {mainStats.map((stat) => (
-            <CircularProgressChart
-              key={stat.label}
-              value={stat.value}
-              projected={stat.projected}
-              max={stat.max}
-              color={stat.color}
-              icon={stat.icon}
-              label={stat.label}
-            />
-          ))}
-        </div>
+        <MainStatsSection />
         <hr className="border-slate-700" />
 
         <div className="flex flex-col items-center gap-2">
@@ -152,11 +107,16 @@ function App() {
               {currentJobTask && <JobTask task={currentJobTask} />}
             </div>
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-4">
               <p className="text-sm text-slate-500">
                 You are currently unemployed.
               </p>
-              <button type="button">Look for jobs</button>
+              <button
+                className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
+                type="button"
+              >
+                Look for jobs
+              </button>
             </div>
           )}
         </div>

@@ -57,7 +57,7 @@ const JobTask = ({ task }: JobTaskProps) => {
           isComplete={isComplete}
         />
       </div>
-      <div className="flex flex-col justify-between gap-2">
+      <div className="flex flex-col justify-between gap-4">
         <div className="flex items-center gap-1">
           <button
             className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold text-white shadow-lg transition-all active:scale-95 ${isComplete ? "bg-emerald-600 shadow-emerald-900/50 hover:bg-emerald-500" : "bg-indigo-600 shadow-indigo-900/50 hover:bg-indigo-500"}`}
@@ -76,7 +76,7 @@ const JobTask = ({ task }: JobTaskProps) => {
           <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
             Rewards
           </span>
-          <span className="font-mono text-lg text-blue-400">
+          <span className="font-mono text-lg font-bold text-blue-400">
             +{task.rewardExp} Exp
           </span>
         </div>
