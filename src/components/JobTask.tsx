@@ -1,4 +1,5 @@
 import type { Task } from "../gameEngine/interfaces/Task";
+import { useGameStore } from "../store/useGameStore";
 import ProgressBar from "./ProgressBar";
 
 interface JobTaskProps {
@@ -6,20 +7,31 @@ interface JobTaskProps {
 }
 
 const JobTask = ({ task }: JobTaskProps) => {
-  // 1. Calculate percentage and clamp between 0-100
+  const {
+    addProgressToCurrentJobTask,
+    claimJobTaskRewards,
+    generateNewJobTask,
+  } = useGameStore();
+
+  // Calculate percentage and clamp between 0-100
   const percentage = Math.min(
     100,
     Math.max(0, (task.currentProgress / task.requiredProgress) * 100),
   );
 
-  // 2. Format for display (e.g. 1 decimal place if needed, or integers)
   const isComplete = task.currentProgress >= task.requiredProgress;
-  //   const isComplete = true;
+
+  const handleWorkOnTask = () => {
+    addProgressToCurrentJobTask();
+  };
+
+  const handleClaimRewards = () => {
+    claimJobTaskRewards();
+    generateNewJobTask();
+  };
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
-      {/* Label Row */}
-
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
@@ -36,7 +48,6 @@ const JobTask = ({ task }: JobTaskProps) => {
           {task.name}
         </h3>
       </div>
-
       <div>
         <div className="flex flex-col text-right">
           <span
@@ -53,7 +64,7 @@ const JobTask = ({ task }: JobTaskProps) => {
         <ProgressBar
           color={"bg-indigo-600"}
           height="h-4"
-          percentage={60}
+          percentage={percentage}
           isComplete={isComplete}
         />
       </div>
@@ -62,6 +73,7 @@ const JobTask = ({ task }: JobTaskProps) => {
           <button
             className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold text-white shadow-lg transition-all active:scale-95 ${isComplete ? "bg-emerald-600 shadow-emerald-900/50 hover:bg-emerald-500" : "bg-indigo-600 shadow-indigo-900/50 hover:bg-indigo-500"}`}
             type="button"
+            onClick={isComplete ? handleClaimRewards : handleWorkOnTask}
           >
             <span>{isComplete ? "Claim Rewards" : "Work on the Task"}</span>
             <div className="flex items-center">

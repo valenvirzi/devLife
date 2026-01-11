@@ -26,7 +26,7 @@ const JobSection = () => {
               <h2 className="text-lg font-bold tracking-tight text-white">
                 {currentJob.title}
               </h2>
-              <span className="mt-1 min-w-[9ch] text-sm font-semibold uppercase opacity-50">
+              <span className="mt-1 min-w-[9ch] text-right text-sm font-semibold uppercase opacity-50">
                 {currentJob.seniorityLevel}
               </span>
             </div>

@@ -36,7 +36,8 @@ interface GameState {
   updateJobSearchResults: (player: Player) => void;
   updateCurrentJob: (job: Job | null) => void;
   generateNewJobTask: () => void;
-  addProgressToCurrentJobTask: (bonusProgress: number) => void;
+  addProgressToCurrentJobTask: (bonusProgress?: number) => void;
+  claimJobTaskRewards: () => void;
 
   // Settings
   setLanguage: (language: "en" | "es") => void;
@@ -133,6 +134,11 @@ export const useGameStore = create<GameState>((set) => ({
       if (!state.currentJobTask) {
         throw new Error("No current job task to work on.");
       } else if (
+        state.currentJobTask.currentProgress >=
+        state.currentJobTask.requiredProgress
+      ) {
+        throw new Error("Task is already completed.");
+      } else if (
         calculateUpdatedStat(
           state.player,
           state.currentJobTask.costPerProgress,
@@ -150,21 +156,41 @@ export const useGameStore = create<GameState>((set) => ({
         );
         const isCompleted =
           updatedProgress >= state.currentJobTask.requiredProgress;
-        const updatedXpPlayer = isCompleted
-          ? addExpToPlayer(state.player, state.currentJobTask.rewardExp)
-          : {};
 
         return {
           player: {
             ...state.player,
             currentEnergy: updatedEnergy,
-            ...updatedXpPlayer,
           },
           currentJobTask: {
             ...state.currentJobTask,
             currentProgress: isCompleted
               ? state.currentJobTask.requiredProgress
               : updatedProgress,
+          },
+        };
+      }
+    });
+  },
+  claimJobTaskRewards: () => {
+    set((state) => {
+      if (!state.currentJobTask) {
+        throw new Error("No current job task to claim rewards from.");
+      } else if (
+        state.currentJobTask.currentProgress <
+        state.currentJobTask.requiredProgress
+      ) {
+        throw new Error("Task is not yet completed.");
+      } else {
+        const updatedXpPlayer = addExpToPlayer(
+          state.player,
+          state.currentJobTask.rewardExp,
+        );
+
+        return {
+          player: {
+            ...state.player,
+            ...updatedXpPlayer,
           },
         };
       }
