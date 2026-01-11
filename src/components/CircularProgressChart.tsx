@@ -25,7 +25,7 @@ const CircularProgressChart = ({
   const changeSign = change > 0 ? "▲" : "▼";
 
   return (
-    <div className="flex flex-col items-center gap-2 rounded px-6 py-2">
+    <div className="flex flex-col items-center gap-1 rounded px-6 py-2">
       <div className="relative h-36 w-36">
         <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
           {/* Background track */}
@@ -73,15 +73,15 @@ const CircularProgressChart = ({
         </div>
       </div>
       <div className="text-center">
-        <p className="text-foreground text-sm font-medium">{label}</p>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-md font-medium">{label}</p>
+        <p className="text-sm opacity-70">
           {value} / {max}
         </p>
         <p
           className={`mt-1 text-xs font-medium ${isPositive ? "text-green-500" : "text-red-500"}`}
         >
           Next week: {Math.round(projectedPercentage)}% ({changeSign}
-          {change})
+          {change < 0 ? change.toString().substring(1) : change})
         </p>
       </div>
     </div>

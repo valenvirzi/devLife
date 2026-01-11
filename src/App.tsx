@@ -40,7 +40,7 @@ function App() {
       projected: Math.max(
         Math.min(
           player.currentMental +
-            player.mentalRecovery +
+            player.mentalRecovery -
             (currentJob?.statImpact.mental || 0),
           player.mentalMax,
         ),
@@ -122,38 +122,45 @@ function App() {
           ))}
         </div>
         <hr className="border-slate-700" />
+
         <div className="flex flex-col items-center gap-2">
           {currentJob ? (
-            <div>
+            <div className="flex flex-col gap-2">
               <div>
-                <h3 className="text-base font-medium tracking-wider text-slate-500 uppercase">
-                  Your Job
-                </h3>
-                <div className="flex justify-between">
-                  <h2 className="text-xl font-bold tracking-tight text-white">
-                    {currentJob?.title}
-                    <span className="text-lg opacity-50">
-                      {" "}
-                      - {currentJob?.seniorityLevel}
-                    </span>
-                  </h2>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-medium tracking-wider text-slate-500 uppercase">
+                    Your Job
+                  </h3>
                   {currentJob.isRemote && (
-                    <div className="grid content-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 pb-0.5">
+                    <div className="grid content-center rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 pb-1.5">
                       <span className="text-xs leading-none text-emerald-400">
                         Remote
                       </span>
                     </div>
                   )}
                 </div>
+                <div className="flex justify-between">
+                  <h2 className="text-lg font-bold tracking-tight text-white">
+                    {currentJob?.title}
+                    <span className="text-lg opacity-50">
+                      {" "}
+                      - {currentJob?.seniorityLevel}
+                    </span>
+                  </h2>
+                </div>
               </div>
               {currentJobTask && <JobTask task={currentJobTask} />}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">
-              You are currently unemployed.
-            </p>
+            <div className="flex flex-col gap-2">
+              <p className="text-sm text-slate-500">
+                You are currently unemployed.
+              </p>
+              <button type="button">Look for jobs</button>
+            </div>
           )}
         </div>
+        <hr className="border-slate-700" />
       </section>
       <div>
         <div>
