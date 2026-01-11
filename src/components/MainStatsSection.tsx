@@ -38,7 +38,7 @@ const MainStatsSection = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex gap-4 overflow-x-auto">
       {mainStats.map((stat) => (
         <CircularProgressChart
           key={stat.label}
