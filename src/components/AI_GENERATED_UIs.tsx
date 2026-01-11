@@ -79,7 +79,7 @@ const GameJobCard = ({ job }: { job: Job }) => {
               {job.statImpact.mental}
             </span>
           </div>
-
+          {/* TODO: Reverse sign of the variable, right now it's positive and it should be negative */}
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2 text-yellow-300">
               <Zap size={16} /> Energy
@@ -193,9 +193,6 @@ const GameJobCard = ({ job }: { job: Job }) => {
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95"
         >
           Apply Now
-          <span className="rounded bg-indigo-800 px-2 py-0.5 text-xs font-normal opacity-70">
-            -10 Energy
-          </span>
         </button>
       </div>
     </div>
