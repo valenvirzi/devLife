@@ -68,7 +68,7 @@ const CircularProgressChart = ({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <img className={`mb-1 h-6 w-6`} src={icon} />
+          <img className={`mb-1 h-6 w-6`} src={`/${icon}`} />
           <span className="text-lg font-bold">{Math.round(percentage)}%</span>
         </div>
       </div>

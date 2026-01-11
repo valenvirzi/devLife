@@ -16,7 +16,7 @@ const MainStatsSection = () => {
         0,
       ),
       max: player.energyMax,
-      icon: "../public/energy.svg",
+      icon: "energy.svg",
       color: "text-yellow-300",
     },
     {
@@ -32,7 +32,7 @@ const MainStatsSection = () => {
         0,
       ),
       max: player.mentalMax,
-      icon: "../public/mental.svg",
+      icon: "mental.svg",
       color: "text-rose-300",
     },
   ];
