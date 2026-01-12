@@ -1,9 +1,9 @@
-import GameJobCard from "./components/AI_GENERATED_UIs";
 import ProgressBar from "./components/ProgressBar";
 import { useGameStore } from "./store/useGameStore";
 import { getXpForNextLevel } from "./utils/xpFormulas";
 import MainStatsSection from "./components/MainStatsSection";
 import JobSection from "./components/JobSection";
+import JobOfferCard from "./components/JobOfferCard";
 
 // Today is your 18th birthday, and with the money your family gifted you and
 // some of your life savings you decided to buy yourself a computer
@@ -86,16 +86,12 @@ function App() {
             type="button"
             onClick={handleUpdateJobs}
           >
-            <img
-              className="w-4"
-              src="/update.svg"
-              alt="Update Job Search"
-            />
+            <img className="w-4" src="/update.svg" alt="Update Job Search" />
           </button>
         </div>
         <ul className="flex flex-col gap-2">
           {availableJobs.map((job) => {
-            return <GameJobCard key={job.id} job={job} />;
+            return <JobOfferCard key={job.id} job={job} />;
           })}
         </ul>
       </div>
