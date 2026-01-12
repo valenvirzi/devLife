@@ -2,6 +2,7 @@ import { Briefcase } from "lucide-react";
 import { useGameStore } from "../store/useGameStore";
 import JobTask from "./JobTask";
 import RemoteTag from "./RemoteTag";
+import { Link } from "@tanstack/react-router";
 
 const JobSection = () => {
   const { player, currentJob, currentJobTask, updateJobSearchResults } =
@@ -12,7 +13,7 @@ const JobSection = () => {
   };
 
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-stretch gap-2">
       {currentJob ? (
         <div className="flex flex-col gap-2">
           <div className="flex flex-col gap-1">
@@ -38,10 +39,17 @@ const JobSection = () => {
           {currentJobTask && <JobTask task={currentJobTask} />}
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col items-center gap-4">
           <p className="text-sm text-slate-500">
             You are currently unemployed.
           </p>
+          <Link
+            to="/jobs"
+            className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
+          >
+            Browse available job offers
+          </Link>
+
           <button
             className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
             type="button"

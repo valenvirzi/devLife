@@ -1,0 +1,61 @@
+import { useGameStore } from "../store/useGameStore";
+import { getXpForNextLevel } from "../utils/xpFormulas";
+import ProgressBar from "./ProgressBar";
+
+const Header = () => {
+  const { player, currentWeek, changePlayerName } = useGameStore();
+
+  const handleEdit = () => {
+    const newName = prompt("Enter your new name:", player.name);
+    if (newName && newName.trim() !== "") {
+      changePlayerName(newName.trim());
+    }
+  };
+
+  return (
+    <header className="flex items-stretch justify-between border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 p-5 text-white">
+      <div className="">
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-bold tracking-tight">{player.name}</h1>
+          <button
+            className="flex items-center justify-center p-0.5 hover:cursor-pointer"
+            type="button"
+            onClick={handleEdit}
+          >
+            <img className="w-4" src="/edit.svg" alt="Edit" />
+          </button>
+        </div>
+        <div className="mt-1 flex items-center gap-2 font-mono text-sm text-blue-300">
+          <span>Lv.{player.level}</span>
+          <span>
+            Xp:{player.currentXp}/
+            <span className="text-blue-400">
+              {getXpForNextLevel(player.level)}
+            </span>
+          </span>
+        </div>
+        <ProgressBar
+          color="bg-blue-400"
+          height="h-3"
+          percentage={Math.min(
+            100,
+            Math.max(
+              0,
+              (player.currentXp / getXpForNextLevel(player.level)) * 100,
+            ),
+          )}
+        />
+      </div>
+      <div className="flex flex-col justify-around">
+        <div className="text-right font-mono text-xl font-bold text-emerald-400">
+          ${player.money}
+        </div>
+        <div className="flex items-center gap-2 text-sm text-slate-400">
+          <span>Current week: {currentWeek}</span>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
