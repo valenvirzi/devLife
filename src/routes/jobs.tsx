@@ -20,11 +20,15 @@ function RouteComponent() {
         No jobs currently available, try searching for new jobs.
       </p>
       <button
-        className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
+        className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
         type="button"
         onClick={handleUpdateJobs}
       >
-        Search for jobs
+        <span className="font-bold">Search for jobs</span>
+        <div className="rounded-xs bg-indigo-300/20 p-1 px-1.5">
+          <span className="">1</span>
+          <span className="font-semibold">/3</span>
+        </div>
       </button>
       <ul className="flex flex-col gap-2">
         {availableJobs.map((job) => {
