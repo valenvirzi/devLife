@@ -5,12 +5,7 @@ import RemoteTag from "./RemoteTag";
 import { Link } from "@tanstack/react-router";
 
 const JobSection = () => {
-  const { player, currentJob, currentJobTask, updateJobSearchResults } =
-    useGameStore();
-
-  const handleUpdateJobs = () => {
-    updateJobSearchResults(player);
-  };
+  const { currentJob, currentJobTask } = useGameStore();
 
   return (
     <div className="flex flex-col items-stretch gap-2">
@@ -45,18 +40,10 @@ const JobSection = () => {
           </p>
           <Link
             to="/jobs"
-            className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
+            className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
           >
             Browse available job offers
           </Link>
-
-          <button
-            className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
-            type="button"
-            onClick={handleUpdateJobs}
-          >
-            Look for jobs
-          </button>
         </div>
       )}
     </div>
