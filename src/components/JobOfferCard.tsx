@@ -31,6 +31,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
   const requirementsList = getSortedJobRequirements(player, job.requirements);
 
   const handleApply = () => {
+    // TODO: Change this to a "Submit Application" flow where there's a chance of rejection based on player stats
     updateCurrentJob(job);
     generateNewJobTask();
   };
