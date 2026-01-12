@@ -1,14 +1,16 @@
-import ProgressBar from "./components/ProgressBar";
-import { useGameStore } from "./store/useGameStore";
-import { getXpForNextLevel } from "./utils/xpFormulas";
-import MainStatsSection from "./components/MainStatsSection";
-import JobSection from "./components/JobSection";
-import JobOfferCard from "./components/JobOfferCard";
+import ProgressBar from "../components/ProgressBar";
+import { useGameStore } from "../store/useGameStore";
+import { getXpForNextLevel } from "../utils/xpFormulas";
+import MainStatsSection from "../components/MainStatsSection";
+import JobSection from "../components/JobSection";
+import JobOfferCard from "../components/JobOfferCard";
+import { createFileRoute } from "@tanstack/react-router";
 
-// Today is your 18th birthday, and with the money your family gifted you and
-// some of your life savings you decided to buy yourself a computer
-// to start learning how to program.
-function App() {
+export const Route = createFileRoute("/")({
+  component: RouteComponent,
+});
+
+function RouteComponent() {
   const {
     player,
     availableJobs,
@@ -98,5 +100,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
