@@ -13,7 +13,7 @@ const Header = () => {
   };
 
   return (
-    <header className="flex items-stretch justify-between border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 p-5 text-white">
+    <header className="flex items-stretch justify-between border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 text-white">
       <div className="">
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-bold tracking-tight">{player.name}</h1>
@@ -25,7 +25,7 @@ const Header = () => {
             <img className="w-4" src="/edit.svg" alt="Edit" />
           </button>
         </div>
-        <div className="mt-1 flex items-center gap-2 font-mono text-sm text-blue-300">
+        <div className="flex items-center gap-2 font-mono text-sm text-blue-300">
           <span>Lv.{player.level}</span>
           <span>
             Xp:{player.currentXp}/
