@@ -1,0 +1,29 @@
+# DevLife Documentation
+
+## 📖 Project Documentation
+
+- **[PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)** - Comprehensive project analysis and overview
+- **[GAMEPLAY_MECHANICS.md](./GAMEPLAY_MECHANICS.md)** - Detailed gameplay mechanics and systems
+- **[TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md)** - Technical stack and architecture
+- **[DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md)** - Development setup and conventions
+
+## 🚀 Quick Start
+
+1. Clone the repository
+2. Run `npm install`
+3. Run `npm run dev`
+4. Open your browser to the local development server
+
+## 📁 Documentation Structure
+
+Each document focuses on a specific aspect of the DevLife project:
+
+- **Overview**: High-level project information and features
+- **Gameplay**: Game mechanics, player systems, and progression
+- **Technical**: Architecture, state management, and implementation details
+- **Development**: Setup, conventions, and contribution guidelines
+
+## 🔗 Related Resources
+
+- [Main README.md](../README.md) - Project setup and build information
+- [.github/copilot-instructions.md](../.github/copilot-instructions.md) - AI agent development instructions

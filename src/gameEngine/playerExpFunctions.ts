@@ -1,4 +1,4 @@
-import type { Player } from "../gameEngine/interfaces/Player";
+import type { Player } from "./interfaces/Player";
 import { getXpForNextLevel } from "./xpFormulas";
 
 const addExpToPlayer = (player: Player, expToAdd = 0): Partial<Player> => {

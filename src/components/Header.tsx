@@ -1,5 +1,5 @@
 import { useGameStore } from "../store/useGameStore";
-import { getXpForNextLevel } from "../utils/xpFormulas";
+import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import ProgressBar from "./ProgressBar";
 
 const Header = () => {

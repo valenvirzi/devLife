@@ -1,4 +1,4 @@
-import { roundUpToNearestMultiple } from "./roundAuxFunctions";
+import { roundUpToNearestMultiple } from "../utils/roundAuxFunctions";
 
 const BASE_XP = 100;
 const EXPONENT = 1.3; // Steepness of XP curve

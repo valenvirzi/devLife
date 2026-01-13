@@ -2,7 +2,7 @@ import { Brain, Briefcase, Clock, TrendingUp, Users, Zap } from "lucide-react";
 import RemoteTag from "./RemoteTag";
 import type { Job } from "../gameEngine/interfaces/Job";
 import { useGameStore } from "../store/useGameStore";
-import { getSortedJobRequirements } from "../utils/getSortedJobRequirements";
+import { getSortedJobRequirements } from "../gameEngine/getSortedJobRequirements";
 
 const SkillTag = ({
   name,

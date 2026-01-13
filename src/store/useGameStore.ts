@@ -9,8 +9,8 @@ import { generateTask } from "../gameEngine/taskGeneration";
 import {
   calculateUpdatedStat,
   updatedPlayerEnergy,
-} from "../utils/playerStatsFunctions";
-import { addExpToPlayer } from "../utils/playerExpFunctions";
+} from "../gameEngine/playerStatsFunctions";
+import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
 
 interface GameState {
   // GAME STATE

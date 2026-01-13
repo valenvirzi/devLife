@@ -1,5 +1,5 @@
-import type { Job } from "../gameEngine/interfaces/Job";
-import type { Player } from "../gameEngine/interfaces/Player";
+import type { Job } from "./interfaces/Job";
+import type { Player } from "./interfaces/Player";
 import { filterJobRequirements } from "./filterJobRequirements";
 
 interface ProcessedRequirement {

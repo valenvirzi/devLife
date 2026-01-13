@@ -1,4 +1,4 @@
-import type { Player } from "../gameEngine/interfaces/Player";
+import type { Player } from "./interfaces/Player";
 
 export function filterJobRequirements(
   player: Player,
