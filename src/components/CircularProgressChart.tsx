@@ -25,7 +25,7 @@ const CircularProgressChart = ({
   const changeSign = change > 0 ? "▲" : "▼";
 
   return (
-    <div className="flex flex-col items-center gap-1 rounded px-6 py-2">
+    <div className="flex flex-col items-center gap-1 rounded p-2">
       <div className="relative h-36 w-36">
         <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
           {/* Background track */}
