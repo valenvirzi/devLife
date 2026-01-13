@@ -14,7 +14,7 @@ function RouteComponent() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col gap-2 bg-gradient-to-r from-slate-800 to-slate-900 p-5 text-white">
+    <div className="flex min-h-screen flex-col gap-4 bg-gradient-to-r from-slate-800 to-slate-900 p-5 text-white">
       <h2 className="text-lg font-bold">Job Search</h2>
       {availableJobs.length === 0 ? (
         <p className="text-sm text-pretty text-slate-500">
