@@ -67,8 +67,8 @@ export function generateTask(player: Player, currentJob: Job): Task {
         (TASK_BASE_EXPERIENCE *
           currentJob.salaryModifier *
           TASK_EXPERIENCE_MODIFIER ** taskDifficulty) /
-          10, // Dividing to avoid dealing with decimals in Exp
-      ) * 10, // Multiplying back to have rounded Exp values
+          10,
+      ) * 10,
     difficulty: taskDifficulty,
   };
   return generatedTask;

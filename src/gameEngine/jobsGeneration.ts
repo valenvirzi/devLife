@@ -83,7 +83,6 @@ export function generateJobOffers(
   player: Player,
   jobTemplates: JobTemplate[],
   companies: Company[],
-  numberOfOffers: number,
 ): Job[] {
   const offers: Job[] = [];
   const offeredJobsThisBatch = new Set<OfferedJobKey>();
@@ -91,10 +90,13 @@ export function generateJobOffers(
   // TODO: Later the player will be able to affect this number with upgrades.
   const REMOTE_JOB_CHANCE = 0.5;
   // TODO: Later the player will be able to affect this number with upgrades.
-  const GOOD_FIT_CHANCE = 0.5; // Chance to get a job offer that is a good fit for the player's skills versus a random job offer.
+  const GOOD_FIT_CHANCE = 0.2 + player.goodFitChance; // Chance to get a job offer that is a good fit for the player's skills versus a random job offer.
   // Loop to generate the required number of unique offers
   let attempts = 0;
-  while (offers.length < numberOfOffers && attempts < numberOfOffers * 2) {
+  while (
+    offers.length < player.maxJobSearchResults &&
+    attempts < player.maxJobSearchResults * 2
+  ) {
     // numberOfOffers * 2 is the limit of attempts to generate a new (unique) job offer, set in order to not loop for ever
     let template;
 
@@ -173,13 +175,6 @@ export function calculateStatImpact(
 }
 
 export function lookForJobs(player: Player): Job[] {
-  // TODO: Later the player will be able to affect this number with upgrades. Maybe even make it come from the player itself (by modifying the generateJobOffers function)
-  const JOB_OFFERS_TO_GENERATE = 6;
-  const availableJobs = generateJobOffers(
-    player,
-    JOB_TEMPLATES,
-    COMPANIES,
-    JOB_OFFERS_TO_GENERATE,
-  );
+  const availableJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES);
   return availableJobs;
 }

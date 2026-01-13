@@ -66,6 +66,10 @@ export const useGameStore = create<GameState>((set) => ({
     learningSkills: 30,
     programmingSkills: 70,
     softSkills: 50,
+    goodFitChance: 0.3,
+    maxJobSearchResults: 3,
+    maxJobSearchTries: 2,
+
     experience: 40,
     languages: {
       html: 80,

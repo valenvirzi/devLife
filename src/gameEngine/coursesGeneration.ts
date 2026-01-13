@@ -53,10 +53,9 @@ export const coursePrefixes = {
 
 interface GenerateConfig {
   skillCategoryKey: string;
-  isFree?: boolean; // Optional parameter for free courses
+  isFree?: boolean;
 }
 
-// Factory function for generating Courses
 function generateCourses(
   technologies: string[],
   prefixes: string[],

@@ -23,6 +23,11 @@ export interface Player {
   softSkills: number;
   experience: number;
 
+  // Job Search
+  maxJobSearchTries: number;
+  maxJobSearchResults: number;
+  goodFitChance: number;
+
   // Job
   currentJobId: string | undefined;
   currentJobTenure: number | undefined; // How long the player has been in this job (in weeks)
