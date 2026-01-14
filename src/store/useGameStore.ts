@@ -18,6 +18,7 @@ interface GameState {
   currentWeek: number;
   currentJob: Job | null;
   currentJobTask: Task | null;
+  currentJobSearch: number;
   availableJobs: Job[];
   currentCourse: Course | null;
   currentCourseProgress: number;
@@ -102,6 +103,7 @@ export const useGameStore = create<GameState>((set) => ({
   currentWeek: 0,
   currentJob: null,
   currentJobTask: null,
+  currentJobSearch: 0,
   availableJobs: [],
   currentCourse: null,
   currentCourseProgress: 0,

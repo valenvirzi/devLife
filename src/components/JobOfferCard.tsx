@@ -1,4 +1,12 @@
-import { Brain, Briefcase, Clock, TrendingUp, Users, Zap } from "lucide-react";
+import {
+  Bookmark,
+  Brain,
+  Briefcase,
+  Clock,
+  TrendingUp,
+  Users,
+  Zap,
+} from "lucide-react";
 import RemoteTag from "./RemoteTag";
 import type { Job } from "../gameEngine/interfaces/Job";
 import { useGameStore } from "../store/useGameStore";
@@ -13,7 +21,7 @@ const SkillTag = ({
   level: number;
   isMet: boolean;
 }) => (
-  <div
+  <li
     className={`flex items-center justify-between rounded border px-2 py-1 text-xs ${isMet ? "border-emerald-500/20 bg-emerald-500/10" : "border-slate-700 bg-slate-800"}`}
   >
     <span
@@ -21,8 +29,8 @@ const SkillTag = ({
     >
       {name}
     </span>
-    <span className="font-mono font-bold text-cyan-400">Lv.{level}</span>
-  </div>
+    <span className="font-bold text-cyan-400">Lv.{level}</span>
+  </li>
 );
 
 const JobOfferCard = ({ job }: { job: Job }) => {
@@ -43,35 +51,28 @@ const JobOfferCard = ({ job }: { job: Job }) => {
       {/* 1. HEADER: Role & Company */}
       <div className="border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 px-4 py-3">
         <div className="flex flex-col gap-1">
-          <div className="flex items-start justify-between">
+          <div className="flex items-start justify-between text-lg">
             <div className="flex items-center gap-3">
-              <span className="text-lg font-medium opacity-50">
+              <span className="font-medium text-slate-400">
                 {job.seniorityLevel}
               </span>
-              {isContract && (
-                <div className="flex items-center justify-end gap-1 text-xs text-amber-400">
-                  <Clock size={12} /> {job.duration} weeks contract
-                </div>
-              )}
             </div>
             <div className="text-right">
-              <div className="font-mono text-xl font-bold text-emerald-400">
+              <div className="font-bold text-emerald-400">
                 ${job.salary}
                 <span className="text-xs text-slate-500">/week</span>
               </div>
             </div>
           </div>
-          <div>
-            <h2 className="text-lg font-bold tracking-tight text-white">
-              {job.title}
-            </h2>
-            <div className="mt-1 flex items-center justify-between text-sm text-slate-400">
-              <div className="flex items-center gap-2">
-                <Briefcase size={14} />
-                <span>{job.company}</span>
-              </div>
-              {job.isRemote && <RemoteTag />}
+          <h2 className="text-lg font-bold tracking-tight text-white">
+            {job.title}
+          </h2>
+          <div className="flex items-center justify-between text-sm text-slate-400">
+            <div className="flex items-center gap-2">
+              <Briefcase size={14} />
+              <span>{job.company}</span>
             </div>
+            {job.isRemote && <RemoteTag />}
           </div>
         </div>
       </div>
@@ -79,29 +80,32 @@ const JobOfferCard = ({ job }: { job: Job }) => {
       {/* 2. STATS GRID: The Cost/Benefit Analysis */}
       <div className="grid grid-cols-2 divide-x divide-slate-700 border-b border-slate-700 bg-slate-800/50">
         {/* Costs (Impacts) */}
-        <div className="space-y-2 p-4">
-          <p className="mb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">
-            Per Turn Impact
+        <div className="flex flex-col gap-2 p-4">
+          <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Per Turn Cost
           </p>
 
-          <div className="flex items-center justify-between text-sm">
+          <div className="flex items-center gap-2 text-sm">
             <div className="flex items-center gap-2 text-rose-300">
-              <Brain size={16} /> Mental
+              <Brain size={16} /> <span>Mental</span>
             </div>
             <span
-              className={`font-mono font-bold ${job.statImpact.mental > 0 ? "text-rose-400" : "text-emerald-400"}`}
+              className={`font-semibold ${job.statImpact.mental > 0 ? "text-rose-400" : "text-emerald-400"}`}
             >
               {job.statImpact.mental < 0 ? "+" : "-"}
               {job.statImpact.mental}
             </span>
           </div>
-          {/* TODO: Reverse sign of the variable, right now it's positive and it should be negative */}
-          <div className="flex items-center justify-between text-sm">
+          <hr className="border-slate-700" />
+          <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Task Cost
+          </p>
+          <div className="flex items-center gap-2 text-sm">
             <div className="flex items-center gap-2 text-yellow-300">
-              <Zap size={16} /> Energy
+              <Zap size={16} /> <span>Energy</span>
             </div>
             <span
-              className={`font-mono font-bold ${job.statImpact.energy > 0 ? "text-rose-400" : "text-emerald-400"}`}
+              className={`font-semibold ${job.statImpact.energy > 0 ? "text-rose-400" : "text-emerald-400"}`}
             >
               {job.statImpact.energy < 0 ? "+" : "-"}
               {job.statImpact.energy}
@@ -110,59 +114,63 @@ const JobOfferCard = ({ job }: { job: Job }) => {
         </div>
 
         {/* Benefits (Learning/Growth) */}
-        <div className="space-y-2 p-4">
-          <p className="mb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">
-            Growth Bonuses
+        <div className="flex flex-col gap-2 p-4">
+          <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            XP boost
           </p>
 
           {job.statImpact.learningSkills ? (
-            <div className="flex items-center justify-between text-sm">
-              <div className="flex items-center gap-2 text-blue-300">
-                <TrendingUp size={16} /> XP boost
+            <div className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-2 text-blue-400">
+                <TrendingUp size={16} />
               </div>
-              <span className="font-mono font-bold text-blue-400">
+              <span className="font-semibold text-blue-400">
                 +{job.statImpact.learningSkills}%
               </span>
             </div>
           ) : (
             <div className="text-xs text-slate-600 italic">No skill bonus</div>
           )}
-
-          {job.promotions && job.promotions.length > 0 && (
-            <div className="mt-2 border-t border-slate-700 pt-2">
-              <p className="mb-1 text-xs text-slate-400">Promotes to:</p>
-              <p className="truncate text-xs font-medium text-emerald-300">
-                {job.promotions[0]}
-              </p>
-            </div>
+          {isContract && (
+            <>
+              <hr className="border-slate-700" />
+              <div className="flex flex-col gap-2">
+                <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                  Contract
+                </p>
+                <div className="flex items-center gap-2 text-sm text-amber-400">
+                  <Clock size={16} /> <span>{job.duration} weeks</span>
+                </div>
+              </div>
+            </>
           )}
         </div>
       </div>
 
-      <div className="space-y-5 p-5">
+      <div className="space-y-4 p-4">
         {/* 3. REQUIREMENTS (The "Can I apply?" check) */}
-        <div>
-          <div className="mb-3 flex items-end justify-between">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-end justify-between">
             <h3 className="text-sm font-semibold text-slate-300 uppercase">
               Requirements
             </h3>
             <div className="flex items-center gap-1 text-xs text-slate-500">
-              <Users size={12} />
+              <Users size={14} />
               <span>{job.otherApplicants} applicants</span>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-lg border border-slate-700/50 bg-slate-800/50 p-3">
+          <div className="flex flex-col gap-2 rounded-lg border border-slate-700/50 bg-slate-800/50 p-2">
             {/* Years XP */}
             <div className="flex items-center justify-between border-b border-slate-700 pb-2 text-sm">
               <span className="text-slate-400">Min. Experience</span>
-              <span className="font-mono text-white">
+              <span className="text-white">
                 {job.requirements.minExperience} Weeks
               </span>
             </div>
 
             {/* Skills Grid */}
-            <div className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2">
               {requirementsList.map((requirement) => (
                 <SkillTag
                   key={requirement.name}
@@ -171,22 +179,29 @@ const JobOfferCard = ({ job }: { job: Job }) => {
                   isMet={requirement.isMet}
                 />
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
-        {/* 4. DESCRIPTION (Flavor Text) */}
-        <p className="rounded border-l-2 border-slate-600 bg-slate-800 p-3 text-sm leading-relaxed text-slate-400 italic">
-          "{job.description}"
-        </p>
-
-        {/* 5. ACTION BUTTON */}
-        <button
-          onClick={handleApply}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95"
-        >
-          Apply Now
-        </button>
+        {/* 4. ACTION BUTTONS */}
+        <div className="flex items-stretch gap-2">
+          <button
+            onClick={handleApply}
+            className="flex w-full items-center justify-center gap-2 rounded-sm bg-indigo-600 px-4 py-3 font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95"
+          >
+            Apply Now
+          </button>
+          <button
+            className="flex min-w-12 items-center justify-center rounded-sm text-blue-400"
+            type="button"
+          >
+            <Bookmark
+              size={30}
+              fill="transparent"
+              //{isFavorite ? "currentColor" : "transparent"}
+            />
+          </button>
+        </div>
       </div>
     </div>
   );

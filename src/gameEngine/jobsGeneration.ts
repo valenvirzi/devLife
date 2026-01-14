@@ -119,7 +119,7 @@ export function generateJobOffers(
     if (!offeredJobsThisBatch.has(jobKey)) {
       // Creation of the new Job object dynamically based on template and company
       const newJob: Job = {
-        id: `${template.id}-${company.id}-${Date.now()}`,
+        id: `${template.id}-${company.id}`,
         title: template.title,
         description: template.description,
         seniorityLevel: template.seniorityLevel,
@@ -175,6 +175,6 @@ export function calculateStatImpact(
 }
 
 export function lookForJobs(player: Player): Job[] {
-  const availableJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES);
-  return availableJobs;
+  const newJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES);
+  return newJobs;
 }
