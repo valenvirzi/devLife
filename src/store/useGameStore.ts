@@ -27,6 +27,7 @@ interface GameState {
   currentCourse: Course | null;
   currentCourseProgress: number;
   weeklyExpenses: number;
+  achievementsUnlockedIds: string[];
 
   // UI/SETTINGS
   language: string;
@@ -47,6 +48,7 @@ interface GameState {
   generateNewJobTask: () => void;
   addProgressToCurrentJobTask: (bonusProgress?: number) => void;
   claimJobTaskRewards: () => void;
+  resetGame: () => void;
 
   // Settings
   setLanguage: (language: "en" | "es") => void;
@@ -63,7 +65,7 @@ export const useGameStore = create<GameState>()(
       isFirstTime: true,
       hasReadStorageWarning: false,
       player: {
-        name: "Valentin",
+        name: "Player",
         age: 936, // In weeks, game's time unit
         money: 1000,
         level: 1,
@@ -117,6 +119,7 @@ export const useGameStore = create<GameState>()(
       currentCourse: null,
       currentCourseProgress: 0,
       weeklyExpenses: 0,
+      achievementsUnlockedIds: [],
 
       // UI/SETTINGS
       language: "en",
@@ -217,6 +220,51 @@ export const useGameStore = create<GameState>()(
           }
         });
       },
+      resetGame: () =>
+        set(() => ({
+          isFirstTime: true,
+          hasReadStorageWarning: false,
+          player: {
+            name: "Player",
+            age: 936, // In weeks, game's time unit
+            money: 1000,
+            level: 1,
+            currentXp: 0,
+            pendingUpgrades: 0,
+            currentMental: 100,
+            mentalMax: 100,
+            currentEnergy: 100,
+            energyMax: 100,
+            mentalRecovery: 15,
+            energyRecovery: 15,
+            learningSkills: 30,
+            programmingSkills: 70,
+            softSkills: 50,
+            goodFitChance: 0.3,
+            maxJobSearchResults: 3,
+            maxJobSearchTries: 2,
+            experience: 0,
+            languages: {},
+            frameworks: {},
+            specializations: {},
+            currentJobId: undefined,
+            currentCourseId: undefined,
+            currentJobTenure: undefined,
+            completedCoursesIds: [],
+            ownedItemsIds: [],
+            acquaintancesIds: [],
+            friendsIds: [],
+            boughtCoursesIds: [],
+          },
+          currentWeek: 0,
+          currentJob: null,
+          currentJobTask: null,
+          currentJobSearch: 0,
+          availableJobs: [],
+          currentCourse: null,
+          currentCourseProgress: 0,
+          weeklyExpenses: 0,
+        })),
 
       // Settings
       setLanguage: (language) => set({ language }),

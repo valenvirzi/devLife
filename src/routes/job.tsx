@@ -22,7 +22,7 @@ function RouteComponent() {
   };
 
   return (
-    <div className="flex flex-col gap-4 px-5 py-4">
+    <main className="flex flex-col gap-4 px-5 py-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold">Job Search</h2>
         <button
@@ -89,6 +89,6 @@ function RouteComponent() {
           )}
         </div>
       )}
-    </div>
+    </main>
   );
 }
