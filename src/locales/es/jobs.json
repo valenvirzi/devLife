@@ -1,6 +1,11 @@
 {
   "jobs": {
     "yourJob": "Tu Empleo",
+    "jobSearch": "Búsqueda de Empleo",
+    "bookmarks": "Marcadores",
+    "searchJobs": "Buscar Empleos",
+    "availableJobs": "Empleos Disponibles",
+    "noJobsAvailable": "No hay empleos disponibles actualmente, intente buscar nuevos empleos",
     "jobTitle": "Título del Empleo",
     "salary": "Salario",
     "weeklyCost": "Costo Semanal",

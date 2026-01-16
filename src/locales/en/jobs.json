@@ -1,6 +1,11 @@
 {
   "jobs": {
     "yourJob": "Your Job",
+    "jobSearch": "Job Search",
+    "bookmarks": "Bookmarks",
+    "searchJobs": "Search Jobs",
+    "availableJobs": "Available Jobs",
+    "noJobsAvailable": "No jobs currently available, try searching for new jobs",
     "jobTitle": "Job Title",
     "salary": "Salary",
     "weeklyCost": "Weekly Cost",
