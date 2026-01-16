@@ -65,7 +65,7 @@ export const useGameStore = create<GameState>()(
       isFirstTime: true,
       hasReadStorageWarning: false,
       player: {
-        name: "Player",
+        name: "player",
         age: 936, // In weeks, game's time unit
         money: 1000,
         level: 1,
@@ -225,7 +225,7 @@ export const useGameStore = create<GameState>()(
           isFirstTime: true,
           hasReadStorageWarning: false,
           player: {
-            name: "Player",
+            name: "player",
             age: 936, // In weeks, game's time unit
             money: 1000,
             level: 1,

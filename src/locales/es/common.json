@@ -10,13 +10,19 @@
   "stats": {
     "energy": "Energía",
     "mental": "Salud Mental",
+    "xpBonus": "Bonus de XP",
+    "noBonus": "Sin Bonus",
     "programming": "Programación",
     "softSkills": "Habilidades Blandas",
     "learning": "Aprendizaje"
   },
   "common": {
+    "player": "Jugador",
     "money": "Dinero",
     "level": "Nivel",
+    "lv": "Nv",
+    "nextWeek": "Próx. semana",
+    "clickHere": "Clic aquí",
     "week": "Semana",
     "save": "Guardar",
     "cancel": "Cancelar",

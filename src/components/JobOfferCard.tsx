@@ -11,6 +11,7 @@ import RemoteTag from "./RemoteTag";
 import type { Job } from "../gameEngine/interfaces/Job";
 import { useGameStore } from "../store/useGameStore";
 import { getSortedJobRequirements } from "../gameEngine/getSortedJobRequirements";
+import { t } from "i18next";
 
 const SkillTag = ({
   name,
@@ -29,7 +30,9 @@ const SkillTag = ({
     >
       {name}
     </span>
-    <span className="font-bold text-cyan-400">Lv.{level}</span>
+    <span className="font-bold text-cyan-400">
+      {t("common.lv")}.{level}
+    </span>
   </li>
 );
 
@@ -60,7 +63,9 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             <div className="text-right">
               <div className="font-bold text-emerald-400">
                 ${job.salary}
-                <span className="text-xs text-slate-500">/week</span>
+                <span className="text-xs text-slate-500">
+                  /{t("common.week")}
+                </span>
               </div>
             </div>
           </div>
@@ -82,12 +87,13 @@ const JobOfferCard = ({ job }: { job: Job }) => {
         {/* Costs (Impacts) */}
         <div className="flex flex-col gap-2 p-4">
           <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-            Per Turn Cost
+            {t("jobs:jobs.weeklyCost")}
           </p>
 
           <div className="flex items-center gap-2 text-sm">
             <div className="flex items-center gap-2 text-rose-300">
-              <Brain size={16} /> <span>Mental</span>
+              <Brain size={16} />
+              <span>Mental</span>
             </div>
             <span
               className={`font-semibold ${job.statImpact.mental > 0 ? "text-rose-400" : "text-emerald-400"}`}
@@ -98,11 +104,11 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           </div>
           <hr className="border-slate-700" />
           <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-            Task Cost
+            {t("jobs:jobs.taskCost")}
           </p>
           <div className="flex items-center gap-2 text-sm">
             <div className="flex items-center gap-2 text-yellow-300">
-              <Zap size={16} /> <span>Energy</span>
+              <Zap size={16} /> <span>{t("stats.energy")}</span>
             </div>
             <span
               className={`font-semibold ${job.statImpact.energy > 0 ? "text-rose-400" : "text-emerald-400"}`}
@@ -116,7 +122,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
         {/* Benefits (Learning/Growth) */}
         <div className="flex flex-col gap-2 p-4">
           <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-            XP boost
+            {t("stats.xpBonus")}
           </p>
 
           {job.statImpact.learningSkills ? (
@@ -129,17 +135,22 @@ const JobOfferCard = ({ job }: { job: Job }) => {
               </span>
             </div>
           ) : (
-            <div className="text-xs text-slate-600 italic">No skill bonus</div>
+            <div className="text-xs text-slate-600 italic">
+              {t("stats.noBonus")}
+            </div>
           )}
           {isContract && (
             <>
               <hr className="border-slate-700" />
               <div className="flex flex-col gap-2">
                 <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-                  Contract
+                  {t("jobs:jobs.contract")}
                 </p>
                 <div className="flex items-center gap-2 text-sm text-amber-400">
-                  <Clock size={16} /> <span>{job.duration} weeks</span>
+                  <Clock size={16} />{" "}
+                  <span>
+                    {job.duration} {t("common.week")}s
+                  </span>
                 </div>
               </div>
             </>
@@ -152,20 +163,24 @@ const JobOfferCard = ({ job }: { job: Job }) => {
         <div className="flex flex-col gap-2">
           <div className="flex items-end justify-between">
             <h3 className="text-sm font-semibold text-slate-300 uppercase">
-              Requirements
+              {t("jobs:jobs.requirements")}
             </h3>
             <div className="flex items-center gap-1 text-xs text-slate-500">
               <Users size={14} />
-              <span>{job.otherApplicants} applicants</span>
+              <span>
+                {job.otherApplicants} {t("jobs:jobs.applicants")}
+              </span>
             </div>
           </div>
 
           <div className="flex flex-col gap-2 rounded-lg border border-slate-700/50 bg-slate-800/50 p-2">
             {/* Years XP */}
             <div className="flex items-center justify-between border-b border-slate-700 pb-2 text-sm">
-              <span className="text-slate-400">Min. Experience</span>
+              <span className="text-slate-400">
+                {t("jobs:jobs.minExperience")}
+              </span>
               <span className="text-white">
-                {job.requirements.minExperience} Weeks
+                {job.requirements.minExperience} {t("common.week")}s
               </span>
             </div>
 
@@ -189,7 +204,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             onClick={handleApply}
             className="flex w-full items-center justify-center gap-2 rounded-sm bg-indigo-600 px-4 py-3 font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95"
           >
-            Apply Now
+            {t("jobs:jobs.applyButton")}
           </button>
           <button
             className="flex min-w-12 items-center justify-center rounded-sm text-blue-400"
@@ -198,7 +213,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             <Bookmark
               size={30}
               fill="transparent"
-              //{isFavorite ? "currentColor" : "transparent"}
+              // TODO: {isFavorite ? "currentColor" : "transparent"}
             />
           </button>
         </div>

@@ -5,8 +5,10 @@ import { Link } from "@tanstack/react-router";
 import { Banknote, CalendarClock, TriangleAlert, UserCog } from "lucide-react";
 import { useState } from "react";
 import StorageWarning from "./StorageWarning";
+import { useTranslation } from "react-i18next";
 
 const Header = () => {
+  const { t } = useTranslation();
   const [showAlert, setShowAlert] = useState<boolean>(false);
   const {
     player,
@@ -40,11 +42,15 @@ const Header = () => {
           className="flex items-center gap-1 hover:cursor-pointer"
         >
           <UserCog size={20} />
-          <h1 className="text-xl font-bold tracking-tight">{player.name}</h1>
+          <h1 className="text-xl font-bold tracking-tight">
+            {t(`common.${player.name}`)}
+          </h1>
         </Link>
 
-        <div className="flex items-center gap-2 text-sm font-semibold text-blue-300">
-          <span>Lv.{player.level}</span>
+        <div className="flex items-center justify-between gap-2 text-sm font-semibold text-blue-300">
+          <span>
+            {t("common.lv")}.{player.level}
+          </span>
           <span>
             XP {player.currentXp}/
             <span className="text-blue-400">
@@ -71,18 +77,20 @@ const Header = () => {
           className="flex animate-pulse cursor-pointer flex-col items-center justify-center text-red-400"
         >
           <TriangleAlert size={30} />
-          <span className="text-sm">Click me</span>
+          <span className="text-sm">{t("common.clickHere")}</span>
         </button>
       )}
       {showAlert && <StorageWarning handleReadAlert={handleReadAlert} />}
-      <div className="flex flex-col justify-around">
+      <div className="flex flex-col items-end justify-around">
         <div className="flex items-center gap-1 text-right text-xl font-bold text-emerald-400">
           <Banknote size={16} />
           <span>{player.money}</span>
         </div>
         <div className="flex items-center gap-1 text-sm text-slate-400">
           <CalendarClock size={16} />
-          <span>Week {currentWeek}</span>
+          <span>
+            {t("common.week")} {currentWeek}
+          </span>
         </div>
       </div>
     </header>

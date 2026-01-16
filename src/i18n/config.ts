@@ -41,7 +41,7 @@ i18n
   .init({
     resources,
     fallbackLng: "en",
-    ns: ["common"],
+    ns: ["common", "jobs", "courses", "events", "achievements", "tutorial"],
     defaultNS: "common",
     interpolation: {
       escapeValue: false,

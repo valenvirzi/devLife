@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 const CircularProgressChart = ({
   value,
   projected,
@@ -13,6 +15,7 @@ const CircularProgressChart = ({
   icon: string;
   label: string;
 }) => {
+  const { t } = useTranslation();
   const percentage = (value / max) * 100;
   const projectedPercentage = (projected / max) * 100;
   const circumference = 2 * Math.PI * 45;
@@ -28,7 +31,7 @@ const CircularProgressChart = ({
     <div className="flex flex-col items-center gap-1 rounded p-2">
       <div className="relative h-36 w-36">
         <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
-          {/* Background track */}
+          {/* Background */}
           <circle
             cx="50"
             cy="50"
@@ -38,7 +41,7 @@ const CircularProgressChart = ({
             strokeWidth="16"
             className="text-muted/30 opacity-15"
           />
-          {/* Projected value ring (outer, slightly transparent) */}
+          {/* Outer */}
           <circle
             cx="50"
             cy="50"
@@ -51,7 +54,7 @@ const CircularProgressChart = ({
             strokeLinecap="round"
             className={`transition-all duration-500 ${color} opacity-30`}
           />
-          {/* Current value ring (inner, full opacity) */}
+          {/* Inner */}
           <circle
             cx="50"
             cy="50"
@@ -80,7 +83,8 @@ const CircularProgressChart = ({
         <p
           className={`mt-1 text-xs font-medium ${change == 0 ? "text-white" : isPositive ? "text-green-500" : "text-red-500"}`}
         >
-          Next week: {Math.round(projectedPercentage)}% ({changeSign}
+          {t("common.nextWeek")}: {Math.round(projectedPercentage)}% (
+          {changeSign}
           {change < 0 ? change.toString().substring(1) : change})
         </p>
       </div>

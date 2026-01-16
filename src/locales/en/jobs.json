@@ -2,6 +2,11 @@
   "jobs": {
     "jobTitle": "Job Title",
     "salary": "Salary",
+    "weeklyCost": "Weekly Cost",
+    "taskCost": "Task Cost",
+    "contract": "Contract",
+    "applicants": "Applicants",
+    "minExperience": "Min. Experience",
     "company": "Company",
     "remote": "Remote",
     "onSite": "On Site",

@@ -2,6 +2,11 @@
   "jobs": {
     "jobTitle": "Título del Empleo",
     "salary": "Salario",
+    "weeklyCost": "Costo Semanal",
+    "taskCost": "Costo Tarea",
+    "contract": "Contrato",
+    "applicants": "Solicitantes",
+    "minExperience": "Experiencia Mín.",
     "company": "Empresa",
     "remote": "Remoto",
     "onSite": "Presencial",

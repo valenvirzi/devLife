@@ -10,13 +10,19 @@
   "stats": {
     "energy": "Energy",
     "mental": "Mental Health",
+    "xpBonus": "XP Bonus",
+    "noBonus": "No Bonus",
     "programming": "Programming",
     "softSkills": "Soft Skills",
     "learning": "Learning"
   },
   "common": {
+    "player": "Player",
     "money": "Money",
     "level": "Level",
+    "lv": "Lv",
+    "nextWeek": "Next week",
+    "clickHere": "Click here",
     "week": "Week",
     "save": "Save",
     "cancel": "Cancel",
