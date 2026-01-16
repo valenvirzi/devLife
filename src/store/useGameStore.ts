@@ -13,6 +13,7 @@ import {
 import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
 import { persist } from "zustand/middleware";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
+import i18n from "../i18n/config";
 
 interface GameState {
   // GAME STATE
@@ -267,7 +268,10 @@ export const useGameStore = create<GameState>()(
         })),
 
       // Settings
-      setLanguage: (language) => set({ language }),
+      setLanguage: (language) => {
+        set({ language });
+        i18n.changeLanguage(language);
+      },
       setSoundVolume: (soundVolume) => set({ soundVolume }),
       setMusicVolume: (musicVolume) => set({ musicVolume }),
     }),
