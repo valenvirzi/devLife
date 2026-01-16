@@ -7,19 +7,20 @@ import {
   House,
   ShoppingCart,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const ACTIVE_COLOR = "oklch(58.5% 0.233 277.117)";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Home", icon: House },
-  { to: "/job", label: "Job", icon: BriefcaseBusiness },
+  { to: "/", label: "home", icon: House },
+  { to: "/job", label: "job", icon: BriefcaseBusiness },
   {
     to: "/courses",
-    label: "Courses",
+    label: "courses",
     icon: GraduationCap,
     wrapperClass: "ml-auto", // makes room for the central button
   },
-  { to: "/shop", label: "Shop", icon: ShoppingCart },
+  { to: "/shop", label: "shop", icon: ShoppingCart },
 ];
 
 const NavItem = ({
@@ -32,18 +33,21 @@ const NavItem = ({
   label: string;
   icon: LucideIcon;
   wrapperClass?: string;
-}) => (
-  <li className={wrapperClass}>
-    <Link
-      to={to}
-      activeProps={{ style: { color: ACTIVE_COLOR } }}
-      className="flex min-w-[7ch] flex-col items-center transition-colors"
-    >
-      <Icon size={24} />
-      <span>{label}</span>
-    </Link>
-  </li>
-);
+}) => {
+  const { t } = useTranslation();
+  return (
+    <li className={wrapperClass}>
+      <Link
+        to={to}
+        activeProps={{ style: { color: ACTIVE_COLOR } }}
+        className="flex min-w-[7ch] flex-col items-center transition-colors"
+      >
+        <Icon size={24} />
+        <span>{t(`navigation.${label}`)}</span>
+      </Link>
+    </li>
+  );
+};
 
 const NavBar = () => {
   return (

@@ -1,0 +1,13 @@
+{
+  "courses": {
+    "title": "Courses",
+    "availableCourses": "Available Courses",
+    "enrollButton": "Enroll",
+    "enrolled": "Enrolled",
+    "difficulty": "Difficulty",
+    "duration": "Duration",
+    "price": "Price",
+    "free": "Free",
+    "weeks": "weeks"
+  }
+}

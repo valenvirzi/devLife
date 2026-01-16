@@ -1,0 +1,13 @@
+{
+  "courses": {
+    "title": "Cursos",
+    "availableCourses": "Cursos Disponibles",
+    "enrollButton": "Inscribirse",
+    "enrolled": "Inscrito",
+    "difficulty": "Dificultad",
+    "duration": "Duración",
+    "price": "Precio",
+    "free": "Gratis",
+    "weeks": "semanas"
+  }
+}

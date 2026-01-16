@@ -1,0 +1,9 @@
+{
+  "achievements": {
+    "title": "Logros",
+    "locked": "Bloqueado",
+    "unlocked": "Desbloqueado",
+    "progress": "Progreso",
+    "congratulations": "¡Felicitaciones!"
+  }
+}

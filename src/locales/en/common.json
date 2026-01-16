@@ -1,0 +1,27 @@
+{
+  "navigation": {
+    "home": "Home",
+    "job": "Job",
+    "courses": "Courses",
+    "advanceWeek": "Advance Week",
+    "shop": "Shop",
+    "profile": "Profile"
+  },
+  "stats": {
+    "energy": "Energy",
+    "mental": "Mental Health",
+    "programming": "Programming",
+    "softSkills": "Soft Skills",
+    "learning": "Learning"
+  },
+  "common": {
+    "money": "Money",
+    "level": "Level",
+    "week": "Week",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "close": "Close"
+  }
+}

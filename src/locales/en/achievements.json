@@ -1,0 +1,9 @@
+{
+  "achievements": {
+    "title": "Achievements",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "progress": "Progress",
+    "congratulations": "Congratulations!"
+  }
+}

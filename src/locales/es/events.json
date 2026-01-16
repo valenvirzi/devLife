@@ -1,0 +1,9 @@
+{
+  "events": {
+    "title": "Evento",
+    "positive": "¡Excelentes noticias!",
+    "negative": "¡No!",
+    "neutral": "Interesante...",
+    "choice": "¿Qué harás?"
+  }
+}

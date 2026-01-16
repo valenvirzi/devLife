@@ -1,0 +1,27 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "job": "Empleo",
+    "courses": "Cursos",
+    "advanceWeek": "Avanzar Semana",
+    "shop": "Tienda",
+    "profile": "Perfil"
+  },
+  "stats": {
+    "energy": "Energía",
+    "mental": "Salud Mental",
+    "programming": "Programación",
+    "softSkills": "Habilidades Blandas",
+    "learning": "Aprendizaje"
+  },
+  "common": {
+    "money": "Dinero",
+    "level": "Nivel",
+    "week": "Semana",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "close": "Cerrar"
+  }
+}

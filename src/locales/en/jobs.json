@@ -1,0 +1,13 @@
+{
+  "jobs": {
+    "jobTitle": "Job Title",
+    "salary": "Salary",
+    "company": "Company",
+    "remote": "Remote",
+    "onSite": "On Site",
+    "hybrid": "Hybrid",
+    "applyButton": "Apply Now",
+    "requirements": "Requirements",
+    "nothingAvailable": "No jobs available at this moment"
+  }
+}
