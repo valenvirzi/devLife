@@ -1,5 +1,6 @@
 {
   "jobs": {
+    "yourJob": "Your Job",
     "jobTitle": "Job Title",
     "salary": "Salary",
     "weeklyCost": "Weekly Cost",
@@ -13,6 +14,11 @@
     "hybrid": "Hybrid",
     "applyButton": "Apply Now",
     "requirements": "Requirements",
-    "nothingAvailable": "No jobs available at this moment"
+    "nothingAvailable": "No jobs available at this moment",
+    "currentlyUnemployed": "You are currently unemployed",
+    "browseJobs": "Browse available jobs",
+    "currentTask": "Current Task",
+    "weeksLeft": "weeks left",
+    "workOnTask": "Work on the Task"
   }
 }

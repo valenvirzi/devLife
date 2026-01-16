@@ -3,6 +3,7 @@ import { useGameStore } from "../store/useGameStore";
 import JobTask from "./JobTask";
 import RemoteTag from "./RemoteTag";
 import { Link } from "@tanstack/react-router";
+import { t } from "i18next";
 
 const JobSection = () => {
   const { currentJob, currentJobTask } = useGameStore();
@@ -14,7 +15,7 @@ const JobSection = () => {
           <div className="flex flex-col gap-1">
             <div className="flex items-center justify-between">
               <h3 className="font-medium tracking-wider text-slate-500 uppercase">
-                Your Job
+                {t("jobs:jobs.yourJob")}
               </h3>
               {currentJob.isRemote && <RemoteTag />}
             </div>
@@ -36,13 +37,13 @@ const JobSection = () => {
       ) : (
         <div className="flex flex-col items-center gap-4">
           <p className="text-sm text-slate-500">
-            You are currently unemployed.
+            {t("jobs:jobs.currentlyUnemployed")}.
           </p>
           <Link
             to="/job"
             className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
           >
-            Browse available job offers
+            {t("jobs:jobs.browseJobs")}
           </Link>
         </div>
       )}

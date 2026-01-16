@@ -28,6 +28,14 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "delete": "Delete",
-    "close": "Close"
+    "close": "Close",
+    "complete": "Complete",
+    "claimRewards": "Claim Rewards",
+    "rewards": "Rewards",
+    "resetGame": "Reset Game",
+    "resetGameConfirm": "Are you sure you want to reset the game\nThis action cannot be undone.\n(Settings and Achievements will be preserved.)",
+    "storageWarning": "Storage warning",
+    "storageWarningMsg": "This game uses local storage to save your progress. Clearing your local storage or using a different browser/device will result in loss of your saved data.",
+    "understand": "I Understand"
   }
 }

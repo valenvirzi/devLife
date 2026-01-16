@@ -1,3 +1,4 @@
+import { t } from "i18next";
 import type { Task } from "../gameEngine/interfaces/Task";
 import { useGameStore } from "../store/useGameStore";
 import ProgressBar from "./ProgressBar";
@@ -35,13 +36,13 @@ const JobTask = ({ task }: JobTaskProps) => {
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-            Current Task
+            {t("jobs:jobs.currentTask")}
           </span>
           <span
             className={`text-sm font-medium ${task.duration < 2 ? "text-rose-400" : "text-amber-400"}`}
           >
             {task.duration < 2 ? "⚠ " : ""}
-            {task.duration} weeks left
+            {task.duration} {t("jobs:jobs.weeksLeft")}
           </span>
         </div>
         <h3 className="leading-none font-semibold text-pretty text-white">
@@ -57,9 +58,9 @@ const JobTask = ({ task }: JobTaskProps) => {
             <span className="mx-1 text-sm text-slate-500">/</span>
             {task.requiredProgress}
           </span>
-          <div className="font-mono text-xs text-slate-500">
-            {percentage.toFixed(0)}% Complete
-          </div>
+          <span className="font-mono text-xs text-slate-500">
+            {percentage.toFixed(0)}% {t("common.complete")}
+          </span>
         </div>
         <ProgressBar
           color={"bg-indigo-600"}
@@ -75,7 +76,11 @@ const JobTask = ({ task }: JobTaskProps) => {
             type="button"
             onClick={isComplete ? handleClaimRewards : handleWorkOnTask}
           >
-            <span>{isComplete ? "Claim Rewards" : "Work on the Task"}</span>
+            <span>
+              {isComplete
+                ? t("common.claimRewards")
+                : t("jobs:jobs.workOnTask")}
+            </span>
             {isComplete ? null : (
               <div className="flex items-center">
                 <img className="h-6 w-6" src="/energy.svg" />
@@ -88,10 +93,10 @@ const JobTask = ({ task }: JobTaskProps) => {
         </div>
         <div className="flex flex-col">
           <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-            Rewards
+            {t("common.rewards")}
           </span>
-          <span className="font-mono text-lg font-bold text-blue-400">
-            +{task.rewardExp} Exp
+          <span className="text-lg font-semibold text-blue-400">
+            +{task.rewardExp} XP
           </span>
         </div>
       </div>

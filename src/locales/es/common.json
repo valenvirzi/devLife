@@ -9,7 +9,7 @@
   },
   "stats": {
     "energy": "Energía",
-    "mental": "Salud Mental",
+    "mental": "Mental",
     "xpBonus": "Bonus de XP",
     "noBonus": "Sin Bonus",
     "programming": "Programación",
@@ -28,6 +28,14 @@
     "cancel": "Cancelar",
     "confirm": "Confirmar",
     "delete": "Eliminar",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "complete": "Completado",
+    "claimRewards": "Reclamar Recompensas",
+    "rewards": "Recompensas",
+    "resetGame": "Reiniciar Juego",
+    "resetGameConfirm": "¿Estás seguro de que deseas reiniciar el juego?\nEsta acción no se puede deshacer.\n(Las configuraciones y logros se conservarán.)",
+    "storageWarning": "Advertencia de almacenamiento",
+    "storageWarningMsg": "Este juego utiliza el almacenamiento local para guardar tu progreso. Borrar tu almacenamiento local o usar un navegador/dispositivo diferente resultará en la pérdida de tus datos guardados.",
+    "understand": "Entiendo"
   }
 }

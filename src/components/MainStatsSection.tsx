@@ -6,7 +6,7 @@ const MainStatsSection = () => {
 
   const mainStats = [
     {
-      label: "Energy",
+      label: "energy",
       value: player.currentEnergy,
       projected: Math.max(
         Math.min(
@@ -20,7 +20,7 @@ const MainStatsSection = () => {
       color: "text-yellow-300",
     },
     {
-      label: "Mental",
+      label: "mental",
       value: player.currentMental,
       projected: Math.max(
         Math.min(

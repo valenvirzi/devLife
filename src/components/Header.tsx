@@ -35,7 +35,7 @@ const Header = () => {
   };
 
   return (
-    <header className="flex items-stretch justify-between border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 text-white">
+    <header className="sticky top-0 z-10 flex items-stretch justify-between border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 text-white">
       <div className="flex flex-col gap-0.5">
         <Link
           to="/player"

@@ -1,5 +1,6 @@
 {
   "jobs": {
+    "yourJob": "Tu Empleo",
     "jobTitle": "Título del Empleo",
     "salary": "Salario",
     "weeklyCost": "Costo Semanal",
@@ -13,6 +14,11 @@
     "hybrid": "Híbrido",
     "applyButton": "Aplicar",
     "requirements": "Requisitos",
-    "nothingAvailable": "No hay empleos disponibles en este momento"
+    "nothingAvailable": "No hay empleos disponibles en este momento",
+    "currentlyUnemployed": "Actualmente estás desempleado",
+    "browseJobs": "Buscar empleos disponibles",
+    "currentTask": "Tarea actual",
+    "weeksLeft": "semanas restantes",
+    "workOnTask": "Trabajar en la Tarea"
   }
 }

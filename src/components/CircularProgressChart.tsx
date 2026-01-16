@@ -76,7 +76,7 @@ const CircularProgressChart = ({
         </div>
       </div>
       <div className="text-center">
-        <p className="text-md font-medium">{label}</p>
+        <p className="text-md font-medium">{t(`stats.${label}`)}</p>
         <p className="text-sm opacity-70">
           {value} / {max}
         </p>
