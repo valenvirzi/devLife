@@ -43,8 +43,6 @@ export interface Player {
   // Relationships TODO:
   acquaintancesIds: string[];
   friendsIds: string[];
-  relativesIds: string[];
-  partnerId: string | undefined;
 
   specializations: Record<string, number>;
   // {

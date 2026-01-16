@@ -2,10 +2,18 @@ import { useGameStore } from "../store/useGameStore";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import ProgressBar from "./ProgressBar";
 import { Link } from "@tanstack/react-router";
-import { Banknote, CalendarClock, UserCog } from "lucide-react";
+import { Banknote, CalendarClock, TriangleAlert, UserCog } from "lucide-react";
+import { useState } from "react";
+import StorageWarning from "./StorageWarning";
 
 const Header = () => {
-  const { player, currentWeek } = useGameStore();
+  const [showAlert, setShowAlert] = useState<boolean>(false);
+  const {
+    player,
+    currentWeek,
+    hasReadStorageWarning,
+    setHasReadStorageWarning,
+  } = useGameStore();
 
   // TODO: Move this function to the player page
   // const handleEdit = () => {
@@ -14,6 +22,15 @@ const Header = () => {
   //     changePlayerName(newName.trim());
   //   }
   // };
+
+  const handleOpenAlert = () => {
+    setShowAlert(true);
+  };
+
+  const handleReadAlert = () => {
+    setShowAlert(false);
+    setHasReadStorageWarning(true);
+  };
 
   return (
     <header className="flex items-stretch justify-between border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 text-white">
@@ -47,6 +64,17 @@ const Header = () => {
           )}
         />
       </div>
+      {!hasReadStorageWarning && (
+        <button
+          type="button"
+          onClick={handleOpenAlert}
+          className="flex animate-pulse cursor-pointer flex-col items-center justify-center text-red-400"
+        >
+          <TriangleAlert size={30} />
+          <span className="text-sm">Click me</span>
+        </button>
+      )}
+      {showAlert && <StorageWarning handleReadAlert={handleReadAlert} />}
       <div className="flex flex-col justify-around">
         <div className="flex items-center gap-1 text-right text-xl font-bold text-emerald-400">
           <Banknote size={16} />

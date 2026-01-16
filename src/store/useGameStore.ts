@@ -11,9 +11,13 @@ import {
   updatedPlayerEnergy,
 } from "../gameEngine/playerStatsFunctions";
 import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
+import { persist } from "zustand/middleware";
+import type { ThemeId } from "../gameEngine/interfaces/Theme";
 
 interface GameState {
   // GAME STATE
+  isFirstTime: boolean;
+  hasReadStorageWarning: boolean;
   player: Player;
   currentWeek: number;
   currentJob: Job | null;
@@ -28,8 +32,12 @@ interface GameState {
   language: string;
   soundVolume: number;
   musicVolume: number;
+  theme: ThemeId;
+  unlockedThemes: ThemeId[];
 
   // Game Logic
+  setIsFirstTime: (isFirstTime: boolean) => void;
+  setHasReadStorageWarning: (hasRead: boolean) => void;
   changePlayerName: (name: string) => void;
   setPlayer: (player: Player) => void;
   advanceWeek: () => void;
@@ -46,165 +54,175 @@ interface GameState {
   setMusicVolume: (volume: number) => void;
 }
 
-//TODO: Add persistence with zustand middleware
 //TODO: Add a feature to save some job offers as favorites but with the chance of them expiring after each week.
 
-export const useGameStore = create<GameState>((set) => ({
-  // GAME STATE
-  player: {
-    name: "Valentin",
-    age: 936, // In weeks, game's time unit
-    money: 1000,
-    level: 1,
-    currentXp: 40,
-    pendingUpgrades: 0,
-    currentMental: 80,
-    mentalMax: 140,
-    currentEnergy: 80,
-    energyMax: 140,
-    mentalRecovery: 15,
-    energyRecovery: 15,
-    learningSkills: 30,
-    programmingSkills: 70,
-    softSkills: 50,
-    goodFitChance: 0.3,
-    maxJobSearchResults: 3,
-    maxJobSearchTries: 2,
+export const useGameStore = create<GameState>()(
+  persist(
+    (set) => ({
+      // GAME STATE
+      isFirstTime: true,
+      hasReadStorageWarning: false,
+      player: {
+        name: "Valentin",
+        age: 936, // In weeks, game's time unit
+        money: 1000,
+        level: 1,
+        currentXp: 40,
+        pendingUpgrades: 0,
+        currentMental: 80,
+        mentalMax: 140,
+        currentEnergy: 80,
+        energyMax: 140,
+        mentalRecovery: 15,
+        energyRecovery: 15,
+        learningSkills: 30,
+        programmingSkills: 70,
+        softSkills: 50,
+        goodFitChance: 0.3,
+        maxJobSearchResults: 3,
+        maxJobSearchTries: 2,
 
-    experience: 40,
-    languages: {
-      html: 80,
-      css: 80,
-      javaScript: 90,
-      typeScript: 90,
-    },
-    frameworks: {
-      react: 80,
-      tailwind: 80,
-      nextJS: 70,
-    },
-    specializations: {
-      frontEnd: 90,
-      backEnd: 80,
-      devOps: 80,
-      teamLead: 95,
-    },
-    currentJobId: undefined,
-    currentCourseId: undefined,
-    currentJobTenure: undefined,
-    completedCoursesIds: [],
-    ownedItemsIds: [],
-    acquaintancesIds: [],
-    friendsIds: [],
-    relativesIds: [],
-    partnerId: undefined,
-    boughtCoursesIds: [],
-  },
-  currentWeek: 0,
-  currentJob: null,
-  currentJobTask: null,
-  currentJobSearch: 0,
-  availableJobs: [],
-  currentCourse: null,
-  currentCourseProgress: 0,
-  weeklyExpenses: 0,
+        experience: 40,
+        languages: {
+          html: 80,
+          css: 80,
+          javaScript: 90,
+          typeScript: 90,
+        },
+        frameworks: {
+          react: 80,
+          tailwind: 80,
+          nextJS: 70,
+        },
+        specializations: {
+          frontEnd: 90,
+          backEnd: 80,
+          devOps: 80,
+          teamLead: 95,
+        },
+        currentJobId: undefined,
+        currentCourseId: undefined,
+        currentJobTenure: undefined,
+        completedCoursesIds: [],
+        ownedItemsIds: [],
+        acquaintancesIds: [],
+        friendsIds: [],
+        boughtCoursesIds: [],
+      },
+      currentWeek: 0,
+      currentJob: null,
+      currentJobTask: null,
+      currentJobSearch: 0,
+      availableJobs: [],
+      currentCourse: null,
+      currentCourseProgress: 0,
+      weeklyExpenses: 0,
 
-  // UI/SETTINGS
-  language: "en",
-  soundVolume: 70,
-  musicVolume: 50,
+      // UI/SETTINGS
+      language: "en",
+      soundVolume: 70,
+      musicVolume: 50,
+      theme: "dark",
+      unlockedThemes: ["dark", "light"],
 
-  // Game Logic
-  changePlayerName: (name) =>
-    set((state) => ({ player: { ...state.player, name } })),
-  setPlayer: (player) => set({ player }),
-  advanceWeek: () => set((state) => ({ currentWeek: state.currentWeek + 1 })),
-  applyToJob: (job) => set({ currentJob: job }),
-  updateJobSearchResults: (player: Player) => {
-    const jobs: Job[] = lookForJobs(player);
-    set({ availableJobs: jobs });
-  },
-  updateCurrentJob: (job) => set({ currentJob: job }),
-  generateNewJobTask: () =>
-    set((state) => {
-      if (!state.currentJob) {
-        return { currentJobTask: null };
-      } else {
-        const newTask: Task = generateTask(state.player, state.currentJob);
-        return { currentJobTask: newTask };
-      }
+      // Game Logic
+      setIsFirstTime: (isFirstTime) => set({ isFirstTime }),
+      setHasReadStorageWarning: (hasRead) =>
+        set({ hasReadStorageWarning: hasRead }),
+      changePlayerName: (name) =>
+        set((state) => ({ player: { ...state.player, name } })),
+      setPlayer: (player) => set({ player }),
+      advanceWeek: () =>
+        set((state) => ({ currentWeek: state.currentWeek + 1 })),
+      applyToJob: (job) => set({ currentJob: job }),
+      updateJobSearchResults: (player: Player) => {
+        const jobs: Job[] = lookForJobs(player);
+        set({ availableJobs: jobs });
+      },
+      updateCurrentJob: (job) => set({ currentJob: job }),
+      generateNewJobTask: () =>
+        set((state) => {
+          if (!state.currentJob) {
+            return { currentJobTask: null };
+          } else {
+            const newTask: Task = generateTask(state.player, state.currentJob);
+            return { currentJobTask: newTask };
+          }
+        }),
+      addProgressToCurrentJobTask: (bonusProgress = 0) => {
+        // TODO: Make bonusProgress come from minigame's result, and possibly from items or perks.
+        set((state) => {
+          if (!state.currentJobTask) {
+            throw new Error("No current job task to work on.");
+          } else if (
+            state.currentJobTask.currentProgress >=
+            state.currentJobTask.requiredProgress
+          ) {
+            throw new Error("Task is already completed.");
+          } else if (
+            calculateUpdatedStat(
+              state.player,
+              state.currentJobTask.costPerProgress,
+            ) < 0
+          ) {
+            throw new Error("Not enough energy to work on the task.");
+          } else {
+            const updatedProgress =
+              state.currentJobTask.currentProgress +
+              state.player.programmingSkills +
+              bonusProgress;
+            const updatedEnergy = updatedPlayerEnergy(
+              state.player,
+              state.currentJobTask.costPerProgress,
+            );
+            const isCompleted =
+              updatedProgress >= state.currentJobTask.requiredProgress;
+
+            return {
+              player: {
+                ...state.player,
+                currentEnergy: updatedEnergy,
+              },
+              currentJobTask: {
+                ...state.currentJobTask,
+                currentProgress: isCompleted
+                  ? state.currentJobTask.requiredProgress
+                  : updatedProgress,
+              },
+            };
+          }
+        });
+      },
+      claimJobTaskRewards: () => {
+        set((state) => {
+          if (!state.currentJobTask) {
+            throw new Error("No current job task to claim rewards from.");
+          } else if (
+            state.currentJobTask.currentProgress <
+            state.currentJobTask.requiredProgress
+          ) {
+            throw new Error("Task is not yet completed.");
+          } else {
+            const updatedXpPlayer = addExpToPlayer(
+              state.player,
+              state.currentJobTask.rewardExp,
+            );
+
+            return {
+              player: {
+                ...state.player,
+                ...updatedXpPlayer,
+              },
+            };
+          }
+        });
+      },
+
+      // Settings
+      setLanguage: (language) => set({ language }),
+      setSoundVolume: (soundVolume) => set({ soundVolume }),
+      setMusicVolume: (musicVolume) => set({ musicVolume }),
     }),
-  addProgressToCurrentJobTask: (bonusProgress = 0) => {
-    // TODO: Make bonusProgress come from minigame's result, and possibly from items or perks.
-    set((state) => {
-      if (!state.currentJobTask) {
-        throw new Error("No current job task to work on.");
-      } else if (
-        state.currentJobTask.currentProgress >=
-        state.currentJobTask.requiredProgress
-      ) {
-        throw new Error("Task is already completed.");
-      } else if (
-        calculateUpdatedStat(
-          state.player,
-          state.currentJobTask.costPerProgress,
-        ) < 0
-      ) {
-        throw new Error("Not enough energy to work on the task.");
-      } else {
-        const updatedProgress =
-          state.currentJobTask.currentProgress +
-          state.player.programmingSkills +
-          bonusProgress;
-        const updatedEnergy = updatedPlayerEnergy(
-          state.player,
-          state.currentJobTask.costPerProgress,
-        );
-        const isCompleted =
-          updatedProgress >= state.currentJobTask.requiredProgress;
-
-        return {
-          player: {
-            ...state.player,
-            currentEnergy: updatedEnergy,
-          },
-          currentJobTask: {
-            ...state.currentJobTask,
-            currentProgress: isCompleted
-              ? state.currentJobTask.requiredProgress
-              : updatedProgress,
-          },
-        };
-      }
-    });
-  },
-  claimJobTaskRewards: () => {
-    set((state) => {
-      if (!state.currentJobTask) {
-        throw new Error("No current job task to claim rewards from.");
-      } else if (
-        state.currentJobTask.currentProgress <
-        state.currentJobTask.requiredProgress
-      ) {
-        throw new Error("Task is not yet completed.");
-      } else {
-        const updatedXpPlayer = addExpToPlayer(
-          state.player,
-          state.currentJobTask.rewardExp,
-        );
-
-        return {
-          player: {
-            ...state.player,
-            ...updatedXpPlayer,
-          },
-        };
-      }
-    });
-  },
-
-  // Settings
-  setLanguage: (language) => set({ language }),
-  setSoundVolume: (soundVolume) => set({ soundVolume }),
-  setMusicVolume: (musicVolume) => set({ musicVolume }),
-}));
+    { name: "dev-life-game-state" },
+  ),
+);
