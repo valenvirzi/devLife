@@ -3,3 +3,7 @@
 @theme {
   --breakpoint-xs: 480px;
 }
+
+body {
+  @apply min-h-screen bg-gradient-to-r from-slate-800 to-slate-900 pb-24 text-white;
+}

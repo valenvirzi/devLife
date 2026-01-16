@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
 
 function RouteComponent() {
   return (
-    <div className="bg-gradient-to-r from-slate-800 to-slate-900 text-white">
+    <div>
       <section className="flex flex-col gap-5 p-5">
         <MainStatsSection />
         <hr className="border-slate-700" />

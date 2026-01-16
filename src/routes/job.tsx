@@ -22,7 +22,7 @@ function RouteComponent() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col gap-4 bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 text-white">
+    <div className="flex flex-col gap-4 px-5 py-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold">Job Search</h2>
         <button

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import type { LucideIcon } from "lucide-react";
 import {
   BriefcaseBusiness,
   FastForward,
@@ -7,42 +8,59 @@ import {
   ShoppingCart,
 } from "lucide-react";
 
+const ACTIVE_COLOR = "oklch(58.5% 0.233 277.117)";
+
+const NAV_ITEMS = [
+  { to: "/", label: "Home", icon: House },
+  { to: "/job", label: "Job", icon: BriefcaseBusiness },
+  {
+    to: "/courses",
+    label: "Courses",
+    icon: GraduationCap,
+    wrapperClass: "ml-auto", // makes room for the central button
+  },
+  { to: "/shop", label: "Shop", icon: ShoppingCart },
+];
+
+const NavItem = ({
+  to,
+  label,
+  icon: Icon,
+  wrapperClass = "",
+}: {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  wrapperClass?: string;
+}) => (
+  <li className={wrapperClass}>
+    <Link
+      to={to}
+      activeProps={{ style: { color: ACTIVE_COLOR } }}
+      className="flex min-w-[7ch] flex-col items-center transition-colors"
+    >
+      <Icon size={24} />
+      <span>{label}</span>
+    </Link>
+  </li>
+);
+
 const NavBar = () => {
   return (
-    <nav className="fixed right-0 bottom-0 left-0 bg-white p-2">
-      <ul className="flex items-center justify-between text-sm">
-        <li>
-          <Link className="flex flex-col items-center" to="/">
-            <House size={24} />
-            <span>Home</span>
-          </Link>
-        </li>
-        <li>
-          <Link className="flex flex-col items-center" to="/">
-            <BriefcaseBusiness size={24} />
-            <span>Job</span>
-          </Link>
-        </li>
+    <nav className="fixed right-0 bottom-0 left-0 border-t border-slate-700 bg-slate-900 p-3 text-slate-400">
+      <ul className="relative flex items-center gap-1 text-sm">
+        {NAV_ITEMS.map((item) => (
+          <NavItem key={item.to} {...item} />
+        ))}
         <button
-          className="flex items-center justify-center rounded-full bg-indigo-500 p-1"
+          className="absolute bottom-6 left-1/2 flex -translate-x-1/2 cursor-pointer items-center justify-center rounded-full bg-indigo-700 p-3 text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-600 active:scale-95"
           type="button"
         >
-          <FastForward size={32} className="relative left-[1px]" />
+          <FastForward size={36} className="relative left-[1px]" />
         </button>
-        <li>
-          <Link className="flex flex-col items-center" to="/">
-            <GraduationCap size={24} />
-            <span>Courses</span>
-          </Link>
-        </li>
-        <li>
-          <Link className="flex flex-col items-center" to="/">
-            <ShoppingCart size={24} />
-            <span>Shop</span>
-          </Link>
-        </li>
       </ul>
     </nav>
   );
 };
+
 export default NavBar;
