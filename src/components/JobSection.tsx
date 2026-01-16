@@ -39,7 +39,7 @@ const JobSection = () => {
             You are currently unemployed.
           </p>
           <Link
-            to="/jobs"
+            to="/job"
             className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
           >
             Browse available job offers

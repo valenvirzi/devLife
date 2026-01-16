@@ -4,7 +4,7 @@ import JobOfferCard from "../components/JobOfferCard";
 import { BookMarked, Search, TextSearch } from "lucide-react";
 import { useState } from "react";
 
-export const Route = createFileRoute("/jobs")({
+export const Route = createFileRoute("/job")({
   component: RouteComponent,
 });
 
@@ -26,7 +26,7 @@ function RouteComponent() {
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold">Job Search</h2>
         <button
-          className={`flex cursor-pointer items-center gap-1 rounded-sm border border-blue-400 p-1 text-xs font-semibold transition-all hover:bg-blue-400 hover:text-blue-900 active:scale-95 ${showMarked ? "bg-blue-400 text-blue-900" : "bg-blue-400/10 text-blue-400"}`}
+          className={`flex cursor-pointer items-center gap-1 rounded-sm border border-blue-400 p-1 text-xs font-semibold transition-all active:scale-95 ${showMarked ? `bg-blue-400 text-blue-900` : `bg-blue-400/10 text-blue-400`}`}
           type="button"
           onClick={handleShowMarkedJobs}
         >
