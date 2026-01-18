@@ -42,7 +42,7 @@ const NavItem = ({
     <li className={wrapperClass}>
       <Link
         to={to}
-        activeProps={{ style: { color: colors.primary } }}
+        activeProps={{ style: { color: colors.accent } }}
         className="flex min-w-[7ch] flex-col items-center transition-colors"
       >
         <Icon size={24} />

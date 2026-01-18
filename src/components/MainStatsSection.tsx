@@ -18,7 +18,7 @@ const MainStatsSection = () => {
       ),
       max: player.energyMax,
       icon: Zap,
-      color: "text-warning",
+      color: "text-energy-stat",
     },
     {
       label: "mental",
@@ -34,7 +34,7 @@ const MainStatsSection = () => {
       ),
       max: player.mentalMax,
       icon: Brain,
-      color: "text-secondary",
+      color: "text-mental-stat",
     },
   ];
 

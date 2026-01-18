@@ -31,9 +31,9 @@ const JobTask = ({ task }: JobTaskProps) => {
     claimJobTaskRewards();
     generateNewJobTask();
   };
-  // TODO: Refactor color names _GOT UP TO HERE SO FAR-
+
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
@@ -84,8 +84,8 @@ const JobTask = ({ task }: JobTaskProps) => {
             </span>
             {isComplete ? null : (
               <div className="flex items-center gap-0.5">
-                <Zap strokeWidth={3} size={16} className="text-warning" />
-                <span className="text-warning font-medium tracking-wide">
+                <Zap strokeWidth={3} size={16} className="text-energy-stat" />
+                <span className="text-energy-stat font-medium tracking-wide">
                   {task.costPerProgress}
                 </span>
               </div>
@@ -96,7 +96,7 @@ const JobTask = ({ task }: JobTaskProps) => {
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("common.rewards")}
           </span>
-          <span className="text-accent text-lg font-semibold">
+          <span className="text-xp text-lg font-semibold">
             +{task.rewardExp} XP
           </span>
         </div>

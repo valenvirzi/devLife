@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { useNavigate, useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 interface ToggleIndexLinkProps {
@@ -13,15 +13,28 @@ const ToggleIndexLink = ({
   className,
 }: ToggleIndexLinkProps) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const isActive = location.pathname === pathTo;
-  const destination = isActive ? "/" : pathTo;
 
-  const style = isActive ? { color: "var(--color-primary)" } : {};
+  const handleClick = () => {
+    if (isActive) {
+      window.history.back();
+    } else {
+      navigate({ to: pathTo });
+    }
+  };
+
+  const style = isActive ? { color: "var(--color-accent)" } : {};
 
   return (
-    <Link to={destination} className={className} style={style}>
+    <button
+      onClick={handleClick}
+      className={`cursor-pointer ${className}`}
+      style={style}
+      type="button"
+    >
       {children}
-    </Link>
+    </button>
   );
 };
 

@@ -22,7 +22,7 @@ function ProgressBar({
 
         {/* Fill Bar */}
         <div
-          className={`h-full ${isComplete ? "bg-emerald-500" : color} relative transition-all duration-300 ease-out`}
+          className={`h-full ${isComplete ? "bg-success" : color} relative transition-all duration-300 ease-out`}
           style={{ width: `${percentage}%` }}
         >
           {/* Inner Glow / Highlight */}
