@@ -23,12 +23,12 @@ const SkillTag = ({
   isMet: boolean;
 }) => (
   <li
-    className={`flex items-center justify-between rounded border px-2 py-1 text-xs ${isMet ? "border-success/20 bg-success/10" : "border-border bg-background"}`}
+    className={`flex items-center justify-between rounded border px-2 py-1 text-xs ${isMet ? "border-success/50 bg-success/20" : "border-border bg-background"}`}
   >
     <span className={`mr-2 capitalize ${isMet ? "text-success" : "text-text"}`}>
       {name}
     </span>
-    <span className="text-accent font-bold">
+    <span className="text-xp font-bold">
       {t("common.lv")}.{level}
     </span>
   </li>
@@ -59,7 +59,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
               </span>
             </div>
             <div className="text-right">
-              <div className="text-success font-bold">
+              <div className="text-money font-bold">
                 ${job.salary}
                 <span className="text-text-muted text-xs">
                   /{t("common.week")}
@@ -89,7 +89,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           </p>
 
           <div className="flex items-center gap-2 text-sm">
-            <div className="text-secondary flex items-center gap-2">
+            <div className="text-mental-stat flex items-center gap-2">
               <Brain size={16} />
               <span>Mental</span>
             </div>
@@ -105,7 +105,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             {t("jobs:jobs.taskCost")}
           </p>
           <div className="flex items-center gap-2 text-sm">
-            <div className="text-warning flex items-center gap-2">
+            <div className="text-energy-stat flex items-center gap-2">
               <Zap size={16} /> <span>{t("stats.energy")}</span>
             </div>
             <span
@@ -125,10 +125,10 @@ const JobOfferCard = ({ job }: { job: Job }) => {
 
           {job.statImpact.learningSkills ? (
             <div className="flex items-center gap-2 text-sm">
-              <div className="text-accent flex items-center gap-2">
+              <div className="text-xp flex items-center gap-2">
                 <TrendingUp size={16} />
               </div>
-              <span className="text-accent font-semibold">
+              <span className="text-xp font-semibold">
                 +{job.statImpact.learningSkills}%
               </span>
             </div>
@@ -205,13 +205,13 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             {t("jobs:jobs.applyButton")}
           </button>
           <button
-            className="text-accent flex min-w-12 items-center justify-center rounded-sm"
+            className="text-button flex min-w-12 items-center justify-center rounded-sm"
             type="button"
           >
             <Bookmark
               size={30}
               fill="transparent"
-              // TODO: {isFavorite ? "currentColor" : "transparent"}
+              // TODO: {isBookmarked ? "currentColor" : "transparent"}
             />
           </button>
         </div>

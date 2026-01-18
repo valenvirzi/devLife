@@ -7,11 +7,11 @@ const StorageWarning = ({
 }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-5">
-      <div className="flex max-w-md flex-col gap-4 rounded bg-slate-800 p-6">
-        <h2 className="text-lg font-bold text-white">
+      <div className="bg-background flex max-w-md flex-col gap-4 rounded p-6">
+        <h2 className="text-text text-lg font-bold">
           {t("common.storageWarning")}
         </h2>
-        <p className="text-sm text-pretty text-slate-300">
+        <p className="text-text text-sm text-pretty">
           {t("common.storageWarningMsg")}
         </p>
         <button

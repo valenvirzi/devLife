@@ -82,7 +82,7 @@ const CircularProgressChart = ({
           {value} / {max}
         </p>
         <p
-          className={`mt-1 text-xs font-medium ${change == 0 ? "text-white" : isPositive ? "text-green-500" : "text-red-500"}`}
+          className={`mt-1 text-xs font-medium ${change == 0 ? "text-text" : isPositive ? "text-success" : "text-error"}`}
         >
           {t("common.nextWeek")}: {Math.round(projectedPercentage)}% (
           {changeSign}

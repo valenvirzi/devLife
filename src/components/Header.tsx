@@ -62,13 +62,13 @@ const Header = () => {
           </ToggleIndexLink>
         </div>
 
-        <div className="text-primary flex items-center justify-between gap-2 text-sm font-semibold">
+        <div className="text-xp flex items-center justify-between gap-2 text-sm font-semibold">
           <span>
             {t("common.lv")}.{player.level}
           </span>
           <span>
             XP {player.currentXp}/
-            <span className="text-secondary">
+            <span className="text-xp/80">
               {getXpForNextLevel(player.level)}
             </span>
           </span>
@@ -98,7 +98,7 @@ const Header = () => {
       {showAlert && <StorageWarning handleReadAlert={handleReadAlert} />}
 
       <div className="flex flex-col items-end justify-around">
-        <div className="text-success flex items-center gap-1 text-right text-xl font-bold">
+        <div className="text-money flex items-center gap-1 text-right text-xl font-bold">
           <Banknote size={16} />
           <span>{player.money}</span>
         </div>

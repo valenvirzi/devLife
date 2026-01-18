@@ -31,7 +31,7 @@ const JobTask = ({ task }: JobTaskProps) => {
     claimJobTaskRewards();
     generateNewJobTask();
   };
-
+  // TODO: Refactor color names _GOT UP TO HERE SO FAR-
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
       <div className="flex flex-col gap-1">
@@ -40,7 +40,7 @@ const JobTask = ({ task }: JobTaskProps) => {
             {t("jobs:jobs.currentTask")}
           </span>
           <span
-            className={`text-sm font-medium ${task.duration < 2 ? "text-error" : "text-warning"}`}
+            className={`text-sm font-medium ${task.duration < 2 ? "text-error" : "text-accent"}`}
           >
             {task.duration < 2 ? "⚠ " : ""}
             {task.duration} {t("jobs:jobs.weeksLeft")}
