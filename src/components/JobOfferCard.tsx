@@ -200,7 +200,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
         <div className="flex items-stretch gap-2">
           <button
             onClick={handleApply}
-            className="bg-button text-button-text flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm px-4 py-3 font-bold shadow-lg transition-all hover:brightness-110 active:scale-95"
+            className="bg-button text-button-text flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm px-4 py-3 font-bold transition-all hover:brightness-110 active:scale-95"
           >
             {t("jobs:jobs.applyButton")}
           </button>

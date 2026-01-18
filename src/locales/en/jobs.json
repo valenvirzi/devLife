@@ -6,6 +6,8 @@
     "searchJobs": "Search Jobs",
     "availableJobs": "Available Jobs",
     "noJobsAvailable": "No jobs currently available, try searching for new jobs",
+    "bookmarkedJobs": "Bookmarked Jobs",
+    "noJobsBookmarked": "No jobs currently bookmarked",
     "jobTitle": "Job Title",
     "salary": "Salary",
     "weeklyCost": "Weekly Cost",

@@ -73,7 +73,7 @@ const JobTask = ({ task }: JobTaskProps) => {
       <div className="flex flex-col justify-between gap-4">
         <div className="flex items-center gap-1">
           <button
-            className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold shadow-lg transition-all active:scale-95 ${isComplete ? "bg-success text-button-text shadow-success/50 hover:brightness-110" : "bg-button text-button-text shadow-button/50 hover:brightness-110"}`}
+            className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold transition-all active:scale-95 ${isComplete ? "bg-success text-button-text hover:brightness-110" : "bg-button text-button-text hover:brightness-110"}`}
             type="button"
             onClick={isComplete ? handleClaimRewards : handleWorkOnTask}
           >

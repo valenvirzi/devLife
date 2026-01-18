@@ -41,7 +41,7 @@ const JobSection = () => {
           </p>
           <Link
             to="/job"
-            className={`bg-secondary flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:brightness-110 active:scale-95`}
+            className={`bg-secondary flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold text-white transition-all hover:brightness-110 active:scale-95`}
           >
             {t("jobs:jobs.browseJobs")}
           </Link>

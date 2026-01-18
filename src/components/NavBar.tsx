@@ -60,7 +60,7 @@ const NavBar = () => {
           <NavItem key={item.to} {...item} />
         ))}
         <button
-          className="bg-button shadow-button/50 text-button-text absolute bottom-6 left-1/2 flex -translate-x-1/2 cursor-pointer items-center justify-center rounded-full p-3 shadow-lg transition-all hover:brightness-110 active:scale-95"
+          className="bg-button text-button-text absolute bottom-6 left-1/2 flex -translate-x-1/2 cursor-pointer items-center justify-center rounded-full p-3 transition-all hover:brightness-110 active:scale-95"
           type="button"
         >
           <FastForward size={36} className="relative left-[1px]" />

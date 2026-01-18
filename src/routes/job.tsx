@@ -27,7 +27,7 @@ function RouteComponent() {
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold">{t("jobs:jobs.jobSearch")}</h2>
         <button
-          className="bg-button text-button-text flex items-center gap-1 rounded-sm px-3 py-2 font-medium shadow-lg transition-all hover:brightness-110 active:scale-95"
+          className="bg-button text-button-text flex cursor-pointer items-center gap-1 rounded-sm px-3 py-2 font-medium transition-all hover:brightness-110 active:scale-95"
           type="button"
           onClick={handleShowMarkedJobs}
         >
@@ -36,7 +36,7 @@ function RouteComponent() {
         </button>
       </div>
       <button
-        className="bg-button text-button-text flex w-full items-center justify-center gap-2 rounded-sm px-4 py-2 font-bold shadow-lg transition-all hover:brightness-110 active:scale-95"
+        className="bg-button text-button-text flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm px-4 py-2 font-bold transition-all hover:brightness-110 active:scale-95"
         type="button"
         onClick={handleUpdateJobs}
       >
@@ -50,7 +50,7 @@ function RouteComponent() {
       {showMarked ? (
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-bold">Bookmarked Jobs</h3>
+            <h3 className="font-bold">{t("jobs:jobs.bookmarkedJobs")}</h3>
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <TextSearch size={16} />
               <span className="">
@@ -60,7 +60,7 @@ function RouteComponent() {
           </div>
           {availableJobs.length === 0 ? (
             <p className="text-sm text-pretty text-slate-500">
-              No jobs currently bookmarked.
+              {t("jobs:jobs.noJobsBookmarked")}.
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
