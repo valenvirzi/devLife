@@ -11,9 +11,9 @@ function RouteComponent() {
     <main>
       <section className="flex flex-col gap-5 p-5">
         <MainStatsSection />
-        <hr className="border-slate-700" />
+        <hr className="border-border" />
         <JobSection />
-        <hr className="border-slate-700" />
+        <hr className="border-border" />
       </section>
     </main>
   );

@@ -3,6 +3,7 @@ import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { I18nextProvider } from "react-i18next";
 // import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import i18n from "../i18n/config";
+import { ThemeProvider } from "../components/ThemeProvider";
 import Header from "../components/Header";
 import NavBar from "../components/NavBar";
 
@@ -13,12 +14,14 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <I18nextProvider i18n={i18n}>
-      <React.Fragment>
-        <Header />
-        <Outlet />
-        <NavBar />
-        {/* <TanStackRouterDevtools position="bottom-right" /> */}
-      </React.Fragment>
+      <ThemeProvider>
+        <React.Fragment>
+          <Header />
+          <Outlet />
+          <NavBar />
+          {/* <TanStackRouterDevtools position="bottom-right" /> */}
+        </React.Fragment>
+      </ThemeProvider>
     </I18nextProvider>
   );
 }

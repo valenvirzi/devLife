@@ -1,18 +1,19 @@
 import { useTranslation } from "react-i18next";
+import type { LucideIcon } from "lucide-react";
 
 const CircularProgressChart = ({
   value,
   projected,
   max,
   color,
-  icon,
+  icon: Icon,
   label,
 }: {
   value: number;
   projected: number;
   max: number;
   color: string;
-  icon: string;
+  icon: LucideIcon;
   label: string;
 }) => {
   const { t } = useTranslation();
@@ -71,8 +72,8 @@ const CircularProgressChart = ({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <img className={`mb-1 h-6 w-6`} src={`/${icon}`} />
-          <span className="text-lg font-bold">{Math.round(percentage)}%</span>
+          <Icon className={color} />
+          <span className={"text-lg font-bold"}>{Math.round(percentage)}%</span>
         </div>
       </div>
       <div className="text-center">

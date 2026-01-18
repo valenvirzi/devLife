@@ -16,7 +16,7 @@ const StorageWarning = ({
         </p>
         <button
           onClick={handleReadAlert}
-          className="cursor-pointer rounded bg-indigo-600 px-4 py-2 font-bold text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95"
+          className="bg-button text-button-text cursor-pointer rounded px-4 py-2 font-bold shadow-lg transition-all hover:brightness-110 active:scale-95"
         >
           {t("common.understand")}
         </button>

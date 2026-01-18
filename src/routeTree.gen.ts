@@ -9,15 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TestRouteImport } from './routes/test'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as PlayerRouteImport } from './routes/player'
 import { Route as JobRouteImport } from './routes/job'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TestRoute = TestRouteImport.update({
+  id: '/test',
+  path: '/test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlayerRoute = PlayerRouteImport.update({
@@ -46,14 +58,18 @@ export interface FileRoutesByFullPath {
   '/courses': typeof CoursesRoute
   '/job': typeof JobRoute
   '/player': typeof PlayerRoute
+  '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
+  '/test': typeof TestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/courses': typeof CoursesRoute
   '/job': typeof JobRoute
   '/player': typeof PlayerRoute
+  '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
+  '/test': typeof TestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,14 +77,31 @@ export interface FileRoutesById {
   '/courses': typeof CoursesRoute
   '/job': typeof JobRoute
   '/player': typeof PlayerRoute
+  '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
+  '/test': typeof TestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/courses' | '/job' | '/player' | '/shop'
+  fullPaths:
+    | '/'
+    | '/courses'
+    | '/job'
+    | '/player'
+    | '/settings'
+    | '/shop'
+    | '/test'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/courses' | '/job' | '/player' | '/shop'
-  id: '__root__' | '/' | '/courses' | '/job' | '/player' | '/shop'
+  to: '/' | '/courses' | '/job' | '/player' | '/settings' | '/shop' | '/test'
+  id:
+    | '__root__'
+    | '/'
+    | '/courses'
+    | '/job'
+    | '/player'
+    | '/settings'
+    | '/shop'
+    | '/test'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,16 +109,32 @@ export interface RootRouteChildren {
   CoursesRoute: typeof CoursesRoute
   JobRoute: typeof JobRoute
   PlayerRoute: typeof PlayerRoute
+  SettingsRoute: typeof SettingsRoute
   ShopRoute: typeof ShopRoute
+  TestRoute: typeof TestRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/test': {
+      id: '/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/player': {
@@ -124,7 +173,9 @@ const rootRouteChildren: RootRouteChildren = {
   CoursesRoute: CoursesRoute,
   JobRoute: JobRoute,
   PlayerRoute: PlayerRoute,
+  SettingsRoute: SettingsRoute,
   ShopRoute: ShopRoute,
+  TestRoute: TestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

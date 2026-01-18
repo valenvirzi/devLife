@@ -2,6 +2,7 @@ import { t } from "i18next";
 import type { Task } from "../gameEngine/interfaces/Task";
 import { useGameStore } from "../store/useGameStore";
 import ProgressBar from "./ProgressBar";
+import { Zap } from "lucide-react";
 
 interface JobTaskProps {
   task: Task;
@@ -35,35 +36,35 @@ const JobTask = ({ task }: JobTaskProps) => {
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+          <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("jobs:jobs.currentTask")}
           </span>
           <span
-            className={`text-sm font-medium ${task.duration < 2 ? "text-rose-400" : "text-amber-400"}`}
+            className={`text-sm font-medium ${task.duration < 2 ? "text-error" : "text-warning"}`}
           >
             {task.duration < 2 ? "⚠ " : ""}
             {task.duration} {t("jobs:jobs.weeksLeft")}
           </span>
         </div>
-        <h3 className="leading-none font-semibold text-pretty text-white">
+        <h3 className="text-text leading-none font-semibold text-pretty">
           {task.name}
         </h3>
       </div>
       <div>
         <div className="flex flex-col text-right">
           <span
-            className={`font-mono text-xl font-bold ${isComplete ? "text-emerald-400" : "text-slate-200"}`}
+            className={`font-mono text-xl font-bold ${isComplete ? "text-success" : "text-text"}`}
           >
             {Math.floor(task.currentProgress)}
-            <span className="mx-1 text-sm text-slate-500">/</span>
+            <span className="text-text-muted mx-1 text-sm">/</span>
             {task.requiredProgress}
           </span>
-          <span className="font-mono text-xs text-slate-500">
+          <span className="text-text-muted font-mono text-xs">
             {percentage.toFixed(0)}% {t("common.complete")}
           </span>
         </div>
         <ProgressBar
-          color={"bg-indigo-600"}
+          color={"bg-primary"}
           height="h-4"
           percentage={percentage}
           isComplete={isComplete}
@@ -72,7 +73,7 @@ const JobTask = ({ task }: JobTaskProps) => {
       <div className="flex flex-col justify-between gap-4">
         <div className="flex items-center gap-1">
           <button
-            className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold text-white shadow-lg transition-all active:scale-95 ${isComplete ? "bg-emerald-600 shadow-emerald-900/50 hover:bg-emerald-500" : "bg-indigo-600 shadow-indigo-900/50 hover:bg-indigo-500"}`}
+            className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold shadow-lg transition-all active:scale-95 ${isComplete ? "bg-success text-button-text shadow-success/50 hover:brightness-110" : "bg-button text-button-text shadow-button/50 hover:brightness-110"}`}
             type="button"
             onClick={isComplete ? handleClaimRewards : handleWorkOnTask}
           >
@@ -82,9 +83,9 @@ const JobTask = ({ task }: JobTaskProps) => {
                 : t("jobs:jobs.workOnTask")}
             </span>
             {isComplete ? null : (
-              <div className="flex items-center">
-                <img className="h-6 w-6" src="/energy.svg" />
-                <span className="font-medium tracking-wide text-yellow-300">
+              <div className="flex items-center gap-0.5">
+                <Zap strokeWidth={3} size={16} className="text-warning" />
+                <span className="text-warning font-medium tracking-wide">
                   {task.costPerProgress}
                 </span>
               </div>
@@ -92,10 +93,10 @@ const JobTask = ({ task }: JobTaskProps) => {
           </button>
         </div>
         <div className="flex flex-col">
-          <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+          <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("common.rewards")}
           </span>
-          <span className="text-lg font-semibold text-blue-400">
+          <span className="text-accent text-lg font-semibold">
             +{task.rewardExp} XP
           </span>
         </div>

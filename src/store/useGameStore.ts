@@ -55,6 +55,8 @@ interface GameState {
   setLanguage: (language: "en" | "es") => void;
   setSoundVolume: (volume: number) => void;
   setMusicVolume: (volume: number) => void;
+  setTheme: (themeId: ThemeId) => void;
+  unlockTheme: (themeId: ThemeId) => void;
 }
 
 //TODO: Add a feature to save some job offers as favorites but with the chance of them expiring after each week.
@@ -274,6 +276,14 @@ export const useGameStore = create<GameState>()(
       },
       setSoundVolume: (soundVolume) => set({ soundVolume }),
       setMusicVolume: (musicVolume) => set({ musicVolume }),
+      setTheme: (themeId: ThemeId) => set({ theme: themeId }),
+      unlockTheme: (themeId: ThemeId) =>
+        set((state) => {
+          if (!state.unlockedThemes.includes(themeId)) {
+            return { unlockedThemes: [...state.unlockedThemes, themeId] };
+          }
+          return state;
+        }),
     }),
     { name: "dev-life-game-state" },
   ),

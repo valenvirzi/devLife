@@ -4,19 +4,24 @@ export interface Theme {
   colors: {
     primary: string;
     secondary: string;
-    accent: string;
     background: string;
+    surface: string;
     text: string;
+    textMuted: string;
+    accent: string;
+    success: string;
+    warning: string;
+    error: string;
     border: string;
+    energyStat: string;
+    mentalStat: string;
+    button: string;
+    buttonText: string;
+    xp: string;
+    money: string;
   };
-  isUnlocked: boolean;
-  unlockRequirement: string;
+  isUnlockable: boolean;
+  unlockRequirement?: string; // Achievement ID
 }
 
-export type ThemeId =
-  | "light"
-  | "dark"
-  | "solarized"
-  | "dracula"
-  | "monokai"
-  | "nord";
+export type ThemeId = string;

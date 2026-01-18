@@ -27,7 +27,7 @@ function RouteComponent() {
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold">{t("jobs:jobs.jobSearch")}</h2>
         <button
-          className={`flex cursor-pointer items-center gap-1 rounded-sm border border-blue-400 p-1 text-xs font-semibold transition-all active:scale-95 ${showMarked ? `bg-blue-400 text-blue-900` : `bg-blue-400/10 text-blue-400`}`}
+          className="bg-button text-button-text flex items-center gap-1 rounded-sm px-3 py-2 font-medium shadow-lg transition-all hover:brightness-110 active:scale-95"
           type="button"
           onClick={handleShowMarkedJobs}
         >
@@ -36,13 +36,13 @@ function RouteComponent() {
         </button>
       </div>
       <button
-        className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded bg-indigo-600 p-2 text-sm text-white shadow-lg shadow-indigo-900/50 transition-all hover:bg-indigo-500 active:scale-95`}
+        className="bg-button text-button-text flex w-full items-center justify-center gap-2 rounded-sm px-4 py-2 font-bold shadow-lg transition-all hover:brightness-110 active:scale-95"
         type="button"
         onClick={handleUpdateJobs}
       >
         <Search size={16} />
         <span className="font-bold">{t("jobs:jobs.searchJobs")}</span>
-        <div className="rounded-sm bg-indigo-300/20 p-0.5 px-1 text-xs font-bold">
+        <div className="bg-button-text/20 rounded-sm p-0.5 px-1 text-xs font-bold">
           <span className="">{currentJobSearch}</span>
           <span className="">/{player.maxJobSearchTries}</span>
         </div>

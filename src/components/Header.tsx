@@ -1,8 +1,14 @@
 import { useGameStore } from "../store/useGameStore";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import ProgressBar from "./ProgressBar";
-import { Link } from "@tanstack/react-router";
-import { Banknote, CalendarClock, TriangleAlert, UserCog } from "lucide-react";
+import ToggleIndexLink from "./ToggleIndexLink";
+import {
+  Banknote,
+  CalendarClock,
+  ChevronRight,
+  Settings2,
+  TriangleAlert,
+} from "lucide-react";
 import { useState } from "react";
 import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
@@ -35,25 +41,34 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-10 flex items-stretch justify-between border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 text-white">
+    <header className="bg-background sticky top-0 z-10 flex items-stretch justify-between border-b px-5 py-4">
       <div className="flex flex-col gap-0.5">
-        <Link
-          to="/player"
-          className="flex items-center gap-1 hover:cursor-pointer"
-        >
-          <UserCog size={20} />
-          <h1 className="text-xl font-bold tracking-tight">
-            {t(`common.${player.name}`)}
-          </h1>
-        </Link>
+        <div className="flex items-stretch gap-2">
+          <ToggleIndexLink pathTo="/settings" className="self-center">
+            <Settings2 size={24} />
+          </ToggleIndexLink>
+          <ToggleIndexLink
+            pathTo="/player"
+            className="flex items-center hover:cursor-pointer"
+          >
+            <h1 className="text-xl font-bold tracking-tight">
+              {t(`common.${player.name}`)}
+            </h1>
+            <ChevronRight
+              strokeWidth={3}
+              className="relative top-0.5"
+              size={20}
+            />
+          </ToggleIndexLink>
+        </div>
 
-        <div className="flex items-center justify-between gap-2 text-sm font-semibold text-blue-300">
+        <div className="text-primary flex items-center justify-between gap-2 text-sm font-semibold">
           <span>
             {t("common.lv")}.{player.level}
           </span>
           <span>
             XP {player.currentXp}/
-            <span className="text-blue-400">
+            <span className="text-secondary">
               {getXpForNextLevel(player.level)}
             </span>
           </span>
@@ -74,19 +89,20 @@ const Header = () => {
         <button
           type="button"
           onClick={handleOpenAlert}
-          className="flex animate-pulse cursor-pointer flex-col items-center justify-center text-red-400"
+          className="text-warning flex animate-pulse cursor-pointer flex-col items-center justify-center"
         >
           <TriangleAlert size={30} />
           <span className="text-sm">{t("common.clickHere")}</span>
         </button>
       )}
       {showAlert && <StorageWarning handleReadAlert={handleReadAlert} />}
+
       <div className="flex flex-col items-end justify-around">
-        <div className="flex items-center gap-1 text-right text-xl font-bold text-emerald-400">
+        <div className="text-success flex items-center gap-1 text-right text-xl font-bold">
           <Banknote size={16} />
           <span>{player.money}</span>
         </div>
-        <div className="flex items-center gap-1 text-sm text-slate-400">
+        <div className="text-text-muted flex items-center gap-1 text-sm">
           <CalendarClock size={16} />
           <span>
             {t("common.week")} {currentWeek}

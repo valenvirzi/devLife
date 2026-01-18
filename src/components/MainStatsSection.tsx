@@ -1,3 +1,4 @@
+import { Brain, Zap } from "lucide-react";
 import { useGameStore } from "../store/useGameStore";
 import CircularProgressChart from "./CircularProgressChart";
 
@@ -16,8 +17,8 @@ const MainStatsSection = () => {
         0,
       ),
       max: player.energyMax,
-      icon: "energy.svg",
-      color: "text-yellow-300",
+      icon: Zap,
+      color: "text-warning",
     },
     {
       label: "mental",
@@ -32,8 +33,8 @@ const MainStatsSection = () => {
         0,
       ),
       max: player.mentalMax,
-      icon: "mental.svg",
-      color: "text-rose-300",
+      icon: Brain,
+      color: "text-secondary",
     },
   ];
 
