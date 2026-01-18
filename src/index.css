@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* TODO: Choose better colors for each Theme  */
+/* TODO: Put the right classes on each tsx element  */
+
 @theme {
   --breakpoint-xs: 480px;
 
