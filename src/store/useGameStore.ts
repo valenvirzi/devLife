@@ -14,6 +14,7 @@ import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
 import { persist } from "zustand/middleware";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
 import i18n from "../i18n/config";
+import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailableJobsAmountPossible";
 
 interface GameState {
   // GAME STATE
@@ -21,6 +22,7 @@ interface GameState {
   hasReadStorageWarning: boolean;
   player: Player;
   currentWeek: number;
+  currentJobSearchTries: number;
   currentJob: Job | null;
   currentJobTask: Task | null;
   currentJobSearch: number;
@@ -115,6 +117,7 @@ export const useGameStore = create<GameState>()(
         boughtCoursesIds: [],
       },
       currentWeek: 0,
+      currentJobSearchTries: 0,
       currentJob: null,
       currentJobTask: null,
       currentJobSearch: 0,
@@ -141,6 +144,8 @@ export const useGameStore = create<GameState>()(
 
       advanceWeek: () => {
         // TODO: Finish this function
+        // TODO: Expire random jobs (later make item that makes that less likely)
+
         set((state) => {
           return {
             player: {
@@ -155,19 +160,41 @@ export const useGameStore = create<GameState>()(
               currentMental: updatedPlayerMainStat(
                 state.player.currentMental,
                 state.player.mentalMax,
-                0,
+                state.currentJob?.statImpact.mental || 0,
                 state.player.mentalRecovery,
               ),
+              experience: state.player.experience + (state.currentJob ? 1 : 0),
+              money:
+                state.player.money -
+                state.weeklyExpenses +
+                (state.currentJob?.salary || 0),
             },
             currentWeek: state.currentWeek + 1,
+            currentJobSearchTries: 0,
           };
         });
       },
 
       applyToJob: (job) => set({ currentJob: job }),
       updateJobSearchResults: (player: Player) => {
-        const jobs: Job[] = lookForJobs(player);
-        set({ availableJobs: jobs });
+        set((state) => {
+          if (state.currentJobSearchTries >= player.maxJobSearchTries) {
+            // No more job search tries left
+            return {};
+          } else if (
+            state.availableJobs.length >= getMaxAvailableJobsAmountPossible()
+          ) {
+            // There are no more available jobs to offer
+            return {};
+          } else {
+            // TODO: Make sure that the new jobs offered are unique and not already in the availableJobs list
+            const jobs: Job[] = lookForJobs(player);
+            return {
+              availableJobs: [...state.availableJobs, ...jobs],
+              currentJobSearchTries: state.currentJobSearchTries + 1,
+            };
+          }
+        });
       },
       updateCurrentJob: (job) => set({ currentJob: job }),
       generateNewJobTask: () =>

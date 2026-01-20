@@ -8,6 +8,7 @@ import {
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 
+// TODO: Review this code and look for optimizations
 function getBestFitTemplate(
   player: Player,
   templates: JobTemplate[],
@@ -58,7 +59,7 @@ function getBestFitTemplate(
     // Addition of a small random element to the score to prevent the same offer from coming up multiple times
     const finalScore = templateScore + Math.random() * SCORE_MODIFIER;
 
-    // if the final score is higher than the previously obtained high score, replace the high score with the new one, and replace the best fit template with the one that got the highest score so far.
+    // If the final score is higher than the previously obtained high score, replace the high score with the new one, and replace the best fit template with the one that got the highest score so far.
     if (finalScore > highestScore) {
       highestScore = finalScore;
       bestFitTemplate = template;
