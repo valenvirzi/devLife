@@ -140,6 +140,7 @@ export const useGameStore = create<GameState>()(
       setPlayer: (player) => set({ player }),
 
       advanceWeek: () => {
+        // TODO: Finish this function
         set((state) => {
           return {
             player: {
