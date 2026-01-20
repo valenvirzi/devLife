@@ -7,8 +7,8 @@ import type { Course } from "../gameEngine/interfaces/Course";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
 import { generateTask } from "../gameEngine/taskGeneration";
 import {
-  calculateUpdatedStat,
-  updatedPlayerEnergy,
+  calculateUpdatedMainStat,
+  updatedPlayerMainStat,
 } from "../gameEngine/playerStatsFunctions";
 import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
 import { persist } from "zustand/middleware";
@@ -59,7 +59,7 @@ interface GameState {
   unlockTheme: (themeId: ThemeId) => void;
 }
 
-//TODO: Add a feature to save some job offers as favorites but with the chance of them expiring after each week.
+//TODO: Add a feature to save some job offers as bookmarked but with the chance of them expiring after each week.
 
 export const useGameStore = create<GameState>()(
   persist(
@@ -138,8 +138,31 @@ export const useGameStore = create<GameState>()(
       changePlayerName: (name) =>
         set((state) => ({ player: { ...state.player, name } })),
       setPlayer: (player) => set({ player }),
-      advanceWeek: () =>
-        set((state) => ({ currentWeek: state.currentWeek + 1 })),
+
+      advanceWeek: () => {
+        set((state) => {
+          return {
+            player: {
+              ...state.player,
+              age: state.player.age + 1,
+              currentEnergy: updatedPlayerMainStat(
+                state.player.currentEnergy,
+                state.player.energyMax,
+                0,
+                state.player.energyRecovery,
+              ),
+              currentMental: updatedPlayerMainStat(
+                state.player.currentMental,
+                state.player.mentalMax,
+                0,
+                state.player.mentalRecovery,
+              ),
+            },
+            currentWeek: state.currentWeek + 1,
+          };
+        });
+      },
+
       applyToJob: (job) => set({ currentJob: job }),
       updateJobSearchResults: (player: Player) => {
         const jobs: Job[] = lookForJobs(player);
@@ -166,8 +189,8 @@ export const useGameStore = create<GameState>()(
           ) {
             throw new Error("Task is already completed.");
           } else if (
-            calculateUpdatedStat(
-              state.player,
+            calculateUpdatedMainStat(
+              state.player.currentEnergy,
               state.currentJobTask.costPerProgress,
             ) < 0
           ) {
@@ -177,8 +200,9 @@ export const useGameStore = create<GameState>()(
               state.currentJobTask.currentProgress +
               state.player.programmingSkills +
               bonusProgress;
-            const updatedEnergy = updatedPlayerEnergy(
-              state.player,
+            const updatedEnergy = updatedPlayerMainStat(
+              state.player.currentEnergy,
+              state.player.energyMax,
               state.currentJobTask.costPerProgress,
             );
             const isCompleted =
