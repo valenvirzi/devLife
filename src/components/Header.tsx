@@ -56,8 +56,7 @@ const Header = () => {
             </h1>
             <ChevronRight
               strokeWidth={3}
-              className="relative top-0.5"
-              className="h-5 w-5"
+              className="relative top-0.5 h-5 w-5"
             />
           </ToggleIndexLink>
         </div>

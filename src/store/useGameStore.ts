@@ -190,7 +190,7 @@ export const useGameStore = create<GameState>()(
             const newJobs: Job[] = lookForJobs(player, state.availableJobs);
             return {
               availableJobs: [...state.availableJobs, ...newJobs],
-              currentJobSearchTries: state.currentJobSearchTries,
+              currentJobSearchTries: state.currentJobSearchTries + 1,
             };
           }
         });
