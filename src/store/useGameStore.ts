@@ -15,6 +15,7 @@ import { persist } from "zustand/middleware";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
 import i18n from "../i18n/config";
 import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailableJobsAmountPossible";
+import { expireJobOffers } from "../gameEngine/expireJobOffers";
 
 interface GameState {
   // GAME STATE
@@ -88,6 +89,8 @@ export const useGameStore = create<GameState>()(
         goodFitChance: 0.3,
         maxJobSearchResults: 3,
         maxJobSearchTries: 2,
+        jobExpirationReductionFactor: 0,
+        bookmarkedJobsLimit: 3,
 
         experience: 40,
         languages: {
@@ -170,6 +173,7 @@ export const useGameStore = create<GameState>()(
             },
             currentWeek: state.currentWeek + 1,
             currentJobSearchTries: 0,
+            availableJobs: expireJobOffers(state.player, state.availableJobs),
           };
         });
       },
@@ -197,18 +201,26 @@ export const useGameStore = create<GameState>()(
       },
       toggleBookmarkJob: (jobId: string) => {
         set((state) => {
-          const updatedJobs = state.availableJobs.map((job) => {
-            if (job.id === jobId) {
-              return {
-                ...job,
-                isBookmarked: !job.isBookmarked,
-              };
-            }
-            return job;
-          });
-          return {
-            availableJobs: updatedJobs,
-          };
+          if (
+            state.availableJobs.filter((job) => job.isBookmarked).length >=
+              state.player.bookmarkedJobsLimit &&
+            !state.availableJobs.find((job) => job.id === jobId)?.isBookmarked
+          ) {
+            throw new Error("Bookmarked jobs limit reached.");
+          } else {
+            const updatedJobs = state.availableJobs.map((job) => {
+              if (job.id === jobId) {
+                return {
+                  ...job,
+                  isBookmarked: !job.isBookmarked,
+                };
+              }
+              return job;
+            });
+            return {
+              availableJobs: updatedJobs,
+            };
+          }
         });
       },
       updateCurrentJob: (job) => set({ currentJob: job }),
@@ -313,6 +325,8 @@ export const useGameStore = create<GameState>()(
             goodFitChance: 0.3,
             maxJobSearchResults: 3,
             maxJobSearchTries: 2,
+            jobExpirationReductionFactor: 0,
+            bookmarkedJobsLimit: 3,
             experience: 0,
             languages: {},
             frameworks: {},

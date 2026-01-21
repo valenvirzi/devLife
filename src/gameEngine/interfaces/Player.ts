@@ -27,6 +27,8 @@ export interface Player {
   maxJobSearchTries: number;
   maxJobSearchResults: number;
   goodFitChance: number;
+  jobExpirationReductionFactor: number;
+  bookmarkedJobsLimit: number;
 
   // Job
   currentJobId: string | undefined;
