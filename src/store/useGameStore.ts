@@ -187,10 +187,10 @@ export const useGameStore = create<GameState>()(
             return {};
           } else {
             // TODO: Make sure that the new jobs offered are unique and not already in the availableJobs list
-            const jobs: Job[] = lookForJobs(player, state.availableJobs);
+            const newJobs: Job[] = lookForJobs(player, state.availableJobs);
             return {
-              availableJobs: [...state.availableJobs, ...jobs],
-              currentJobSearchTries: state.currentJobSearchTries + 1,
+              availableJobs: [...state.availableJobs, ...newJobs],
+              currentJobSearchTries: state.currentJobSearchTries,
             };
           }
         });

@@ -102,6 +102,7 @@ function RouteComponent() {
               {t("jobs:jobs.noJobsAvailable")}.
             </p>
           ) : (
+            // TODO: Add job filtering options (by seniority level, remote, etc.)
             <ul className="flex flex-col gap-2">
               {availableJobs.map((job) => {
                 return <JobOfferCard key={job.id} job={job} />;
