@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useGameStore } from "../store/useGameStore";
 import JobOfferCard from "../components/JobOfferCard";
-import { BookMarked, Search, TextSearch } from "lucide-react";
+import { AlertTriangle, BookMarked, Search, TextSearch } from "lucide-react";
 import { useState } from "react";
 import { t } from "i18next";
 
@@ -11,8 +11,14 @@ export const Route = createFileRoute("/job")({
 
 function RouteComponent() {
   const [showMarked, setShowMarked] = useState(false);
-  const { player, currentJobSearch, availableJobs, updateJobSearchResults } =
-    useGameStore();
+  const {
+    player,
+    currentJobSearchTries,
+    availableJobs,
+    updateJobSearchResults,
+  } = useGameStore();
+
+  const bookmarkedJobs = availableJobs.filter((job) => job.isBookmarked);
 
   const handleShowMarkedJobs = () => {
     setShowMarked(!showMarked);
@@ -27,24 +33,34 @@ function RouteComponent() {
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold">{t("jobs:jobs.jobSearch")}</h2>
         <button
-          className="bg-button text-button-text flex cursor-pointer items-center gap-1 rounded-sm p-2 font-medium transition-all hover:brightness-110 active:scale-95"
+          className={`border-button flex cursor-pointer items-center gap-1 rounded-sm border p-1.5 font-medium transition-all hover:brightness-110 active:scale-95 ${
+            showMarked
+              ? "bg-button text-button-text"
+              : "bg-button/20 text-button"
+          }`}
           type="button"
           onClick={handleShowMarkedJobs}
         >
-          <BookMarked size={16} />
-          <span className="text-sm">{t("jobs:jobs.bookmarks")}</span>
+          <BookMarked className="h-4 w-4" />
+          <span className="text-xs">{t("jobs:jobs.bookmarks")}</span>
         </button>
       </div>
       <button
-        className="bg-button text-button-text flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm px-4 py-2 font-semibold transition-all hover:brightness-110 active:scale-95"
+        className={`bg-button text-button-text flex w-full items-center justify-center gap-2 rounded-sm px-4 py-2 font-semibold transition-all hover:brightness-110 active:scale-95 ${currentJobSearchTries >= player.maxJobSearchTries ? "cursor-not-allowed opacity-90" : "cursor-pointer"}`}
         type="button"
         onClick={handleUpdateJobs}
       >
-        <Search size={16} />
+        <Search className="h-4 w-4" />
         <span>{t("jobs:jobs.searchJobs")}</span>
-        <div className="bg-button-text/20 rounded-sm p-0.5 px-1 text-xs">
-          <span>{currentJobSearch}</span>
-          <span>/{player.maxJobSearchTries}</span>
+        <div
+          className={`bg-button-text/20 flex items-center rounded-sm p-0.5 px-1 text-xs ${currentJobSearchTries >= player.maxJobSearchTries ? "bg-warning/25 text-warning gap-1" : ""}`}
+        >
+          {currentJobSearchTries >= player.maxJobSearchTries ? (
+            <AlertTriangle className="h-4 w-4" />
+          ) : null}
+          <span>
+            {currentJobSearchTries}/{player.maxJobSearchTries}
+          </span>
         </div>
       </button>
       {showMarked ? (
@@ -52,19 +68,19 @@ function RouteComponent() {
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-semibold">{t("jobs:jobs.bookmarkedJobs")}</h3>
             <div className="text-text-muted flex items-center gap-2 text-xs">
-              <TextSearch size={16} />
+              <TextSearch className="h-4 w-4" />
               <span>
-                {availableJobs.length} {t("common.results")}
+                {bookmarkedJobs.length} {t("common.results")}
               </span>
             </div>
           </div>
-          {availableJobs.length === 0 ? (
+          {bookmarkedJobs.length === 0 ? (
             <p className="text-text-muted text-sm text-pretty">
               {t("jobs:jobs.noJobsBookmarked")}.
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
-              {availableJobs.map((job) => {
+              {bookmarkedJobs.map((job) => {
                 return <JobOfferCard key={job.id} job={job} />;
               })}
             </ul>
@@ -75,7 +91,7 @@ function RouteComponent() {
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-semibold">{t("jobs:jobs.availableJobs")}</h3>
             <div className="text-text-muted flex items-center gap-2 text-xs">
-              <TextSearch size={16} />
+              <TextSearch className="h-4 w-4" />
               <span>
                 {availableJobs.length} {t("common.results")}
               </span>

@@ -84,20 +84,31 @@ export function generateJobOffers(
   player: Player,
   jobTemplates: JobTemplate[],
   companies: Company[],
+  alreadyAvailableJobs: Job[] = [],
 ): Job[] {
   const offers: Job[] = [];
   const offeredJobsThisBatch = new Set<OfferedJobKey>();
+
+  // Create a set of already-available job keys for quick lookup
+  const alreadyAvailableKeys = new Set(
+    alreadyAvailableJobs.map((job) =>
+      getOfferedJobKey(
+        job.id.split("-")[0], // Extract template ID
+        job.id.split("-")[1], // Extract company ID
+      ),
+    ),
+  );
 
   // TODO: Later the player will be able to affect this number with upgrades.
   const REMOTE_JOB_CHANCE = 0.5;
   // TODO: Later the player will be able to affect this number with upgrades.
   const GOOD_FIT_CHANCE = 0.2 + player.goodFitChance; // Chance to get a job offer that is a good fit for the player's skills versus a random job offer.
   // Loop to generate the required number of unique offers
+  // Scale attempts based on how many jobs are already available
+  const maxAttempts =
+    player.maxJobSearchResults * (3 + alreadyAvailableJobs.length);
   let attempts = 0;
-  while (
-    offers.length < player.maxJobSearchResults &&
-    attempts < player.maxJobSearchResults * 2
-  ) {
+  while (offers.length < player.maxJobSearchResults && attempts < maxAttempts) {
     // numberOfOffers * 2 is the limit of attempts to generate a new (unique) job offer, set in order to not loop for ever
     let template;
 
@@ -116,8 +127,11 @@ export function generateJobOffers(
     const otherApplicants =
       template.otherApplicants * company.prestige * applicantsModifier;
 
-    // Check if the job has already been offered/generated
-    if (!offeredJobsThisBatch.has(jobKey)) {
+    // Check if the job has already been offered in this batch or is currently available
+    if (
+      !offeredJobsThisBatch.has(jobKey) &&
+      !alreadyAvailableKeys.has(jobKey)
+    ) {
       // Creation of the new Job object dynamically based on template and company
       const newJob: Job = {
         id: `${template.id}-${company.id}`,
@@ -132,6 +146,7 @@ export function generateJobOffers(
         salaryModifier: company.salaryModifier,
         duration: template.duration ? template.duration : undefined,
         isRemote: isRemoteJob,
+        isBookmarked: false,
         requirements: template.baseRequirements,
         otherApplicants: Math.floor(otherApplicants),
         statImpact: calculateStatImpact(template, company, isRemoteJob),
@@ -175,7 +190,15 @@ export function calculateStatImpact(
   };
 }
 
-export function lookForJobs(player: Player): Job[] {
-  const newJobs = generateJobOffers(player, JOB_TEMPLATES, COMPANIES);
+export function lookForJobs(
+  player: Player,
+  alreadyAvailableJobs: Job[] = [],
+): Job[] {
+  const newJobs = generateJobOffers(
+    player,
+    JOB_TEMPLATES,
+    COMPANIES,
+    alreadyAvailableJobs,
+  );
   return newJobs;
 }

@@ -45,7 +45,7 @@ const NavItem = ({
         activeProps={{ style: { color: colors.accent } }}
         className="flex min-w-[7ch] flex-col items-center transition-colors"
       >
-        <Icon size={24} />
+        <Icon className="h-6 w-6" />
         <span>{t(`navigation.${label}`)}</span>
       </Link>
     </li>
@@ -63,7 +63,7 @@ const NavBar = () => {
           className="bg-button text-button-text absolute bottom-6 left-1/2 flex -translate-x-1/2 cursor-pointer items-center justify-center rounded-full p-3 transition-all hover:brightness-110 active:scale-95"
           type="button"
         >
-          <FastForward size={36} className="relative left-[1px]" />
+          <FastForward className="relative left-[1px] h-9 w-9" />
         </button>
       </ul>
     </nav>

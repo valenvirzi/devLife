@@ -28,7 +28,7 @@ const JobSection = () => {
               </span>
             </div>
             <div className="text-text-muted flex items-center gap-2 text-sm">
-              <Briefcase size={14} />
+              <Briefcase className="h-3.5 w-3.5" />
               <span>{currentJob.company}</span>
             </div>
           </div>

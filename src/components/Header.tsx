@@ -45,7 +45,7 @@ const Header = () => {
       <div className="flex flex-col gap-0.5">
         <div className="flex items-stretch gap-2">
           <ToggleIndexLink pathTo="/settings" className="self-center">
-            <Settings2 size={24} />
+            <Settings2 className="h-6 w-6" />
           </ToggleIndexLink>
           <ToggleIndexLink
             pathTo="/player"
@@ -57,7 +57,7 @@ const Header = () => {
             <ChevronRight
               strokeWidth={3}
               className="relative top-0.5"
-              size={20}
+              className="h-5 w-5"
             />
           </ToggleIndexLink>
         </div>
@@ -91,7 +91,7 @@ const Header = () => {
           onClick={handleOpenAlert}
           className="text-warning flex animate-pulse cursor-pointer flex-col items-center justify-center"
         >
-          <TriangleAlert size={30} />
+          <TriangleAlert className="h-8 w-8" />
           <span className="text-sm">{t("common.clickHere")}</span>
         </button>
       )}
@@ -99,11 +99,11 @@ const Header = () => {
 
       <div className="flex flex-col items-end justify-around">
         <div className="text-money flex items-center gap-1 text-right text-xl font-bold">
-          <Banknote size={16} />
+          <Banknote className="h-4 w-4" />
           <span>{player.money}</span>
         </div>
         <div className="text-text-muted flex items-center gap-1 text-sm">
-          <CalendarClock size={16} />
+          <CalendarClock className="h-4 w-4" />
           <span>
             {t("common.week")} {currentWeek}
           </span>

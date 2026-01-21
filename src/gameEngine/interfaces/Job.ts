@@ -8,6 +8,7 @@ export interface Job {
   salaryModifier: number;
   duration?: number; // Duration of the contract in weeks, optional
   isRemote: boolean;
+  isBookmarked?: boolean;
 
   requirements: {
     minExperience: number;

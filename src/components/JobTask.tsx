@@ -84,7 +84,7 @@ const JobTask = ({ task }: JobTaskProps) => {
             </span>
             {isComplete ? null : (
               <div className="flex items-center gap-0.5">
-                <Zap strokeWidth={3} size={16} className="text-energy-stat" />
+                <Zap strokeWidth={3} className="text-energy-stat h-4 w-4" />
                 <span className="text-energy-stat font-medium tracking-wide">
                   {task.costPerProgress}
                 </span>

@@ -35,7 +35,8 @@ const SkillTag = ({
 );
 
 const JobOfferCard = ({ job }: { job: Job }) => {
-  const { player, updateCurrentJob, generateNewJobTask } = useGameStore();
+  const { player, updateCurrentJob, generateNewJobTask, toggleBookmarkJob } =
+    useGameStore();
 
   const requirementsList = getSortedJobRequirements(player, job.requirements);
 
@@ -43,6 +44,10 @@ const JobOfferCard = ({ job }: { job: Job }) => {
     // TODO: Change this to a "Submit Application" flow where there's a chance of rejection based on player stats
     updateCurrentJob(job);
     generateNewJobTask();
+  };
+
+  const handleBookmarkJob = () => {
+    toggleBookmarkJob(job.id);
   };
 
   const isContract = !!job.duration;
@@ -72,7 +77,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           </h2>
           <div className="text-text-muted flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
-              <Briefcase size={14} />
+              <Briefcase className="h-3.5 w-3.5" />
               <span>{job.company}</span>
             </div>
             {job.isRemote && <RemoteTag />}
@@ -90,7 +95,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
 
           <div className="flex items-center gap-2 text-sm">
             <div className="text-mental-stat flex items-center gap-2">
-              <Brain size={16} />
+              <Brain className="h-4 w-4" />
               <span>Mental</span>
             </div>
             <span
@@ -106,7 +111,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           </p>
           <div className="flex items-center gap-2 text-sm">
             <div className="text-energy-stat flex items-center gap-2">
-              <Zap size={16} /> <span>{t("stats.energy")}</span>
+              <Zap className="h-4 w-4" /> <span>{t("stats.energy")}</span>
             </div>
             <span
               className={`font-semibold ${job.statImpact.energy > 0 ? "text-error" : "text-success"}`}
@@ -126,7 +131,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           {job.statImpact.learningSkills ? (
             <div className="flex items-center gap-2 text-sm">
               <div className="text-xp flex items-center gap-2">
-                <TrendingUp size={16} />
+                <TrendingUp className="h-4 w-4" />
               </div>
               <span className="text-xp font-semibold">
                 +{job.statImpact.learningSkills}%
@@ -145,7 +150,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
                   {t("jobs:jobs.contract")}
                 </p>
                 <div className="text-warning flex items-center gap-2 text-sm">
-                  <Clock size={16} />{" "}
+                  <Clock className="h-4 w-4" />{" "}
                   <span>
                     {job.duration} {t("common.week")}s
                   </span>
@@ -164,7 +169,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
               {t("jobs:jobs.requirements")}
             </h3>
             <div className="text-text-muted flex items-center gap-1 text-xs">
-              <Users size={14} />
+              <Users className="h-3.5 w-3.5" />
               <span>
                 {job.otherApplicants} {t("jobs:jobs.applicants")}
               </span>
@@ -205,13 +210,13 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             {t("jobs:jobs.applyButton")}
           </button>
           <button
-            className="text-button flex min-w-12 items-center justify-center rounded-sm"
+            className="text-button border-button flex aspect-square h-fit min-w-12 cursor-pointer items-center justify-center rounded-sm border p-2"
             type="button"
+            onClick={handleBookmarkJob}
           >
             <Bookmark
-              size={30}
-              fill="transparent"
-              // TODO: {isBookmarked ? "currentColor" : "transparent"}
+              className="h-8 w-8"
+              fill={job.isBookmarked ? "currentColor" : "transparent"}
             />
           </button>
         </div>

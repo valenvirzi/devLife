@@ -25,7 +25,6 @@ interface GameState {
   currentJobSearchTries: number;
   currentJob: Job | null;
   currentJobTask: Task | null;
-  currentJobSearch: number;
   availableJobs: Job[];
   currentCourse: Course | null;
   currentCourseProgress: number;
@@ -47,6 +46,7 @@ interface GameState {
   advanceWeek: () => void;
   applyToJob: (job: Job) => void;
   updateJobSearchResults: (player: Player) => void;
+  toggleBookmarkJob: (jobId: string) => void;
   updateCurrentJob: (job: Job | null) => void;
   generateNewJobTask: () => void;
   addProgressToCurrentJobTask: (bonusProgress?: number) => void;
@@ -120,7 +120,6 @@ export const useGameStore = create<GameState>()(
       currentJobSearchTries: 0,
       currentJob: null,
       currentJobTask: null,
-      currentJobSearch: 0,
       availableJobs: [],
       currentCourse: null,
       currentCourseProgress: 0,
@@ -188,12 +187,28 @@ export const useGameStore = create<GameState>()(
             return {};
           } else {
             // TODO: Make sure that the new jobs offered are unique and not already in the availableJobs list
-            const jobs: Job[] = lookForJobs(player);
+            const jobs: Job[] = lookForJobs(player, state.availableJobs);
             return {
               availableJobs: [...state.availableJobs, ...jobs],
               currentJobSearchTries: state.currentJobSearchTries + 1,
             };
           }
+        });
+      },
+      toggleBookmarkJob: (jobId: string) => {
+        set((state) => {
+          const updatedJobs = state.availableJobs.map((job) => {
+            if (job.id === jobId) {
+              return {
+                ...job,
+                isBookmarked: !job.isBookmarked,
+              };
+            }
+            return job;
+          });
+          return {
+            availableJobs: updatedJobs,
+          };
         });
       },
       updateCurrentJob: (job) => set({ currentJob: job }),
@@ -314,7 +329,7 @@ export const useGameStore = create<GameState>()(
           currentWeek: 0,
           currentJob: null,
           currentJobTask: null,
-          currentJobSearch: 0,
+          currentJobSearchTries: 0,
           availableJobs: [],
           currentCourse: null,
           currentCourseProgress: 0,
