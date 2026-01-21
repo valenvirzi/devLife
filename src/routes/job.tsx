@@ -36,7 +36,7 @@ function RouteComponent() {
           className={`border-button flex cursor-pointer items-center gap-1 rounded-sm border p-1.5 font-medium transition-all hover:brightness-110 active:scale-95 ${
             showMarked
               ? "bg-button text-button-text"
-              : "bg-button/20 text-button"
+              : "bg-button/10 text-button"
           }`}
           type="button"
           onClick={handleShowMarkedJobs}
@@ -102,7 +102,7 @@ function RouteComponent() {
               {t("jobs:jobs.noJobsAvailable")}.
             </p>
           ) : (
-            // TODO: Add job filtering options (by seniority level, remote, etc.)
+            // TODO: Add job filtering options (by seniority level, remote, etc.) from latest Copilot Chat
             <ul className="flex flex-col gap-2">
               {availableJobs.map((job) => {
                 return <JobOfferCard key={job.id} job={job} />;
