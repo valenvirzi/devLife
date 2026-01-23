@@ -10,7 +10,11 @@ export const Route = createFileRoute("/job")({
 });
 
 function RouteComponent() {
-  const [showMarked, setShowMarked] = useState(false);
+  const [showBookmarked, setShowBookmarked] = useState(false);
+  const [roleFilter, setRoleFilter] = useState("");
+  const [seniorityFilter, setSeniorityFilter] = useState("");
+  const [remoteFilter, setRemoteFilter] = useState<boolean | null>(null);
+  const [sortBy, setSortBy] = useState("none");
   const {
     player,
     currentJobSearchTries,
@@ -20,8 +24,8 @@ function RouteComponent() {
 
   const bookmarkedJobs = availableJobs.filter((job) => job.isBookmarked);
 
-  const handleShowMarkedJobs = () => {
-    setShowMarked(!showMarked);
+  const handleShowBookmarkedJobs = () => {
+    setShowBookmarked(!showBookmarked);
   };
 
   const handleUpdateJobs = () => {
@@ -34,12 +38,12 @@ function RouteComponent() {
         <h2 className="text-lg font-bold">{t("jobs:jobs.jobSearch")}</h2>
         <button
           className={`border-button flex cursor-pointer items-center gap-1 rounded-sm border p-1.5 font-medium transition-all hover:brightness-110 active:scale-95 ${
-            showMarked
+            showBookmarked
               ? "bg-button text-button-text"
               : "bg-button/10 text-button"
           }`}
           type="button"
-          onClick={handleShowMarkedJobs}
+          onClick={handleShowBookmarkedJobs}
         >
           <BookMarked className="h-4 w-4" />
           <span className="text-xs">{t("jobs:jobs.bookmarks")}</span>
@@ -63,7 +67,7 @@ function RouteComponent() {
           </span>
         </div>
       </button>
-      {showMarked ? (
+      {showBookmarked ? (
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-semibold">{t("jobs:jobs.bookmarkedJobs")}</h3>
