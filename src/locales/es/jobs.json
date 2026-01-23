@@ -27,5 +27,24 @@
     "currentTask": "Tarea actual",
     "weeksLeft": "semanas restantes",
     "workOnTask": "Trabajar en la Tarea"
+  },
+  "filter": {
+    "all": "Todos",
+    "role": "Rol",
+    "seniority": "Seniority",
+    "remote": "Remoto",
+    "onSite": "Presencial",
+    "sortBy": "Ordenar Por",
+    "none": "Ninguno",
+    "salary": "Salario",
+    "experience": "Experiencia",
+    "mentalImpact": "Consumo Mental",
+    "energyImpact": "Consumo de Energía",
+    "xpBonus": "Bonus de XP",
+    "applicants": "Solicitantes",
+    "order": "Orden",
+    "ascending": "Ascendente",
+    "descending": "Descendente",
+    "reset": "Reiniciar"
   }
 }

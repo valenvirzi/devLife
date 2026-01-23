@@ -14,24 +14,38 @@ export function filterJobs(
   });
 }
 
-export function sortJobs(jobs: Job[], sortBy: string): Job[] {
+export function sortJobs(
+  jobs: Job[],
+  sortBy: string,
+  sortOrder: "asc" | "desc" = "desc",
+): Job[] {
   if (sortBy === "none") return jobs;
 
   return [...jobs].sort((a, b) => {
+    let comparator = 0;
+
     switch (sortBy) {
       case "salary":
-        return b.salary - a.salary;
+        comparator = a.salary - b.salary;
+        break;
       case "mentalImpact":
-        return b.statImpact.mental - a.statImpact.mental;
+        comparator = a.statImpact.mental - b.statImpact.mental;
+        break;
       case "energyImpact":
-        return b.statImpact.energy - a.statImpact.energy;
+        comparator = a.statImpact.energy - b.statImpact.energy;
+        break;
       case "xpBonus":
-        return b.requirements.minExperience - a.requirements.minExperience;
+        comparator =
+          a.requirements.minExperience - b.requirements.minExperience;
+        break;
       case "applicants":
-        return a.otherApplicants - b.otherApplicants; // fewer applicants = better
+        comparator = a.otherApplicants - b.otherApplicants;
+        break;
       default:
         return 0;
     }
+
+    return sortOrder === "asc" ? comparator : -comparator;
   });
 }
 

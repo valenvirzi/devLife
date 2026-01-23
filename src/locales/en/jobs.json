@@ -27,5 +27,24 @@
     "currentTask": "Current Task",
     "weeksLeft": "weeks left",
     "workOnTask": "Work on the Task"
+  },
+  "filter": {
+    "all": "All",
+    "role": "Role",
+    "seniority": "Seniority",
+    "remote": "Remote",
+    "onSite": "On Site",
+    "sortBy": "Sort By",
+    "none": "None",
+    "salary": "Salary",
+    "experience": "Experience",
+    "mentalImpact": "Mental Impact",
+    "energyImpact": "Energy Impact",
+    "xpBonus": "XP Bonus",
+    "applicants": "Applicants",
+    "order": "Order",
+    "ascending": "Ascending",
+    "descending": "Descending",
+    "reset": "Reset"
   }
 }
