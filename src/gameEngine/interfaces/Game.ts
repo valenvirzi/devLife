@@ -27,3 +27,16 @@ export interface Game {
   soundLevel: number;
   musicLevel: number;
 }
+
+export interface GameSummary {
+  totalWeeksPlayed: number;
+  highestLevel: number;
+  highestSalary: number;
+  totalMoneyEarned: number;
+  // TODO: investmentMoneyEarned: number; // Implement investment simulation
+  tasksCompleted: number;
+  coursesCompleted: number;
+  // jobsHeld: number;
+  // highestPosition: string;
+  // more game summary stats to be added...
+}
