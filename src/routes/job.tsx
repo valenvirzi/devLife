@@ -114,7 +114,7 @@ function RouteComponent() {
       </button>
       {showFilters && (
         // TODO: Finish mobile design for filters and sorting
-        <div className="animate-fade-in-down fixed top-0 right-0 bottom-0 left-0 z-10 flex flex-col justify-end gap-3 bg-black/40">
+        <div className="animate-fade-in-down fixed top-0 right-0 bottom-0 left-0 z-30 flex flex-col justify-end gap-3 bg-black/40">
           <div className="bg-background flex w-full flex-col gap-3 rounded-t-md px-5 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ function RouteComponent() {
                 id="role-filter"
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="border-button rounded-sm border bg-transparent px-2 py-1 text-sm outline-none"
+                className="border-button rounded-sm border bg-transparent p-2 text-sm outline-none"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableRoles.map((role) => (
@@ -164,7 +164,7 @@ function RouteComponent() {
                 id="seniority-filter"
                 value={seniorityFilter}
                 onChange={(e) => setSeniorityFilter(e.target.value)}
-                className="border-button rounded-sm border bg-transparent px-2 py-1 text-sm outline-none"
+                className="border-button rounded-sm border bg-transparent p-2 text-sm outline-none"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableSeniorities.map((seniority) => (
@@ -234,7 +234,7 @@ function RouteComponent() {
                 id="sort-by"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="border-button rounded-sm border bg-transparent px-2 py-1 text-sm outline-none"
+                className="border-button rounded-sm border bg-transparent p-2 text-sm outline-none"
               >
                 <option value="none">{t("jobs:filter.none")}</option>
                 <option value="salary">{t("jobs:filter.salary")}</option>
