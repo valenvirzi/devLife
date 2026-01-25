@@ -6,6 +6,7 @@ import {
   ArrowDownNarrowWide,
   ArrowDownWideNarrow,
   BookMarked,
+  RotateCcw,
   Search,
   SlidersHorizontal,
   TextSearch,
@@ -293,9 +294,10 @@ function RouteComponent() {
                 setRemoteFilter(null);
                 setSortBy("none");
               }}
-              className="bg-button text-button-text self-end rounded-sm p-2 px-4 text-sm hover:brightness-110"
+              className="bg-button text-button-text flex items-center gap-2 self-end rounded-sm p-2 px-4 text-sm hover:brightness-110"
             >
-              {t("jobs:filter.reset")}
+              <RotateCcw className="h-4 w-4" />
+              <span>{t("jobs:filter.reset")}</span>
             </button>
           </div>
         </div>
