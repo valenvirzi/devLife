@@ -68,8 +68,11 @@ const JobFilters = ({
         type="button"
       >
         <SlidersHorizontal />
-        <span className="font-semibold">Filters & Sort</span>
+        <span className="font-semibold">
+          {t("jobs:filter.filtersAndSorting")}
+        </span>
       </button>
+      {/* Mobile Filters Modal */}
       <div
         className={`fixed inset-0 z-30 flex flex-col justify-end bg-black/40 transition-opacity duration-300 md:hidden ${
           showFilters
@@ -88,7 +91,9 @@ const JobFilters = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <SlidersHorizontal />
-              <h4 className="font-semibold">Filters & Sort</h4>
+              <h4 className="font-semibold">
+                {t("jobs:filter.filtersAndSorting")}
+              </h4>
             </div>
             <button
               className="border-button text-button-text bg-button flex items-center justify-center rounded-sm border"
@@ -100,7 +105,7 @@ const JobFilters = ({
           </div>
           <section className="flex flex-col gap-2">
             <h4 className="text-text-muted text-sm font-semibold uppercase">
-              Filters
+              {t("jobs:filter.filters")}
             </h4>
             <div className="flex flex-col gap-1">
               <label htmlFor="role-filter" className="text-xs font-semibold">
@@ -200,7 +205,7 @@ const JobFilters = ({
           </section>
           <section className="flex flex-col gap-2">
             <h4 className="text-text-muted text-sm font-semibold uppercase">
-              Sort by
+              {t("jobs:filter.sortBy")}
             </h4>
             <div className="flex flex-col gap-1">
               <label htmlFor="sort-by" className="text-xs font-semibold">
@@ -274,159 +279,176 @@ const JobFilters = ({
           </button>
         </div>
       </div>
-      <div className="border-button bg-button/5 hidden flex-wrap gap-3 rounded-sm border p-3 md:flex">
-        {/* Role Filter */}
-        <div className="flex flex-col gap-1">
-          <label htmlFor="role-filter" className="text-xs font-semibold">
-            {t("jobs:filter.role")} {/* Add to i18n */}
-          </label>
-          <select
-            id="role-filter"
-            value={filters.role}
-            onChange={(e) =>
-              onFilterChange({ ...filters, role: e.target.value })
-            }
-            className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
-          >
-            <option value="">{t("jobs:filter.all")}</option>
-            {availableRoles.map((role) => (
-              <option key={role} value={role}>
-                {role}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Seniority Filter */}
-        <div className="flex flex-col gap-1">
-          <label htmlFor="seniority-filter" className="text-xs font-semibold">
-            {t("jobs:filter.seniority")}
-          </label>
-          <select
-            id="seniority-filter"
-            value={filters.seniority}
-            onChange={(e) =>
-              onFilterChange({ ...filters, seniority: e.target.value })
-            }
-            className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
-          >
-            <option value="">{t("jobs:filter.all")}</option>
-            {availableSeniorities.map((seniority) => (
-              <option key={seniority} value={seniority}>
-                {seniority}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Remote Filter */}
-        <div className="flex flex-col gap-1">
-          <legend className="text-xs font-semibold">
-            {t("jobs:filter.remote")}
-          </legend>
-          <div className="flex gap-3">
-            <label
-              className={`border-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === null ? "bg-button" : "bg-button/20"}`}
-            >
-              <input
-                type="radio"
-                name="remote"
-                value="all"
-                checked={filters.remote === null}
-                onChange={() => onFilterChange({ ...filters, remote: null })}
-                className="hidden cursor-pointer"
-              />
-              <span className="text-sm">{t("jobs:filter.all")}</span>
-            </label>
-            <label
-              className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === true ? "bg-button" : "bg-button/20"}`}
-            >
-              <input
-                type="radio"
-                name="remote"
-                value="remote"
-                checked={filters.remote === true}
-                onChange={() => onFilterChange({ ...filters, remote: true })}
-                className="hidden cursor-pointer"
-              />
-              <span className="text-sm">{t("jobs:filter.remote")}</span>
-            </label>
-            <label
-              className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === false ? "bg-button" : "bg-button/20"}`}
-            >
-              <input
-                type="radio"
-                name="remote"
-                value="local"
-                checked={filters.remote === false}
-                onChange={() => onFilterChange({ ...filters, remote: false })}
-                className="hidden cursor-pointer"
-              />
-              <span className="text-sm">{t("jobs:filter.onSite")}</span>
-            </label>
+      {/* Default Filters UI */}
+      <div className="border-text-muted hidden flex-wrap justify-between gap-4 rounded-sm border p-3 md:flex">
+        <div className="flex flex-col gap-2">
+          <h4 className="text-text-muted text-sm font-semibold uppercase">
+            {t("jobs:filter.filters")}
+          </h4>
+          <div className="flex items-stretch gap-4">
+            <div className="flex flex-col justify-between gap-1">
+              <label htmlFor="role-filter" className="text-xs font-semibold">
+                {t("jobs:filter.role")}
+              </label>
+              <select
+                id="role-filter"
+                value={filters.role}
+                onChange={(e) =>
+                  onFilterChange({ ...filters, role: e.target.value })
+                }
+                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+              >
+                <option value="">{t("jobs:filter.all")}</option>
+                {availableRoles.map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-col justify-between gap-1">
+              <label
+                htmlFor="seniority-filter"
+                className="text-xs font-semibold"
+              >
+                {t("jobs:filter.seniority")}
+              </label>
+              <select
+                id="seniority-filter"
+                value={filters.seniority}
+                onChange={(e) =>
+                  onFilterChange({ ...filters, seniority: e.target.value })
+                }
+                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+              >
+                <option value="">{t("jobs:filter.all")}</option>
+                {availableSeniorities.map((seniority) => (
+                  <option key={seniority} value={seniority}>
+                    {seniority}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-col justify-between gap-1">
+              <legend className="text-xs font-semibold">
+                {t("jobs:filter.remote")}
+              </legend>
+              <div className="flex gap-2">
+                <label
+                  className={`border-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === null ? "bg-button" : "bg-button/20"}`}
+                >
+                  <input
+                    type="radio"
+                    name="remote"
+                    value="all"
+                    checked={filters.remote === null}
+                    onChange={() =>
+                      onFilterChange({ ...filters, remote: null })
+                    }
+                    className="hidden cursor-pointer"
+                  />
+                  <span className="text-sm">{t("jobs:filter.all")}</span>
+                </label>
+                <label
+                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === true ? "bg-button" : "bg-button/20"}`}
+                >
+                  <input
+                    type="radio"
+                    name="remote"
+                    value="remote"
+                    checked={filters.remote === true}
+                    onChange={() =>
+                      onFilterChange({ ...filters, remote: true })
+                    }
+                    className="hidden cursor-pointer"
+                  />
+                  <span className="text-sm">{t("jobs:filter.remote")}</span>
+                </label>
+                <label
+                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === false ? "bg-button" : "bg-button/20"}`}
+                >
+                  <input
+                    type="radio"
+                    name="remote"
+                    value="local"
+                    checked={filters.remote === false}
+                    onChange={() =>
+                      onFilterChange({ ...filters, remote: false })
+                    }
+                    className="hidden cursor-pointer"
+                  />
+                  <span className="text-sm">{t("jobs:filter.onSite")}</span>
+                </label>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Sort */}
-        <div className="flex flex-col gap-1">
-          <label htmlFor="sort-by" className="text-xs font-semibold">
+        <div className="flex flex-col gap-2">
+          <h4 className="text-text-muted text-sm font-semibold uppercase">
             {t("jobs:filter.sortBy")}
-          </label>
-          <select
-            id="sort-by"
-            value={sort.by}
-            onChange={(e) =>
-              onSortChange({ ...sort, by: e.target.value as SortByOption })
-            }
-            className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
-          >
-            <option value="none">{t("jobs:filter.none")}</option>
-            <option value="salary">{t("jobs:filter.salary")}</option>
-            <option value="mentalImpact">
-              {t("jobs:filter.mentalImpact")}
-            </option>
-            <option value="energyImpact">
-              {t("jobs:filter.energyImpact")}
-            </option>
-            <option value="xpBonus">{t("jobs:filter.xpBonus")}</option>
-            <option value="applicants">{t("jobs:filter.applicants")}</option>
-          </select>
-        </div>
-        {/* Sort Order */}
-        <div className="flex flex-col gap-1">
-          <legend className="text-xs font-semibold">
-            {t("jobs:filter.order")}
-          </legend>
-          <div className="flex gap-3">
-            <label
-              className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "desc" ? "bg-button" : "bg-button/20"}`}
-            >
-              <input
-                type="radio"
-                name="sortOrder"
-                value="desc"
-                checked={sort.order === "desc"}
-                onChange={() => onSortChange({ ...sort, order: "desc" })}
-                className="hidden cursor-pointer"
-              />
-              <ArrowDownWideNarrow />
-            </label>
-            <label
-              className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "asc" ? "bg-button" : "bg-button/20"}`}
-            >
-              <input
-                type="radio"
-                name="sortOrder"
-                value="asc"
-                checked={sort.order === "asc"}
-                onChange={() => onSortChange({ ...sort, order: "asc" })}
-                className="hidden cursor-pointer"
-              />
-              <ArrowUpWideNarrow />
-            </label>
+          </h4>
+          <div className="flex items-stretch gap-4">
+            <div className="flex flex-col justify-between gap-1">
+              <label htmlFor="sort-by" className="text-xs font-semibold">
+                {t("jobs:filter.sortBy")}
+              </label>
+              <select
+                id="sort-by"
+                value={sort.by}
+                onChange={(e) =>
+                  onSortChange({ ...sort, by: e.target.value as SortByOption })
+                }
+                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+              >
+                <option value="none">{t("jobs:filter.none")}</option>
+                <option value="salary">{t("jobs:filter.salary")}</option>
+                <option value="mentalImpact">
+                  {t("jobs:filter.mentalImpact")}
+                </option>
+                <option value="energyImpact">
+                  {t("jobs:filter.energyImpact")}
+                </option>
+                <option value="xpBonus">{t("jobs:filter.xpBonus")}</option>
+                <option value="applicants">
+                  {t("jobs:filter.applicants")}
+                </option>
+              </select>
+            </div>
+            <div className="flex flex-col justify-between gap-1">
+              <legend className="text-xs font-semibold">
+                {t("jobs:filter.order")}
+              </legend>
+              <div className="flex gap-2">
+                <label
+                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "desc" ? "bg-button" : "bg-button/20"}`}
+                >
+                  <input
+                    type="radio"
+                    name="sortOrder"
+                    value="desc"
+                    checked={sort.order === "desc"}
+                    onChange={() => onSortChange({ ...sort, order: "desc" })}
+                    className="hidden cursor-pointer"
+                  />
+                  <ArrowDownWideNarrow />
+                </label>
+                <label
+                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "asc" ? "bg-button" : "bg-button/20"}`}
+                >
+                  <input
+                    type="radio"
+                    name="sortOrder"
+                    value="asc"
+                    checked={sort.order === "asc"}
+                    onChange={() => onSortChange({ ...sort, order: "asc" })}
+                    className="hidden cursor-pointer"
+                  />
+                  <ArrowUpWideNarrow />
+                </label>
+              </div>
+            </div>
           </div>
         </div>
-
         <button
           onClick={() => {
             onFilterChange({ role: "", seniority: "", remote: null });

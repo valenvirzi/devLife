@@ -29,6 +29,8 @@
     "workOnTask": "Work on the Task"
   },
   "filter": {
+    "filtersAndSorting": "Filters & Sorting",
+    "filters": "Filters",
     "all": "All",
     "role": "Role",
     "seniority": "Seniority",

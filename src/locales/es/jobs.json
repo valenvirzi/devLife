@@ -29,6 +29,8 @@
     "workOnTask": "Trabajar en la Tarea"
   },
   "filter": {
+    "filtersAndSorting": "Filtros y Ordenamiento",
+    "filters": "Filtros",
     "all": "Todos",
     "role": "Rol",
     "seniority": "Seniority",
