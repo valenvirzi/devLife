@@ -114,7 +114,6 @@ function RouteComponent() {
         <span>Filters & Sort</span>
       </button>
       {showFilters && (
-        // TODO: Finish mobile design for filters and sorting
         <div
           className="animate-fade-in-down fixed top-0 right-0 bottom-0 left-0 z-30 flex flex-col justify-end gap-3 bg-black/40"
           onClick={toggleShowFilters}
@@ -133,6 +132,7 @@ function RouteComponent() {
                 <X />
               </button>
             </div>
+            {/* TODO: Wrap each section (filters & sort by) on a section tag */}
             <h4 className="text-text-muted text-sm font-semibold uppercase">
               Filters
             </h4>
