@@ -8,6 +8,7 @@
     "noJobsAvailable": "No hay empleos disponibles actualmente, intente buscar nuevos empleos",
     "bookmarkedJobs": "Empleos Marcados",
     "noJobsBookmarked": "No hay empleos marcados actualmente",
+    "noJobsWithCurrentFilters": "No se encontraron empleos con los filtros actuales",
     "jobTitle": "Título del Empleo",
     "salary": "Salario",
     "weeklyCost": "Costo Semanal",

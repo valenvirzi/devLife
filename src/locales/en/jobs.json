@@ -8,6 +8,7 @@
     "noJobsAvailable": "No jobs currently available, try searching for new jobs",
     "bookmarkedJobs": "Bookmarked Jobs",
     "noJobsBookmarked": "No jobs currently bookmarked",
+    "noJobsWithCurrentFilters": "No jobs found with the current filters",
     "jobTitle": "Job Title",
     "salary": "Salary",
     "weeklyCost": "Weekly Cost",

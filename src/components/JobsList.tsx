@@ -1,0 +1,65 @@
+import { t } from "i18next";
+import { TextSearch } from "lucide-react";
+import JobOfferCard from "./JobOfferCard";
+import { useGameStore } from "../store/useGameStore";
+import type { Job } from "../gameEngine/interfaces/Job";
+
+const JobsList = ({
+  roleFilter,
+  seniorityFilter,
+  remoteFilter,
+  filteredAndSortedJobs,
+  showBookmarked = false,
+}: {
+  roleFilter: string;
+  seniorityFilter: string;
+  remoteFilter: boolean | null;
+  filteredAndSortedJobs: Job[];
+  showBookmarked: boolean;
+}) => {
+  const { availableJobs } = useGameStore();
+
+  const jobsList = showBookmarked
+    ? availableJobs.filter((job) => job.isBookmarked)
+    : availableJobs;
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-semibold">
+          {showBookmarked
+            ? t("jobs:jobs.bookmarkedJobs")
+            : t("jobs:jobs.availableJobs")}
+        </h3>
+        <div className="text-text-muted flex items-center gap-2 text-xs">
+          <TextSearch className="h-4 w-4" />
+          <span>
+            {roleFilter || seniorityFilter || remoteFilter !== null
+              ? `${filteredAndSortedJobs.length}/`
+              : ""}
+            {jobsList.length} {t("common.results")}
+          </span>
+        </div>
+      </div>
+      {jobsList.length === 0 ? (
+        <p className="text-text-muted text-sm text-pretty">
+          {showBookmarked
+            ? t("jobs:jobs.noJobsBookmarked")
+            : t("jobs:jobs.noJobsAvailable")}
+          .
+        </p>
+      ) : filteredAndSortedJobs.length === 0 ? (
+        <p className="text-text-muted text-sm text-pretty">
+          {t("jobs:jobs.noJobsWithCurrentFilters")}.
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {filteredAndSortedJobs.map((job) => {
+            return <JobOfferCard key={job.id} job={job} />;
+          })}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default JobsList;
