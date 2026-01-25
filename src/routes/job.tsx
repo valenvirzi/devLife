@@ -115,7 +115,10 @@ function RouteComponent() {
       </button>
       {showFilters && (
         // TODO: Finish mobile design for filters and sorting
-        <div className="animate-fade-in-down fixed top-0 right-0 bottom-0 left-0 z-30 flex flex-col justify-end gap-3 bg-black/40">
+        <div
+          className="animate-fade-in-down fixed top-0 right-0 bottom-0 left-0 z-30 flex flex-col justify-end gap-3 bg-black/40"
+          onClick={toggleShowFilters}
+        >
           <div className="bg-background flex w-full flex-col gap-3 rounded-t-md px-5 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
