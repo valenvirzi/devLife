@@ -123,6 +123,7 @@ function RouteComponent() {
               </div>
               <button
                 className="border-button text-button-text bg-button flex items-center justify-center rounded-sm border"
+                onClick={toggleShowFilters}
                 type="button"
               >
                 <X />
