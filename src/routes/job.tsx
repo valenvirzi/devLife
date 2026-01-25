@@ -54,10 +54,8 @@ function RouteComponent() {
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold">{t("jobs:jobs.jobSearch")}</h2>
         <button
-          className={`border-button flex cursor-pointer items-center gap-1 rounded-sm border p-1.5 font-medium transition-all hover:brightness-110 active:scale-95 ${
-            showBookmarked
-              ? "bg-button text-button-text"
-              : "bg-button/10 text-button"
+          className={`border-button text-button-text flex cursor-pointer items-center gap-1 rounded-sm border p-1.5 font-medium transition-all hover:brightness-110 active:scale-95 ${
+            showBookmarked ? "bg-button" : "bg-button/10"
           }`}
           type="button"
           onClick={handleShowBookmarkedJobs}

@@ -63,7 +63,7 @@ const JobFilters = ({
   return (
     <>
       <button
-        className="bg-button/5 border-button flex items-center gap-2 rounded-sm border p-2 px-3 transition-all active:scale-95 md:hidden"
+        className={`border-button flex items-center gap-2 rounded-sm border p-2 px-3 transition-all active:scale-95 md:hidden ${showFilters ? "bg-button" : "bg-button/5"}`}
         onClick={toggleShowFilters}
         type="button"
       >
