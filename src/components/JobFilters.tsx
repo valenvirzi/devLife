@@ -112,7 +112,7 @@ const JobFilters = ({
                 {t("jobs:filter.role")}
               </label>
               <select
-                id="role-filter"
+                id="role-fi-mobilelter"
                 value={filters.role}
                 onChange={(e) =>
                   onFilterChange({ ...filters, role: e.target.value })
@@ -135,7 +135,7 @@ const JobFilters = ({
                 {t("jobs:filter.seniority")}
               </label>
               <select
-                id="seniority-filter"
+                id="seniori-mobilety-filter"
                 value={filters.seniority}
                 onChange={(e) =>
                   onFilterChange({ ...filters, seniority: e.target.value })
@@ -212,7 +212,7 @@ const JobFilters = ({
                 {t("jobs:filter.sortBy")}
               </label>
               <select
-                id="sort-by"
+                id="sort-by-mobile"
                 value={sort.by}
                 onChange={(e) =>
                   onSortChange({ ...sort, by: e.target.value as SortByOption })

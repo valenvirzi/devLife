@@ -1,6 +1,6 @@
 {
   "courses": {
-    "title": "Cursos",
+    "courses": "Cursos",
     "availableCourses": "Cursos Disponibles",
     "enrollButton": "Inscribirse",
     "enrolled": "Inscrito",

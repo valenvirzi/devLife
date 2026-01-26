@@ -3,7 +3,6 @@ import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import ProgressBar from "./ProgressBar";
 import ToggleIndexLink from "./ToggleIndexLink";
 import {
-  Banknote,
   CalendarClock,
   ChevronRight,
   Settings2,
@@ -98,8 +97,7 @@ const Header = () => {
 
       <div className="flex flex-col items-end justify-around">
         <div className="text-money flex items-center gap-1 text-right text-xl font-bold">
-          <Banknote className="h-4 w-4" />
-          <span>{player.money}</span>
+          <span>${player.money}</span>
         </div>
         <div className="text-text-muted flex items-center gap-1 text-sm">
           <CalendarClock className="h-4 w-4" />

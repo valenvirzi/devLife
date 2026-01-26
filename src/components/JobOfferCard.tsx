@@ -53,7 +53,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
   const isContract = !!job.duration;
 
   return (
-    <div className="border-border text-text bg-background relative w-full max-w-md overflow-hidden rounded-lg border-2 font-sans shadow-2xl">
+    <div className="border-border text-text bg-background relative w-full max-w-md overflow-hidden rounded-lg border-2 font-sans">
       {/* 1. HEADER: Role & Company */}
       <div className="border-border bg-background border-b px-4 py-3">
         <div className="flex flex-col gap-1">
