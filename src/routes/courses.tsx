@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { t } from "i18next";
 // import { useGameStore } from "../store/useGameStore";
 import { COURSES } from "../gameEngine/coursesGeneration";
-import { Flag } from "lucide-react";
+import { Clock, Flame } from "lucide-react";
+import DifficultyIndicator from "../components/DifficultyIndicator";
 
 export const Route = createFileRoute("/courses")({
   component: RouteComponent,
@@ -25,29 +26,29 @@ function RouteComponent() {
           return (
             <article
               key={course.id}
-              className="border-border text-text bg-background relative max-w-md rounded-lg border-2 p-4 font-sans"
+              className="border-border text-text bg-background relative flex min-w-48 flex-col gap-2 rounded-lg border-2 p-4 font-sans"
             >
-              <div>
+              <div className="flex items-center justify-between">
                 <span className="text-text-muted font-semibold uppercase">
                   {course.tech}
                 </span>
-              </div>
-              <h3 className="text-md font-semibold">
-                {course.titlePrefix} {course.tech.toLocaleUpperCase()}
-              </h3>
-              <div className="flex items-center gap-2">
-                Difficulty:
-                <div className="flex items-center gap-0.5">
-                  {Array.from({ length: course.difficulty }, (_, i) => (
-                    <Flag key={i} className="h-4 w-4" />
-                  ))}
+                <div className="text-warning flex items-center gap-1 text-xs">
+                  <Clock className="h-4 w-4" />
+                  <p> {course.duration} weeks</p>
                 </div>
               </div>
+              <h3 className="text-lg font-semibold">
+                {course.titlePrefix} {course.tech.toLocaleUpperCase()}
+              </h3>
+              <div className="flex items-center gap-1">
+                <Flame className="text-warning h-5 w-5" />
+                <DifficultyIndicator difficulty={course.difficulty} />
+              </div>
+
               <p>Cost: ${course.cost}</p>
-              <p>Duration: {course.duration} weeks</p>
               <p>Energy Impact: {course.statImpact.energy}</p>
               <p>
-                Skill Impact:{" "}
+                Skill Impact:
                 {(() => {
                   const skills =
                     course.skillImpact[

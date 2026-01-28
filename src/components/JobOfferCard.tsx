@@ -142,22 +142,21 @@ const JobOfferCard = ({ job }: { job: Job }) => {
               {t("stats.noBonus")}
             </div>
           )}
-          {isContract && (
-            <>
-              <hr className="border-border" />
-              <div className="flex flex-col gap-2">
-                <p className="text-text-muted text-xs font-semibold tracking-wider uppercase">
-                  {t("jobs:jobs.contract")}
-                </p>
-                <div className="text-warning flex items-center gap-2 text-sm">
-                  <Clock className="h-4 w-4" />{" "}
-                  <span>
-                    {job.duration} {t("common.week")}s
-                  </span>
-                </div>
-              </div>
-            </>
-          )}
+
+          <hr className="border-border" />
+          <div className="flex flex-col gap-2">
+            <p className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+              {t("jobs:jobs.contract")}
+            </p>
+            <div className="text-warning flex items-center gap-2 text-sm">
+              <Clock className="h-4 w-4" />
+              <span>
+                {isContract
+                  ? `${job.duration} ${t("common.week")}s`
+                  : t("jobs:jobs.indefinite")}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
