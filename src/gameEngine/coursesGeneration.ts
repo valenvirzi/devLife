@@ -60,7 +60,7 @@ function generateCourses(
   technologies: string[],
   prefixes: string[],
   config: GenerateConfig,
-): Course[] {
+): Record<string, Course[]> {
   const { skillCategoryKey, isFree = false } = config;
 
   const FREE_COURSE_SKILL_MODIFIER = isFree ? 0.5 : 1;
@@ -71,8 +71,10 @@ function generateCourses(
   const COURSE_ENERGY_MODIFIER = 2;
   const COURSE_BASE_SKILL_IMPACT = 5;
 
-  return technologies.flatMap((tech) => {
-    return prefixes.map((prefix, index) => {
+  const result: Record<string, Course[]> = {};
+
+  technologies.forEach((tech) => {
+    result[tech] = prefixes.map((prefix, index) => {
       const difficultyFactor = index + 1;
       return {
         id: `${tech}-${difficultyFactor}-${isFree ? "free" : "paid"}`,
@@ -99,11 +101,17 @@ function generateCourses(
       };
     });
   });
+
+  return result;
 }
 
 // Object with Courses categorized by technology
 // Paid courses
-export const COURSES: { [key: string]: Course[] } = {
+export const COURSES: {
+  languagesCourses: Record<string, Course[]>;
+  frameworksCourses: Record<string, Course[]>;
+  specializationsCourses: Record<string, Course[]>;
+} = {
   languagesCourses: generateCourses(LANGUAGES, coursePrefixes.languages, {
     skillCategoryKey: "languages",
   }),
@@ -120,7 +128,11 @@ export const COURSES: { [key: string]: Course[] } = {
 };
 
 // Free courses
-export const FREE_COURSES: { [key: string]: Course[] } = {
+export const FREE_COURSES: {
+  languagesCourses: Record<string, Course[]>;
+  frameworksCourses: Record<string, Course[]>;
+  specializationsCourses: Record<string, Course[]>;
+} = {
   languagesCourses: generateCourses(LANGUAGES, coursePrefixes.languages, {
     skillCategoryKey: "languages",
     isFree: true,
