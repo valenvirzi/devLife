@@ -5,10 +5,10 @@ import DifficultyIndicator from "./DifficultyIndicator";
 const CourseCard = (course: Course) => {
   return (
     <article className="border-border text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border-2 px-4 py-3 font-sans">
-      <h3 className="text-lg font-semibold">
-        {course.titlePrefix} {course.tech.toLocaleUpperCase()}
-      </h3>
-      <div className="flex items-center gap-1">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-lg font-semibold">
+          {course.titlePrefix} {course.tech.toLocaleUpperCase()}
+        </h3>
         <DifficultyIndicator difficulty={course.difficulty} />
       </div>
       <div className="divide-border border-border grid grid-cols-2 divide-x border-y">
