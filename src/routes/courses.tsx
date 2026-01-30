@@ -14,10 +14,10 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-4 px-5 py-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-bold">{t("courses:courses.courses")}</h2>
+        <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
       </div>
-      <section>
-        <h3 className="text-text-muted font-semibold uppercase">
+      <section className="flex flex-col gap-4">
+        <h3 className="text-text-muted text-lg font-semibold uppercase">
           {t("courses:courses.languages")}
         </h3>
         {/* TODO: Add requirements section and a feature to not let the player do a course before completing the previous ones on that technology */}
