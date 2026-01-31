@@ -21,20 +21,20 @@ const MainStatsSection = () => {
       color: "text-energy-stat",
     },
     {
-      label: "mental",
-      value: player.currentMental,
+      label: "focus",
+      value: player.currentFocus,
       projected: Math.max(
         Math.min(
-          player.currentMental +
-            player.mentalRecovery -
-            (currentJob?.statImpact.mental || 0),
-          player.mentalMax,
+          player.currentFocus +
+            player.focusRecovery -
+            (currentJob?.statImpact.focus || 0),
+          player.focusMax,
         ),
         0,
       ),
-      max: player.mentalMax,
+      max: player.focusMax,
       icon: Brain,
-      color: "text-mental-stat",
+      color: "text-focus-stat",
     },
   ];
 

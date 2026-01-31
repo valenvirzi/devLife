@@ -28,8 +28,8 @@ export function sortJobs(
       case "salary":
         comparator = a.salary - b.salary;
         break;
-      case "mentalImpact":
-        comparator = a.statImpact.mental - b.statImpact.mental;
+      case "focusImpact":
+        comparator = a.statImpact.focus - b.statImpact.focus;
         break;
       case "energyImpact":
         comparator = a.statImpact.energy - b.statImpact.energy;

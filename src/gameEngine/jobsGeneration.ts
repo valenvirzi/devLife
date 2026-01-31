@@ -177,8 +177,8 @@ export function calculateStatImpact(
   }
 
   return {
-    mental: Math.round(
-      template.baseStatImpact.mental * company.statImpactModifier,
+    focus: Math.round(
+      template.baseStatImpact.focus * company.statImpactModifier,
     ),
     energy: Math.round(energyImpact),
     learningSkills:

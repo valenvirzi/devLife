@@ -28,7 +28,7 @@ export interface Job {
 
   // Impact on player's stats while working
   statImpact: {
-    mental: number; // Change to mental health per turn
+    focus: number; // Change to focus per turn
     energy: number; // Change to energy per turn
     learningSkills?: number; // Passive learning bonus
     softSkills?: number; // Passive soft skills bonus

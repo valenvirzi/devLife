@@ -94,15 +94,15 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           </p>
 
           <div className="flex items-center gap-2 text-sm">
-            <div className="text-mental-stat flex items-center gap-2">
+            <div className="text-focus-stat flex items-center gap-2">
               <Brain className="h-4 w-4" />
-              <span>Mental</span>
+              <span>Focus</span>
             </div>
             <span
-              className={`font-semibold ${job.statImpact.mental > 0 ? "text-error" : "text-success"}`}
+              className={`font-semibold ${job.statImpact.focus > 0 ? "text-error" : "text-success"}`}
             >
-              {job.statImpact.mental < 0 ? "+" : "-"}
-              {job.statImpact.mental}
+              {job.statImpact.focus < 0 ? "+" : "-"}
+              {job.statImpact.focus}
             </span>
           </div>
           <hr className="border-border" />

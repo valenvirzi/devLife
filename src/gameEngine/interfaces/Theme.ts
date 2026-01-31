@@ -14,7 +14,7 @@ export interface Theme {
     error: string;
     border: string;
     energyStat: string;
-    mentalStat: string;
+    focusStat: string;
     button: string;
     buttonText: string;
     xp: string;

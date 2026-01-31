@@ -8,13 +8,13 @@ export interface Player {
 
   // Base stats
   // Current stats
-  currentMental: number;
+  currentFocus: number;
   currentEnergy: number;
   // Max stats
-  mentalMax: number;
+  focusMax: number;
   energyMax: number;
   // Recovery stats
-  mentalRecovery: number;
+  focusRecovery: number;
   energyRecovery: number;
 
   // Skills

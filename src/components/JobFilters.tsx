@@ -13,7 +13,7 @@ import type { Job } from "../gameEngine/interfaces/Job";
 export type SortByOption =
   | "none"
   | "salary"
-  | "mentalImpact"
+  | "focusImpact"
   | "energyImpact"
   | "xpBonus"
   | "applicants";
@@ -223,8 +223,8 @@ const JobFilters = ({
               >
                 <option value="none">{t("jobs:filter.none")}</option>
                 <option value="salary">{t("jobs:filter.salary")}</option>
-                <option value="mentalImpact">
-                  {t("jobs:filter.mentalImpact")}
+                <option value="focusImpact">
+                  {t("jobs:filter.focusImpact")}
                 </option>
                 <option value="energyImpact">
                   {t("jobs:filter.energyImpact")}
@@ -274,7 +274,7 @@ const JobFilters = ({
               onFilterChange({ role: "", seniority: "", remote: null });
               onSortChange({ by: "none", order: "desc" });
             }}
-            className="border-button text-button-text bg-button/10 flex cursor-pointer items-center gap-1 self-start rounded-sm border px-3 py-1.5 text-sm transition-all hover:brightness-110 active:scale-95"
+            className="border-button text-button-text bg-button/10 mt-1 flex cursor-pointer items-center gap-1 self-start rounded-sm border px-3 py-1.5 text-sm transition-all hover:brightness-110 active:scale-95"
           >
             <RotateCcw className="h-4 w-4" />
             <span>{t("jobs:filter.reset")}</span>
@@ -404,8 +404,8 @@ const JobFilters = ({
               >
                 <option value="none">{t("jobs:filter.none")}</option>
                 <option value="salary">{t("jobs:filter.salary")}</option>
-                <option value="mentalImpact">
-                  {t("jobs:filter.mentalImpact")}
+                <option value="focusImpact">
+                  {t("jobs:filter.focusImpact")}
                 </option>
                 <option value="energyImpact">
                   {t("jobs:filter.energyImpact")}

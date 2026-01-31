@@ -15,7 +15,7 @@ export interface ItemTemplate {
 // ];
 
 // TODO: Complete templates
-const MENTAL_ITEM_TEMPLATES: ItemTemplate[] = [
+const FOCUS_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "",
     description: "",
@@ -90,7 +90,7 @@ function generateItems(
 
 // const HEALTH_ITEMS: Item[] = generateItems(HEALTH_ITEM_TEMPLATES, "health");
 
-const MENTAL_ITEMS: Item[] = generateItems(MENTAL_ITEM_TEMPLATES, "mental");
+const FOCUS_ITEMS: Item[] = generateItems(FOCUS_ITEM_TEMPLATES, "focus");
 
 const ENERGY_ITEMS: Item[] = generateItems(ENERGY_ITEM_TEMPLATES, "energy");
 
@@ -108,7 +108,7 @@ const LEARNING_ITEMS: Item[] = generateItems(
 
 export const ALL_ITEMS: Item[] = [
   //  ...HEALTH_ITEMS,
-  ...MENTAL_ITEMS,
+  ...FOCUS_ITEMS,
   ...ENERGY_ITEMS,
   ...PROGRAMMING_ITEMS,
   ...SOFT_ITEMS,

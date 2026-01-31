@@ -17,7 +17,7 @@ export const THEMES: Record<string, Theme> = {
       error: "#ef4444", // red-500
       border: "#334155", // slate-700
       energyStat: "#f59e0b", // amber-500
-      mentalStat: "#8b5cf6", // violet-500
+      focusStat: "#8b5cf6", // violet-500
       button: "#3b82f6", // blue-500
       buttonText: "#f1f5f9", // slate-100
       xp: "#0ea5e9", // cyan-500
@@ -42,7 +42,7 @@ export const THEMES: Record<string, Theme> = {
       error: "#dc2626", // red-600
       border: "#cbd5e1", // slate-300
       energyStat: "#d97706", // amber-600
-      mentalStat: "#7c3aed", // violet-600
+      focusStat: "#7c3aed", // violet-600
       button: "#1d4ed8", // blue-700
       buttonText: "#f1f5f9", // slate-100
       xp: "#0284c7", // cyan-600

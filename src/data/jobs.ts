@@ -22,7 +22,7 @@ export interface JobTemplate {
 
   // Base stat impact per turn
   baseStatImpact: {
-    mental: number;
+    focus: number;
     energy: number;
     learningSkills: number;
     softSkills?: number;
@@ -54,7 +54,7 @@ const LEVELS = [
     specializationFactor: 0.05,
     applicantsFactor: 10,
     duration: 13,
-    statImpact: { mental: 2, energy: 2, learningSkills: 5 },
+    statImpact: { focus: 2, energy: 2, learningSkills: 5 },
     next: "trainee",
   },
   {
@@ -66,7 +66,7 @@ const LEVELS = [
     specializationFactor: 0.1,
     applicantsFactor: 5,
     duration: 26,
-    statImpact: { mental: 5, energy: 5, learningSkills: 3 },
+    statImpact: { focus: 5, energy: 5, learningSkills: 3 },
     next: "jr",
   },
   {
@@ -78,7 +78,7 @@ const LEVELS = [
     specializationFactor: 0.3,
     applicantsFactor: 2,
     duration: undefined,
-    statImpact: { mental: 10, energy: 10, learningSkills: 2 },
+    statImpact: { focus: 10, energy: 10, learningSkills: 2 },
     next: "mid",
   },
   {
@@ -90,7 +90,7 @@ const LEVELS = [
     specializationFactor: 0.6,
     applicantsFactor: 1,
     duration: undefined,
-    statImpact: { mental: 15, energy: 15, learningSkills: 2, softSkills: 2 },
+    statImpact: { focus: 15, energy: 15, learningSkills: 2, softSkills: 2 },
     next: "senior",
   },
   {
@@ -102,7 +102,7 @@ const LEVELS = [
     specializationFactor: 0.9,
     applicantsFactor: 0.3,
     duration: undefined,
-    statImpact: { mental: 25, energy: 20, learningSkills: 1, softSkills: 4 },
+    statImpact: { focus: 25, energy: 20, learningSkills: 1, softSkills: 4 },
     next: "lead",
   },
   {
@@ -114,7 +114,7 @@ const LEVELS = [
     specializationFactor: 0.95,
     applicantsFactor: 0.15,
     duration: undefined,
-    statImpact: { mental: 35, energy: 30, learningSkills: 0, softSkills: 7 },
+    statImpact: { focus: 35, energy: 30, learningSkills: 0, softSkills: 7 },
     next: null,
   },
 ];
