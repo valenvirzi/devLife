@@ -51,7 +51,9 @@ const JobFilters = ({
   const availableSeniorities = getUniqueValues(availableJobs, "seniorityLevel");
 
   const toggleShowFilters = () => {
-    setShowFilters(!showFilters);
+    const newState = !showFilters;
+    setShowFilters(newState);
+    document.body.style.overflow = newState ? "hidden" : "";
   };
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -272,7 +274,7 @@ const JobFilters = ({
               onFilterChange({ role: "", seniority: "", remote: null });
               onSortChange({ by: "none", order: "desc" });
             }}
-            className="bg-button text-button-text flex items-center gap-2 self-end rounded-sm p-2 px-4 text-sm hover:brightness-110"
+            className="border-button text-button-text bg-button/10 flex cursor-pointer items-center gap-1 self-start rounded-sm border px-3 py-1.5 text-sm transition-all hover:brightness-110 active:scale-95"
           >
             <RotateCcw className="h-4 w-4" />
             <span>{t("jobs:filter.reset")}</span>
