@@ -19,7 +19,7 @@
   --color-error: #ef4444;
   --color-border: #334155;
   --color-energy-stat: #f59e0b;
-  --color-mental-stat: #8b5cf6;
+  --color-focus-stat: #8b5cf6;
   --color-button: #3b82f6;
   --color-button-text: #f1f5f9;
   --color-xp: #0ea5e9;
@@ -39,7 +39,7 @@
   --color-error: #ef4444;
   --color-border: #334155;
   --color-energy-stat: #f59e0b;
-  --color-mental-stat: #8b5cf6;
+  --color-focus-stat: #8b5cf6;
   --color-button: #3b82f6;
   --color-button-text: #f1f5f9;
   --color-xp: #0ea5e9;
@@ -60,7 +60,7 @@
   --color-error: #dc2626;
   --color-border: #cbd5e1;
   --color-energy-stat: #d97706;
-  --color-mental-stat: #7c3aed;
+  --color-focus-stat: #7c3aed;
   --color-button: #1d4ed8;
   --color-button-text: #f1f5f9;
   --color-xp: #0284c7;
