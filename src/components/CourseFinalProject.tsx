@@ -1,9 +1,10 @@
 import { t } from "i18next";
 import { useGameStore } from "../store/useGameStore";
 import ProgressBar from "./ProgressBar";
+import { Zap } from "lucide-react";
 
 const CourseFinalProject = () => {
-  const { currentCourseFinalProject } = useGameStore();
+  const { currentCourse, currentCourseFinalProject } = useGameStore();
   const percentage = currentCourseFinalProject
     ? Math.min(
         100,
@@ -19,11 +20,25 @@ const CourseFinalProject = () => {
     ? currentCourseFinalProject.currentProgress >=
       currentCourseFinalProject.requiredProgress
     : false;
+
+  const handleWorkOnFinalProject = () => {
+    // TODO: Implement work on final project logic on GameStore
+  };
+
+  const handleClaimRewards = () => {
+    // TODO: Implement claim Course rewards logic on GameStore
+  };
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-1">
       <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
         Final Project
       </span>
+      <div>
+        <h3 className="font-semibold">{currentCourseFinalProject?.title}</h3>
+        <p className="text-text-muted text-xs">
+          {currentCourseFinalProject?.description}
+        </p>
+      </div>
       <div>
         <div className="flex flex-col text-right">
           <span
@@ -43,6 +58,27 @@ const CourseFinalProject = () => {
           percentage={percentage}
           isComplete={isComplete}
         />
+      </div>
+      <div className="flex items-center gap-1">
+        <button
+          className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold transition-all active:scale-95 ${isComplete ? "bg-success text-button-text hover:brightness-110" : "bg-button text-button-text hover:brightness-110"}`}
+          type="button"
+          onClick={isComplete ? handleClaimRewards : handleWorkOnFinalProject}
+        >
+          <span>
+            {isComplete
+              ? t("common.claimRewards")
+              : t("courses:courses.workOnProject")}
+          </span>
+          {isComplete ? null : (
+            <div className="flex items-center gap-0.5">
+              <Zap strokeWidth={3} className="text-energy-stat h-4 w-4" />
+              <span className="text-energy-stat font-medium tracking-wide">
+                {currentCourse?.statImpact.energy ?? 0}
+              </span>
+            </div>
+          )}
+        </button>
       </div>
     </div>
   );
