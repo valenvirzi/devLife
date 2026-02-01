@@ -8,6 +8,9 @@
     "duration": "Duration",
     "price": "Price",
     "free": "Free",
-    "weeks": "weeks"
+    "weeks": "weeks",
+    "languages": "Languages",
+    "frameworks": "Frameworks",
+    "specializations": "Specializations"
   }
 }

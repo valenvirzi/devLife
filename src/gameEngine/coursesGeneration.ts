@@ -68,7 +68,9 @@ function generateCourses(
   const COURSE_BASE_COST = 400;
   const COURSE_BASE_DURATION = 2;
   const COURSE_BASE_ENERGY_IMPACT = 10;
+  const COURSE_BASE_FOCUS_IMPACT = 10;
   const COURSE_ENERGY_MODIFIER = 2;
+  const COURSE_FOCUS_MODIFIER = 2;
   const COURSE_BASE_SKILL_IMPACT = 5;
 
   const result: Record<string, Course[]> = {};
@@ -88,6 +90,9 @@ function generateCourses(
           energy:
             COURSE_BASE_ENERGY_IMPACT +
             Math.floor(COURSE_ENERGY_MODIFIER * difficultyFactor),
+          focus:
+            COURSE_BASE_FOCUS_IMPACT +
+            Math.floor(COURSE_FOCUS_MODIFIER * difficultyFactor),
         },
         skillImpact: {
           [skillCategoryKey]: {

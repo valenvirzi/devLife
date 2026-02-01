@@ -1,8 +1,15 @@
 import { ArrowBigUpDash, Clock, Zap } from "lucide-react";
 import type { Course } from "../gameEngine/interfaces/Course";
 import DifficultyIndicator from "./DifficultyIndicator";
+import { isCourseAvailable } from "../gameEngine/isCourseAvailable";
+import { useGameStore } from "../store/useGameStore";
 
 const CourseCard = (course: Course) => {
+  const { player } = useGameStore();
+  const available = isCourseAvailable(player, course);
+
+  // TODO: Translate the text in the card with i18n
+
   return (
     <article className="border-border text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border-2 px-4 py-3 font-sans">
       <div className="flex flex-col gap-1">
@@ -60,10 +67,16 @@ const CourseCard = (course: Course) => {
         </ul>
       </div>
       <button
-        className="bg-button text-button-text rounded-sm p-2 font-semibold"
+        className={`bg-button text-button-text rounded-sm p-2 font-semibold ${available ? "cursor-pointer" : "cursor-not-allowed opacity-60"}`}
+        disabled={!available || player.money < course.cost}
         type="button"
       >
-        Buy for ${course.cost}
+        {/* TODO: Use i18n here to translate the text */}
+        {available
+          ? course.cost === 0
+            ? "Enroll"
+            : `Buy for $${course.cost}`
+          : "Locked"}
       </button>
     </article>
   );

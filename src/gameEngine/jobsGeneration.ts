@@ -9,6 +9,8 @@ import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 
 // TODO: Review this code and look for optimizations
+
+// TODO: Add some randomness to the required skills of the jobs
 function getBestFitTemplate(
   player: Player,
   templates: JobTemplate[],
