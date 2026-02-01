@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { t } from "i18next";
 import CurrentJob from "./CurrentJob";
 
-const JobSection = () => {
+const IndexJobSection = () => {
   const { currentJob } = useGameStore();
 
   return (
@@ -27,4 +27,4 @@ const JobSection = () => {
   );
 };
 
-export default JobSection;
+export default IndexJobSection;

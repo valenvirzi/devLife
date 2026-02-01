@@ -1,6 +1,7 @@
 import MainStatsSection from "../components/MainStatsSection";
-import JobSection from "../components/JobSection";
+import IndexJobSection from "../components/IndexJobSection";
 import { createFileRoute } from "@tanstack/react-router";
+import IndexCourseSection from "../components/IndexCourseSection";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
@@ -12,7 +13,9 @@ function RouteComponent() {
       <section className="flex flex-col gap-5 p-5">
         <MainStatsSection />
         <hr className="border-border" />
-        <JobSection />
+        <IndexCourseSection />
+        <hr className="border-border" />
+        <IndexJobSection />
         <hr className="border-border" />
       </section>
     </main>
