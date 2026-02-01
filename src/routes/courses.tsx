@@ -16,12 +16,14 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-3 px-5 py-4">
       {currentCourse ? (
-        <div className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold">Current Course</h2>
-          <CurrentCourse />
-        </div>
+        <>
+          <div className="flex flex-col gap-2">
+            <h2 className="text-xl font-bold">Current Course</h2>
+            <CurrentCourse />
+          </div>
+          <hr className="border-border" />
+        </>
       ) : null}
-      <hr className="border-border" />
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
       </div>
