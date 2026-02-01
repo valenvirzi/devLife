@@ -1,4 +1,3 @@
-// src/store/useGameStore.ts
 import { create } from "zustand";
 import type { Player } from "../gameEngine/interfaces/Player";
 import type { Job } from "../gameEngine/interfaces/Job";
@@ -16,6 +15,8 @@ import type { ThemeId } from "../gameEngine/interfaces/Theme";
 import i18n from "../i18n/config";
 import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailableJobsAmountPossible";
 import { expireJobOffers } from "../gameEngine/expireJobOffers";
+import type { FinalProject } from "../gameEngine/interfaces/FinalProject";
+import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
 
 interface GameState {
   // GAME STATE
@@ -28,7 +29,7 @@ interface GameState {
   currentJobTask: Task | null;
   availableJobs: Job[];
   currentCourse: Course | null;
-  currentCourseProgress: number;
+  currentCourseFinalProject: FinalProject | null;
   weeklyExpenses: number;
   achievementsUnlockedIds: string[];
 
@@ -52,6 +53,8 @@ interface GameState {
   generateNewJobTask: () => void;
   addProgressToCurrentJobTask: (bonusProgress?: number) => void;
   claimJobTaskRewards: () => void;
+  updateCurrentCourse: (course: Course | null) => void;
+  generateNewCourseFinalProject: () => void;
   resetGame: () => void;
 
   // Settings
@@ -125,6 +128,7 @@ export const useGameStore = create<GameState>()(
       currentJobTask: null,
       availableJobs: [],
       currentCourse: null,
+      currentCourseFinalProject: null,
       currentCourseProgress: 0,
       weeklyExpenses: 0,
       achievementsUnlockedIds: [],
@@ -302,6 +306,21 @@ export const useGameStore = create<GameState>()(
           }
         });
       },
+      // TODO: Add confirmation before replacing current course if there is one
+      updateCurrentCourse: (course) => set({ currentCourse: course }),
+      generateNewCourseFinalProject: () => {
+        set((state) => {
+          if (!state.currentCourse) {
+            return {};
+          } else {
+            return {
+              currentCourseFinalProject: generateFinalProject(
+                state.currentCourse,
+              ),
+            };
+          }
+        });
+      },
       resetGame: () =>
         set(() => ({
           isFirstTime: true,
@@ -346,7 +365,7 @@ export const useGameStore = create<GameState>()(
           currentJobSearchTries: 0,
           availableJobs: [],
           currentCourse: null,
-          currentCourseProgress: 0,
+          currentCourseFinalProject: null,
           weeklyExpenses: 0,
         })),
 

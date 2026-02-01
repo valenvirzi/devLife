@@ -22,7 +22,7 @@ const CourseSection = ({
     <section className="flex flex-col gap-2">
       <button
         onClick={handleToggleOpen}
-        className={`flex items-center ${isOpen ? "text-accent" : "text-text"}`}
+        className={`flex cursor-pointer items-center ${isOpen ? "text-accent" : "text-text"}`}
       >
         <div className="flex items-center gap-2">
           <Icon className="h-6 w-6" />

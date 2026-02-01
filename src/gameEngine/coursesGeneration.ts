@@ -1,4 +1,4 @@
-import { roundDownTo2 } from "../utils/roundAuxFunctions";
+import { roundUpToNearestMultiple } from "../utils/roundAuxFunctions";
 import type { Course } from "./interfaces/Course";
 
 export const LANGUAGES: string[] = [
@@ -96,10 +96,11 @@ function generateCourses(
         },
         skillImpact: {
           [skillCategoryKey]: {
-            [tech]: roundDownTo2(
+            [tech]: roundUpToNearestMultiple(
               COURSE_BASE_SKILL_IMPACT *
                 difficultyFactor *
                 FREE_COURSE_SKILL_MODIFIER,
+              1,
             ),
           },
         },

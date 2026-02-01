@@ -1,20 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { t } from "i18next";
-// import { useGameStore } from "../store/useGameStore";
+import { useGameStore } from "../store/useGameStore";
 import { BookSearch, CodeXml, CreditCard, Layers, Tag } from "lucide-react";
 import CourseSection from "../components/CourseSection";
 import { COURSES, FREE_COURSES } from "../gameEngine/coursesGeneration";
+import CurrentCourse from "../components/CurrentCourse";
 
 export const Route = createFileRoute("/courses")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  // const { player } = useGameStore();
+  const { currentCourse } = useGameStore();
 
   return (
-    <main className="flex flex-col gap-4 px-5 py-4">
-      {/* TODO: Add CurrentCourse section */}
+    <main className="flex flex-col gap-3 px-5 py-4">
+      {currentCourse ? (
+        <div className="flex flex-col gap-2">
+          <h2 className="text-xl font-bold">Current Course</h2>
+          <CurrentCourse />
+        </div>
+      ) : null}
+      <hr className="border-border" />
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
       </div>
@@ -41,6 +48,7 @@ function RouteComponent() {
           />
         </div>
       </div>
+      <hr className="border-border" />
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <CreditCard className="h-6 w-6" />

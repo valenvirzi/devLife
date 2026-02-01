@@ -43,7 +43,7 @@ const JobTask = ({ task }: JobTaskProps) => {
             className={`text-sm font-medium ${task.duration < 2 ? "text-error" : "text-accent"}`}
           >
             {task.duration < 2 ? "⚠ " : ""}
-            {task.duration} {t("jobs:jobs.weeksLeft")}
+            {task.duration} {t("common.weeksLeft")}
           </span>
         </div>
         <h3 className="text-text leading-none font-semibold text-pretty">

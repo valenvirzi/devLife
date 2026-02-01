@@ -5,8 +5,17 @@ import { isCourseAvailable } from "../gameEngine/isCourseAvailable";
 import { useGameStore } from "../store/useGameStore";
 
 const CourseCard = (course: Course) => {
-  const { player } = useGameStore();
+  const { player, updateCurrentCourse, generateNewCourseFinalProject } =
+    useGameStore();
   const available = isCourseAvailable(player, course);
+
+  const handleStartCourse = () => {
+    if (available && player.money >= course.cost) {
+      // TODO: Deduct money and start the course if cost > 0
+      updateCurrentCourse(course);
+      generateNewCourseFinalProject();
+    }
+  };
 
   // TODO: Translate the text in the card with i18n
 
@@ -70,11 +79,12 @@ const CourseCard = (course: Course) => {
         className={`bg-button text-button-text rounded-sm p-2 font-semibold ${available ? "cursor-pointer" : "cursor-not-allowed opacity-60"}`}
         disabled={!available || player.money < course.cost}
         type="button"
+        onClick={handleStartCourse}
       >
         {/* TODO: Use i18n here to translate the text */}
         {available
           ? course.cost === 0
-            ? "Enroll"
+            ? "Start Course"
             : `Buy for $${course.cost}`
           : "Locked"}
       </button>
