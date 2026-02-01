@@ -22,7 +22,7 @@ const CourseSection = ({
     <section className="flex flex-col gap-2">
       <button
         onClick={handleToggleOpen}
-        className="text-accent flex items-center"
+        className={`flex items-center ${isOpen ? "text-accent" : "text-text"}`}
       >
         <div className="flex items-center gap-2">
           <Icon className="h-6 w-6" />
@@ -31,7 +31,7 @@ const CourseSection = ({
           </h3>
         </div>
         <ChevronRight
-          className={`h-6 w-6 transition-all ease-in-out ${isOpen ? "rotate-90" : ""}`}
+          className={`text-accent h-6 w-6 transition-all ease-in-out ${isOpen ? "rotate-90" : ""}`}
         />
       </button>
       <div
