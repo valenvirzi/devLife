@@ -8,6 +8,7 @@ import type { SortByOption } from "../components/JobFilters";
 import SearchJobsBtn from "../components/SearchJobsBtn";
 import ToggleBookmarkedJobsBtn from "../components/ToggleBookmarkedJobsBtn";
 import JobsList from "../components/JobsList";
+import CurrentJob from "../components/CurrentJob";
 
 export const Route = createFileRoute("/job")({
   component: RouteComponent,
@@ -20,7 +21,7 @@ function RouteComponent() {
   const [remoteFilter, setRemoteFilter] = useState<boolean | null>(null);
   const [sortBy, setSortBy] = useState<SortByOption>("none");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
-  const { availableJobs } = useGameStore();
+  const { currentJob, availableJobs } = useGameStore();
 
   const filteredAndSortedAvailableJobs = sortJobs(
     filterJobs(availableJobs, roleFilter, seniorityFilter, remoteFilter),
@@ -41,6 +42,13 @@ function RouteComponent() {
 
   return (
     <main className="flex flex-col gap-4 px-5 py-4">
+      {currentJob ? (
+        <div className="flex flex-col">
+          <h2 className="text-lg font-bold">Current Job</h2>
+          <CurrentJob />
+          <hr className="border-border mt-2" />
+        </div>
+      ) : null}
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold">{t("jobs:jobs.jobSearch")}</h2>
         <ToggleBookmarkedJobsBtn
