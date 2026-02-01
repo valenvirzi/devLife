@@ -53,10 +53,7 @@ const Header = () => {
             <h1 className="text-xl font-bold tracking-tight">
               {t(`common.${player.name}`)}
             </h1>
-            <ChevronRight
-              strokeWidth={3}
-              className="relative top-0.5 h-5 w-5"
-            />
+            <ChevronRight strokeWidth={3} className="h-5 w-5" />
           </ToggleIndexLink>
         </div>
 
