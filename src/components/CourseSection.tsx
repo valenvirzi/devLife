@@ -41,7 +41,7 @@ const CourseSection = ({
       >
         {Object.entries(techList).map(([tech, courses]) => {
           return (
-            <section key={tech} className="flex flex-col gap-2">
+            <section key={tech} className="flex flex-col gap-2 py-2">
               <h4 className="text-text-muted font-semibold uppercase">
                 {tech}
               </h4>
