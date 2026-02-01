@@ -1,10 +1,11 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { useGameStore } from "../store/useGameStore";
 import { ArrowBigUpDash } from "lucide-react";
 import DifficultyIndicator from "./DifficultyIndicator";
 import CourseFinalProject from "./CourseFinalProject";
 
 const CurrentCourse = () => {
+  const { t } = useTranslation();
   const { currentCourse } = useGameStore();
   return (
     <section className="flex flex-col gap-2">

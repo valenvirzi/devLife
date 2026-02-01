@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { useGameStore } from "../store/useGameStore";
 import { BookSearch, CodeXml, CreditCard, Layers, Tag } from "lucide-react";
 import CourseSection from "../components/CourseSection";
@@ -11,6 +11,7 @@ export const Route = createFileRoute("/courses")({
 });
 
 function RouteComponent() {
+  const { t } = useTranslation();
   const { currentCourse } = useGameStore();
 
   return (

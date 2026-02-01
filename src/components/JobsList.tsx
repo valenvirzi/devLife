@@ -1,4 +1,4 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { TextSearch } from "lucide-react";
 import JobOfferCard from "./JobOfferCard";
 import { useGameStore } from "../store/useGameStore";
@@ -17,6 +17,7 @@ const JobsList = ({
   filteredAndSortedJobs: Job[];
   showBookmarked: boolean;
 }) => {
+  const { t } = useTranslation();
   const { availableJobs } = useGameStore();
 
   const jobsList = showBookmarked

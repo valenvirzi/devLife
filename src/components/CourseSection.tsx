@@ -1,4 +1,4 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import CourseCard from "./CourseCard";
 import { useState } from "react";
@@ -13,6 +13,7 @@ const CourseSection = ({
   icon: LucideIcon;
   techList: Record<string, Course[]>;
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleToggleOpen = () => {

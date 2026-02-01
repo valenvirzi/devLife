@@ -1,4 +1,4 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import type { Task } from "../gameEngine/interfaces/Task";
 import { useGameStore } from "../store/useGameStore";
 import ProgressBar from "./ProgressBar";
@@ -9,6 +9,7 @@ interface JobTaskProps {
 }
 
 const JobTask = ({ task }: JobTaskProps) => {
+  const { t } = useTranslation();
   const {
     addProgressToCurrentJobTask,
     claimJobTaskRewards,

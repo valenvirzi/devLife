@@ -1,4 +1,4 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import {
   ArrowDownWideNarrow,
   ArrowUpWideNarrow,
@@ -45,6 +45,7 @@ const JobFilters = ({
   sort,
   onSortChange,
 }: JobFiltersProps) => {
+  const { t } = useTranslation();
   const [showFilters, setShowFilters] = useState(false);
 
   const availableRoles = getUniqueValues(availableJobs, "title");

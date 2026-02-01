@@ -1,9 +1,10 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { useGameStore } from "../store/useGameStore";
 import ProgressBar from "./ProgressBar";
 import { Zap } from "lucide-react";
 
 const CourseFinalProject = () => {
+  const { t } = useTranslation();
   const { currentCourse, currentCourseFinalProject } = useGameStore();
   const percentage = currentCourseFinalProject
     ? Math.min(

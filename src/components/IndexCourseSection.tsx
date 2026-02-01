@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useGameStore } from "../store/useGameStore";
 import CurrentCourse from "./CurrentCourse";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 const IndexCourseSection = () => {
+  const { t } = useTranslation();
   const { currentCourse } = useGameStore();
   return (
     <div className="flex flex-col items-stretch gap-2">

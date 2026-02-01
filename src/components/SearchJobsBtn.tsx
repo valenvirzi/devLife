@@ -1,8 +1,9 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { AlertTriangle, Search } from "lucide-react";
 import { useGameStore } from "../store/useGameStore";
 
 const SearchJobsBtn = () => {
+  const { t } = useTranslation();
   const { player, currentJobSearchTries, updateJobSearchResults } =
     useGameStore();
 

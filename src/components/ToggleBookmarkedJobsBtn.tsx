@@ -1,4 +1,4 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { BookMarked } from "lucide-react";
 
 const ToggleBookmarkedJobsBtn = ({
@@ -8,6 +8,7 @@ const ToggleBookmarkedJobsBtn = ({
   showBookmarked: boolean;
   handleShowBookmarkedJobs: VoidFunction;
 }) => {
+  const { t } = useTranslation();
   return (
     <button
       className={`border-button text-button-text flex cursor-pointer items-center gap-1 rounded-sm border p-1.5 font-medium transition-all hover:brightness-110 active:scale-95 ${

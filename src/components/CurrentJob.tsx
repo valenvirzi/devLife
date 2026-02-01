@@ -1,10 +1,11 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { Briefcase } from "lucide-react";
 import JobTask from "./JobTask";
 import RemoteTag from "./RemoteTag";
 import { useGameStore } from "../store/useGameStore";
 
 const CurrentJob = () => {
+  const { t } = useTranslation();
   const { currentJob, currentJobTask } = useGameStore();
   return (
     <div className="flex flex-col gap-2">

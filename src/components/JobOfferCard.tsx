@@ -11,7 +11,7 @@ import RemoteTag from "./RemoteTag";
 import type { Job } from "../gameEngine/interfaces/Job";
 import { useGameStore } from "../store/useGameStore";
 import { getSortedJobRequirements } from "../gameEngine/getSortedJobRequirements";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 const SkillTag = ({
   name,
@@ -21,22 +21,28 @@ const SkillTag = ({
   name: string;
   level: number;
   isMet: boolean;
-}) => (
-  <li
-    className={`flex items-center justify-between rounded border px-2 py-1 text-xs ${isMet ? "border-success/50 bg-success/20" : "border-border bg-background"}`}
-  >
-    <span className={`mr-2 capitalize ${isMet ? "text-success" : "text-text"}`}>
-      {name}
-    </span>
-    <span className="text-xp font-bold">
-      {t("common.lv")}.{level}
-    </span>
-  </li>
-);
+}) => {
+  const { t } = useTranslation();
+  return (
+    <li
+      className={`flex items-center justify-between rounded border px-2 py-1 text-xs ${isMet ? "border-success/50 bg-success/20" : "border-border bg-background"}`}
+    >
+      <span
+        className={`mr-2 capitalize ${isMet ? "text-success" : "text-text"}`}
+      >
+        {name}
+      </span>
+      <span className="text-xp font-bold">
+        {t("common.lv")}.{level}
+      </span>
+    </li>
+  );
+};
 
 const JobOfferCard = ({ job }: { job: Job }) => {
   const { player, updateCurrentJob, generateNewJobTask, toggleBookmarkJob } =
     useGameStore();
+  const { t } = useTranslation();
 
   const requirementsList = getSortedJobRequirements(player, job.requirements);
 

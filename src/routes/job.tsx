@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useGameStore } from "../store/useGameStore";
 import { useState } from "react";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { filterJobs, sortJobs } from "../gameEngine/filterAndSortJobs";
 import JobFilters from "../components/JobFilters";
 import type { SortByOption } from "../components/JobFilters";
@@ -15,6 +15,7 @@ export const Route = createFileRoute("/job")({
 });
 
 function RouteComponent() {
+  const { t } = useTranslation();
   const [showBookmarked, setShowBookmarked] = useState(false);
   const [roleFilter, setRoleFilter] = useState("");
   const [seniorityFilter, setSeniorityFilter] = useState("");

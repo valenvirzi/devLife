@@ -1,8 +1,9 @@
 import { Power } from "lucide-react";
 import { useGameStore } from "../store/useGameStore";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 const ResetGameBtn = () => {
+  const { t } = useTranslation();
   const { resetGame } = useGameStore();
   const handleClick = () => {
     if (confirm(t("common.resetGameConfirm"))) {

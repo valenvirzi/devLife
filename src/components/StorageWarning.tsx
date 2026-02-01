@@ -1,10 +1,11 @@
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 const StorageWarning = ({
   handleReadAlert,
 }: {
   handleReadAlert: () => void;
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-5">
       <div className="bg-background flex max-w-md flex-col gap-4 rounded p-6">
