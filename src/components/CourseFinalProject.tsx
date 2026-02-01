@@ -29,35 +29,37 @@ const CourseFinalProject = () => {
     // TODO: Implement claim Course rewards logic on GameStore
   };
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
-        Final Project
-      </span>
-      <div>
-        <h3 className="font-semibold">{currentCourseFinalProject?.title}</h3>
-        <p className="text-text-muted text-xs">
-          {currentCourseFinalProject?.description}
-        </p>
-      </div>
-      <div>
-        <div className="flex flex-col text-right">
-          <span
-            className={`font-mono text-xl font-bold ${isComplete ? "text-success" : "text-text"}`}
-          >
-            {Math.floor(currentCourseFinalProject?.currentProgress ?? 0)}
-            <span className="text-text-muted mx-1 text-sm">/</span>
-            {currentCourseFinalProject?.requiredProgress}
-          </span>
-          <span className="text-text-muted font-mono text-xs">
-            {percentage.toFixed(0)}% {t("common.complete")}
-          </span>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
+          Final Project
+        </span>
+        <div>
+          <h3 className="font-semibold">{currentCourseFinalProject?.title}</h3>
+          <p className="text-text-muted text-xs">
+            {currentCourseFinalProject?.description}
+          </p>
         </div>
-        <ProgressBar
-          color={`bg-primary`}
-          height="h-4"
-          percentage={percentage}
-          isComplete={isComplete}
-        />
+        <div>
+          <div className="flex flex-col text-right">
+            <span
+              className={`font-mono text-xl font-bold ${isComplete ? "text-success" : "text-text"}`}
+            >
+              {Math.floor(currentCourseFinalProject?.currentProgress ?? 0)}
+              <span className="text-text-muted mx-1 text-sm">/</span>
+              {currentCourseFinalProject?.requiredProgress}
+            </span>
+            <span className="text-text-muted font-mono text-xs">
+              {percentage.toFixed(0)}% {t("common.complete")}
+            </span>
+          </div>
+          <ProgressBar
+            color={`bg-primary`}
+            height="h-4"
+            percentage={percentage}
+            isComplete={isComplete}
+          />
+        </div>
       </div>
       <div className="flex items-center gap-1">
         <button
