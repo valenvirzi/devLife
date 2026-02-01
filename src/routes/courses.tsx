@@ -19,10 +19,10 @@ function RouteComponent() {
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <Tag className="h-5 w-5" />
-          <h3 className="text-lg font-semibold">Free</h3>
+          <Tag className="h-6 w-6" />
+          <h3 className="text-xl font-semibold">Free</h3>
         </div>
-        <div>
+        <div className="pl-2">
           <CourseSection
             title="languages"
             icon={CodeXml}
@@ -42,10 +42,10 @@ function RouteComponent() {
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <CreditCard className="h-5 w-5" />
-          <h3 className="text-lg font-semibold">Paid</h3>
+          <CreditCard className="h-6 w-6" />
+          <h3 className="text-xl font-semibold">Paid</h3>
         </div>
-        <div>
+        <div className="pl-2">
           <CourseSection
             title="languages"
             icon={CodeXml}
