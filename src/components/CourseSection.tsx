@@ -19,19 +19,19 @@ const CourseSection = ({
     setIsOpen(!isOpen);
   };
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex flex-col gap-2">
       <button
         onClick={handleToggleOpen}
         className="text-accent flex items-center"
       >
         <div className="flex items-center gap-3">
-          <Icon className="h-6 w-6" />
-          <h3 className="text-lg font-semibold uppercase">
+          <Icon className="h-5 w-5" />
+          <h3 className="font-semibold">
             {t(`courses:courses.${title.toLowerCase()}`)}
           </h3>
         </div>
         <ChevronRight
-          className={`h-6 w-6 transition-all ease-in-out ${isOpen ? "rotate-90" : ""}`}
+          className={`h-5 w-5 transition-all ease-in-out ${isOpen ? "rotate-90" : ""}`}
         />
       </button>
       <div

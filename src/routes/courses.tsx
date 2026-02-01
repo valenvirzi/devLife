@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { t } from "i18next";
 // import { useGameStore } from "../store/useGameStore";
-import { BookSearch, CodeXml, Layers } from "lucide-react";
+import { BookSearch, CodeXml, CreditCard, Layers, Tag } from "lucide-react";
 import CourseSection from "../components/CourseSection";
-import { COURSES } from "../gameEngine/coursesGeneration";
+import { COURSES, FREE_COURSES } from "../gameEngine/coursesGeneration";
 
 export const Route = createFileRoute("/courses")({
   component: RouteComponent,
@@ -17,22 +17,51 @@ function RouteComponent() {
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
       </div>
-      <div>
-        <CourseSection
-          title="languages"
-          icon={CodeXml}
-          techList={COURSES.languagesCourses}
-        />
-        <CourseSection
-          title="frameworks"
-          icon={Layers}
-          techList={COURSES.frameworksCourses}
-        />
-        <CourseSection
-          title="specializations"
-          icon={BookSearch}
-          techList={COURSES.specializationsCourses}
-        />
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <Tag className="h-5 w-5" />
+          <h3 className="text-lg font-semibold">Free</h3>
+        </div>
+        <div>
+          <CourseSection
+            title="languages"
+            icon={CodeXml}
+            techList={FREE_COURSES.languagesCourses}
+          />
+          <CourseSection
+            title="frameworks"
+            icon={Layers}
+            techList={FREE_COURSES.frameworksCourses}
+          />
+          <CourseSection
+            title="specializations"
+            icon={BookSearch}
+            techList={FREE_COURSES.specializationsCourses}
+          />
+        </div>
+      </div>
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <CreditCard className="h-5 w-5" />
+          <h3 className="text-lg font-semibold">Paid</h3>
+        </div>
+        <div>
+          <CourseSection
+            title="languages"
+            icon={CodeXml}
+            techList={COURSES.languagesCourses}
+          />
+          <CourseSection
+            title="frameworks"
+            icon={Layers}
+            techList={COURSES.frameworksCourses}
+          />
+          <CourseSection
+            title="specializations"
+            icon={BookSearch}
+            techList={COURSES.specializationsCourses}
+          />
+        </div>
       </div>
     </main>
   );
