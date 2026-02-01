@@ -44,7 +44,7 @@ function RouteComponent() {
     <main className="flex flex-col gap-4 px-5 py-4">
       {currentJob ? (
         <div className="flex flex-col">
-          <h2 className="text-lg font-bold">Current Job</h2>
+          <h2 className="text-xl font-bold">Current Job</h2>
           <CurrentJob />
           <hr className="border-border mt-2" />
         </div>
