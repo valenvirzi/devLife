@@ -55,6 +55,7 @@ interface GameState {
   claimJobTaskRewards: () => void;
   updateCurrentCourse: (course: Course | null) => void;
   generateNewCourseFinalProject: () => void;
+  addProgressToCurrentCourseFinalProject: (bonusProgress: number) => void;
   resetGame: () => void;
 
   // Settings
@@ -181,18 +182,18 @@ export const useGameStore = create<GameState>()(
           };
         });
       },
-
+      // TODO: Add Job Application simulation with chance of rejection based on player stats, job requirements and other applicants + randomness.
+      // Apply shouldn't automatically set the job as currentJob.
+      // TODO: Add updateCurrentJob function.
       applyToJob: (job) => set({ currentJob: job }),
       updateJobSearchResults: (player: Player) => {
         set((state) => {
           if (state.currentJobSearchTries >= player.maxJobSearchTries) {
-            // No more job search tries left
-            return {};
+            throw new Error("Maximum weekly job search tries reached.");
           } else if (
             state.availableJobs.length >= getMaxAvailableJobsAmountPossible()
           ) {
-            // There are no more available jobs to offer
-            return {};
+            throw new Error("Maximum available jobs reached.");
           } else {
             // TODO: Make sure that the new jobs offered are unique and not already in the availableJobs list
             const newJobs: Job[] = lookForJobs(player, state.availableJobs);
@@ -306,8 +307,23 @@ export const useGameStore = create<GameState>()(
           }
         });
       },
-      // TODO: Add confirmation before replacing current course if there is one
-      updateCurrentCourse: (course) => set({ currentCourse: course }),
+      updateCurrentCourse: (course) => {
+        set((state) => {
+          if (state.currentCourse && course) {
+            if (
+              confirm(
+                "Are you sure you want to replace your current course? Current progress will be lost.",
+              )
+            ) {
+              return { currentCourse: course, currentCourseFinalProject: null };
+            } else {
+              return {};
+            }
+          } else {
+            return { currentCourse: course, currentCourseFinalProject: null };
+          }
+        });
+      },
       generateNewCourseFinalProject: () => {
         set((state) => {
           if (!state.currentCourse) {
@@ -317,6 +333,50 @@ export const useGameStore = create<GameState>()(
               currentCourseFinalProject: generateFinalProject(
                 state.currentCourse,
               ),
+            };
+          }
+        });
+      },
+      addProgressToCurrentCourseFinalProject: (bonusProgress = 0) => {
+        set((state) => {
+          if (!state.currentCourseFinalProject) {
+            throw new Error("No current course final project to work on.");
+          } else if (
+            state.currentCourseFinalProject.currentProgress >=
+            state.currentCourseFinalProject.requiredProgress
+          ) {
+            throw new Error("Final project is already completed.");
+          } else if (
+            calculateUpdatedMainStat(
+              state.player.currentEnergy,
+              state.currentCourse?.statImpact.energy,
+            ) < 0
+          ) {
+            throw new Error("Not enough energy to work on the project.");
+          } else {
+            const updatedProgress =
+              state.currentCourseFinalProject.currentProgress +
+              state.player.learningSkills +
+              bonusProgress;
+            const updatedEnergy = updatedPlayerMainStat(
+              state.player.currentEnergy,
+              state.player.energyMax,
+              state.currentCourse?.statImpact.energy,
+            );
+            const isCompleted =
+              updatedProgress >=
+              state.currentCourseFinalProject.requiredProgress;
+            return {
+              player: {
+                ...state.player,
+                currentEnergy: updatedEnergy,
+              },
+              currentCourseFinalProject: {
+                ...state.currentCourseFinalProject,
+                currentProgress: isCompleted
+                  ? state.currentCourseFinalProject.requiredProgress
+                  : updatedProgress,
+              },
             };
           }
         });
