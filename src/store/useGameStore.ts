@@ -66,6 +66,8 @@ interface GameState {
   unlockTheme: (themeId: ThemeId) => void;
 }
 
+// TODO: Catch errors and show user-friendly messages in the UI.
+
 //TODO: Add a feature to save some job offers as bookmarked but with the chance of them expiring after each week.
 
 export const useGameStore = create<GameState>()(
