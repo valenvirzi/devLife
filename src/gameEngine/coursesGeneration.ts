@@ -30,24 +30,24 @@ export const SPECIALIZATIONS: string[] = [
 
 export const coursePrefixes = {
   languages: [
-    "Foundational",
-    "Introductory",
-    "Essential",
-    "Advanced",
-    "Mastering",
+    "foundational",
+    "introductory",
+    "essential",
+    "advanced",
+    "mastering",
   ],
   frameworks: [
-    "Getting Started with",
-    "Modern",
-    "Practical",
-    "Deep Dive into",
-    "Expert",
+    "gettingStartedWith",
+    "modern",
+    "practical",
+    "deepDiveInto",
+    "expert",
   ],
   specializations: [
-    "Fundamentals of",
-    "Core Concepts in",
-    "Advanced Topics in",
-    "Applied",
+    "fundamentalsOf",
+    "coreConceptsIn",
+    "advancedTopicsIn",
+    "applied",
   ],
 };
 

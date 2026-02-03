@@ -2,15 +2,31 @@
   "courses": {
     "courses": "Courses",
     "availableCourses": "Available Courses",
+    "currentCourse": "Current Course",
     "enrollButton": "Enroll",
     "enrolled": "Enrolled",
     "difficulty": "Difficulty",
     "duration": "Duration",
     "price": "Price",
     "free": "Free",
+    "paid": "Paid",
     "weeks": "weeks",
     "languages": "Languages",
     "frameworks": "Frameworks",
-    "specializations": "Specializations"
+    "specializations": "Specializations",
+    "foundational": "Foundational",
+    "introductory": "Introductory",
+    "essential": "Essential",
+    "advanced": "Advanced",
+    "mastering": "Mastering",
+    "gettingStartedWith": "Getting Started with",
+    "modern": "Modern",
+    "practical": "Practical",
+    "deepDiveInto": "Deep Dive into",
+    "expert": "Expert",
+    "fundamentalsOf": "Fundamentals of",
+    "coreConceptsIn": "Core Concepts in",
+    "advancedTopicsIn": "Advanced Topics in",
+    "applied": "Applied"
   }
 }

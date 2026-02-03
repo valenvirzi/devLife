@@ -2,15 +2,31 @@
   "courses": {
     "courses": "Cursos",
     "availableCourses": "Cursos Disponibles",
+    "currentCourse": "Curso Actual",
     "enrollButton": "Inscribirse",
     "enrolled": "Inscrito",
     "difficulty": "Dificultad",
     "duration": "Duración",
     "price": "Precio",
     "free": "Gratis",
+    "paid": "De Pago",
     "weeks": "semanas",
     "languages": "Lenguajes",
     "frameworks": "Frameworks",
-    "specializations": "Especializaciones"
+    "specializations": "Especializaciones",
+    "foundational": "Fundamentos de",
+    "introductory": "Introducción a",
+    "essential": "Lo Esencial de",
+    "advanced": "Avanzado en",
+    "mastering": "Dominando",
+    "gettingStartedWith": "Comenzando con",
+    "modern": "Prácticas Modernas de",
+    "practical": "Lo Importante de",
+    "deepDiveInto": "Profundizando en",
+    "expert": "Experto en",
+    "fundamentalsOf": "Fundamentos de",
+    "coreConceptsIn": "Conceptos Clave en",
+    "advancedTopicsIn": "Temas Avanzados en",
+    "applied": "Conceptos Aplicados de"
   }
 }

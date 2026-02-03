@@ -19,7 +19,9 @@ function RouteComponent() {
       {currentCourse ? (
         <>
           <div className="flex flex-col gap-2">
-            <h2 className="text-xl font-bold">Current Course</h2>
+            <h2 className="text-xl font-bold">
+              {t("courses:courses.currentCourse")}
+            </h2>
             <CurrentCourse />
           </div>
           <hr className="border-border" />
@@ -31,7 +33,7 @@ function RouteComponent() {
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <Tag className="h-6 w-6" />
-          <h3 className="text-xl font-semibold">Free</h3>
+          <h3 className="text-xl font-semibold">{t("courses:courses.free")}</h3>
         </div>
         <div className="pl-2">
           <CourseSection
@@ -55,7 +57,7 @@ function RouteComponent() {
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <CreditCard className="h-6 w-6" />
-          <h3 className="text-xl font-semibold">Paid</h3>
+          <h3 className="text-xl font-semibold">{t("courses:courses.paid")}</h3>
         </div>
         <div className="pl-2">
           <CourseSection
