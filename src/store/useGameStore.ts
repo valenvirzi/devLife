@@ -116,8 +116,6 @@ export const useGameStore = create<GameState>()(
           devOps: 80,
           teamLead: 95,
         },
-        currentJobId: undefined,
-        currentCourseId: undefined,
         currentJobTenure: undefined,
         completedCoursesIds: [],
         ownedItemsIds: [],
@@ -177,6 +175,9 @@ export const useGameStore = create<GameState>()(
                 state.player.money -
                 state.weeklyExpenses +
                 (state.currentJob?.salary || 0),
+              currentJobTenure: state.currentJob
+                ? (state.player.currentJobTenure || 0) + 1
+                : undefined,
             },
             currentWeek: state.currentWeek + 1,
             currentJobSearchTries: 0,
@@ -412,14 +413,12 @@ export const useGameStore = create<GameState>()(
             languages: {},
             frameworks: {},
             specializations: {},
-            currentJobId: undefined,
-            currentCourseId: undefined,
             currentJobTenure: undefined,
+            boughtCoursesIds: [],
             completedCoursesIds: [],
             ownedItemsIds: [],
             acquaintancesIds: [],
             friendsIds: [],
-            boughtCoursesIds: [],
           },
           currentWeek: 0,
           currentJob: null,

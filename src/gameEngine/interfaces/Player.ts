@@ -31,11 +31,9 @@ export interface Player {
   bookmarkedJobsLimit: number;
 
   // Job
-  currentJobId: string | undefined;
   currentJobTenure: number | undefined; // How long the player has been in this job (in weeks)
 
   // Courses
-  currentCourseId: string | undefined;
   boughtCoursesIds: string[];
   completedCoursesIds: string[];
 
