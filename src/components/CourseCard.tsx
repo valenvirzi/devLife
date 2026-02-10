@@ -3,10 +3,12 @@ import type { Course } from "../gameEngine/interfaces/Course";
 import DifficultyIndicator from "./DifficultyIndicator";
 import { isCourseAvailable } from "../gameEngine/isCourseAvailable";
 import { useGameStore } from "../store/useGameStore";
+import { useTranslation } from "react-i18next";
 
 const CourseCard = (course: Course) => {
   const { player, updateCurrentCourse, generateNewCourseFinalProject } =
     useGameStore();
+  const { t } = useTranslation();
   const available = isCourseAvailable(player, course);
 
   const handleStartCourse = () => {
@@ -17,20 +19,19 @@ const CourseCard = (course: Course) => {
     }
   };
 
-  // TODO: Translate the text in the card with i18n
-
   return (
     <article className="border-border text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border-2 px-4 py-3 font-sans">
       <div className="flex flex-col gap-1">
         <h3 className="text-lg font-semibold">
-          {course.titlePrefix} {course.tech.toLocaleUpperCase()}
+          {t(`courses:courses.${course.titlePrefix}`)}{" "}
+          {course.tech.toLocaleUpperCase()}
         </h3>
         <DifficultyIndicator difficulty={course.difficulty} />
       </div>
       <div className="divide-border border-border grid grid-cols-2 divide-x border-y">
         <div className="flex flex-col justify-between gap-1 py-2 pr-2 text-xs">
           <span className="text-text-muted font-semibold uppercase">
-            Progress cost
+            {t("courses:courses.progressCost")}
           </span>
           <div className="text-energy-stat flex items-center gap-1">
             <Zap className="h-4 w-4" />
@@ -39,17 +40,19 @@ const CourseCard = (course: Course) => {
         </div>
         <div className="flex flex-col justify-between gap-1 py-2 pl-2 text-xs">
           <span className="text-text-muted font-semibold uppercase">
-            Duration
+            {t("courses:courses.duration")}
           </span>
           <div className="text-warning flex items-center gap-1">
             <Clock className="h-4 w-4" />
-            <p> {course.duration} weeks</p>
+            <p>
+              {course.duration} {t("courses:courses.weeks")}
+            </p>
           </div>
         </div>
       </div>
       <div className="flex flex-col gap-1 text-sm">
         <span className="text-text-muted font-semibold uppercase">
-          On complete
+          {t("courses:courses.onCompletion")}
         </span>
         <ul className="font-semibold">
           {(() => {
@@ -71,7 +74,7 @@ const CourseCard = (course: Course) => {
                     </li>
                   );
                 })
-              : "No skills";
+              : t("courses:courses.noSkills");
           })()}
         </ul>
       </div>
@@ -81,12 +84,11 @@ const CourseCard = (course: Course) => {
         type="button"
         onClick={handleStartCourse}
       >
-        {/* TODO: Use i18n here to translate the text */}
         {available
           ? course.cost === 0
-            ? "Start Course"
-            : `Buy for $${course.cost}`
-          : "Locked"}
+            ? t("courses:courses.startCourse")
+            : `${t("courses:courses.buyFor")} $${course.cost}`
+          : t("courses:courses.locked")}
       </button>
     </article>
   );

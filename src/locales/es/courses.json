@@ -27,6 +27,12 @@
     "fundamentalsOf": "Fundamentos de",
     "coreConceptsIn": "Conceptos Clave en",
     "advancedTopicsIn": "Temas Avanzados en",
-    "applied": "Conceptos Aplicados de"
+    "applied": "Conceptos Aplicados de",
+    "progressCost": "Costo Progreso",
+    "onCompletion": "Al finalizar",
+    "noSkills": "Sin skills",
+    "startCourse": "Comenzar Curso",
+    "buyFor": "Comprar por",
+    "locked": "Bloqueado"
   }
 }
