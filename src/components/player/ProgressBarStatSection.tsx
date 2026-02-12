@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import ProgressBar from "./ProgressBar";
+import ProgressBar from "../ProgressBar";
 import type { LucideIcon } from "lucide-react";
 
 interface ProgressBarStatSectionProps {

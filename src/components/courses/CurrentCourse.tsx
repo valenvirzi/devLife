@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useGameStore } from "../store/useGameStore";
+import { useGameStore } from "../../store/useGameStore";
 import { ArrowBigUpDash } from "lucide-react";
 import DifficultyIndicator from "./DifficultyIndicator";
 import CourseFinalProject from "./CourseFinalProject";

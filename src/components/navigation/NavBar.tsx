@@ -8,8 +8,8 @@ import {
   ShoppingCart,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { THEMES } from "../data/themes";
-import { useGameStore } from "../store/useGameStore";
+import { THEMES } from "../../data/themes";
+import { useGameStore } from "../../store/useGameStore";
 
 const NAV_ITEMS = [
   { to: "/", label: "home", icon: House },

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ResetGameBtn from "../components/ResetGameBtn";
+import ResetGameBtn from "../components/settings/ResetGameBtn";
 import { useGameStore } from "../store/useGameStore";
 import {
   ArrowBigUpDash,
@@ -13,9 +13,9 @@ import {
   Zap,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import ProgressBarStatSection from "../components/ProgressBarStatSection";
+import ProgressBarStatSection from "../components/player/ProgressBarStatSection";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
-import PlayerSkillsSection from "../components/PlayerSkillsSection";
+import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,

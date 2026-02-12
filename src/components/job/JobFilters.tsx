@@ -7,8 +7,8 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
-import { getUniqueValues } from "../gameEngine/filterAndSortJobs";
-import type { Job } from "../gameEngine/interfaces/Job";
+import { getUniqueValues } from "../../gameEngine/filterAndSortJobs";
+import type { Job } from "../../gameEngine/interfaces/Job";
 
 export type SortByOption =
   | "none"

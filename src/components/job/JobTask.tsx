@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import type { Task } from "../gameEngine/interfaces/Task";
-import { useGameStore } from "../store/useGameStore";
-import ProgressBar from "./ProgressBar";
+import type { Task } from "../../gameEngine/interfaces/Task";
+import { useGameStore } from "../../store/useGameStore";
+import ProgressBar from "../ProgressBar";
 import { Zap } from "lucide-react";
 
 interface JobTaskProps {

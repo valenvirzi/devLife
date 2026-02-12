@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useGameStore } from "../store/useGameStore";
-import CurrentCourse from "./CurrentCourse";
+import { useGameStore } from "../../store/useGameStore";
+import CurrentCourse from "../courses/CurrentCourse";
 import { useTranslation } from "react-i18next";
 
 const IndexCourseSection = () => {

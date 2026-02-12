@@ -1,7 +1,7 @@
-import MainStatsSection from "../components/MainStatsSection";
-import IndexJobSection from "../components/IndexJobSection";
+import MainStatsSection from "../components/index/MainStatsSection";
+import IndexJobSection from "../components/index/IndexJobSection";
 import { createFileRoute } from "@tanstack/react-router";
-import IndexCourseSection from "../components/IndexCourseSection";
+import IndexCourseSection from "../components/index/IndexCourseSection";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,

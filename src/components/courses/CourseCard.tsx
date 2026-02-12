@@ -1,8 +1,8 @@
 import { ArrowBigUpDash, Clock, Zap } from "lucide-react";
-import type { Course } from "../gameEngine/interfaces/Course";
+import type { Course } from "../../gameEngine/interfaces/Course";
 import DifficultyIndicator from "./DifficultyIndicator";
-import { isCourseAvailable } from "../gameEngine/isCourseAvailable";
-import { useGameStore } from "../store/useGameStore";
+import { isCourseAvailable } from "../../gameEngine/isCourseAvailable";
+import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 
 const CourseCard = (course: Course) => {

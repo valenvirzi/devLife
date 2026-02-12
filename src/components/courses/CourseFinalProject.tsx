@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { useGameStore } from "../store/useGameStore";
-import ProgressBar from "./ProgressBar";
+import { useGameStore } from "../../store/useGameStore";
+import ProgressBar from "../ProgressBar";
 import { Zap } from "lucide-react";
 
 const CourseFinalProject = () => {

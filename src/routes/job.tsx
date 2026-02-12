@@ -3,12 +3,12 @@ import { useGameStore } from "../store/useGameStore";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { filterJobs, sortJobs } from "../gameEngine/filterAndSortJobs";
-import JobFilters from "../components/JobFilters";
-import type { SortByOption } from "../components/JobFilters";
-import SearchJobsBtn from "../components/SearchJobsBtn";
-import ToggleBookmarkedJobsBtn from "../components/ToggleBookmarkedJobsBtn";
-import JobsList from "../components/JobsList";
-import CurrentJob from "../components/CurrentJob";
+import JobFilters from "../components/job/JobFilters";
+import type { SortByOption } from "../components/job/JobFilters";
+import SearchJobsBtn from "../components/job/SearchJobsBtn";
+import ToggleBookmarkedJobsBtn from "../components/job/ToggleBookmarkedJobsBtn";
+import JobsList from "../components/job/JobsList";
+import CurrentJob from "../components/job/CurrentJob";
 
 export const Route = createFileRoute("/job")({
   component: RouteComponent,

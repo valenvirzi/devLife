@@ -4,8 +4,8 @@ import { I18nextProvider } from "react-i18next";
 // import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import i18n from "../i18n/config";
 import { ThemeProvider } from "../components/ThemeProvider";
-import Header from "../components/Header";
-import NavBar from "../components/NavBar";
+import Header from "../components/navigation/Header";
+import NavBar from "../components/navigation/NavBar";
 
 export const Route = createRootRoute({
   component: RootComponent,

@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../store/useGameStore";
 import { BookSearch, CodeXml, Layers } from "lucide-react";
-import CourseSection from "../components/CourseSection";
+import CourseSection from "../components/courses/CourseSection";
 import { COURSES, FREE_COURSES } from "../gameEngine/coursesGeneration";
-import CurrentCourse from "../components/CurrentCourse";
+import CurrentCourse from "../components/courses/CurrentCourse";
 import { useState } from "react";
-import CoursesCategorySelector from "../components/CoursesCategorySelector";
+import CoursesCategorySelector from "../components/courses/CoursesCategorySelector";
 
 export const Route = createFileRoute("/courses")({
   component: RouteComponent,

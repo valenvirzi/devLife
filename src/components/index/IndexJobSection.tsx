@@ -1,7 +1,7 @@
-import { useGameStore } from "../store/useGameStore";
+import { useGameStore } from "../../store/useGameStore";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import CurrentJob from "./CurrentJob";
+import CurrentJob from "../job/CurrentJob";
 
 const IndexJobSection = () => {
   const { t } = useTranslation();

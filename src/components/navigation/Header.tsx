@@ -1,6 +1,6 @@
-import { useGameStore } from "../store/useGameStore";
-import { getXpForNextLevel } from "../gameEngine/xpFormulas";
-import ProgressBar from "./ProgressBar";
+import { useGameStore } from "../../store/useGameStore";
+import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
+import ProgressBar from "../ProgressBar";
 import ToggleIndexLink from "./ToggleIndexLink";
 import {
   CalendarClock,

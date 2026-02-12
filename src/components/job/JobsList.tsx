@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { TextSearch } from "lucide-react";
 import JobOfferCard from "./JobOfferCard";
-import { useGameStore } from "../store/useGameStore";
-import type { Job } from "../gameEngine/interfaces/Job";
+import { useGameStore } from "../../store/useGameStore";
+import type { Job } from "../../gameEngine/interfaces/Job";
 
 const JobsList = ({
   roleFilter,

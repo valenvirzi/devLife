@@ -7,10 +7,10 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import RemoteTag from "./RemoteTag";
-import type { Job } from "../gameEngine/interfaces/Job";
-import { useGameStore } from "../store/useGameStore";
-import { getSortedJobRequirements } from "../gameEngine/getSortedJobRequirements";
+import RemoteTag from "../RemoteTag";
+import type { Job } from "../../gameEngine/interfaces/Job";
+import { useGameStore } from "../../store/useGameStore";
+import { getSortedJobRequirements } from "../../gameEngine/getSortedJobRequirements";
 import { useTranslation } from "react-i18next";
 
 const SkillTag = ({

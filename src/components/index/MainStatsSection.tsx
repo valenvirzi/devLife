@@ -1,5 +1,5 @@
 import { Brain, Zap } from "lucide-react";
-import { useGameStore } from "../store/useGameStore";
+import { useGameStore } from "../../store/useGameStore";
 import CircularProgressChart from "./CircularProgressChart";
 
 const MainStatsSection = () => {

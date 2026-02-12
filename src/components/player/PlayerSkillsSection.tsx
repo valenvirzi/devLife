@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useGameStore } from "../store/useGameStore";
-import SkillsCategorySelector from "./SkillsCategorySelector";
+import { useGameStore } from "../../store/useGameStore";
+import SkillsCategorySelector from "../SkillsCategorySelector";
 import ProgressBarStatSection from "./ProgressBarStatSection";
 
 const PlayerSkillsSection = () => {
