@@ -1,5 +1,5 @@
 import { Power } from "lucide-react";
-import { useGameStore } from "../store/useGameStore";
+import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 
 const ResetGameBtn = () => {

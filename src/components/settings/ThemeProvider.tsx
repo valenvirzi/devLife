@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { useGameStore } from "../store/useGameStore";
-import { THEMES } from "../data/themes";
+import { useGameStore } from "../../store/useGameStore";
+import { THEMES } from "../../data/themes";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useGameStore((state) => state.theme);
