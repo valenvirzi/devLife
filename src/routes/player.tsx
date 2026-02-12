@@ -21,7 +21,7 @@ function RouteComponent() {
   };
 
   return (
-    <main className="flex flex-col gap-2 p-5">
+    <main className="flex flex-col gap-4 p-5">
       <button
         onClick={handleEdit}
         className="flex items-center gap-2 self-start"
@@ -29,6 +29,10 @@ function RouteComponent() {
         <h1 className="text-3xl font-semibold">{player.name}</h1>
         <Pencil className="h-4 w-4" />
       </button>
+      <section>
+        {/* TODO: Add experience section with pending upgrades button */}
+        <h2 className="text-lg font-semibold">Pending Upgrades</h2>
+      </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">{t("stats.attributes")}</h2>
         <ul className="flex flex-col gap-2 text-sm">
