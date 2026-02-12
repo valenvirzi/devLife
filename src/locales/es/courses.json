@@ -1,6 +1,7 @@
 {
   "courses": {
     "courses": "Cursos",
+    "browseCourses": "Explorar Cursos",
     "availableCourses": "Cursos Disponibles",
     "currentCourse": "Curso Actual",
     "enrollButton": "Inscribirse",

@@ -1,6 +1,7 @@
 {
   "courses": {
     "courses": "Courses",
+    "browseCourses": "Browse Courses",
     "availableCourses": "Available Courses",
     "currentCourse": "Current Course",
     "enrollButton": "Enroll",
