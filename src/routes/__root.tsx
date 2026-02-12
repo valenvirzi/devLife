@@ -3,7 +3,7 @@ import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { I18nextProvider } from "react-i18next";
 // import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import i18n from "../i18n/config";
-import { ThemeProvider } from "../components/ThemeProvider";
+import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 
