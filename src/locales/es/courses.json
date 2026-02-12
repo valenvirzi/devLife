@@ -33,6 +33,8 @@
     "noSkills": "Sin skills",
     "startCourse": "Comenzar Curso",
     "buyFor": "Comprar por",
-    "locked": "Bloqueado"
+    "locked": "Bloqueado",
+    "workOnProject": "Trabajar en Proyecto",
+    "finalProject": "Proyecto Final"
   }
 }

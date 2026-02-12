@@ -33,7 +33,7 @@ const CourseFinalProject = () => {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
-          Final Project
+          {t("courses:courses.finalProject")}
         </span>
         <div>
           <h3 className="font-semibold">{currentCourseFinalProject?.title}</h3>

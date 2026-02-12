@@ -33,6 +33,8 @@
     "noSkills": "No skills",
     "startCourse": "Start Course",
     "buyFor": "Buy for",
-    "locked": "Locked"
+    "locked": "Locked",
+    "workOnProject": "Work on Project",
+    "finalProject": "Final Project"
   }
 }
