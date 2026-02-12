@@ -105,7 +105,7 @@ function RouteComponent() {
                 icon={stat.icon}
               />
               <article
-                className={`${stat.border} relative mt-2 flex w-22 items-center justify-center rounded-lg border p-4`}
+                className={`${stat.border} relative mt-2 flex items-center justify-center rounded-lg border p-4`}
               >
                 <div className="bg-background absolute -top-3 left-2 flex items-center gap-1 px-2 font-semibold">
                   <ChevronsUp className="h-4 w-4" />
