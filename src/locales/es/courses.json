@@ -36,6 +36,7 @@
     "buyFor": "Comprar por",
     "locked": "Bloqueado",
     "workOnProject": "Trabajar en Proyecto",
-    "finalProject": "Proyecto Final"
+    "finalProject": "Proyecto Final",
+    "currentlyNotEnrolled": "Actualmente no estás inscrito en ningún curso."
   }
 }
