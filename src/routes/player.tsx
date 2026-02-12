@@ -53,6 +53,7 @@ function RouteComponent() {
     {
       title: "programming",
       icon: Keyboard,
+      border: "border-primary",
       color: "primary",
       current: player.programmingSkills,
       max: 100,
@@ -60,6 +61,7 @@ function RouteComponent() {
     {
       title: "softSkills",
       icon: Speech,
+      border: "border-primary",
       color: "primary",
       current: player.softSkills,
       max: 100,
@@ -67,6 +69,7 @@ function RouteComponent() {
     {
       title: "learning",
       icon: BookUp2,
+      border: "border-primary",
       color: "primary",
       current: player.learningSkills,
       max: 100,
@@ -123,7 +126,7 @@ function RouteComponent() {
           {attributes.map((attr) => (
             <li key={attr.title}>
               <ProgressBarStatSection
-                border={`border-${attr.color}`}
+                border={attr.border}
                 bg={`bg-${attr.color}`}
                 title={attr.title}
                 current={attr.current}
