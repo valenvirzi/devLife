@@ -65,9 +65,10 @@ const JobTask = ({ task }: JobTaskProps) => {
           </span>
         </div>
         <ProgressBar
-          color={"bg-primary"}
+          color="bg-primary"
           height="h-4"
-          percentage={percentage}
+          current={task.currentProgress}
+          max={task.requiredProgress}
           isComplete={isComplete}
         />
       </div>

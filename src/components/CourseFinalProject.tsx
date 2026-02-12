@@ -6,17 +6,12 @@ import { Zap } from "lucide-react";
 const CourseFinalProject = () => {
   const { t } = useTranslation();
   const { currentCourse, currentCourseFinalProject } = useGameStore();
-  const percentage = currentCourseFinalProject
-    ? Math.min(
-        100,
-        Math.max(
-          0,
-          (currentCourseFinalProject.currentProgress /
-            currentCourseFinalProject.requiredProgress) *
-            100,
-        ),
-      )
-    : 0;
+  const currentProgress = currentCourseFinalProject?.currentProgress ?? 0;
+  const requiredProgress = currentCourseFinalProject?.requiredProgress ?? 1;
+  const percentage = Math.min(
+    100,
+    Math.max(0, (currentProgress / requiredProgress) * 100),
+  );
   const isComplete = currentCourseFinalProject
     ? currentCourseFinalProject.currentProgress >=
       currentCourseFinalProject.requiredProgress
@@ -55,9 +50,10 @@ const CourseFinalProject = () => {
             </span>
           </div>
           <ProgressBar
-            color={`bg-primary`}
+            color="bg-primary"
             height="h-4"
-            percentage={percentage}
+            current={currentProgress}
+            max={requiredProgress}
             isComplete={isComplete}
           />
         </div>

@@ -1,16 +1,20 @@
 interface ProgressBarProps {
-  percentage: number;
+  current: number;
+  max: number;
   color: string;
-  height: string;
+  height?: string;
   isComplete?: boolean;
 }
 
 function ProgressBar({
-  percentage,
+  current,
+  max,
   color,
   height = "h-3",
   isComplete = false,
 }: ProgressBarProps) {
+  const percentage = Math.min(100, Math.max(0, (current / max) * 100));
+
   return (
     <>
       {/* Bar Track */}

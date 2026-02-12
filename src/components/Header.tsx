@@ -61,13 +61,8 @@ const Header = () => {
         <ProgressBar
           color="bg-blue-400"
           height="h-3"
-          percentage={Math.min(
-            100,
-            Math.max(
-              0,
-              (player.currentXp / getXpForNextLevel(player.level)) * 100,
-            ),
-          )}
+          current={player.currentXp}
+          max={getXpForNextLevel(player.level)}
         />
       </div>
       {!hasReadStorageWarning && (
