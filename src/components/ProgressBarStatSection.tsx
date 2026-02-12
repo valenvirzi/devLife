@@ -6,7 +6,7 @@ interface ProgressBarStatSectionProps {
   title: string;
   current: number;
   max: number;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   border?: string;
   bg?: string;
   height?: string;
@@ -27,8 +27,8 @@ const ProgressBarStatSection = ({
       className={`${border} relative mt-2 w-full rounded-lg border p-4 pt-2`}
     >
       <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
-        <Icon className="h-4 w-4" />
-        <span>{t(`stats.${title}`)}</span>
+        {Icon && <Icon className="h-4 w-4" />}
+        <span>{t(`${title}`)}</span>
       </div>
       <div className="flex flex-col">
         <div className="flex items-baseline gap-0.5 self-end">

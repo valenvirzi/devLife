@@ -15,6 +15,7 @@ import {
 import { useTranslation } from "react-i18next";
 import ProgressBarStatSection from "../components/ProgressBarStatSection";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
+import PlayerSkillsSection from "../components/PlayerSkillsSection";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -32,7 +33,7 @@ function RouteComponent() {
   };
 
   const xp = {
-    title: "xp",
+    title: "stats.xp",
     current: player.currentXp,
     max: getXpForNextLevel(player.level),
     border: "border-xp",
@@ -42,7 +43,7 @@ function RouteComponent() {
 
   const mainStats = [
     {
-      title: "energy",
+      title: "stats.energy",
       current: player.currentEnergy,
       max: player.energyMax,
       recovery: player.energyRecovery,
@@ -51,7 +52,7 @@ function RouteComponent() {
       icon: Zap,
     },
     {
-      title: "focus",
+      title: "stats.focus",
       current: player.currentFocus,
       max: player.focusMax,
       recovery: player.focusRecovery,
@@ -63,7 +64,7 @@ function RouteComponent() {
 
   const attributes = [
     {
-      title: "programming",
+      title: "stats.programming",
       icon: Keyboard,
       border: "border-primary",
       color: "primary",
@@ -71,7 +72,7 @@ function RouteComponent() {
       max: 100,
     },
     {
-      title: "softSkills",
+      title: "stats.softSkills",
       icon: Speech,
       border: "border-primary",
       color: "primary",
@@ -79,7 +80,7 @@ function RouteComponent() {
       max: 100,
     },
     {
-      title: "learning",
+      title: "stats.learning",
       icon: BookUp2,
       border: "border-primary",
       color: "primary",
@@ -169,6 +170,11 @@ function RouteComponent() {
             </li>
           ))}
         </ul>
+      </section>
+      <hr className="border-border" />
+      <PlayerSkillsSection />
+      <section className="flex flex-col">
+        <h2 className="text-lg font-semibold">Job</h2>
       </section>
       <ResetGameBtn />
     </main>

@@ -17,7 +17,10 @@
     "softSkills": "Soft Skills",
     "learning": "Learning",
     "attributes": "Attributes",
-    "recovery": "Recovery"
+    "recovery": "Recovery",
+    "languages": "Languages",
+    "frameworks": "Frameworks",
+    "specializations": "Specializations"
   },
   "common": {
     "player": "Player",
@@ -43,5 +46,26 @@
     "storageWarning": "Storage warning",
     "storageWarningMsg": "This game uses local storage to save your progress. Clearing your local storage or using a different browser/device will result in loss of your saved data.",
     "understand": "I Understand"
+  },
+  "skills": {
+    "html": "HTML",
+    "css": "CSS",
+    "javaScript": "JavaScript",
+    "typeScript": "TypeScript",
+    "sql": "SQL",
+    "python": "Python",
+    "java": "Java",
+    "react": "React",
+    "nextJS": "Next.js",
+    "tailwind": "Tailwind",
+    "spring": "Spring",
+    "django": "Django",
+    "node": "Node.js",
+    "frontEnd": "Front-end",
+    "backEnd": "Back-end",
+    "teamLead": "Team Lead",
+    "devOps": "DevOps",
+    "gameDev": "Game Dev",
+    "mobileDev": "Mobile Dev"
   }
 }
