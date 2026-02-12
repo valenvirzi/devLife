@@ -34,7 +34,8 @@ function RouteComponent() {
       current: player.currentEnergy,
       max: player.energyMax,
       recovery: player.energyRecovery,
-      color: "energy-stat",
+      border: "border-energy-stat",
+      bg: "bg-energy-stat",
       icon: Zap,
     },
     {
@@ -42,7 +43,8 @@ function RouteComponent() {
       current: player.currentFocus,
       max: player.focusMax,
       recovery: player.focusRecovery,
-      color: "focus-stat",
+      border: "border-focus-stat",
+      bg: "bg-focus-stat",
       icon: Brain,
     },
   ];
@@ -86,20 +88,21 @@ function RouteComponent() {
         <div>Level {player.level}</div>
       </section>
       <hr className="border-border" />
-      <section className="flex flex-col gap-1">
+      <section className="flex flex-col">
         <h2 className="text-lg font-semibold">Main Stats</h2>
         <ul className="flex flex-col gap-2 py-2 text-sm">
           {mainStats.map((stat) => (
             <li className="flex gap-2" key={stat.title}>
               <ProgressBarStatSection
-                color={stat.color}
+                border={stat.border}
+                bg={stat.bg}
                 title={stat.title}
                 current={stat.current}
                 max={stat.max}
                 icon={stat.icon}
               />
               <article
-                className={`border-${stat.color} relative mt-2 flex w-22 items-center justify-center rounded-lg border p-4`}
+                className={`${stat.border} relative mt-2 flex w-22 items-center justify-center rounded-lg border p-4`}
               >
                 <div className="bg-background absolute -top-3 left-2 flex items-center gap-1 px-2 font-semibold">
                   <ChevronsUp className="h-4 w-4" />
@@ -114,13 +117,14 @@ function RouteComponent() {
         </ul>
       </section>
       <hr className="border-border" />
-      <section className="flex flex-col gap-2">
+      <section className="flex flex-col">
         <h2 className="text-lg font-semibold">{t("stats.attributes")}</h2>
         <ul className="flex flex-col gap-2 py-2 text-sm">
           {attributes.map((attr) => (
             <li key={attr.title}>
               <ProgressBarStatSection
-                color={attr.color}
+                border={`border-${attr.color}`}
+                bg={`bg-${attr.color}`}
                 title={attr.title}
                 current={attr.current}
                 max={attr.max}

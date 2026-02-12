@@ -7,7 +7,8 @@ interface ProgressBarStatSectionProps {
   current: number;
   max: number;
   icon: LucideIcon;
-  color: string;
+  border?: string;
+  bg?: string;
   height?: string;
 }
 
@@ -16,13 +17,14 @@ const ProgressBarStatSection = ({
   current,
   max,
   icon: Icon,
-  color,
+  border = "border-text-muted",
+  bg = "bg-background",
   height = "h-4",
 }: ProgressBarStatSectionProps) => {
   const { t } = useTranslation();
   return (
     <article
-      className={`border-${color} relative mt-2 w-full rounded-lg border p-4 pt-2`}
+      className={`${border} relative mt-2 w-full rounded-lg border p-4 pt-2`}
     >
       <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
         <Icon className="h-4 w-4" />
@@ -33,12 +35,7 @@ const ProgressBarStatSection = ({
           <span className="text-base font-semibold">{current}</span>
           <span className="text-text-muted text-xs">/{max}</span>
         </div>
-        <ProgressBar
-          color={`bg-${color}`}
-          height={height}
-          current={current}
-          max={max}
-        />
+        <ProgressBar color={bg} height={height} current={current} max={max} />
       </div>
     </article>
   );
