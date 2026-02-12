@@ -274,6 +274,7 @@ const JobFilters = ({
             onClick={() => {
               onFilterChange({ role: "", seniority: "", remote: null });
               onSortChange({ by: "none", order: "desc" });
+              toggleShowFilters();
             }}
             className="border-button text-button-text bg-button/10 mt-1 flex cursor-pointer items-center gap-1 self-start rounded-sm border p-2 text-sm transition-all hover:brightness-110 active:scale-95"
           >
