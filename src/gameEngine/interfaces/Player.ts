@@ -21,7 +21,6 @@ export interface Player {
   learningSkills: number; // learning rate bonus
   programmingSkills: number;
   softSkills: number;
-  experience: number;
 
   // Job Search
   maxJobSearchTries: number;
@@ -31,6 +30,7 @@ export interface Player {
   bookmarkedJobsLimit: number;
 
   // Job
+  experience: number;
   currentJobTenure: number | undefined; // How long the player has been in this job (in weeks)
 
   // Courses
