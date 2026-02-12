@@ -100,7 +100,7 @@ function RouteComponent() {
       <section className="flex flex-col gap-1">
         {/* TODO: Add experience section with pending upgrades button */}
         <h2 className="text-lg font-semibold">Experience</h2>
-        <div className="flex gap-2 py-2">
+        <div className="flex gap-2 py-2 text-sm">
           <ProgressBarStatSection
             border={xp.border}
             bg={xp.bg}
@@ -110,7 +110,7 @@ function RouteComponent() {
             icon={xp.icon}
           />
           <button
-            className={`relative flex items-center justify-center border ${xp.border} bg-xp/20 mt-2 aspect-square rounded-lg p-4 text-sm font-semibold transition-all active:scale-95 ${player.pendingUpgrades > 0 ? "animate-pulse cursor-pointer" : "cursor-not-allowed opacity-70"}`}
+            className={`relative flex items-center justify-center border ${xp.border} bg-xp/20 mt-2 aspect-square rounded-lg p-4 text-sm font-semibold transition-all ${player.pendingUpgrades > 0 ? "animate-pulse cursor-pointer active:scale-95" : "cursor-not-allowed opacity-70"}`}
             disabled={player.pendingUpgrades <= 0}
             type="button"
           >
