@@ -10,6 +10,7 @@
   "stats": {
     "energy": "Energía",
     "focus": "Cognición",
+    "xp": "XP",
     "xpBonus": "Bonus de XP",
     "noBonus": "Sin Bonus",
     "programming": "Programación",
@@ -36,6 +37,7 @@
     "claimRewards": "Reclamar Recompensas",
     "rewards": "Recompensas",
     "results": "resultados",
+    "pendingUpgrades": "Mejoras Pendientes",
     "resetGame": "Reiniciar Juego",
     "resetGameConfirm": "¿Estás seguro de que deseas reiniciar el juego?\nEsta acción no se puede deshacer.\n(Las configuraciones y logros se conservarán.)",
     "storageWarning": "Advertencia de almacenamiento",

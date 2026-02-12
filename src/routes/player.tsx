@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import ResetGameBtn from "../components/ResetGameBtn";
 import { useGameStore } from "../store/useGameStore";
 import {
+  ArrowBigUpDash,
   BookUp2,
   Brain,
   ChevronsUp,
+  FlaskConical,
   Keyboard,
   Pencil,
   Speech,
@@ -12,6 +14,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ProgressBarStatSection from "../components/ProgressBarStatSection";
+import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -26,6 +29,15 @@ function RouteComponent() {
     if (newName && newName.trim() !== "") {
       changePlayerName(newName.trim());
     }
+  };
+
+  const xp = {
+    title: "xp",
+    current: player.currentXp,
+    max: getXpForNextLevel(player.level),
+    border: "border-xp",
+    bg: "bg-xp",
+    icon: FlaskConical,
   };
 
   const mainStats = [
@@ -88,7 +100,28 @@ function RouteComponent() {
       <section className="flex flex-col gap-1">
         {/* TODO: Add experience section with pending upgrades button */}
         <h2 className="text-lg font-semibold">Experience</h2>
-        <div>Level {player.level}</div>
+        <div className="flex gap-2 py-2">
+          <ProgressBarStatSection
+            border={xp.border}
+            bg={xp.bg}
+            title={xp.title}
+            current={xp.current}
+            max={xp.max}
+            icon={xp.icon}
+          />
+          <button
+            className={`relative flex items-center justify-center border ${xp.border} bg-xp/20 mt-2 aspect-square rounded-lg p-4 text-sm font-semibold transition-all active:scale-95 ${player.pendingUpgrades > 0 ? "animate-pulse cursor-pointer" : "cursor-not-allowed opacity-70"}`}
+            disabled={player.pendingUpgrades <= 0}
+            type="button"
+          >
+            <ArrowBigUpDash className={`h-8 w-8`} />
+            {player.pendingUpgrades > 0 ? (
+              <span className="bg-xp absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-xs text-white">
+                {player.pendingUpgrades}
+              </span>
+            ) : null}
+          </button>
+        </div>
       </section>
       <hr className="border-border" />
       <section className="flex flex-col">

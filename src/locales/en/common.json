@@ -10,6 +10,7 @@
   "stats": {
     "energy": "Energy",
     "focus": "Focus",
+    "xp": "XP",
     "xpBonus": "XP Bonus",
     "noBonus": "No Bonus",
     "programming": "Programming",
@@ -36,6 +37,7 @@
     "claimRewards": "Claim Rewards",
     "rewards": "Rewards",
     "results": "results",
+    "pendingUpgrades": "Pending Upgrades",
     "resetGame": "Reset Game",
     "resetGameConfirm": "Are you sure you want to reset the game\nThis action cannot be undone.\n(Settings and Achievements will be preserved.)",
     "storageWarning": "Storage warning",
