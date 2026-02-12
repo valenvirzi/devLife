@@ -99,7 +99,7 @@ const JobFilters = ({
               </h4>
             </div>
             <button
-              className="border-button text-button-text bg-button flex items-center justify-center rounded-sm border"
+              className="border-button text-button-text bg-button/20 flex items-center justify-center rounded-sm border"
               onClick={toggleShowFilters}
               type="button"
             >
@@ -115,12 +115,12 @@ const JobFilters = ({
                 {t("jobs:filter.role")}
               </label>
               <select
-                id="role-fi-mobilelter"
+                id="role-filter-mobile"
                 value={filters.role}
                 onChange={(e) =>
                   onFilterChange({ ...filters, role: e.target.value })
                 }
-                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+                className="border-button text-button-text bg-button/20 rounded-sm border p-2 text-sm outline-none"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableRoles.map((role) => (
@@ -138,12 +138,12 @@ const JobFilters = ({
                 {t("jobs:filter.seniority")}
               </label>
               <select
-                id="seniori-mobilety-filter"
+                id="seniority-filter-mobile"
                 value={filters.seniority}
                 onChange={(e) =>
                   onFilterChange({ ...filters, seniority: e.target.value })
                 }
-                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+                className="border-button text-button-text bg-button/20 rounded-sm border p-2 text-sm outline-none"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableSeniorities.map((seniority) => (
@@ -220,7 +220,7 @@ const JobFilters = ({
                 onChange={(e) =>
                   onSortChange({ ...sort, by: e.target.value as SortByOption })
                 }
-                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+                className="border-button text-button-text bg-button/20 rounded-sm border p-2 text-sm outline-none"
               >
                 <option value="none">{t("jobs:filter.none")}</option>
                 <option value="salary">{t("jobs:filter.salary")}</option>
@@ -275,7 +275,7 @@ const JobFilters = ({
               onFilterChange({ role: "", seniority: "", remote: null });
               onSortChange({ by: "none", order: "desc" });
             }}
-            className="border-button text-button-text bg-button/10 mt-1 flex cursor-pointer items-center gap-1 self-start rounded-sm border px-3 py-1.5 text-sm transition-all hover:brightness-110 active:scale-95"
+            className="border-button text-button-text bg-button/10 mt-1 flex cursor-pointer items-center gap-1 self-start rounded-sm border p-2 text-sm transition-all hover:brightness-110 active:scale-95"
           >
             <RotateCcw className="h-4 w-4" />
             <span>{t("jobs:filter.reset")}</span>
