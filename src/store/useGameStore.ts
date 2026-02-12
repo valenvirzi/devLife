@@ -56,6 +56,7 @@ interface GameState {
   updateCurrentCourse: (course: Course | null) => void;
   generateNewCourseFinalProject: () => void;
   addProgressToCurrentCourseFinalProject: (bonusProgress: number) => void;
+  claimCompletedCourseRewards: () => void;
   resetGame: () => void;
 
   // Settings
@@ -380,6 +381,24 @@ export const useGameStore = create<GameState>()(
                   ? state.currentCourseFinalProject.requiredProgress
                   : updatedProgress,
               },
+            };
+          }
+        });
+      },
+      claimCompletedCourseRewards: () => {
+        set((state) => {
+          if (!state.currentCourse || !state.currentCourseFinalProject) {
+            throw new Error(
+              "No current course or final project to claim rewards from.",
+            );
+          } else if (
+            state.currentCourseFinalProject.currentProgress <
+            state.currentCourseFinalProject.requiredProgress
+          ) {
+            throw new Error("Final project is not yet completed.");
+          } else {
+            return {
+              // TODO: Add course rewards to player state (skills, stats, money, etc.) and make sure to round them properly and not allow them to go over the maximum.
             };
           }
         });

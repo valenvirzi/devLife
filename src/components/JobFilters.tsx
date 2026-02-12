@@ -83,7 +83,7 @@ const JobFilters = ({
             : "pointer-events-none opacity-0"
         }`}
         onClick={handleBackdropClick}
-        aria-hidden={!showFilters}
+        inert={!showFilters ? true : undefined}
       >
         <div
           className={`bg-background flex w-full flex-col gap-4 rounded-t-md px-5 py-4 transition-transform duration-300 ease-out ${

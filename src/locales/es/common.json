@@ -14,7 +14,8 @@
     "noBonus": "Sin Bonus",
     "programming": "Programación",
     "softSkills": "Habilidades Blandas",
-    "learning": "Aprendizaje"
+    "learning": "Aprendizaje",
+    "attributes": "Atributos"
   },
   "common": {
     "player": "Jugador",

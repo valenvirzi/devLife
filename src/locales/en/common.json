@@ -14,7 +14,8 @@
     "noBonus": "No Bonus",
     "programming": "Programming",
     "softSkills": "Soft Skills",
-    "learning": "Learning"
+    "learning": "Learning",
+    "attributes": "Attributes"
   },
   "common": {
     "player": "Player",
