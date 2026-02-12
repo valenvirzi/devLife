@@ -5,12 +5,15 @@ import { BookSearch, CodeXml, CreditCard, Layers, Tag } from "lucide-react";
 import CourseSection from "../components/CourseSection";
 import { COURSES, FREE_COURSES } from "../gameEngine/coursesGeneration";
 import CurrentCourse from "../components/CurrentCourse";
+import { useState } from "react";
 
 export const Route = createFileRoute("/courses")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const [shownCategory, setShownCategory] = useState<"free" | "paid">("free");
+
   const { t } = useTranslation();
   const { currentCourse } = useGameStore();
 
@@ -30,12 +33,41 @@ function RouteComponent() {
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
       </div>
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2">
-          <Tag className="h-6 w-6" />
-          <h3 className="text-xl font-semibold">{t("courses:courses.free")}</h3>
-        </div>
-        <div className="pl-2">
+      <div className="bg-muted border-text-muted relative flex w-full rounded-lg border p-1">
+        <div
+          className={`bg-primary absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-md transition-all duration-200 ease-in-out ${
+            shownCategory === "paid" ? "left-[calc(50%+2px)]" : "left-1"
+          }`}
+        />
+        <button
+          type="button"
+          className={`relative z-10 flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md py-2 transition-colors duration-200 ${
+            shownCategory === "free"
+              ? "text-button-text"
+              : "text-text-muted hover:text-text"
+          }`}
+          onClick={() => setShownCategory("free")}
+        >
+          <Tag className="h-5 w-5" />
+          <span className="font-semibold">{t("courses:courses.free")}</span>
+        </button>
+        <button
+          type="button"
+          className={`relative z-10 flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md py-2 transition-colors duration-200 ${
+            shownCategory === "paid"
+              ? "text-button-text"
+              : "text-text-muted hover:text-text"
+          }`}
+          onClick={() => setShownCategory("paid")}
+        >
+          <CreditCard className="h-5 w-5" />
+          <span className="font-semibold">{t("courses:courses.paid")}</span>
+        </button>
+      </div>
+      <div className="relative">
+        <div
+          className={`flex flex-col gap-2 pl-2 transition-opacity duration-200 ${shownCategory === "free" ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"}`}
+        >
           <CourseSection
             title="languages"
             icon={CodeXml}
@@ -52,14 +84,9 @@ function RouteComponent() {
             techList={FREE_COURSES.specializationsCourses}
           />
         </div>
-      </div>
-      <hr className="border-border" />
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2">
-          <CreditCard className="h-6 w-6" />
-          <h3 className="text-xl font-semibold">{t("courses:courses.paid")}</h3>
-        </div>
-        <div className="pl-2">
+        <div
+          className={`flex flex-col gap-2 pl-2 transition-opacity duration-200 ${shownCategory === "paid" ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"}`}
+        >
           <CourseSection
             title="languages"
             icon={CodeXml}

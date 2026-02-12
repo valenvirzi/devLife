@@ -22,14 +22,6 @@ const Header = () => {
     setHasReadStorageWarning,
   } = useGameStore();
 
-  // TODO: Move this function to the player page
-  // const handleEdit = () => {
-  //   const newName = prompt("Enter your new name:", player.name);
-  //   if (newName && newName.trim() !== "") {
-  //     changePlayerName(newName.trim());
-  //   }
-  // };
-
   const handleOpenAlert = () => {
     setShowAlert(true);
   };
@@ -50,9 +42,7 @@ const Header = () => {
             pathTo="/player"
             className="flex items-center hover:cursor-pointer"
           >
-            <h1 className="text-xl font-bold tracking-tight">
-              {t(`common.${player.name}`)}
-            </h1>
+            <h1 className="text-xl font-bold tracking-tight">{player.name}</h1>
             <ChevronRight strokeWidth={3} className="h-5 w-5" />
           </ToggleIndexLink>
         </div>
@@ -62,9 +52,9 @@ const Header = () => {
             {t("common.lv")}.{player.level}
           </span>
           <span>
-            XP {player.currentXp}/
+            XP {player.currentXp}
             <span className="text-xp/80">
-              {getXpForNextLevel(player.level)}
+              /{getXpForNextLevel(player.level)}
             </span>
           </span>
         </div>
