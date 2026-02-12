@@ -1,6 +1,6 @@
-import { useGameStore } from "../store/useGameStore";
-import { THEMES } from "../data/themes";
-import type { ThemeId } from "../gameEngine/interfaces/Theme";
+import { useGameStore } from "../../store/useGameStore";
+import { THEMES } from "../../data/themes";
+import type { ThemeId } from "../../gameEngine/interfaces/Theme";
 
 export function ThemeSwitcher() {
   const { theme, unlockedThemes, setTheme } = useGameStore();
