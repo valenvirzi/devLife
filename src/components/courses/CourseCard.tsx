@@ -14,6 +14,7 @@ const CourseCard = (course: Course) => {
   const handleStartCourse = () => {
     if (available && player.money >= course.cost) {
       // TODO: Deduct money and start the course if cost > 0
+
       updateCurrentCourse(course);
       generateNewCourseFinalProject();
     }
