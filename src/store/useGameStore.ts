@@ -388,9 +388,7 @@ export const useGameStore = create<GameState>()(
       claimCompletedCourseRewards: () => {
         set((state) => {
           if (!state.currentCourse || !state.currentCourseFinalProject) {
-            throw new Error(
-              "No current course or final project to claim rewards from.",
-            );
+            throw new Error("No current course to claim rewards from.");
           } else if (
             state.currentCourseFinalProject.currentProgress <
             state.currentCourseFinalProject.requiredProgress
