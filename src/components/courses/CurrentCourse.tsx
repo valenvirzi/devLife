@@ -12,8 +12,8 @@ const CurrentCourse = () => {
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-lg font-semibold">
-            {currentCourse?.titlePrefix}{" "}
-            {currentCourse?.tech.toLocaleUpperCase()}
+            {t(`courses:courses.${currentCourse?.titlePrefix}`)}{" "}
+            {t(`skills.${currentCourse?.tech}`)}
           </h3>
           <span className={`text-text-muted text-sm font-medium`}>
             {currentCourse?.duration ?? 0} {t("common.weeksLeft")}

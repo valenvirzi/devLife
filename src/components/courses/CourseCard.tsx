@@ -20,12 +20,39 @@ const CourseCard = (course: Course) => {
     }
   };
 
+  let borderColor = "";
+  switch (course.difficulty) {
+    case 1:
+      borderColor = "border-green-500";
+      break;
+    case 2:
+      borderColor = "border-lime-500";
+      break;
+    case 3:
+      borderColor = "border-yellow-400";
+      break;
+    case 4:
+      borderColor = "border-orange-400";
+      break;
+    case 5:
+      borderColor = "border-red-500";
+      break;
+    default:
+      borderColor = "border-gray-400";
+  }
+
   return (
-    <article className="border-border text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border-2 px-4 py-3 font-sans">
+    <article
+      className={`${borderColor} text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border-2 px-4 py-3 pt-4 font-sans`}
+    >
+      <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
+        {/* {Icon && <Icon className="h-4 w-4" />} */}
+        <span className="text-text-muted">{t(`skills.${course.tech}`)}</span>
+      </div>
       <div className="flex flex-col gap-1">
         <h3 className="text-lg font-semibold">
           {t(`courses:courses.${course.titlePrefix}`)}{" "}
-          {course.tech.toLocaleUpperCase()}
+          {t(`skills.${course.tech}`)}
         </h3>
         <DifficultyIndicator difficulty={course.difficulty} />
       </div>
@@ -70,7 +97,7 @@ const CourseCard = (course: Course) => {
                     >
                       <ArrowBigUpDash className="text-xp h-5 w-5" />
                       <span>
-                        {tech.toUpperCase()}: +{impact}
+                        {t(`skills.${tech}`)}: +{impact}
                       </span>
                     </li>
                   );
