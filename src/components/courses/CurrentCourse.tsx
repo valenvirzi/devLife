@@ -15,11 +15,16 @@ const CurrentCourse = () => {
             {t(`courses:courses.${currentCourse?.titlePrefix}`)}{" "}
             {t(`skills.${currentCourse?.tech}`)}
           </h3>
+          <span className={`text-text-muted font-medium`}>
+            {t(`skills.${currentCourse?.tech}`)}
+          </span>
+        </div>
+        <div className="flex items-center justify-between">
+          <DifficultyIndicator difficulty={currentCourse?.difficulty ?? 1} />
           <span className={`text-text-muted text-sm font-medium`}>
             {currentCourse?.duration ?? 0} {t("common.weeksLeft")}
           </span>
         </div>
-        <DifficultyIndicator difficulty={currentCourse?.difficulty ?? 1} />
       </div>
       <CourseFinalProject />
       <div className="flex flex-col gap-1">
