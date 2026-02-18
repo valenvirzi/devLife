@@ -4,12 +4,30 @@ import DifficultyIndicator from "./DifficultyIndicator";
 import { isCourseAvailable } from "../../gameEngine/isCourseAvailable";
 import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
+import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
 
 const CourseCard = (course: Course) => {
-  const { player, updateCurrentCourse, generateNewCourseFinalProject } =
-    useGameStore();
+  const {
+    player,
+    currentCourse,
+    updateCurrentCourse,
+    generateNewCourseFinalProject,
+  } = useGameStore();
   const { t } = useTranslation();
   const available = isCourseAvailable(player, course);
+  const completed = isCourseCompleted(player, course);
+  const currentlyEnrolled = currentCourse?.id === course.id;
+  const canAfford = player.money >= course.cost;
+
+  const isDisabled = !available || !canAfford || currentlyEnrolled || completed;
+
+  const getButtonLabel = () => {
+    if (completed) return t("courses:courses.completed");
+    if (currentlyEnrolled) return t("courses:courses.inProgress");
+    if (!available) return t("courses:courses.locked");
+    if (course.cost === 0) return t("courses:courses.startCourse");
+    return `${t("courses:courses.buyFor")} $${course.cost}`;
+  };
 
   const handleStartCourse = () => {
     if (available && player.money >= course.cost) {
@@ -46,6 +64,7 @@ const CourseCard = (course: Course) => {
       className={`${borderColor} text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border px-4 py-3 pt-4 font-sans`}
     >
       <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
+        {/* TODO: Add icon to each Tech */}
         {/* {Icon && <Icon className="h-4 w-4" />} */}
         <span className="text-text-muted">{t(`skills.${course.tech}`)}</span>
       </div>
@@ -107,16 +126,12 @@ const CourseCard = (course: Course) => {
         </ul>
       </div>
       <button
-        className={`bg-button text-button-text rounded-sm p-2 font-semibold ${available ? "cursor-pointer" : "cursor-not-allowed opacity-60"}`}
-        disabled={!available || player.money < course.cost}
+        className={`bg-button text-button-text rounded-sm p-2 font-semibold ${isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+        disabled={isDisabled}
         type="button"
         onClick={handleStartCourse}
       >
-        {available
-          ? course.cost === 0
-            ? t("courses:courses.startCourse")
-            : `${t("courses:courses.buyFor")} $${course.cost}`
-          : t("courses:courses.locked")}
+        {getButtonLabel()}
       </button>
     </article>
   );

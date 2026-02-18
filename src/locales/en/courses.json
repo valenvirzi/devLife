@@ -6,6 +6,8 @@
     "currentCourse": "Current Course",
     "enrollButton": "Enroll",
     "enrolled": "Enrolled",
+    "inProgress": "In Progress",
+    "completed": "Completed",
     "difficulty": "Difficulty",
     "duration": "Duration",
     "price": "Price",

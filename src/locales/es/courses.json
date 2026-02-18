@@ -6,6 +6,8 @@
     "currentCourse": "Curso Actual",
     "enrollButton": "Inscribirse",
     "enrolled": "Inscrito",
+    "inProgress": "En Progreso",
+    "completed": "Completado",
     "difficulty": "Dificultad",
     "duration": "Duración",
     "price": "Precio",
