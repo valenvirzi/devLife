@@ -10,7 +10,7 @@ const CourseCard = (course: Course) => {
   const {
     player,
     currentCourse,
-    updateCurrentCourse,
+    enrollInCourse,
     generateNewCourseFinalProject,
   } = useGameStore();
   const { t } = useTranslation();
@@ -33,7 +33,7 @@ const CourseCard = (course: Course) => {
     if (available && player.money >= course.cost) {
       // TODO: Deduct money and start the course if cost > 0
 
-      updateCurrentCourse(course);
+      enrollInCourse(course);
       generateNewCourseFinalProject();
     }
   };

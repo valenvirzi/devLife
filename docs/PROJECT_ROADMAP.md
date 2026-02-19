@@ -32,7 +32,7 @@
 
 | Task                                                 | Location                    | Description                                                 |
 | ---------------------------------------------------- | --------------------------- | ----------------------------------------------------------- |
-| ~~Add confirmation before replacing current course~~ | ~~`useGameStore.ts:309`~~   | ✅ Done — confirm() dialog in `updateCurrentCourse`         |
+| ~~Add confirmation before replacing current course~~ | ~~`useGameStore.ts:309`~~   | ✅ Done — confirm() dialog in `enrollInCourse` / `dropCurrentCourse`  |
 | Wire `CourseFinalProject.tsx` buttons to store       | `CourseFinalProject.tsx:20` | Connect `handleWorkOnFinalProject` and `handleClaimRewards` |
 | Deduct money when starting paid course               | `CourseCard.tsx:14`         | Check player money and deduct cost when cost > 0            |
 | ~~Translate CourseCard text with i18n~~              | ~~`CourseCard.tsx:20,84`~~  | ✅ Done — `useTranslation` used throughout CourseCard       |
@@ -231,7 +231,7 @@
 
 - [x] **Create course enrollment logic** (basic)
 - [ ] **Deduct money for paid courses** _(TODO: CourseCard.tsx:14)_
-- [x] **Add confirmation before replacing current course** — `confirm()` dialog in `updateCurrentCourse`
+- [x] **Add confirmation before replacing current course** — confirm() dialog in `enrollInCourse` / `dropCurrentCourse`
 - [x] **Translate CourseCard text** — `useTranslation` used throughout
 - [ ] **Weekly automatic progress based on learningSkills** _(TODO: useGameStore.ts:152)_
 

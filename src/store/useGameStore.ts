@@ -53,7 +53,8 @@ interface GameState {
   generateNewJobTask: () => void;
   addProgressToCurrentJobTask: (bonusProgress?: number) => void;
   claimJobTaskRewards: () => void;
-  updateCurrentCourse: (course: Course | null) => void;
+  enrollInCourse: (course: Course) => void;
+  dropCurrentCourse: () => void;
   generateNewCourseFinalProject: () => void;
   addProgressToCurrentCourseFinalProject: (bonusProgress: number) => void;
   claimCompletedCourseRewards: () => void;
@@ -311,24 +312,42 @@ export const useGameStore = create<GameState>()(
           }
         });
       },
-      updateCurrentCourse: (course) => {
+      enrollInCourse: (course) => {
         set((state) => {
-          if (course && state.player.money < course.cost) {
+          if (state.player.money < course.cost) {
             throw new Error("Not enough money to enroll in this course.");
           }
-          if (state.currentCourse && course) {
+          if (state.currentCourse) {
             if (
-              confirm(
+              !confirm(
                 "Are you sure you want to replace your current course? Current progress will be lost.",
               )
             ) {
-              return { currentCourse: course, currentCourseFinalProject: null };
-            } else {
               return {};
             }
-          } else {
-            return { currentCourse: course, currentCourseFinalProject: null };
           }
+          return {
+            currentCourse: course,
+            currentCourseFinalProject: null,
+            player: {
+              ...state.player,
+              money: state.player.money - course.cost,
+            },
+          };
+        });
+      },
+      dropCurrentCourse: () => {
+        set((state) => {
+          if (!state.currentCourse) {
+            throw new Error("No course to drop.");
+          }
+          if (!confirm("Are you sure you want to drop your current course? All progress will be lost.")) {
+            return {};
+          }
+          return {
+            currentCourse: null,
+            currentCourseFinalProject: null,
+          };
         });
       },
       generateNewCourseFinalProject: () => {
