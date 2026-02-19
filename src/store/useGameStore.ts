@@ -313,6 +313,9 @@ export const useGameStore = create<GameState>()(
       },
       updateCurrentCourse: (course) => {
         set((state) => {
+          if (course && state.player.money < course.cost) {
+            throw new Error("Not enough money to enroll in this course.");
+          }
           if (state.currentCourse && course) {
             if (
               confirm(

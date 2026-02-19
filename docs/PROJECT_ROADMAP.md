@@ -1,7 +1,7 @@
 # DevLife - Complete Project Roadmap
 
 > **Target Timeline:** ~20 days  
-> **Last Updated:** February 1, 2026  
+> **Last Updated:** February 19, 2026  
 > **Status:** In Active Development
 
 ---
@@ -30,34 +30,37 @@
 
 ### 🟢 Easy (Quick Wins - Few Hours Each)
 
-| Task                                             | Location                    | Description                                                     |
-| ------------------------------------------------ | --------------------------- | --------------------------------------------------------------- |
-| Add confirmation before replacing current course | `useGameStore.ts:309`       | Show dialog when enrolling in new course while already enrolled |
-| Deduct money when starting paid course           | `CourseCard.tsx:14`         | Check player money and deduct cost when cost > 0                |
-| Translate CourseCard text with i18n              | `CourseCard.tsx:20,84`      | Use `useTranslation` hook for all text                          |
-| Choose better colors for each Theme              | `index.css:3`               | Refine theme color palettes                                     |
-| Apply correct Tailwind classes to elements       | `index.css:4`               | Ensure theme variables used consistently                        |
-| Simplify playerStatsFunctions                    | `playerStatsFunctions.ts:9` | Combine two functions into one parameterized function           |
-| Move XP display to player page                   | `Header.tsx:25`             | Relocate the XP display function                                |
-| Move generation helpers to module                | `data/jobs.ts:38`           | Extract helpers for cleaner code                                |
+| Task                                                 | Location                    | Description                                                 |
+| ---------------------------------------------------- | --------------------------- | ----------------------------------------------------------- |
+| ~~Add confirmation before replacing current course~~ | ~~`useGameStore.ts:309`~~   | ✅ Done — confirm() dialog in `updateCurrentCourse`         |
+| Wire `CourseFinalProject.tsx` buttons to store       | `CourseFinalProject.tsx:20` | Connect `handleWorkOnFinalProject` and `handleClaimRewards` |
+| Deduct money when starting paid course               | `CourseCard.tsx:14`         | Check player money and deduct cost when cost > 0            |
+| ~~Translate CourseCard text with i18n~~              | ~~`CourseCard.tsx:20,84`~~  | ✅ Done — `useTranslation` used throughout CourseCard       |
+| Choose better colors for each Theme                  | `index.css:3`               | Refine theme color palettes                                 |
+| Apply correct Tailwind classes to elements           | `index.css:4`               | Ensure theme variables used consistently                    |
+| Simplify playerStatsFunctions                        | `playerStatsFunctions.ts:9` | Combine two functions into one parameterized function       |
+| Move generation helpers to module                    | `data/jobs.ts:38`           | Extract helpers for cleaner code                            |
+| Add UI error notifications                           | `useGameStore.ts:70`        | Store throws errors but UI doesn't show them to user        |
 
 ### 🟡 Medium (Half-Day to Full Day Each)
 
-| Task                                                | Location                        | Description                                         |
-| --------------------------------------------------- | ------------------------------- | --------------------------------------------------- |
-| Finish advanceWeek function                         | `useGameStore.ts:152`           | Complete course progress, events, game over checks  |
-| Expire random job offers weekly                     | `useGameStore.ts:153`           | Implement job expiration with item to reduce chance |
-| Ensure new job offers are unique                    | `useGameStore.ts:197`           | Check against existing availableJobs before adding  |
-| Add minigame bonus progress to tasks                | `useGameStore.ts:241`           | Create minigame results affecting progress          |
-| Bookmarked jobs expiration feature                  | `useGameStore.ts:68`            | Jobs can expire even when bookmarked                |
-| Add randomness to job required skills               | `jobsGeneration.ts:13`          | Vary job requirements for more variety              |
-| Review and optimize jobsGeneration code             | `jobsGeneration.ts:11`          | Performance audit and refactoring                   |
-| Player upgrades affect job generation               | `jobsGeneration.ts:104,106,117` | Items/perks modify remote chance, min/max salary    |
-| Complete item templates                             | `itemsGeneration.ts:17`         | Flesh out all item definitions                      |
-| Implement work on final project logic               | `CourseFinalProject.tsx:26`     | Add button handler in GameStore                     |
-| Implement claim course rewards logic                | `CourseFinalProject.tsx:30`     | Skills update on course completion                  |
-| Change job application to "Submit Application" flow | `JobOfferCard.tsx:50`           | Add acceptance/rejection chance based on stats      |
-| Add minigame bonus progress to tasks                | `taskGeneration.ts:62`          | Create minigame system for extra progress           |
+| Task                                                | Location                        | Description                                                             |
+| --------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------- |
+| Finish advanceWeek function                         | `useGameStore.ts:152`           | Complete course progress, events, game over checks                      |
+| ~~Expire random job offers weekly~~                 | ~~`useGameStore.ts:153`~~       | ✅ Done — `expireJobOffers` called in `advanceWeek`                     |
+| ~~Bookmarked jobs expiration feature~~              | ~~`useGameStore.ts:68`~~        | ✅ Done — bookmarked jobs expire with `jobExpirationReductionFactor`    |
+| Complete `claimCompletedCourseRewards` logic        | `useGameStore.ts:388`           | Apply skill/stat/money rewards to player on course completion           |
+| Weekly automatic course progress in advanceWeek     | `useGameStore.ts:152`           | Advance `currentCourseProgress` based on `learningSkills` each week     |
+| Ensure new job offers are unique                    | `useGameStore.ts:202`           | Check against existing availableJobs before adding                      |
+| Add minigame bonus progress to tasks                | `useGameStore.ts:246`           | Create minigame results affecting progress                              |
+| Add randomness to job required skills               | `jobsGeneration.ts:13`          | Vary job requirements for more variety                                  |
+| Review and optimize jobsGeneration code             | `jobsGeneration.ts:11`          | Performance audit and refactoring                                       |
+| Player upgrades affect job generation               | `jobsGeneration.ts:104,106,117` | Items/perks modify remote chance, min/max salary                        |
+| Complete item templates                             | `itemsGeneration.ts:17`         | Flesh out all item definitions                                          |
+| ~~Implement work on final project logic~~           | ~~`CourseFinalProject.tsx:26`~~ | ✅ Done in store — `addProgressToCurrentCourseFinalProject` implemented |
+| Implement claim course rewards logic                | `CourseFinalProject.tsx:30`     | Wire button + apply skills/stats/money in `claimCompletedCourseRewards` |
+| Change job application to "Submit Application" flow | `JobOfferCard.tsx:50`           | Add acceptance/rejection chance based on stats                          |
+| Add minigame bonus progress to tasks                | `taskGeneration.ts:62`          | Create minigame system for extra progress                               |
 
 ### 🔴 Hard (Multiple Days Each)
 
@@ -143,9 +146,9 @@
   - Apply weekly stat changes (energy recovery, focus drain)
   - Deduct weekly expenses
   - Process active job (salary)
-  - Expire job offers
+  - [x] Expire job offers (`expireJobOffers` — both bookmarked and non-bookmarked)
 - [ ] **Finish advanceWeek function** _(TODO: useGameStore.ts:152)_
-  - Course progress (if enrolled)
+  - Weekly automatic course progress (advance `currentCourseProgress` per `learningSkills`)
   - Check task deadlines
   - Roll for random events
   - Check for game over conditions
@@ -199,10 +202,10 @@
 - [x] **Bookmark/favorite jobs feature**
 - [x] **Job search attempts system**
 - [x] **Job filtering options**
+- [x] **Bookmarked jobs expiration** — implemented in `expireJobOffers` with `jobExpirationReductionFactor`
 - [ ] **Show match percentage with player skills**
-- [ ] **Ensure unique job offers** _(TODO: useGameStore.ts:197)_
+- [ ] **Ensure unique job offers** _(TODO: useGameStore.ts:202)_
 - [ ] **Add randomness to job requirements** _(TODO: jobsGeneration.ts:13)_
-- [ ] **Bookmarked jobs expiration** _(TODO: useGameStore.ts:68)_
 
 ### 3.4 Task System Enhancement
 
@@ -228,17 +231,19 @@
 
 - [x] **Create course enrollment logic** (basic)
 - [ ] **Deduct money for paid courses** _(TODO: CourseCard.tsx:14)_
-- [ ] **Add confirmation before replacing current course** _(TODO: useGameStore.ts:309)_
-- [ ] **Translate CourseCard text** _(TODO: CourseCard.tsx:20,84)_
-- [ ] **Weekly automatic progress based on learningSkills**
+- [x] **Add confirmation before replacing current course** — `confirm()` dialog in `updateCurrentCourse`
+- [x] **Translate CourseCard text** — `useTranslation` used throughout
+- [ ] **Weekly automatic progress based on learningSkills** _(TODO: useGameStore.ts:152)_
 
 ### 4.3 Final Project System
 
 - [x] **Create final project interface**
 - [x] **Create final project generation function**
 - [x] **Create final project UI component**
-- [ ] **Implement work on project button** _(TODO: CourseFinalProject.tsx:26)_
-- [ ] **Implement claim course rewards** _(TODO: CourseFinalProject.tsx:30)_
+- [x] **Implement work on project store logic** — `addProgressToCurrentCourseFinalProject` fully implemented
+- [ ] **Wire work on project button in component** _(TODO: CourseFinalProject.tsx:20)_
+- [ ] **Implement claim course rewards** — store function exists but doesn't yet apply skill/stat rewards _(TODO: useGameStore.ts:399)_
+- [ ] **Wire claim rewards button in component** _(TODO: CourseFinalProject.tsx:24)_
 
 ### 4.4 Course Data Expansion
 
@@ -450,10 +455,11 @@
 
 ## Changelog
 
-| Date       | Changes                                                 |
-| ---------- | ------------------------------------------------------- |
-| 2026-01-15 | Initial roadmap created                                 |
-| 2026-02-01 | Updated with completed items, added TODOs by difficulty |
+| Date       | Changes                                                                                                                                                                                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-01-15 | Initial roadmap created                                                                                                                                                                                                                                                       |
+| 2026-02-01 | Updated with completed items, added TODOs by difficulty                                                                                                                                                                                                                       |
+| 2026-02-19 | Marked `expireJobOffers` (bookmarked + non-bookmarked) done; confirmation dialog done; `addProgressToCurrentCourseFinalProject` done in store; added new TODOs: wire component buttons, complete rewards logic, UI error notifications, weekly course progress in advanceWeek |
 
 ---
 
