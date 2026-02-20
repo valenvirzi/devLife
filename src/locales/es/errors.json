@@ -1,0 +1,17 @@
+{
+  "maxSearchTriesReached": "Límite semanal de búsqueda de empleos alcanzado.",
+  "maxAvailableJobsReached": "El tablero de empleos está lleno.",
+  "bookmarkedJobsLimitReached": "Límite de marcadores alcanzado.",
+  "noActiveTask": "No hay tarea activa.",
+  "taskAlreadyCompleted": "Esta tarea ya está completada.",
+  "notEnoughEnergy": "Energía insuficiente.",
+  "taskNotCompleted": "La tarea aún no está completada.",
+  "noActiveCourse": "No hay curso activo.",
+  "notEnoughMoney": "Dinero insuficiente.",
+  "enrollmentCancelled": "Inscripción cancelada.",
+  "dropCancelled": "Abandono del curso cancelado.",
+  "noActiveFinalProject": "No hay proyecto final activo.",
+  "finalProjectAlreadyCompleted": "El proyecto final ya está completado.",
+  "finalProjectNotCompleted": "El proyecto final aún no está completado.",
+  "unknown": "Algo salió mal."
+}

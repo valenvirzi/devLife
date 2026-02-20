@@ -6,7 +6,8 @@ export function expireJobOffers(player: Player, availableJobs: Job[]): Job[] {
   const nonBookmarkedJobs = availableJobs.filter((job) => !job.isBookmarked);
 
   const updatedBookmarkedJobs = bookmarkedJobs.filter(() => {
-    const KEEP_JOB_CHANCE = 0.8 + player.jobExpirationReductionFactor;
+    const KEEP_JOB_CHANCE =
+      0.8 + Math.max(Math.min(player.jobExpirationReductionFactor, 0.2), 0);
     if (Math.random() < KEEP_JOB_CHANCE) {
       return true;
     } else {

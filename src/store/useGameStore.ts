@@ -18,6 +18,8 @@ import { expireJobOffers } from "../gameEngine/expireJobOffers";
 import type { FinalProject } from "../gameEngine/interfaces/FinalProject";
 import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
 
+export type ActionResult = { success: boolean; error?: string };
+
 interface GameState {
   // GAME STATE
   isFirstTime: boolean;
@@ -47,17 +49,17 @@ interface GameState {
   setPlayer: (player: Player) => void;
   advanceWeek: () => void;
   applyToJob: (job: Job) => void;
-  updateJobSearchResults: (player: Player) => void;
-  toggleBookmarkJob: (jobId: string) => void;
+  updateJobSearchResults: (player: Player) => ActionResult;
+  toggleBookmarkJob: (jobId: string) => ActionResult;
   updateCurrentJob: (job: Job | null) => void;
   generateNewJobTask: () => void;
-  addProgressToCurrentJobTask: (bonusProgress?: number) => void;
-  claimJobTaskRewards: () => void;
-  enrollInCourse: (course: Course) => void;
-  dropCurrentCourse: () => void;
+  addProgressToCurrentJobTask: (bonusProgress?: number) => ActionResult;
+  claimJobTaskRewards: () => ActionResult;
+  enrollInCourse: (course: Course) => ActionResult;
+  dropCurrentCourse: () => ActionResult;
   generateNewCourseFinalProject: () => void;
-  addProgressToCurrentCourseFinalProject: (bonusProgress: number) => void;
-  claimCompletedCourseRewards: () => void;
+  addProgressToCurrentCourseFinalProject: (bonusProgress: number) => ActionResult;
+  claimCompletedCourseRewards: () => ActionResult;
   resetGame: () => void;
 
   // Settings
@@ -74,7 +76,7 @@ interface GameState {
 
 export const useGameStore = create<GameState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       // GAME STATE
       isFirstTime: true,
       hasReadStorageWarning: false,
@@ -191,32 +193,39 @@ export const useGameStore = create<GameState>()(
       // Apply shouldn't automatically set the job as currentJob.
       // TODO: Add updateCurrentJob function.
       applyToJob: (job) => set({ currentJob: job }),
-      updateJobSearchResults: (player: Player) => {
+      updateJobSearchResults: (player: Player): ActionResult => {
+        let result: ActionResult = { success: false };
         set((state) => {
           if (state.currentJobSearchTries >= player.maxJobSearchTries) {
-            throw new Error("Maximum weekly job search tries reached.");
+            result = { success: false, error: "maxSearchTriesReached" };
+            return {};
           } else if (
             state.availableJobs.length >= getMaxAvailableJobsAmountPossible()
           ) {
-            throw new Error("Maximum available jobs reached.");
+            result = { success: false, error: "maxAvailableJobsReached" };
+            return {};
           } else {
             // TODO: Make sure that the new jobs offered are unique and not already in the availableJobs list
             const newJobs: Job[] = lookForJobs(player, state.availableJobs);
+            result = { success: true };
             return {
               availableJobs: [...state.availableJobs, ...newJobs],
               currentJobSearchTries: state.currentJobSearchTries + 1,
             };
           }
         });
+        return result;
       },
-      toggleBookmarkJob: (jobId: string) => {
+      toggleBookmarkJob: (jobId: string): ActionResult => {
+        let result: ActionResult = { success: false };
         set((state) => {
           if (
             state.availableJobs.filter((job) => job.isBookmarked).length >=
               state.player.bookmarkedJobsLimit &&
             !state.availableJobs.find((job) => job.id === jobId)?.isBookmarked
           ) {
-            throw new Error("Bookmarked jobs limit reached.");
+            result = { success: false, error: "bookmarkedJobsLimitReached" };
+            return {};
           } else {
             const updatedJobs = state.availableJobs.map((job) => {
               if (job.id === jobId) {
@@ -227,11 +236,13 @@ export const useGameStore = create<GameState>()(
               }
               return job;
             });
+            result = { success: true };
             return {
               availableJobs: updatedJobs,
             };
           }
         });
+        return result;
       },
       updateCurrentJob: (job) => set({ currentJob: job }),
       generateNewJobTask: () =>
@@ -243,23 +254,27 @@ export const useGameStore = create<GameState>()(
             return { currentJobTask: newTask };
           }
         }),
-      addProgressToCurrentJobTask: (bonusProgress = 0) => {
+      addProgressToCurrentJobTask: (bonusProgress = 0): ActionResult => {
         // TODO: Make bonusProgress come from minigame's result, and possibly from items or perks.
+        let result: ActionResult = { success: false };
         set((state) => {
           if (!state.currentJobTask) {
-            throw new Error("No current job task to work on.");
+            result = { success: false, error: "noActiveTask" };
+            return {};
           } else if (
             state.currentJobTask.currentProgress >=
             state.currentJobTask.requiredProgress
           ) {
-            throw new Error("Task is already completed.");
+            result = { success: false, error: "taskAlreadyCompleted" };
+            return {};
           } else if (
             calculateUpdatedMainStat(
               state.player.currentEnergy,
               state.currentJobTask.costPerProgress,
             ) < 0
           ) {
-            throw new Error("Not enough energy to work on the task.");
+            result = { success: false, error: "notEnoughEnergy" };
+            return {};
           } else {
             const updatedProgress =
               state.currentJobTask.currentProgress +
@@ -272,7 +287,7 @@ export const useGameStore = create<GameState>()(
             );
             const isCompleted =
               updatedProgress >= state.currentJobTask.requiredProgress;
-
+            result = { success: true };
             return {
               player: {
                 ...state.player,
@@ -287,22 +302,26 @@ export const useGameStore = create<GameState>()(
             };
           }
         });
+        return result;
       },
-      claimJobTaskRewards: () => {
+      claimJobTaskRewards: (): ActionResult => {
+        let result: ActionResult = { success: false };
         set((state) => {
           if (!state.currentJobTask) {
-            throw new Error("No current job task to claim rewards from.");
+            result = { success: false, error: "noActiveTask" };
+            return {};
           } else if (
             state.currentJobTask.currentProgress <
             state.currentJobTask.requiredProgress
           ) {
-            throw new Error("Task is not yet completed.");
+            result = { success: false, error: "taskNotCompleted" };
+            return {};
           } else {
             const updatedXpPlayer = addExpToPlayer(
               state.player,
               state.currentJobTask.rewardExp,
             );
-
+            result = { success: true };
             return {
               player: {
                 ...state.player,
@@ -311,44 +330,49 @@ export const useGameStore = create<GameState>()(
             };
           }
         });
+        return result;
       },
-      enrollInCourse: (course) => {
-        set((state) => {
-          if (state.player.money < course.cost) {
-            throw new Error("Not enough money to enroll in this course.");
+      enrollInCourse: (course): ActionResult => {
+        const state = get();
+        if (state.player.money < course.cost) {
+          return { success: false, error: "notEnoughMoney" };
+        }
+        if (state.currentCourse) {
+          if (
+            !confirm(
+              "Are you sure you want to replace your current course? Current progress will be lost.",
+            )
+          ) {
+            return { success: false, error: "enrollmentCancelled" };
           }
-          if (state.currentCourse) {
-            if (
-              !confirm(
-                "Are you sure you want to replace your current course? Current progress will be lost.",
-              )
-            ) {
-              return {};
-            }
-          }
-          return {
-            currentCourse: course,
-            currentCourseFinalProject: null,
-            player: {
-              ...state.player,
-              money: state.player.money - course.cost,
-            },
-          };
-        });
+        }
+        set((s) => ({
+          currentCourse: course,
+          currentCourseFinalProject: null,
+          player: {
+            ...s.player,
+            money: s.player.money - course.cost,
+          },
+        }));
+        return { success: true };
       },
-      dropCurrentCourse: () => {
-        set((state) => {
-          if (!state.currentCourse) {
-            throw new Error("No course to drop.");
-          }
-          if (!confirm("Are you sure you want to drop your current course? All progress will be lost.")) {
-            return {};
-          }
-          return {
-            currentCourse: null,
-            currentCourseFinalProject: null,
-          };
-        });
+      dropCurrentCourse: (): ActionResult => {
+        const state = get();
+        if (!state.currentCourse) {
+          return { success: false, error: "noActiveCourse" };
+        }
+        if (
+          !confirm(
+            "Are you sure you want to drop your current course? All progress will be lost.",
+          )
+        ) {
+          return { success: false, error: "dropCancelled" };
+        }
+        set(() => ({
+          currentCourse: null,
+          currentCourseFinalProject: null,
+        }));
+        return { success: true };
       },
       generateNewCourseFinalProject: () => {
         set((state) => {
@@ -363,22 +387,26 @@ export const useGameStore = create<GameState>()(
           }
         });
       },
-      addProgressToCurrentCourseFinalProject: (bonusProgress = 0) => {
+      addProgressToCurrentCourseFinalProject: (bonusProgress = 0): ActionResult => {
+        let result: ActionResult = { success: false };
         set((state) => {
           if (!state.currentCourseFinalProject) {
-            throw new Error("No current course final project to work on.");
+            result = { success: false, error: "noActiveFinalProject" };
+            return {};
           } else if (
             state.currentCourseFinalProject.currentProgress >=
             state.currentCourseFinalProject.requiredProgress
           ) {
-            throw new Error("Final project is already completed.");
+            result = { success: false, error: "finalProjectAlreadyCompleted" };
+            return {};
           } else if (
             calculateUpdatedMainStat(
               state.player.currentEnergy,
               state.currentCourse?.statImpact.energy,
             ) < 0
           ) {
-            throw new Error("Not enough energy to work on the project.");
+            result = { success: false, error: "notEnoughEnergy" };
+            return {};
           } else {
             const updatedProgress =
               state.currentCourseFinalProject.currentProgress +
@@ -392,6 +420,7 @@ export const useGameStore = create<GameState>()(
             const isCompleted =
               updatedProgress >=
               state.currentCourseFinalProject.requiredProgress;
+            result = { success: true };
             return {
               player: {
                 ...state.player,
@@ -406,22 +435,28 @@ export const useGameStore = create<GameState>()(
             };
           }
         });
+        return result;
       },
-      claimCompletedCourseRewards: () => {
+      claimCompletedCourseRewards: (): ActionResult => {
+        let result: ActionResult = { success: false };
         set((state) => {
           if (!state.currentCourse || !state.currentCourseFinalProject) {
-            throw new Error("No current course to claim rewards from.");
+            result = { success: false, error: "noActiveCourse" };
+            return {};
           } else if (
             state.currentCourseFinalProject.currentProgress <
             state.currentCourseFinalProject.requiredProgress
           ) {
-            throw new Error("Final project is not yet completed.");
+            result = { success: false, error: "finalProjectNotCompleted" };
+            return {};
           } else {
+            result = { success: true };
             return {
               // TODO: Add course rewards to player state (skills, stats, money, etc.) and make sure to round them properly and not allow them to go over the maximum.
             };
           }
         });
+        return result;
       },
       resetGame: () =>
         set(() => ({
@@ -487,11 +522,11 @@ export const useGameStore = create<GameState>()(
       setLanguage: (language) => {
         set({ language });
         i18n.changeLanguage(language);
-      },
-      setSoundVolume: (soundVolume) => set({ soundVolume }),
-      setMusicVolume: (musicVolume) => set({ musicVolume }),
-      setTheme: (themeId: ThemeId) => set({ theme: themeId }),
-      unlockTheme: (themeId: ThemeId) =>
+            },
+            setSoundVolume: (soundVolume: number) => set({ soundVolume }),
+            setMusicVolume: (musicVolume: number) => set({ musicVolume }),
+            setTheme: (themeId: ThemeId) => set({ theme: themeId }),
+            unlockTheme: (themeId: ThemeId) =>
         set((state) => {
           if (!state.unlockedThemes.includes(themeId)) {
             return { unlockedThemes: [...state.unlockedThemes, themeId] };

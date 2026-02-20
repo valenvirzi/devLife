@@ -6,6 +6,7 @@ import i18n from "../i18n/config";
 import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
+import ToastContainer from "../components/ToastContainer";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -19,6 +20,7 @@ function RootComponent() {
           <Header />
           <Outlet />
           <NavBar />
+          <ToastContainer />
           {/* <TanStackRouterDevtools position="bottom-right" /> */}
         </React.Fragment>
       </ThemeProvider>

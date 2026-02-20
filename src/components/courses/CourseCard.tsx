@@ -5,6 +5,7 @@ import { isCourseAvailable } from "../../gameEngine/isCourseAvailable";
 import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
+import { toast } from "../../store/useToastStore";
 
 const CourseCard = (course: Course) => {
   const {
@@ -30,11 +31,14 @@ const CourseCard = (course: Course) => {
   };
 
   const handleStartCourse = () => {
-    if (available && player.money >= course.cost) {
-      // TODO: Deduct money and start the course if cost > 0
-
-      enrollInCourse(course);
+    const result = enrollInCourse(course);
+    if (result.success) {
       generateNewCourseFinalProject();
+      toast.success(
+        t("courses:courses.enrolled", { course: t(`skills.${course.tech}`) }),
+      );
+    } else {
+      toast.error(result.error || t("courses:courses.enrollmentFailed"));
     }
   };
 

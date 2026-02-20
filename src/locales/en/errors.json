@@ -1,0 +1,17 @@
+{
+  "maxSearchTriesReached": "Weekly job search limit reached.",
+  "maxAvailableJobsReached": "Job board is full. Remove some listings first.",
+  "bookmarkedJobsLimitReached": "Bookmark limit reached.",
+  "noActiveTask": "No active task to work on.",
+  "taskAlreadyCompleted": "This task is already completed.",
+  "notEnoughEnergy": "Not enough energy.",
+  "taskNotCompleted": "Task is not completed yet.",
+  "noActiveCourse": "No active course.",
+  "notEnoughMoney": "Not enough money.",
+  "enrollmentCancelled": "Enrollment cancelled.",
+  "dropCancelled": "Course drop cancelled.",
+  "noActiveFinalProject": "No active final project.",
+  "finalProjectAlreadyCompleted": "Final project is already completed.",
+  "finalProjectNotCompleted": "Final project is not completed yet.",
+  "unknown": "Something went wrong."
+}

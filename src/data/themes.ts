@@ -11,7 +11,7 @@ export const THEMES: Record<string, Theme> = {
       surface: "#1e293b", // slate-800
       text: "#f1f5f9", // slate-100
       textMuted: "#94a3b8", // slate-400
-      accent: "#10b981", // emerald-500
+      accent: "#0496FF", // emerald-500
       success: "#10b981", // emerald-500
       warning: "#f59e0b", // amber-500
       error: "#ef4444", // red-500

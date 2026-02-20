@@ -6,6 +6,7 @@ import CurrentCourse from "../components/courses/CurrentCourse";
 import { useState } from "react";
 import CoursesCategorySelector from "../components/courses/CoursesCategorySelector";
 import AllCoursesSection from "../components/courses/AllCoursesSection";
+import DropCourseBtn from "../components/courses/DropCourseBtn";
 
 export const Route = createFileRoute("/courses")({
   component: RouteComponent,
@@ -22,9 +23,12 @@ function RouteComponent() {
       {currentCourse ? (
         <>
           <div className="flex flex-col gap-2">
-            <h2 className="text-xl font-bold">
-              {t("courses:courses.currentCourse")}
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xl font-bold">
+                {t("courses:courses.currentCourse")}
+              </h2>
+              <DropCourseBtn />
+            </div>
             <CurrentCourse />
           </div>
           <hr className="border-border" />
