@@ -20,7 +20,6 @@ function increasePlayerSkills(
       updatedSkills[category][tech] = current + impacts[tech];
     }
   }
-
   return updatedSkills;
 }
 

@@ -18,7 +18,7 @@ const PlayerSkillsSection = () => {
       />
       {shownCategory === "languages" && (
         <ul className="flex flex-col gap-2">
-          {Object.entries(player.languages).map(([lang, level]) => (
+          {Object.entries(player.skills.languages).map(([lang, level]) => (
             <li key={lang}>
               <ProgressBarStatSection
                 title={`skills.${lang}`}
@@ -34,7 +34,7 @@ const PlayerSkillsSection = () => {
       )}
       {shownCategory === "frameworks" && (
         <ul className="flex flex-col gap-2">
-          {Object.entries(player.frameworks).map(([frame, level]) => (
+          {Object.entries(player.skills.frameworks).map(([frame, level]) => (
             <li key={frame}>
               <ProgressBarStatSection
                 title={`skills.${frame}`}
@@ -50,18 +50,20 @@ const PlayerSkillsSection = () => {
       )}
       {shownCategory === "specializations" && (
         <ul className="flex flex-col gap-2">
-          {Object.entries(player.specializations).map(([spec, level]) => (
-            <li key={spec}>
-              <ProgressBarStatSection
-                title={`skills.${spec}`}
-                border="border-secondary"
-                bg="bg-secondary"
-                height="h-2"
-                current={level}
-                max={100}
-              />
-            </li>
-          ))}
+          {Object.entries(player.skills.specializations).map(
+            ([spec, level]) => (
+              <li key={spec}>
+                <ProgressBarStatSection
+                  title={`skills.${spec}`}
+                  border="border-secondary"
+                  bg="bg-secondary"
+                  height="h-2"
+                  current={level}
+                  max={100}
+                />
+              </li>
+            ),
+          )}
         </ul>
       )}
     </section>

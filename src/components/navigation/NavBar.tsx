@@ -54,7 +54,7 @@ const NavItem = ({
 
 const NavBar = () => {
   return (
-    <nav className="bg-background border-border text-text fixed right-0 bottom-0 left-0 border-t p-3">
+    <nav className="bg-background border-border text-text fixed right-0 bottom-0 left-0 z-30 border-t p-3">
       <ul className="relative flex items-center gap-1 text-sm">
         {NAV_ITEMS.map((item) => (
           <NavItem key={item.to} {...item} />

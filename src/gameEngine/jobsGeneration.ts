@@ -34,7 +34,7 @@ function getBestFitTemplate(
     for (const specialization in template.baseRequirements.specializations) {
       const requiredSkill =
         template.baseRequirements.specializations[specialization];
-      const playerSkill = player.specializations[specialization] || 0;
+      const playerSkill = player.skills.specializations[specialization] || 0;
       currentScore += Math.min(100, (playerSkill / requiredSkill) * 100);
       maxPossibleScore += 100;
     }
@@ -42,7 +42,7 @@ function getBestFitTemplate(
     // Score based on programming languages
     for (const language in template.baseRequirements.languages) {
       const requiredSkill = template.baseRequirements.languages[language];
-      const playerSkill = player.languages[language] || 0;
+      const playerSkill = player.skills.languages[language] || 0;
       currentScore += Math.min(100, (playerSkill / requiredSkill) * 100);
       maxPossibleScore += 100;
     }
@@ -50,7 +50,7 @@ function getBestFitTemplate(
     // Score based on frameworks
     for (const framework in template.baseRequirements.frameworks) {
       const requiredSkill = template.baseRequirements.frameworks[framework];
-      const playerSkill = player.frameworks[framework] || 0;
+      const playerSkill = player.skills.frameworks[framework] || 0;
       currentScore += Math.min(100, (playerSkill / requiredSkill) * 100);
       maxPossibleScore += 100;
     }

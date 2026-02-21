@@ -67,7 +67,7 @@ function generateCourses(
 
   const COURSE_BASE_COST = 400;
   const COURSE_BASE_DURATION = 2;
-  const COURSE_BASE_ENERGY_IMPACT = 10;
+  const COURSE_BASE_ENERGY_IMPACT = 3;
   const COURSE_BASE_FOCUS_IMPACT = 10;
   const COURSE_ENERGY_MODIFIER = 2;
   const COURSE_FOCUS_MODIFIER = 2;

@@ -24,6 +24,7 @@ const CourseFinalProject = () => {
     : false;
 
   const handleWorkOnFinalProject = () => {
+    // TODO: Make currentEnergy always visible in the UI, specially when working on tasks and final projects, so the player can make informed decisions about when to work on them and when to rest, and also so they can see the impact of their energy stat on their work sessions. This will also allow us to implement mechanics that interact with energy in a more transparent way, like energy boosts or penalties based on certain actions or outcomes.
     // TODO: Make bonusProgress come from minigame outcome
     const result = addProgressToCurrentCourseFinalProject(0);
     if (result.success) {

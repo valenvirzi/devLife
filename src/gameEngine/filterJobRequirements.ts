@@ -6,9 +6,9 @@ export function filterJobRequirements(
 ): boolean {
   const [skillName, requiredLevel] = requiredSkill;
   const playerSkillLevel =
-    player.specializations[skillName] ||
-    player.languages[skillName] ||
-    player.frameworks[skillName] ||
+    player.skills.specializations[skillName] ||
+    player.skills.languages[skillName] ||
+    player.skills.frameworks[skillName] ||
     0;
   return playerSkillLevel >= requiredLevel;
 }

@@ -471,7 +471,14 @@ export const useGameStore = create<GameState>()(
               player: {
                 ...state.player,
                 ...updatedXpPlayer,
-                ...updatedSkillsPlayer,
+                learningSkills: state.player.learningSkills + 1, // Each completed course increases learning skills by 1
+                skills: {
+                  ...updatedSkillsPlayer,
+                },
+                completedCoursesIds: [
+                  ...state.player.completedCoursesIds,
+                  state.currentCourse.id,
+                ],
               },
               currentCourse: null,
               currentCourseFinalProject: null,
