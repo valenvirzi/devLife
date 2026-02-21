@@ -32,6 +32,7 @@ const JobTask = ({ task }: JobTaskProps) => {
   };
 
   const handleClaimRewards = () => {
+    // TODO: Finish the toast behavior in this function
     claimJobTaskRewards();
     generateNewJobTask();
   };
