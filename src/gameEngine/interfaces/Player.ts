@@ -44,46 +44,48 @@ export interface Player {
   acquaintancesIds: string[];
   friendsIds: string[];
 
-  specializations: Record<string, number>;
-  // {
-  //   frontEnd: number;
-  //   backEnd: number;
-  //   gameDev: number;
-  //   dataScience: number;
-  //   teamLead: number;
-  //   mobileDev: number;
-  //   devOps: number;
-  // };
+  skills: {
+    specializations: Record<string, number>;
+    // {
+    //   frontEnd: number;
+    //   backEnd: number;
+    //   gameDev: number;
+    //   dataScience: number;
+    //   teamLead: number;
+    //   mobileDev: number;
+    //   devOps: number;
+    // };
 
-  languages: Record<string, number>;
-  //   {
-  //     html: number;
-  //     css: number;
-  //     javaScript: number;
-  //     typeScript: number;
-  //     sql: number;
-  //     python: number;
-  //     java: number;
-  //     cPlusPlus: number;
-  //     cSharp: number;
-  //     php: number;
-  //     go: number;
-  //     rust: number;
-  //   };
+    languages: Record<string, number>;
+    //   {
+    //     html: number;
+    //     css: number;
+    //     javaScript: number;
+    //     typeScript: number;
+    //     sql: number;
+    //     python: number;
+    //     java: number;
+    //     cPlusPlus: number;
+    //     cSharp: number;
+    //     php: number;
+    //     go: number;
+    //     rust: number;
+    //   };
 
-  frameworks: Record<string, number>;
-  //   {
-  //     tailwind: number;
-  //     react: number;
-  //     nextJS: number;
-  //     angular: number;
-  //     node: number;
-  //     django: number;
-  //     spring: number;
-  //     reactNative: number;
-  //     swiftUI: number;
-  //     flutter: number;
-  //     laravel: number;
-  //     dotNet: number;
-  //   };
+    frameworks: Record<string, number>;
+    //   {
+    //     tailwind: number;
+    //     react: number;
+    //     nextJS: number;
+    //     angular: number;
+    //     node: number;
+    //     django: number;
+    //     spring: number;
+    //     reactNative: number;
+    //     swiftUI: number;
+    //     flutter: number;
+    //     laravel: number;
+    //     dotNet: number;
+    //   };
+  };
 }

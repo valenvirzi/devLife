@@ -2,10 +2,16 @@ import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
 import { Zap } from "lucide-react";
+import { toast } from "../../store/useToastStore";
 
 const CourseFinalProject = () => {
   const { t } = useTranslation();
-  const { currentCourse, currentCourseFinalProject } = useGameStore();
+  const {
+    currentCourse,
+    currentCourseFinalProject,
+    addProgressToCurrentCourseFinalProject,
+    claimCompletedCourseRewards,
+  } = useGameStore();
   const currentProgress = currentCourseFinalProject?.currentProgress ?? 0;
   const requiredProgress = currentCourseFinalProject?.requiredProgress ?? 1;
   const percentage = Math.min(
@@ -18,11 +24,26 @@ const CourseFinalProject = () => {
     : false;
 
   const handleWorkOnFinalProject = () => {
-    // TODO: Implement work on final project logic on GameStore
+    // TODO: Make bonusProgress come from minigame outcome
+    const result = addProgressToCurrentCourseFinalProject(0);
+    if (result.success) {
+      toast.success(t("courses:courses.progressMade"));
+    } else {
+      toast.error(
+        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
+      );
+    }
   };
 
   const handleClaimRewards = () => {
-    // TODO: Implement claim Course rewards logic on GameStore
+    const result = claimCompletedCourseRewards();
+    if (result.success) {
+      toast.success(t("courses:courses.rewardsClaimed"));
+    } else {
+      toast.error(
+        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
+      );
+    }
   };
   return (
     <div className="flex flex-col gap-4">

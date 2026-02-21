@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { Task } from "../../gameEngine/interfaces/Task";
 import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
-import { Zap } from "lucide-react";
+import { ArrowBigUpDash, Zap } from "lucide-react";
 
 interface JobTaskProps {
   task: Task;
@@ -98,9 +98,10 @@ const JobTask = ({ task }: JobTaskProps) => {
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("common.rewards")}
           </span>
-          <span className="text-xp text-lg font-semibold">
-            +{task.rewardExp} XP
-          </span>
+          <li className="flex items-center gap-1">
+            <ArrowBigUpDash className="text-xp h-5 w-5" />
+            <span className="font-semibold">+{task.rewardExp} XP</span>
+          </li>
         </div>
       </div>
     </div>

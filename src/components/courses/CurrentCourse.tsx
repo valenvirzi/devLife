@@ -42,9 +42,9 @@ const CurrentCourse = () => {
                   return (
                     <li
                       key={`${tech}-${impact}`}
-                      className="flex items-center gap-1 font-semibold"
+                      className="text-secondary flex items-center gap-1 font-semibold"
                     >
-                      <ArrowBigUpDash className="text-xp h-5 w-5" />
+                      <ArrowBigUpDash className="h-5 w-5" />
                       <span>
                         {tech.toUpperCase()}: +{impact}
                       </span>
@@ -53,6 +53,12 @@ const CurrentCourse = () => {
                 })
               : "No skills";
           })()}
+          <li className="text-xp flex items-center gap-1">
+            <ArrowBigUpDash className="h-5 w-5" />
+            <span className="font-semibold">
+              XP: +{currentCourse?.rewardExp}
+            </span>
+          </li>
         </ul>
       </div>
     </section>

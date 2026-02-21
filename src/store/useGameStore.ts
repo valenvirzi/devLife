@@ -17,6 +17,7 @@ import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailable
 import { expireJobOffers } from "../gameEngine/expireJobOffers";
 import type { FinalProject } from "../gameEngine/interfaces/FinalProject";
 import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
+import { increasePlayerSkills } from "../gameEngine/playerSkillsFunctions";
 
 export type ActionResult = { success: boolean; error?: string };
 
@@ -58,7 +59,9 @@ interface GameState {
   enrollInCourse: (course: Course) => ActionResult;
   dropCurrentCourse: () => ActionResult;
   generateNewCourseFinalProject: () => void;
-  addProgressToCurrentCourseFinalProject: (bonusProgress: number) => ActionResult;
+  addProgressToCurrentCourseFinalProject: (
+    bonusProgress: number,
+  ) => ActionResult;
   claimCompletedCourseRewards: () => ActionResult;
   resetGame: () => void;
 
@@ -103,23 +106,26 @@ export const useGameStore = create<GameState>()(
         bookmarkedJobsLimit: 3,
 
         experience: 40,
-        languages: {
-          html: 80,
-          css: 80,
-          javaScript: 90,
-          typeScript: 90,
+        skills: {
+          languages: {
+            html: 80,
+            css: 80,
+            javaScript: 90,
+            typeScript: 90,
+          },
+          frameworks: {
+            react: 80,
+            tailwind: 80,
+            nextJS: 70,
+          },
+          specializations: {
+            frontEnd: 90,
+            backEnd: 80,
+            devOps: 80,
+            teamLead: 95,
+          },
         },
-        frameworks: {
-          react: 80,
-          tailwind: 80,
-          nextJS: 70,
-        },
-        specializations: {
-          frontEnd: 90,
-          backEnd: 80,
-          devOps: 80,
-          teamLead: 95,
-        },
+
         currentJobTenure: undefined,
         completedCoursesIds: [],
         ownedItemsIds: [],
@@ -346,12 +352,12 @@ export const useGameStore = create<GameState>()(
             return { success: false, error: "enrollmentCancelled" };
           }
         }
-        set((s) => ({
+        set((state) => ({
           currentCourse: course,
           currentCourseFinalProject: null,
           player: {
-            ...s.player,
-            money: s.player.money - course.cost,
+            ...state.player,
+            money: state.player.money - course.cost,
           },
         }));
         return { success: true };
@@ -387,7 +393,9 @@ export const useGameStore = create<GameState>()(
           }
         });
       },
-      addProgressToCurrentCourseFinalProject: (bonusProgress = 0): ActionResult => {
+      addProgressToCurrentCourseFinalProject: (
+        bonusProgress = 0,
+      ): ActionResult => {
         let result: ActionResult = { success: false };
         set((state) => {
           if (!state.currentCourseFinalProject) {
@@ -451,8 +459,22 @@ export const useGameStore = create<GameState>()(
             return {};
           } else {
             result = { success: true };
+            const updatedXpPlayer = addExpToPlayer(
+              state.player,
+              state.currentCourse.rewardExp,
+            );
+            const updatedSkillsPlayer = increasePlayerSkills(
+              state.player,
+              state.currentCourse.skillImpact,
+            );
             return {
-              // TODO: Add course rewards to player state (skills, stats, money, etc.) and make sure to round them properly and not allow them to go over the maximum.
+              player: {
+                ...state.player,
+                ...updatedXpPlayer,
+                ...updatedSkillsPlayer,
+              },
+              currentCourse: null,
+              currentCourseFinalProject: null,
             };
           }
         });
@@ -465,7 +487,7 @@ export const useGameStore = create<GameState>()(
           player: {
             name: "Player",
             age: 936, // In weeks, game's time unit
-            money: 1000,
+            money: 100,
             level: 1,
             currentXp: 0,
             pendingUpgrades: 0,
@@ -484,22 +506,24 @@ export const useGameStore = create<GameState>()(
             jobExpirationReductionFactor: 0,
             bookmarkedJobsLimit: 3,
             experience: 0,
-            languages: {
-              html: 10,
-              css: 10,
-              javaScript: 10,
-              typeScript: 10,
-            },
-            frameworks: {
-              react: 10,
-              tailwind: 10,
-              nextJS: 10,
-            },
-            specializations: {
-              frontEnd: 10,
-              backEnd: 10,
-              devOps: 10,
-              teamLead: 10,
+            skills: {
+              languages: {
+                html: 10,
+                css: 10,
+                javaScript: 10,
+                typeScript: 10,
+              },
+              frameworks: {
+                react: 10,
+                tailwind: 10,
+                nextJS: 10,
+              },
+              specializations: {
+                frontEnd: 10,
+                backEnd: 10,
+                devOps: 10,
+                teamLead: 10,
+              },
             },
             currentJobTenure: undefined,
             boughtCoursesIds: [],
@@ -522,11 +546,11 @@ export const useGameStore = create<GameState>()(
       setLanguage: (language) => {
         set({ language });
         i18n.changeLanguage(language);
-            },
-            setSoundVolume: (soundVolume: number) => set({ soundVolume }),
-            setMusicVolume: (musicVolume: number) => set({ musicVolume }),
-            setTheme: (themeId: ThemeId) => set({ theme: themeId }),
-            unlockTheme: (themeId: ThemeId) =>
+      },
+      setSoundVolume: (soundVolume: number) => set({ soundVolume }),
+      setMusicVolume: (musicVolume: number) => set({ musicVolume }),
+      setTheme: (themeId: ThemeId) => set({ theme: themeId }),
+      unlockTheme: (themeId: ThemeId) =>
         set((state) => {
           if (!state.unlockedThemes.includes(themeId)) {
             return { unlockedThemes: [...state.unlockedThemes, themeId] };

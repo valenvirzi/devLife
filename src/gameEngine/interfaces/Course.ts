@@ -14,4 +14,5 @@ export interface Course {
     languages?: Record<string, number>;
     frameworks?: Record<string, number>;
   };
+  rewardExp: number;
 }

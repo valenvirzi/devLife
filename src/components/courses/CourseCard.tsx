@@ -18,9 +18,8 @@ const CourseCard = (course: Course) => {
   const available = isCourseAvailable(player, course);
   const completed = isCourseCompleted(player, course);
   const currentlyEnrolled = currentCourse?.id === course.id;
-  const canAfford = player.money >= course.cost;
 
-  const isDisabled = !available || !canAfford || currentlyEnrolled || completed;
+  const isDisabled = !available || currentlyEnrolled || completed;
 
   const getButtonLabel = () => {
     if (completed) return t("courses:courses.completed");
@@ -34,11 +33,13 @@ const CourseCard = (course: Course) => {
     const result = enrollInCourse(course);
     if (result.success) {
       generateNewCourseFinalProject();
-      toast.success(
-        t("courses:courses.enrolled", { course: t(`skills.${course.tech}`) }),
-      );
+      toast.success(t("courses:courses.enrolled"));
+    } else if (result.error === "enrollmentCancelled") {
+      toast.info(t("courses:courses.enrollmentCancelled"));
     } else {
-      toast.error(result.error || t("courses:courses.enrollmentFailed"));
+      toast.error(
+        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
+      );
     }
   };
 
@@ -68,8 +69,6 @@ const CourseCard = (course: Course) => {
       className={`${borderColor} text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border px-4 py-3 pt-4 font-sans`}
     >
       <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
-        {/* TODO: Add icon to each Tech */}
-        {/* {Icon && <Icon className="h-4 w-4" />} */}
         <span className="text-text-muted">{t(`skills.${course.tech}`)}</span>
       </div>
       <div className="flex flex-col gap-1">
@@ -118,8 +117,8 @@ const CourseCard = (course: Course) => {
                       key={`${tech}-${impact}`}
                       className="flex items-center gap-1"
                     >
-                      <ArrowBigUpDash className="text-xp h-5 w-5" />
-                      <span>
+                      <ArrowBigUpDash className="text-secondary h-5 w-5" />
+                      <span className="text-secondary">
                         {t(`skills.${tech}`)}: +{impact}
                       </span>
                     </li>
@@ -127,10 +126,16 @@ const CourseCard = (course: Course) => {
                 })
               : t("courses:courses.noSkills");
           })()}
+          <li className="flex items-center gap-1">
+            <ArrowBigUpDash className="text-xp h-5 w-5" />
+            <span className="text-xp text-base font-semibold">
+              XP: +{course.rewardExp}
+            </span>
+          </li>
         </ul>
       </div>
       <button
-        className={`bg-button text-button-text rounded-sm p-2 font-semibold ${isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+        className={`bg-button text-button-text rounded-sm p-2 font-semibold transition-all active:scale-95 ${isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
         disabled={isDisabled}
         type="button"
         onClick={handleStartCourse}

@@ -72,6 +72,7 @@ function generateCourses(
   const COURSE_ENERGY_MODIFIER = 2;
   const COURSE_FOCUS_MODIFIER = 2;
   const COURSE_BASE_SKILL_IMPACT = 5;
+  const COURSE_XP_BASE_REWARD = 50;
 
   const result: Record<string, Course[]> = {};
 
@@ -104,6 +105,7 @@ function generateCourses(
             ),
           },
         },
+        rewardExp: COURSE_XP_BASE_REWARD * difficultyFactor,
       };
     });
   });
