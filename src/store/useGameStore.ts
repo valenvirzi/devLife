@@ -197,7 +197,7 @@ export const useGameStore = create<GameState>()(
       },
       // TODO: Add Job Application simulation with chance of rejection based on player stats, job requirements and other applicants + randomness.
       // Apply shouldn't automatically set the job as currentJob.
-      // TODO: Add updateCurrentJob function.
+
       applyToJob: (job) => set({ currentJob: job }),
       updateJobSearchResults: (player: Player): ActionResult => {
         let result: ActionResult = { success: false };
@@ -250,6 +250,7 @@ export const useGameStore = create<GameState>()(
         });
         return result;
       },
+      // TODO: Swap updateCurrentJob function for a startJob and quitJob functions.
       updateCurrentJob: (job) => set({ currentJob: job }),
       generateNewJobTask: () =>
         set((state) => {

@@ -117,8 +117,8 @@ const CourseCard = (course: Course) => {
                       key={`${tech}-${impact}`}
                       className="flex items-center gap-1"
                     >
-                      <ArrowBigUpDash className="text-secondary h-5 w-5" />
-                      <span className="text-secondary">
+                      <ArrowBigUpDash className="text-xp h-5 w-5" />
+                      <span className="">
                         {t(`skills.${tech}`)}: +{impact}
                       </span>
                     </li>
@@ -126,17 +126,13 @@ const CourseCard = (course: Course) => {
                 })
               : t("courses:courses.noSkills");
           })()}
-          <li className="text-primary flex items-center gap-1">
-            <ArrowBigUpDash className="h-5 w-5" />
-            <span className="text-base font-semibold">
-              {t("stats.learning")}: +1
-            </span>
+          <li className="flex items-center gap-1">
+            <ArrowBigUpDash className="text-xp h-5 w-5" />
+            <span className="font-semibold">XP: +{course.rewardExp}</span>
           </li>
-          <li className="text-xp flex items-center gap-1">
-            <ArrowBigUpDash className="h-5 w-5" />
-            <span className="text-base font-semibold">
-              XP: +{course.rewardExp}
-            </span>
+          <li className="flex items-center gap-1">
+            <ArrowBigUpDash className="text-xp h-5 w-5" />
+            <span className="font-semibold">{t("stats.learning")}: +1</span>
           </li>
         </ul>
       </div>
