@@ -66,7 +66,7 @@ const CourseCard = (course: Course) => {
 
   return (
     <article
-      className={`${borderColor} text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border px-4 py-3 pt-4 font-sans`}
+      className={`${borderColor} text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border px-4 py-3 pt-4 font-sans text-pretty`}
     >
       <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
         <span className="text-text-muted">{t(`skills.${course.tech}`)}</span>
