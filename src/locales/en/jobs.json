@@ -28,7 +28,10 @@
     "browseJobs": "Browse available jobs",
     "currentTask": "Current Task",
     "weeksLeft": "weeks left",
-    "workOnTask": "Work on the Task"
+    "workOnTask": "Work on the Task",
+    "quitJob": "Quit Job",
+    "quit": "You quit your job",
+    "quitCancelled": "You decided to stay at your job"
   },
   "filter": {
     "filtersAndSorting": "Filters & Sorting",

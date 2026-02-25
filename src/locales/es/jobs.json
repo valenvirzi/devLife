@@ -28,7 +28,10 @@
     "browseJobs": "Buscar empleos disponibles",
     "currentTask": "Tarea actual",
     "weeksLeft": "semanas restantes",
-    "workOnTask": "Trabajar en la Tarea"
+    "workOnTask": "Trabajar en la Tarea",
+    "quitJob": "Renunciar al Empleo",
+    "quit": "Renunciaste a tu empleo",
+    "quitCancelled": "Decidiste quedarte en tu empleo"
   },
   "filter": {
     "filtersAndSorting": "Filtros y Ordenamiento",

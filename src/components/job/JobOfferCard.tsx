@@ -40,7 +40,7 @@ const SkillTag = ({
 };
 
 const JobOfferCard = ({ job }: { job: Job }) => {
-  const { player, updateCurrentJob, generateNewJobTask, toggleBookmarkJob } =
+  const { player, startJob, generateNewJobTask, toggleBookmarkJob } =
     useGameStore();
   const { t } = useTranslation();
 
@@ -48,8 +48,10 @@ const JobOfferCard = ({ job }: { job: Job }) => {
 
   const handleApply = () => {
     // TODO: Change this to a "Submit Application" flow where there's a chance of rejection based on player stats
-    updateCurrentJob(job);
-    generateNewJobTask();
+    const result = startJob(job);
+    if (result.success) {
+      generateNewJobTask();
+    }
   };
 
   const handleBookmarkJob = () => {

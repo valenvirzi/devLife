@@ -9,6 +9,7 @@ import SearchJobsBtn from "../components/job/SearchJobsBtn";
 import ToggleBookmarkedJobsBtn from "../components/job/ToggleBookmarkedJobsBtn";
 import JobsList from "../components/job/JobsList";
 import CurrentJob from "../components/job/CurrentJob";
+import QuitJobBtn from "../components/job/QuitJobBtn";
 
 export const Route = createFileRoute("/job")({
   component: RouteComponent,
@@ -44,8 +45,11 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-4 px-5 py-4">
       {currentJob ? (
-        <div className="flex flex-col">
-          <h2 className="text-xl font-bold">Current Job</h2>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl font-bold">Current Job</h2>
+            <QuitJobBtn />
+          </div>
           <CurrentJob />
           <hr className="border-border mt-2" />
         </div>

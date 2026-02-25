@@ -52,7 +52,8 @@ interface GameState {
   applyToJob: (job: Job) => void;
   updateJobSearchResults: (player: Player) => ActionResult;
   toggleBookmarkJob: (jobId: string) => ActionResult;
-  updateCurrentJob: (job: Job | null) => void;
+  startJob: (job: Job) => ActionResult;
+  quitJob: () => ActionResult;
   generateNewJobTask: () => void;
   addProgressToCurrentJobTask: (bonusProgress?: number) => ActionResult;
   claimJobTaskRewards: () => ActionResult;
@@ -250,8 +251,45 @@ export const useGameStore = create<GameState>()(
         });
         return result;
       },
-      // TODO: Swap updateCurrentJob function for a startJob and quitJob functions.
-      updateCurrentJob: (job) => set({ currentJob: job }),
+      startJob: (job): ActionResult => {
+        const state = get();
+        if (state.currentJob) {
+          if (
+            !confirm(
+              "Are you sure you want to leave your current job? Your job tenure progress will be lost.",
+            )
+          ) {
+            return { success: false, error: "startJobCancelled" };
+          }
+        }
+        set({
+          currentJob: job,
+          currentJobTask: null,
+        });
+        return { success: true };
+      },
+      quitJob: (): ActionResult => {
+        const state = get();
+        if (!state.currentJob) {
+          return { success: false, error: "noActiveJob" };
+        }
+        if (
+          !confirm(
+            "Are you sure you want to quit your current job? Your job tenure progress will be lost.",
+          )
+        ) {
+          return { success: false, error: "quitJobCancelled" };
+        }
+        set((state) => ({
+          currentJob: null,
+          currentJobTask: null,
+          player: {
+            ...state.player,
+            currentJobTenure: undefined,
+          },
+        }));
+        return { success: true };
+      },
       generateNewJobTask: () =>
         set((state) => {
           if (!state.currentJob) {
