@@ -56,7 +56,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="bg-background sticky top-0 z-20 flex flex-col gap-2 pt-4">
+    <header className="bg-background border-b-text-muted/50 sticky top-0 z-20 flex flex-col gap-2 border-b pt-4">
       <section className="flex items-stretch justify-between px-5">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-stretch gap-2">
