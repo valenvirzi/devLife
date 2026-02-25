@@ -10,18 +10,15 @@ const CurrentCourseSection = () => {
   if (!currentCourse) return null;
 
   return (
-    <>
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xl font-bold">
-            {t("courses:courses.currentCourse")}
-          </h2>
-          <DropCourseBtn />
-        </div>
-        <CurrentCourse />
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xl font-bold">
+          {t("courses:courses.currentCourse")}
+        </h2>
+        <DropCourseBtn />
       </div>
-      <hr className="border-border" />
-    </>
+      <CurrentCourse />
+    </div>
   );
 };
 

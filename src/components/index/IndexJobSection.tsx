@@ -1,7 +1,7 @@
 import { useGameStore } from "../../store/useGameStore";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import CurrentJob from "../job/CurrentJob";
+import CurrentJobSection from "../job/CurrentJobSection";
 
 const IndexJobSection = () => {
   const { t } = useTranslation();
@@ -10,7 +10,7 @@ const IndexJobSection = () => {
   return (
     <div className="flex flex-col items-stretch gap-2">
       {currentJob ? (
-        <CurrentJob />
+        <CurrentJobSection />
       ) : (
         <div className="flex flex-col items-center gap-4">
           <p className="text-text-muted text-sm">
