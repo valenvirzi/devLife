@@ -45,7 +45,7 @@ const JobTask = ({ task }: JobTaskProps) => {
             {t("jobs:jobs.currentTask")}
           </span>
           <span
-            className={`text-sm font-medium ${task.duration < 2 ? "text-error" : "text-accent"}`}
+            className={`text-sm font-medium ${task.duration < 2 ? "text-error" : "text-text-muted"}`}
           >
             {task.duration < 2 ? "⚠ " : ""}
             {task.duration} {t("common.weeksLeft")}

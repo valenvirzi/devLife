@@ -49,9 +49,15 @@ const CourseFinalProject = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
-          {t("courses:courses.finalProject")}
-        </span>
+        <div className="flex items-center justify-between">
+          <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
+            {t("courses:courses.finalProject")}
+          </span>
+          <span className={`text-text-muted text-sm font-medium`}>
+            {currentCourse?.duration ?? 0} {t("common.weeksLeft")}
+          </span>
+        </div>
+
         <div>
           <h3 className="font-semibold">{currentCourseFinalProject?.title}</h3>
           <p className="text-text-muted text-xs">
