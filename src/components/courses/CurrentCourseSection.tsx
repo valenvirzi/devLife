@@ -1,0 +1,28 @@
+import { useTranslation } from "react-i18next";
+import { useGameStore } from "../../store/useGameStore";
+import CurrentCourse from "./CurrentCourse";
+import DropCourseBtn from "./DropCourseBtn";
+
+const CurrentCourseSection = () => {
+  const { t } = useTranslation();
+  const { currentCourse } = useGameStore();
+
+  if (!currentCourse) return null;
+
+  return (
+    <>
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-xl font-bold">
+            {t("courses:courses.currentCourse")}
+          </h2>
+          <DropCourseBtn />
+        </div>
+        <CurrentCourse />
+      </div>
+      <hr className="border-border" />
+    </>
+  );
+};
+
+export default CurrentCourseSection;
