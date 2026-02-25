@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useGameStore } from "../../store/useGameStore";
-import CurrentCourse from "../courses/CurrentCourse";
 import { useTranslation } from "react-i18next";
+import CurrentCourseSection from "../courses/CurrentCourseSection";
 
 const IndexCourseSection = () => {
   const { t } = useTranslation();
@@ -9,12 +9,7 @@ const IndexCourseSection = () => {
   return (
     <div className="flex flex-col items-stretch gap-2">
       {currentCourse ? (
-        <div>
-          <h3 className="text-text-muted font-medium tracking-wider uppercase">
-            {t("courses:courses.currentCourse")}
-          </h3>
-          <CurrentCourse />
-        </div>
+        <CurrentCourseSection />
       ) : (
         <div className="flex flex-col items-center gap-4">
           <p className="text-text-muted text-sm">
