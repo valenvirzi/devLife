@@ -116,7 +116,7 @@ const Header = () => {
           </div>
         </div>
       </section>
-      <hr className="border-text-muted/50 border" />
+      <hr className="border-border" />
       <section className="flex flex-col items-stretch gap-2">
         {mainStats.map((stat) => (
           <div className="flex flex-col gap-2" key={stat.title}>
@@ -128,7 +128,7 @@ const Header = () => {
               max={stat.max}
               recovery={stat.recovery}
             />
-            <hr className="border-text-muted/50 border" />
+            <hr className="border-border" />
           </div>
         ))}
       </section>

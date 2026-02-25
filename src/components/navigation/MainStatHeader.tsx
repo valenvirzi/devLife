@@ -30,7 +30,7 @@ export default function MainStatHeader({
           <Icon className="h-5 w-5" />
         </div>
         <div className="relative flex w-full flex-col">
-          <div className="bg-background absolute top-2 z-10 flex h-4.5 items-center gap-0.5 self-end overflow-hidden px-1 text-xs">
+          <div className="bg-background absolute top-2 z-10 flex h-4.5 items-center gap-0.5 self-end overflow-hidden rounded px-1 text-xs">
             <span className="text-base font-semibold">{current}</span>
             <span className="text-text-muted">/{max}</span>
           </div>
