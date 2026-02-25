@@ -1,0 +1,50 @@
+import type { LucideIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import ProgressBar from "../ProgressBar";
+
+interface MainStatHeaderProps {
+  border: string;
+  bg: string;
+  icon: LucideIcon;
+  current: number;
+  max: number;
+  recovery: number;
+}
+
+export default function MainStatHeader({
+  border,
+  bg,
+  icon: Icon,
+  current,
+  max,
+  recovery,
+}: MainStatHeaderProps) {
+  const { t } = useTranslation();
+
+  return (
+    <div className="flex items-center gap-2 px-5">
+      <article
+        className={`${border} flex w-full items-center gap-2 rounded-full border p-1 px-2`}
+      >
+        <div className="bg-background flex items-center gap-2 font-semibold">
+          <Icon className="h-5 w-5" />
+        </div>
+        <div className="relative flex w-full flex-col">
+          <div className="bg-background absolute top-2 z-10 flex h-4.5 items-center gap-0.5 self-end overflow-hidden px-1 text-xs">
+            <span className="text-base font-semibold">{current}</span>
+            <span className="text-text-muted">/{max}</span>
+          </div>
+          <ProgressBar color={bg} height="h-4" current={current} max={max} />
+        </div>
+      </article>
+      <article
+        className={`${border} relative flex items-center justify-center self-stretch rounded-full border p-1 px-2`}
+      >
+        <div className="flex items-center justify-center text-xs">
+          <span className="font-semibold">+{recovery}</span>
+          <span className="text-text-muted">/{t("common.week")}</span>
+        </div>
+      </article>
+    </div>
+  );
+}

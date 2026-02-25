@@ -5,7 +5,6 @@ import {
   ArrowBigUpDash,
   BookUp2,
   Brain,
-  ChevronsUp,
   FlaskConical,
   Keyboard,
   Pencil,
@@ -16,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import ProgressBarStatSection from "../components/player/ProgressBarStatSection";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
+import MainStatRecoveryCard from "../components/player/MainStatRecoveryCard";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -138,17 +138,7 @@ function RouteComponent() {
                 max={stat.max}
                 icon={stat.icon}
               />
-              <article
-                className={`${stat.border} relative mt-2 flex items-center justify-center rounded-lg border p-4`}
-              >
-                <div className="bg-background absolute -top-3 left-2 flex items-center gap-1 px-2 font-semibold">
-                  <ChevronsUp className="h-4 w-4" />
-                </div>
-                <div className="flex items-center justify-center">
-                  <span className="text-lg font-semibold">{stat.recovery}</span>
-                  <span className="text-text-muted">/{t("common.week")}</span>
-                </div>
-              </article>
+              <MainStatRecoveryCard border={stat.border} recovery={stat.recovery} />
             </li>
           ))}
         </ul>
