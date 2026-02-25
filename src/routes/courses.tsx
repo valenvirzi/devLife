@@ -18,9 +18,7 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-3 px-5 py-4">
       <CurrentCourseSection />
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
-      </div>
+      <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
       <CoursesCategorySelector
         shownCategory={shownCategory}
         setShownCategory={setShownCategory}

@@ -5,6 +5,7 @@ import {
   ThemeDebugInfo,
 } from "../examples/ThemeSystemExamples";
 import ResetGameBtn from "../components/settings/ResetGameBtn";
+import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/settings")({
   component: RouteComponent,
@@ -12,9 +13,10 @@ export const Route = createFileRoute("/settings")({
 
 function RouteComponent() {
   // TODO: Finish this page
+  const { t } = useTranslation();
   return (
     <main className="flex flex-col gap-2 p-5">
-      <div>Hello "/settings"!</div>
+      <h2 className="text-xl font-bold">{t("settings.settings")}</h2>
       <ResetGameBtn />
       <ThemeSwitcher />
       <ThemeAwareCard />

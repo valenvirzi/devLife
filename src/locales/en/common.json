@@ -67,5 +67,10 @@
     "devOps": "DevOps",
     "gameDev": "Game Dev",
     "mobileDev": "Mobile Dev"
+  },
+  "settings": {
+    "settings": "Settings",
+    "theme": "Theme",
+    "language": "Language"
   }
 }

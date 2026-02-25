@@ -46,5 +46,22 @@
     "storageWarning": "Advertencia de almacenamiento",
     "storageWarningMsg": "Este juego utiliza el almacenamiento local para guardar tu progreso. Borrar tu almacenamiento local o usar un navegador/dispositivo diferente resultará en la pérdida de tus datos guardados.",
     "understand": "Entiendo"
+  },
+  "skills": {
+    "html": "HTML",
+    "css": "CSS",
+    "javaScript": "JavaScript",
+    "typeScript": "TypeScript",
+    "sql": "SQL",
+    "python": "Python",
+    "java": "Java",
+    "react": "React",
+    "nextJS": "Next.js",
+    "tailwind": "Tailwind"
+  },
+  "settings": {
+    "settings": "Configuración",
+    "theme": "Tema",
+    "language": "Idioma"
   }
 }
