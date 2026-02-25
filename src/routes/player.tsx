@@ -4,18 +4,15 @@ import { useGameStore } from "../store/useGameStore";
 import {
   ArrowBigUpDash,
   BookUp2,
-  Brain,
   FlaskConical,
   Keyboard,
   Pencil,
   Speech,
-  Zap,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ProgressBarStatSection from "../components/player/ProgressBarStatSection";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
-import MainStatRecoveryCard from "../components/player/MainStatRecoveryCard";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -40,27 +37,6 @@ function RouteComponent() {
     bg: "bg-xp",
     icon: FlaskConical,
   };
-
-  const mainStats = [
-    {
-      title: "stats.energy",
-      current: player.currentEnergy,
-      max: player.energyMax,
-      recovery: player.energyRecovery,
-      border: "border-energy-stat",
-      bg: "bg-energy-stat",
-      icon: Zap,
-    },
-    {
-      title: "stats.focus",
-      current: player.currentFocus,
-      max: player.focusMax,
-      recovery: player.focusRecovery,
-      border: "border-focus-stat",
-      bg: "bg-focus-stat",
-      icon: Brain,
-    },
-  ];
 
   const attributes = [
     {
@@ -124,25 +100,7 @@ function RouteComponent() {
           </button>
         </div>
       </section>
-      <hr className="border-border" />
-      <section className="flex flex-col">
-        <h2 className="text-lg font-semibold">Main Stats</h2>
-        <ul className="flex flex-col gap-2 py-2 text-sm">
-          {mainStats.map((stat) => (
-            <li className="flex gap-2" key={stat.title}>
-              <ProgressBarStatSection
-                border={stat.border}
-                bg={stat.bg}
-                title={stat.title}
-                current={stat.current}
-                max={stat.max}
-                icon={stat.icon}
-              />
-              <MainStatRecoveryCard border={stat.border} recovery={stat.recovery} />
-            </li>
-          ))}
-        </ul>
-      </section>
+
       <hr className="border-border" />
       <section className="flex flex-col">
         <h2 className="text-lg font-semibold">{t("stats.attributes")}</h2>
