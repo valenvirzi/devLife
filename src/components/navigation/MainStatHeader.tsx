@@ -5,6 +5,7 @@ import ProgressBar from "../ProgressBar";
 interface MainStatHeaderProps {
   border: string;
   bg: string;
+  text: string;
   icon: LucideIcon;
   current: number;
   max: number;
@@ -14,6 +15,7 @@ interface MainStatHeaderProps {
 export default function MainStatHeader({
   border,
   bg,
+  text,
   icon: Icon,
   current,
   max,
@@ -27,7 +29,7 @@ export default function MainStatHeader({
         className={`${border} flex w-full items-center gap-2 rounded-full border p-1 px-2`}
       >
         <div className="bg-background flex items-center gap-2 font-semibold">
-          <Icon className="h-5 w-5" />
+          <Icon className={`h-5 w-5 ${text}`} />
         </div>
         <div className="relative flex w-full flex-col">
           <div className="bg-background absolute top-2 z-10 flex h-4.5 items-center gap-0.5 self-end overflow-hidden rounded px-1 text-xs">

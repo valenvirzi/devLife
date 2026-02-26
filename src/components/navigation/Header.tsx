@@ -42,6 +42,7 @@ const Header = () => {
       recovery: player.energyRecovery,
       border: "border-energy-stat",
       bg: "bg-energy-stat",
+      text: "text-energy-stat",
       icon: Zap,
     },
     {
@@ -51,6 +52,7 @@ const Header = () => {
       recovery: player.focusRecovery,
       border: "border-focus-stat",
       bg: "bg-focus-stat",
+      text: "text-focus-stat",
       icon: Brain,
     },
   ];
@@ -123,6 +125,7 @@ const Header = () => {
             <MainStatHeader
               border={stat.border}
               bg={stat.bg}
+              text={stat.text}
               icon={stat.icon}
               current={stat.current}
               max={stat.max}
