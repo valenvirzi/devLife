@@ -45,7 +45,8 @@
     "resetGameConfirm": "¿Estás seguro de que deseas reiniciar el juego?\nEsta acción no se puede deshacer.\n(Las configuraciones y logros se conservarán.)",
     "storageWarning": "Advertencia de almacenamiento",
     "storageWarningMsg": "Este juego utiliza el almacenamiento local para guardar tu progreso. Borrar tu almacenamiento local o usar un navegador/dispositivo diferente resultará en la pérdida de tus datos guardados.",
-    "understand": "Entiendo"
+    "understand": "Entiendo",
+    "languages": "Idiomas"
   },
   "skills": {
     "html": "HTML",

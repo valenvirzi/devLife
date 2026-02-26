@@ -6,7 +6,7 @@ export function ThemeSwitcher() {
   const { theme, unlockedThemes, setTheme } = useGameStore();
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       <h3 className="text-lg font-semibold">Theme</h3>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
         {Object.entries(THEMES).map(([themeId, themeData]) => {
@@ -22,7 +22,7 @@ export function ThemeSwitcher() {
                 }
               }}
               disabled={!isUnlocked}
-              className={`rounded-lg px-4 py-3 text-sm font-medium transition-all ${
+              className={`rounded-sm px-4 py-3 font-medium transition-all ${
                 isSelected
                   ? "ring-2 ring-offset-2"
                   : "opacity-60 hover:opacity-80"
@@ -43,10 +43,10 @@ export function ThemeSwitcher() {
             >
               <div className="flex items-center gap-2">
                 <div
-                  className="h-4 w-4 rounded-full"
+                  className="h-5 w-5 rounded-full"
                   style={{ backgroundColor: themeData.colors.primary }}
                 />
-                <span className="text-xs sm:text-sm">{themeData.name}</span>
+                <span className="text-sm">{themeData.name}</span>
               </div>
             </button>
           );

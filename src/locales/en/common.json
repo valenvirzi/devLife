@@ -45,7 +45,8 @@
     "resetGameConfirm": "Are you sure you want to reset the game\nThis action cannot be undone.\n(Settings and Achievements will be preserved.)",
     "storageWarning": "Storage warning",
     "storageWarningMsg": "This game uses local storage to save your progress. Clearing your local storage or using a different browser/device will result in loss of your saved data.",
-    "understand": "I Understand"
+    "understand": "I Understand",
+    "languages": "Languages"
   },
   "skills": {
     "html": "HTML",

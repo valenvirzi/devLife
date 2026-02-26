@@ -1,11 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ThemeSwitcher } from "../components/settings/ThemeSwitcher";
-import {
-  ThemeAwareCard,
-  ThemeDebugInfo,
-} from "../examples/ThemeSystemExamples";
 import ResetGameBtn from "../components/settings/ResetGameBtn";
 import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../components/settings/LanguageSwitcher";
 
 export const Route = createFileRoute("/settings")({
   component: RouteComponent,
@@ -19,8 +16,7 @@ function RouteComponent() {
       <h2 className="text-xl font-bold">{t("settings.settings")}</h2>
       <ResetGameBtn />
       <ThemeSwitcher />
-      <ThemeAwareCard />
-      <ThemeDebugInfo />
+      <LanguageSwitcher />
     </main>
   );
 }
