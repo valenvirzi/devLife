@@ -7,7 +7,15 @@ const CurrentJobSection = () => {
   const { t } = useTranslation();
   const { currentJob } = useGameStore();
 
-  if (!currentJob) return null;
+  if (!currentJob)
+    return (
+      <div className="flex flex-col gap-2">
+        <h2 className="text-xl font-bold">{t("jobs:jobs.currentJob")}</h2>
+        <p className="text-text-muted text-center text-sm text-pretty">
+          {t("jobs:jobs.currentlyUnemployed")}.
+        </p>
+      </div>
+    );
 
   return (
     <div className="flex flex-col gap-2">
