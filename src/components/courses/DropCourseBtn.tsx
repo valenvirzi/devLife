@@ -20,7 +20,7 @@ const DropCourseBtn = () => {
 
   return (
     <button
-      className="border-error text-error bg-error/20 flex items-center justify-center gap-1 rounded-sm border p-1"
+      className="border-error text-error bg-error/20 flex cursor-pointer items-center justify-center gap-1 rounded-sm border p-1"
       onClick={handleDropCourse}
       type="button"
     >
