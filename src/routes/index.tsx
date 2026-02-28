@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 function RouteComponent() {
   return (
     <main>
-      <section className="flex flex-col gap-5 p-5">
+      <section className="flex flex-col gap-5 px-5 py-4">
         <IndexCourseSection />
         <hr className="border-border" />
         <IndexJobSection />
