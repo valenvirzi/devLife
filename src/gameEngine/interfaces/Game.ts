@@ -36,6 +36,7 @@ export interface GameSummary {
   // TODO: investmentMoneyEarned: number; // Implement investment simulation
   tasksCompleted: number;
   coursesCompleted: number;
+  finalPlayerStats: Partial<Player>;
   // jobsHeld: number;
   // highestPosition: string;
   // more game summary stats to be added...
