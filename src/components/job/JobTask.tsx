@@ -98,7 +98,7 @@ const JobTask = ({ task }: JobTaskProps) => {
             )}
           </button>
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-1">
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("common.rewards")}
           </span>

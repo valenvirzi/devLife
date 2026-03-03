@@ -22,7 +22,7 @@ const CurrentCourse = () => {
         <DifficultyIndicator difficulty={currentCourse?.difficulty ?? 1} />
       </div>
       <CourseFinalProject />
-      <div className="flex flex-col gap-1">
+      <div className="mt-2 flex flex-col gap-1">
         <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
           {t("common.rewards")}
         </span>
