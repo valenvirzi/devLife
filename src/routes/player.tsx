@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ResetGameBtn from "../components/settings/ResetGameBtn";
 import { useGameStore } from "../store/useGameStore";
 import {
   ArrowBigUpDash,
@@ -121,10 +120,11 @@ function RouteComponent() {
       </section>
       <hr className="border-border" />
       <PlayerSkillsSection />
+      <hr className="border-border" />
       <section className="flex flex-col">
         <h2 className="text-lg font-semibold">Job</h2>
+        {/* TODO: Finish Job Stats Section */}
       </section>
-      <ResetGameBtn />
     </main>
   );
 }

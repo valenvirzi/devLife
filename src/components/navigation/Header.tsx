@@ -67,7 +67,7 @@ const Header = () => {
             </ToggleIndexLink>
             <ToggleIndexLink
               pathTo="/player"
-              className="flex items-center hover:cursor-pointer"
+              className={`flex items-center hover:cursor-pointer ${player.pendingUpgrades > 0 ? "animate-pulse" : ""}`}
             >
               <h1 className="text-xl font-bold tracking-tight">
                 {player.name}
