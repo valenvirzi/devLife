@@ -9,7 +9,7 @@ export function ThemeSwitcher() {
 
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-lg font-semibold">{t("common.themes")}</h3>
+      <h3 className="">{t("common.themes")}</h3>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
         {Object.entries(THEMES).map(([themeId, themeData]) => {
           const isUnlocked = unlockedThemes.includes(themeId as ThemeId);

@@ -12,11 +12,13 @@ function RouteComponent() {
   // TODO: Finish this page
   const { t } = useTranslation();
   return (
-    <main className="flex flex-col gap-2 p-5">
+    <main className="flex flex-col gap-4 p-5">
       <h2 className="text-xl font-bold">{t("settings.settings")}</h2>
-      <ResetGameBtn />
       <ThemeSwitcher />
+      <hr className="border-border" />
       <LanguageSwitcher />
+      <hr className="border-border" />
+      <ResetGameBtn />
     </main>
   );
 }
