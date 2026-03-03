@@ -12,7 +12,7 @@ function RouteComponent() {
   // TODO: Finish this page
   const { t } = useTranslation();
   return (
-    <main className="flex flex-col gap-4 p-5">
+    <main className="flex flex-col gap-4 px-5 py-4">
       <h2 className="text-xl font-bold">{t("settings.settings")}</h2>
       <ThemeSwitcher />
       <hr className="border-border" />
