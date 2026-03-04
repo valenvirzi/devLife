@@ -102,7 +102,7 @@ const CourseCard = (course: Course) => {
       </div>
       <div className="flex flex-col gap-1 text-sm">
         <span className="text-text-muted font-semibold uppercase">
-          {t("courses:courses.onCompletion")}
+          {t("common.rewards")}
         </span>
         <ul className="font-semibold">
           {(() => {
