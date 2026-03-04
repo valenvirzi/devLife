@@ -118,7 +118,7 @@ const CourseCard = (course: Course) => {
                       className="flex items-center gap-1"
                     >
                       <ArrowBigUpDash className="text-xp h-5 w-5" />
-                      <span className="">
+                      <span>
                         {t(`skills.${tech}`)}: +{impact}
                       </span>
                     </li>

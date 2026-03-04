@@ -12,7 +12,7 @@ const LanguageSwitcher = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="">{t("common.languages")}</h3>
+      <h3>{t("common.languages")}</h3>
       <div className="flex flex-wrap gap-2">
         {languages.map((lang) => {
           const isSelected = language === lang.code;
