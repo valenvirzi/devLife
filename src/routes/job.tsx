@@ -44,6 +44,7 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-4 px-5 py-4">
       <CurrentJobSection />
+      <hr className="border-border" />
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold">{t("jobs:jobs.jobSearch")}</h2>
         <ToggleBookmarkedJobsBtn

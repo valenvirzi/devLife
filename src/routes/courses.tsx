@@ -18,6 +18,7 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-3 px-5 py-4">
       <CurrentCourseSection />
+      <hr className="border-border" />
       <h2 className="text-xl font-bold">{t("courses:courses.courses")}</h2>
       <CoursesCategorySelector
         shownCategory={shownCategory}
