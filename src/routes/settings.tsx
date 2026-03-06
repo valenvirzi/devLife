@@ -9,7 +9,6 @@ export const Route = createFileRoute("/settings")({
 });
 
 function RouteComponent() {
-  // TODO: Finish this page
   const { t } = useTranslation();
   return (
     <main className="flex flex-col gap-4 px-5 py-4">
