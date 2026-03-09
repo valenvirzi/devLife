@@ -36,7 +36,7 @@ export interface JobTemplate {
 // from compact role/level definitions so it's easier to maintain and extend.
 
 // TODO: Consider moving generation helpers to a small helper module if this
-// file grows.
+// file grows more.
 
 function multiplyRecord(base: Record<string, number>, factor: number) {
   const out: Record<string, number> = {};
