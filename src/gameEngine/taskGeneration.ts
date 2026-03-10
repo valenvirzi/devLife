@@ -59,7 +59,8 @@ export function generateTask(player: Player, currentJob: Job): Task {
     name: taskName,
     duration: TASK_BASE_DURATION * taskDifficulty,
     requiredProgress:
-      TASK_BASE_PROGRESS * TASK_BASE_PROGRESS_MODIFIER ** taskDifficulty, // TODO: Think about some minigames to add more progress to the tasks. (Possible results: 75, 225 & 675)
+      TASK_BASE_PROGRESS * TASK_BASE_PROGRESS_MODIFIER ** taskDifficulty,
+    // TODO: Think about some minigames to add more progress to the tasks. (Possible results: 75, 225 & 675)
     currentProgress: TASK_STARTING_PROGRESS,
     costPerProgress: currentJob.statImpact.energy,
     rewardExp:
