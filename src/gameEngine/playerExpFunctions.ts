@@ -10,7 +10,7 @@ const addExpToPlayer = (player: Player, expToAdd = 0): Partial<Player> => {
   while (totalExp >= xpForNextLevel) {
     totalExp -= xpForNextLevel;
     playerLevel += 1;
-    xpForNextLevel = getXpForNextLevel(playerLevel); // Update for next level
+    xpForNextLevel = getXpForNextLevel(playerLevel);
   }
   return {
     level: playerLevel,
