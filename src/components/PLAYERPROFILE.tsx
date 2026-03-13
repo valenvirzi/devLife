@@ -223,14 +223,14 @@ export const CyberpunkTerminal = ({ player = mockPlayer }) => {
             <h3 className="mb-4 text-sm text-green-700">ATTRIBUTES</h3>
             <ul className="space-y-2 text-sm">
               <li className="flex justify-between">
-                <span>[PRG] PROGRAMMING</span>{" "}
+                <span>[PRG] PROGRAMMING</span>
                 <span>{player.programmingSkills}</span>
               </li>
               <li className="flex justify-between">
                 <span>[SFT] SOFT_SKILLS</span> <span>{player.softSkills}</span>
               </li>
               <li className="flex justify-between">
-                <span>[LRN] LEARNING_RATE</span>{" "}
+                <span>[LRN] LEARNING_RATE</span>
                 <span>x{player.learningSkills}</span>
               </li>
             </ul>
