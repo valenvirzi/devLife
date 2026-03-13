@@ -205,7 +205,7 @@ export const CyberpunkTerminal = ({ player = mockPlayer }) => {
             </div>
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span>ENERGY_CELLS</span>
+                <span>ENERGY_CELL</span>
                 <span>{player.currentEnergy}%</span>
               </div>
               <div className="h-2 w-full bg-green-900">
