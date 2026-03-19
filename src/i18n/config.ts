@@ -9,6 +9,7 @@ import enEvents from "../locales/en/events.json";
 import enAchievements from "../locales/en/achievements.json";
 import enTutorial from "../locales/en/tutorial.json";
 import enErrors from "../locales/en/errors.json";
+import enShop from "../locales/en/shop.json";
 
 import esCommon from "../locales/es/common.json";
 import esJobs from "../locales/es/jobs.json";
@@ -17,6 +18,7 @@ import esEvents from "../locales/es/events.json";
 import esAchievements from "../locales/es/achievements.json";
 import esTutorial from "../locales/es/tutorial.json";
 import esErrors from "../locales/es/errors.json";
+import esShop from "../locales/es/shop.json";
 import { useGameStore } from "../store/useGameStore";
 
 const resources = {
@@ -28,6 +30,7 @@ const resources = {
     achievements: enAchievements,
     tutorial: enTutorial,
     errors: enErrors,
+    shop: enShop,
   },
   es: {
     common: esCommon,
@@ -37,6 +40,7 @@ const resources = {
     achievements: esAchievements,
     tutorial: esTutorial,
     errors: esErrors,
+    shop: esShop,
   },
 };
 
@@ -49,7 +53,16 @@ i18n
     resources,
     fallbackLng: "en",
     lng: language,
-    ns: ["common", "jobs", "courses", "events", "achievements", "tutorial", "errors"],
+    ns: [
+      "common",
+      "jobs",
+      "courses",
+      "events",
+      "achievements",
+      "tutorial",
+      "errors",
+      "shop",
+    ],
     defaultNS: "common",
     interpolation: {
       escapeValue: false,
