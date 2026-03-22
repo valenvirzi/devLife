@@ -38,7 +38,8 @@ export interface Player {
   completedCoursesIds: string[];
 
   // Items TODO:
-  ownedItemsIds: string[];
+  ownedPassiveItemsIds: string[];
+  ownedConsumableItems: Record<string, number>; // { [itemId]: quantity }
 
   // Relationships TODO:
   acquaintancesIds: string[];

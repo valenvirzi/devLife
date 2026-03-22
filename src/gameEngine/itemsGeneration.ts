@@ -50,8 +50,8 @@ const LEARNING_ITEM_TEMPLATES: ItemTemplate[] = [
   },
 ];
 
-// Factory function to generate items based on its template and category
-function generateItems(
+// Factory function to generate passive/permanent items based on its template and category
+function generatePassiveItems(
   templatesArray: ItemTemplate[],
   category: ItemCategory,
 ): PassiveItem[] {
@@ -93,27 +93,27 @@ function generateItems(
   return itemList;
 }
 
-export const FOCUS_ITEMS: PassiveItem[] = generateItems(
+export const FOCUS_ITEMS: PassiveItem[] = generatePassiveItems(
   FOCUS_ITEM_TEMPLATES,
   "focus",
 );
 
-export const ENERGY_ITEMS: PassiveItem[] = generateItems(
+export const ENERGY_ITEMS: PassiveItem[] = generatePassiveItems(
   ENERGY_ITEM_TEMPLATES,
   "energy",
 );
 
-export const PROGRAMMING_ITEMS: PassiveItem[] = generateItems(
+export const PROGRAMMING_ITEMS: PassiveItem[] = generatePassiveItems(
   PROGRAMMING_ITEM_TEMPLATES,
   "programming",
 );
 
-export const SOFT_ITEMS: PassiveItem[] = generateItems(
+export const SOFT_ITEMS: PassiveItem[] = generatePassiveItems(
   SOFT_ITEM_TEMPLATES,
   "soft",
 );
 
-export const LEARNING_ITEMS: PassiveItem[] = generateItems(
+export const LEARNING_ITEMS: PassiveItem[] = generatePassiveItems(
   LEARNING_ITEM_TEMPLATES,
   "learning",
 );

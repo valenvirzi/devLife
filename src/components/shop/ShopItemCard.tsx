@@ -1,8 +1,14 @@
 import type { ShopItem } from "../../gameEngine/interfaces/Item";
 import { useTranslation } from "react-i18next";
 import StatImpactItem from "./StatImpactItem";
+import { useGameStore } from "../../store/useGameStore";
 
 const ShopItemCard = ({ item }: { item: ShopItem }) => {
+  // TODO: Apply filtering based on player owned items, show disabled state if player can't buy it, etc. Like it's done with courses.
+  const {
+    // player,
+    buyItem,
+  } = useGameStore();
   const { t } = useTranslation();
   const itemEffects =
     item.itemType === "passive" ? item.statImpact : item.consumeEffect;
@@ -40,6 +46,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
         <button
           className={`bg-button text-button-text rounded-sm p-2 font-semibold transition-all active:scale-95`}
           type="button"
+          onClick={() => buyItem(item)}
         >
           ${40}
         </button>

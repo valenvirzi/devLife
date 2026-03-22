@@ -26,4 +26,8 @@ const updatedPlayerMainStat = (
   return updatedMainStat;
 };
 
-export { calculateUpdatedMainStat, updatedPlayerMainStat };
+const clampStatValue = (value: number, maxValue: number): number => {
+  return Math.max(0, Math.min(value, maxValue));
+};
+
+export { calculateUpdatedMainStat, updatedPlayerMainStat, clampStatValue };

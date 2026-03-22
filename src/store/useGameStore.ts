@@ -18,6 +18,8 @@ import { expireJobOffers } from "../gameEngine/expireJobOffers";
 import type { FinalProject } from "../gameEngine/interfaces/FinalProject";
 import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
 import { increasePlayerSkills } from "../gameEngine/playerSkillsFunctions";
+import type { ShopItem } from "../gameEngine/interfaces/Item";
+import { applyItemEffectsToPlayer } from "../gameEngine/ItemEffectsFunctions";
 
 export type ActionResult = { success: boolean; error?: string };
 
@@ -64,6 +66,9 @@ interface GameState {
     bonusProgress: number,
   ) => ActionResult;
   claimCompletedCourseRewards: () => ActionResult;
+  consumeItem: (shopItem: ShopItem) => ActionResult;
+  buyItem: (shopItem: ShopItem) => ActionResult;
+
   resetGame: () => void;
 
   // Settings
@@ -129,7 +134,8 @@ export const useGameStore = create<GameState>()(
 
         currentJobTenure: undefined,
         completedCoursesIds: [],
-        ownedItemsIds: [],
+        ownedPassiveItemsIds: [],
+        ownedConsumableItems: {},
         acquaintancesIds: [],
         friendsIds: [],
         boughtCoursesIds: [],
@@ -526,6 +532,98 @@ export const useGameStore = create<GameState>()(
         });
         return result;
       },
+      buyItem: (shopItem: ShopItem): ActionResult => {
+        let result: ActionResult = { success: false };
+        set((state) => {
+          if (state.player.money < shopItem.cost) {
+            result = { success: false, error: "notEnoughMoney" };
+            return {};
+          }
+
+          if (
+            shopItem.itemType === "passive" &&
+            state.player.ownedPassiveItemsIds.includes(shopItem.id)
+          ) {
+            result = { success: false, error: "itemAlreadyOwned" };
+            return {};
+          }
+
+          result = { success: true };
+
+          if (shopItem.itemType === "passive") {
+            const updatedPlayer = applyItemEffectsToPlayer(
+              state.player,
+              shopItem,
+            );
+            return {
+              player: {
+                ...updatedPlayer,
+                money: updatedPlayer.money - shopItem.cost,
+                ownedPassiveItemsIds: [
+                  ...state.player.ownedPassiveItemsIds,
+                  shopItem.id,
+                ],
+              },
+            };
+          }
+
+          const currentConsumableAmount =
+            state.player.ownedConsumableItems[shopItem.id] ?? 0;
+
+          return {
+            player: {
+              ...state.player,
+              money: state.player.money - shopItem.cost,
+              ownedConsumableItems: {
+                ...state.player.ownedConsumableItems,
+                [shopItem.id]: currentConsumableAmount + 1,
+              },
+            },
+          };
+        });
+        return result;
+      },
+      consumeItem: (shopItem: ShopItem): ActionResult => {
+        let result: ActionResult = { success: false };
+        set((state) => {
+          if (shopItem.itemType !== "consumable") {
+            result = { success: false, error: "itemIsNotConsumable" };
+            return {};
+          }
+
+          const currentConsumableAmount =
+            state.player.ownedConsumableItems[shopItem.id] ?? 0;
+
+          if (currentConsumableAmount <= 0) {
+            result = { success: false, error: "itemNotOwned" };
+            return {};
+          }
+
+          result = { success: true };
+          const updatedPlayer = applyItemEffectsToPlayer(
+            state.player,
+            shopItem,
+          );
+
+          const updatedConsumableItems = {
+            ...state.player.ownedConsumableItems,
+          };
+          if (currentConsumableAmount === 1) {
+            updatedConsumableItems[shopItem.id] = 0;
+            delete updatedConsumableItems[shopItem.id];
+          } else {
+            updatedConsumableItems[shopItem.id] = currentConsumableAmount - 1;
+          }
+
+          return {
+            player: {
+              ...updatedPlayer,
+              ownedConsumableItems: updatedConsumableItems,
+            },
+          };
+        });
+        return result;
+      },
       resetGame: () =>
         set(() => ({
           isFirstTime: true,
@@ -574,7 +672,8 @@ export const useGameStore = create<GameState>()(
             currentJobTenure: undefined,
             boughtCoursesIds: [],
             completedCoursesIds: [],
-            ownedItemsIds: [],
+            ownedPassiveItemsIds: [],
+            ownedConsumableItems: {},
             acquaintancesIds: [],
             friendsIds: [],
           },

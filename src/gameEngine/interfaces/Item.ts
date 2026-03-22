@@ -25,8 +25,8 @@ export interface PassiveItem extends ItemBase {
     programmingSkills?: number;
     softSkills?: number;
     learningSkills?: number;
-    jobProgressBonus?: number;
-    courseProgressBonus?: number;
+    // jobProgressBonus?: number;
+    // courseProgressBonus?: number;
   };
 }
 
@@ -35,8 +35,8 @@ export interface ConsumableItem extends ItemBase {
   consumeEffect: {
     currentFocus?: number;
     currentEnergy?: number;
-    jobProgressBonus?: number;
-    courseProgressBonus?: number;
+    // jobProgressBonus?: number;
+    // courseProgressBonus?: number;
   };
 }
 
