@@ -3,6 +3,7 @@ import { ThemeSwitcher } from "../components/settings/ThemeSwitcher";
 import ResetGameBtn from "../components/settings/ResetGameBtn";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../components/settings/LanguageSwitcher";
+import ClearLocalStorageBtn from "../components/settings/ClearLocalStorageBtn";
 
 export const Route = createFileRoute("/settings")({
   component: RouteComponent,
@@ -18,6 +19,7 @@ function RouteComponent() {
       <LanguageSwitcher />
       <hr className="border-border" />
       <ResetGameBtn />
+      <ClearLocalStorageBtn />
     </main>
   );
 }

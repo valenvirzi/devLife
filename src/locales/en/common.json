@@ -48,6 +48,8 @@
     "pendingUpgrades": "Pending Upgrades",
     "resetGame": "Reset Game",
     "resetGameConfirm": "Are you sure you want to reset the game\nThis action cannot be undone.\n(Settings and Achievements will be preserved.)",
+    "clearLocalStorage": "Clear Local Storage",
+    "clearLocalStorageConfirm": "Are you sure you want to clear all local storage for this site?\nThis action cannot be undone.",
     "storageWarning": "Storage warning",
     "storageWarningMsg": "This game uses local storage to save your progress. Clearing your local storage or using a different browser/device will result in loss of your saved data.",
     "understand": "I Understand",

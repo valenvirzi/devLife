@@ -48,6 +48,8 @@
     "pendingUpgrades": "Mejoras Pendientes",
     "resetGame": "Reiniciar Juego",
     "resetGameConfirm": "¿Estás seguro de que deseas reiniciar el juego?\nEsta acción no se puede deshacer.\n(Las configuraciones y logros se conservarán.)",
+    "clearLocalStorage": "Borrar Almacenamiento Local",
+    "clearLocalStorageConfirm": "¿Estás seguro de que deseas borrar todo el almacenamiento local de este sitio?\nEsta acción no se puede deshacer.",
     "storageWarning": "Advertencia de almacenamiento",
     "storageWarningMsg": "Este juego utiliza el almacenamiento local para guardar tu progreso. Borrar tu almacenamiento local o usar un navegador/dispositivo diferente resultará en la pérdida de tus datos guardados.",
     "understand": "Entiendo",
