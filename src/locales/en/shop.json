@@ -1,5 +1,12 @@
 {
   "shop": {
-    "itemShop": "Item Shop"
+    "itemShop": "Item Shop",
+    "energy": "Energy",
+    "focus": "Focus",
+    "programming": "Programming",
+    "softSkills": "Soft Skills",
+    "learning": "Learning",
+    "consumable": "Consumable",
+    "purchased": "Purchased"
   }
 }

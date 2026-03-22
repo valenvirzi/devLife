@@ -39,3 +39,5 @@ export interface ConsumableItem extends ItemBase {
     courseProgressBonus?: number;
   };
 }
+
+export type ShopItem = PassiveItem | ConsumableItem;

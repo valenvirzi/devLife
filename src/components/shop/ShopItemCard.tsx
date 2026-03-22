@@ -1,9 +1,16 @@
-import type { PassiveItem } from "../../gameEngine/interfaces/Item";
+import type { ShopItem } from "../../gameEngine/interfaces/Item";
 import { useTranslation } from "react-i18next";
 import StatImpactItem from "./StatImpactItem";
 
-const ShopItemCard = ({ item }: { item: PassiveItem }) => {
+const ShopItemCard = ({ item }: { item: ShopItem }) => {
   const { t } = useTranslation();
+  const itemEffects =
+    item.itemType === "passive" ? item.statImpact : item.consumeEffect;
+
+  const effectEntries = Object.entries(itemEffects).filter(
+    (entry): entry is [string, number] => entry[1] !== undefined,
+  );
+
   return (
     <article className="border-accent flex h-full min-w-44 flex-col justify-between gap-2 rounded-sm border p-3 text-pretty">
       <section className="flex flex-col gap-2">
@@ -21,7 +28,7 @@ const ShopItemCard = ({ item }: { item: PassiveItem }) => {
             {t("Stats")}
           </span>
           <ul>
-            {Object.entries(item.statImpact).map(([statKey, statValue]) => (
+            {effectEntries.map(([statKey, statValue]) => (
               <StatImpactItem
                 key={statKey}
                 statKey={statKey}

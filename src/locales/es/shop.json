@@ -1,5 +1,12 @@
 {
   "shop": {
-    "itemShop": "Tienda de objetos"
+    "itemShop": "Tienda de objetos",
+    "energy": "Energía",
+    "focus": "Cognición",
+    "programming": "Programación",
+    "softSkills": "Habilidades blandas",
+    "learning": "Aprendizaje",
+    "consumable": "Consumible",
+    "purchased": "Comprado"
   }
 }
