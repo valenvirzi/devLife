@@ -17,6 +17,10 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
     (entry): entry is [string, number] => entry[1] !== undefined,
   );
 
+  const handleBuyItem = () => {
+    buyItem(item);
+  };
+  // TODO: Fix styles and layout when there is just one item in the section, and when there are many items (overflow-x)
   return (
     <article className="border-accent flex h-full min-w-44 flex-col justify-between gap-2 rounded-sm border p-3 text-pretty">
       <section className="flex flex-col gap-2">
@@ -31,6 +35,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
       <section className="flex flex-col gap-2">
         <div>
           <span className="text-text-muted text-sm font-semibold uppercase">
+            {/* TODO: fix naming */}
             {t("Stats")}
           </span>
           <ul>
@@ -46,9 +51,9 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
         <button
           className={`bg-button text-button-text rounded-sm p-2 font-semibold transition-all active:scale-95`}
           type="button"
-          onClick={() => buyItem(item)}
+          onClick={handleBuyItem}
         >
-          ${40}
+          ${item.cost}
         </button>
       </section>
     </article>

@@ -11,7 +11,7 @@ export interface ItemTemplate {
 const FOCUS_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "",
-    imgSrc: "",
+    imgSrc: "rubberDuck.png",
     description: "",
     price: 0,
   },
@@ -36,7 +36,7 @@ const PROGRAMMING_ITEM_TEMPLATES: ItemTemplate[] = [
 const SOFT_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "",
-    imgSrc: "",
+    imgSrc: "rubberDuck.png",
     description: "",
     price: 0,
   },
@@ -44,7 +44,7 @@ const SOFT_ITEM_TEMPLATES: ItemTemplate[] = [
 const LEARNING_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "",
-    imgSrc: "",
+    imgSrc: "rubberDuck.png",
     description: "",
     price: 0,
   },
