@@ -37,7 +37,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
   };
   // TODO: Fix styles and layout when there is just one item in the section, and when there are many items (overflow-x)
   return (
-    <article className="border-accent flex h-full min-w-44 flex-col justify-between gap-2 rounded-sm border p-3 text-pretty">
+    <article className="border-accent flex h-full w-52 flex-col justify-between gap-2 rounded-sm border p-3 text-pretty">
       <section className="flex flex-col gap-2">
         <div className="border-text-muted flex items-center justify-center rounded-sm border p-1">
           <img className="w-28" src={item.imgSrc} alt={item.name} />

@@ -21,7 +21,7 @@ const ENERGY_ITEM_TEMPLATES: ItemTemplate[] = [
     name: "Yoga Ball",
     imgSrc: "yogaBall.png",
     description:
-      "The perfect place to rest your cheeks for long periods of time. You worked at Netflix btw.",
+      "The perfect place to rest your cheeks for long periods of time.",
     price: 150,
   },
 ];
