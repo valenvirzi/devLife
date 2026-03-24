@@ -258,16 +258,6 @@ export const useGameStore = create<GameState>()(
         return result;
       },
       startJob: (job): ActionResult => {
-        const state = get();
-        if (state.currentJob) {
-          if (
-            !confirm(
-              "Are you sure you want to leave your current job? Your job tenure progress will be lost.",
-            )
-          ) {
-            return { success: false, error: "startJobCancelled" };
-          }
-        }
         set({
           currentJob: job,
           currentJobTask: null,
@@ -278,13 +268,6 @@ export const useGameStore = create<GameState>()(
         const state = get();
         if (!state.currentJob) {
           return { success: false, error: "noActiveJob" };
-        }
-        if (
-          !confirm(
-            "Are you sure you want to quit your current job? Your job tenure progress will be lost.",
-          )
-        ) {
-          return { success: false, error: "quitJobCancelled" };
         }
         set((state) => ({
           currentJob: null,

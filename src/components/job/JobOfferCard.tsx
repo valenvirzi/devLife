@@ -12,6 +12,7 @@ import type { Job } from "../../gameEngine/interfaces/Job";
 import { useGameStore } from "../../store/useGameStore";
 import { getSortedJobRequirements } from "../../gameEngine/getSortedJobRequirements";
 import { useTranslation } from "react-i18next";
+import { toast } from "../../store/useToastStore";
 
 const SkillTag = ({
   name,
@@ -40,17 +41,34 @@ const SkillTag = ({
 };
 
 const JobOfferCard = ({ job }: { job: Job }) => {
-  const { player, startJob, generateNewJobTask, toggleBookmarkJob } =
-    useGameStore();
+  const {
+    player,
+    currentJob,
+    startJob,
+    generateNewJobTask,
+    toggleBookmarkJob,
+  } = useGameStore();
   const { t } = useTranslation();
 
   const requirementsList = getSortedJobRequirements(player, job.requirements);
 
   const handleApply = () => {
     // TODO: Change this to a "Submit Application" flow where there's a chance of rejection based on player stats
+    const shouldConfirmJobChange = !!currentJob && currentJob.id !== job.id;
+
+    if (
+      shouldConfirmJobChange &&
+      !confirm(t("Are you sure you want to leave your current job?"))
+    ) {
+      toast.info(t("jobs:jobs.quitCancelled"));
+      return;
+    }
+
     const result = startJob(job);
     if (result.success) {
       generateNewJobTask();
+    } else {
+      toast.error(t(`errors:${result.error ?? "unknown"}`));
     }
   };
 

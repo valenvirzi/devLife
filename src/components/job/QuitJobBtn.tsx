@@ -8,12 +8,15 @@ const QuitJobBtn = () => {
   const { quitJob } = useGameStore();
 
   const handleQuitJob = () => {
+    if (!confirm(t("Are you sure you want to quit your current job?"))) {
+      toast.info(t("jobs:jobs.quitCancelled"));
+      return;
+    }
+
     const result = quitJob();
     if (result.success) {
       toast.success(t("jobs:jobs.quit"));
-    } else if (result.error === "quitJobCancelled") {
-      toast.info(t("jobs:jobs.quitCancelled"));
-    } else if (result.error !== "quitJobCancelled") {
+    } else {
       toast.error(t(`errors:${result.error ?? "unknown"}`));
     }
   };
