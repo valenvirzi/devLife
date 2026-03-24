@@ -10,10 +10,53 @@ export interface ItemTemplate {
 // TODO: Complete templates
 const FOCUS_ITEM_TEMPLATES: ItemTemplate[] = [
   {
-    name: "",
+    name: "Tomatoro Timer",
+    imgSrc: "tomatoroTimer.png",
+    description: "Quick sprint sessions that keep your attention locked in.",
+    price: 120,
+  },
+  {
+    name: "Noise-Canceling Headphones",
+    imgSrc: "headphones.png",
+    description: "Blocks office chatter and helps sustain deep work.",
+    price: 350,
+  },
+  {
+    name: "Distraction Blocker App License",
+    imgSrc: "distractionBlocker.png",
+    description: "Stops doom-scrolling during coding sessions.",
+    price: 700,
+  },
+  {
+    name: "Minimalist Desk Setup",
     imgSrc: "rubberDuck.png",
-    description: "",
-    price: 0,
+    description: "Cleaner workspace, clearer thinking.",
+    price: 1200,
+  },
+  {
+    name: "Focus Light Bar",
+    imgSrc: "rubberDuck.png",
+    description: "Stable lighting that reduces eye fatigue and mental drift.",
+    price: 1800,
+  },
+  {
+    name: "Deep Work Command Station",
+    imgSrc: "rubberDuck.png",
+    description:
+      "Full ergonomic setup designed for long concentration windows.",
+    price: 2600,
+  },
+  {
+    name: "Weekend Cabin Retreat Pass",
+    imgSrc: "rubberDuck.png",
+    description: "Temporary isolation for major project breakthroughs.",
+    price: 3800,
+  },
+  {
+    name: "Monastic Workpod",
+    imgSrc: "rubberDuck.png",
+    description: "Elite no-distraction environment for maximum consistency.",
+    price: 5200,
   },
 ];
 const ENERGY_ITEM_TEMPLATES: ItemTemplate[] = [
@@ -67,13 +110,13 @@ function generatePassiveItems(
       statImpact = { learningSkills: 0.5 * tier };
     } else if (category === "focus") {
       statImpact = {
-        focusMax: 10 * tier,
-        focusRecovery: 5 * tier,
+        focusMax: 5 * tier,
+        focusRecovery: 2 * tier,
       };
     } else {
       statImpact = {
-        energyMax: 10 * tier,
-        energyRecovery: 5 * tier,
+        energyMax: 5 * tier,
+        energyRecovery: 2 * tier,
       };
     }
 
