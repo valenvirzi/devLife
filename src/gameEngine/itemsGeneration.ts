@@ -27,6 +27,7 @@ const FOCUS_ITEM_TEMPLATES: ItemTemplate[] = [
     description: "Stops doom-scrolling during coding sessions.",
     price: 700,
   },
+  // TODO: Change the imgSrc of the following items to real images.
   {
     name: "Minimalist Desk Setup",
     imgSrc: "rubberDuck.png",
