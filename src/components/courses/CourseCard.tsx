@@ -30,12 +30,25 @@ const CourseCard = (course: Course) => {
   };
 
   const handleStartCourse = () => {
+    const shouldConfirmReplacement =
+      !!currentCourse && currentCourse.id !== course.id;
+
+    if (
+      shouldConfirmReplacement &&
+      !confirm(
+        t(
+          "Are you sure you want to replace your current course? Current progress will be lost.",
+        ),
+      )
+    ) {
+      toast.info(t("courses:courses.enrollmentCancelled"));
+      return;
+    }
+
     const result = enrollInCourse(course);
     if (result.success) {
       generateNewCourseFinalProject();
       toast.success(t("courses:courses.enrolled"));
-    } else if (result.error === "enrollmentCancelled") {
-      toast.info(t("courses:courses.enrollmentCancelled"));
     } else {
       toast.error(
         result.error ? t(`errors:${result.error}`) : t("errors:unknown"),

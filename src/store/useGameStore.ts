@@ -388,15 +388,6 @@ export const useGameStore = create<GameState>()(
         if (state.player.money < course.cost) {
           return { success: false, error: "notEnoughMoney" };
         }
-        if (state.currentCourse) {
-          if (
-            !confirm(
-              "Are you sure you want to replace your current course? Current progress will be lost.",
-            )
-          ) {
-            return { success: false, error: "enrollmentCancelled" };
-          }
-        }
         set((state) => ({
           currentCourse: course,
           currentCourseFinalProject: null,
@@ -411,13 +402,6 @@ export const useGameStore = create<GameState>()(
         const state = get();
         if (!state.currentCourse) {
           return { success: false, error: "noActiveCourse" };
-        }
-        if (
-          !confirm(
-            "Are you sure you want to drop your current course? All progress will be lost.",
-          )
-        ) {
-          return { success: false, error: "dropCancelled" };
         }
         set(() => ({
           currentCourse: null,

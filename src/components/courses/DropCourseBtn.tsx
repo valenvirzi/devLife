@@ -8,12 +8,21 @@ const DropCourseBtn = () => {
   const { dropCurrentCourse } = useGameStore();
 
   const handleDropCourse = () => {
+    if (
+      !confirm(
+        t(
+          "Are you sure you want to drop your current course? All progress will be lost.",
+        ),
+      )
+    ) {
+      toast.info(t("courses:courses.dropCancelled"));
+      return;
+    }
+
     const result = dropCurrentCourse();
     if (result.success) {
       toast.success(t("courses:courses.dropped"));
-    } else if (result.error === "dropCancelled") {
-      toast.info(t("courses:courses.dropCancelled"));
-    } else if (result.error !== "dropCancelled") {
+    } else {
       toast.error(t(`errors:${result.error ?? "unknown"}`));
     }
   };

@@ -2,6 +2,7 @@ import type { ShopItem } from "../../gameEngine/interfaces/Item";
 import { useTranslation } from "react-i18next";
 import StatImpactItem from "./StatImpactItem";
 import { useGameStore } from "../../store/useGameStore";
+import { toast } from "../../store/useToastStore";
 
 const ShopItemCard = ({ item }: { item: ShopItem }) => {
   // TODO: Apply filtering based on player owned items, show disabled state if player can't buy it, etc. Like it's done with courses.
@@ -18,7 +19,21 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
   );
 
   const handleBuyItem = () => {
-    buyItem(item);
+    const confirmed = confirm(t("Are you sure you want to buy this item?"));
+
+    if (!confirmed) {
+      toast.info(t("shop:purchaseCancelled"));
+      return;
+    }
+
+    const result = buyItem(item);
+    if (result.success) {
+      toast.success(t("shop:itemPurchased"));
+    } else {
+      toast.error(
+        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
+      );
+    }
   };
   // TODO: Fix styles and layout when there is just one item in the section, and when there are many items (overflow-x)
   return (
