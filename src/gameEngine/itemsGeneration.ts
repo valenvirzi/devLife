@@ -31,7 +31,7 @@ const FOCUS_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "Minimalist Desk Setup",
     imgSrc: "rubberDuck.png",
-    description: "Cleaner workspace, clearer thinking.",
+    description: "Cleaner workspace, clearer thinking. Less visual noise.",
     price: 1200,
   },
   {
