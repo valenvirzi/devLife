@@ -40,7 +40,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
     <article className="border-accent flex h-full w-52 flex-col justify-between gap-2 rounded-sm border p-3 text-pretty">
       <section className="flex flex-col gap-2">
         <div className="border-text-muted flex items-center justify-center rounded-sm border p-1">
-          <img className="w-28" src={item.imgSrc} alt={item.name} />
+          <img className="w-full" src={item.imgSrc} alt={item.name} />
         </div>
         <div>
           <span className="text-lg font-semibold">{item.name}</span>
