@@ -51,7 +51,8 @@ const ENERGY_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "Insulated Water Bottle",
     imgSrc: "waterBottle.png",
-    description: "Hydration that keeps your energy stable through long sessions.",
+    description:
+      "Hydration that keeps your energy stable through long sessions.",
     price: 120,
   },
   {
@@ -69,19 +70,22 @@ const ENERGY_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "Ergonomic Office Chair",
     imgSrc: "ergonomicChair.png",
-    description: "Better posture support so your energy lasts deeper into the day.",
+    description:
+      "Better posture support so your energy lasts deeper into the day.",
     price: 1200,
   },
   {
     name: "Adjustable Standing Desk",
     imgSrc: "standingDesk.png",
-    description: "Alternating between sitting and standing keeps you physically fresh.",
+    description:
+      "Alternating between sitting and standing keeps you physically fresh.",
     price: 2500,
   },
   {
     name: "Desk Walking Pad",
     imgSrc: "walkingPad.png",
-    description: "Low-intensity movement while working for sustained all-day stamina.",
+    description:
+      "Low-intensity movement while working for sustained all-day stamina.",
     price: 5200,
   },
 ];
@@ -95,7 +99,8 @@ const PROGRAMMING_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "Mechanical Keyboard",
     imgSrc: "mechanicalKeyboard.png",
-    description: "Reliable tactile feedback for faster and more accurate typing.",
+    description:
+      "Reliable tactile feedback for faster and more accurate typing.",
     price: 260,
   },
   {
@@ -107,19 +112,22 @@ const PROGRAMMING_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "27-inch Coding Monitor",
     imgSrc: "codingMonitor.png",
-    description: "More screen space to keep code, logs, and docs visible together.",
+    description:
+      "More screen space to keep code, logs, and docs visible together.",
     price: 1200,
   },
   {
     name: "High-Performance Laptop",
     imgSrc: "devLaptop.png",
-    description: "Faster builds, snappier tooling, and smoother local development.",
+    description:
+      "Faster builds, snappier tooling, and smoother local development.",
     price: 2500,
   },
   {
     name: "Pro Workstation Setup",
     imgSrc: "proWorkstation.png",
-    description: "A top-tier development rig built for heavy multitasking and speed.",
+    description:
+      "A top-tier development rig built for heavy multitasking and speed.",
     price: 5200,
   },
 ];
@@ -127,31 +135,36 @@ const SOFT_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "Conversation Prompt Cards",
     imgSrc: "promptCards.png",
-    description: "Practice clear communication in low-pressure daily conversations.",
+    description:
+      "Practice clear communication in low-pressure daily conversations.",
     price: 120,
   },
   {
     name: "Conflict Resolution Book",
     imgSrc: "conflictBook.png",
-    description: "Practical frameworks for navigating team friction constructively.",
+    description:
+      "Practical frameworks for navigating team friction constructively.",
     price: 260,
   },
   {
     name: "Networking Event Pass",
     imgSrc: "networkingPass.png",
-    description: "Build confidence introducing yourself and starting useful conversations.",
+    description:
+      "Build confidence introducing yourself and starting useful conversations.",
     price: 560,
   },
   {
     name: "Toastmasters Membership",
     imgSrc: "toastmasters.png",
-    description: "Structured speaking practice to improve clarity and confidence.",
+    description:
+      "Structured speaking practice to improve clarity and confidence.",
     price: 1200,
   },
   {
     name: "Leadership Workshop",
     imgSrc: "leadershipWorkshop.png",
-    description: "Hands-on coaching in feedback, delegation, and team alignment.",
+    description:
+      "Hands-on coaching in feedback, delegation, and team alignment.",
     price: 2500,
   },
   {
@@ -165,7 +178,8 @@ const LEARNING_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "Technical Book Bundle",
     imgSrc: "bookBundle.png",
-    description: "Foundational references that accelerate learning on core topics.",
+    description:
+      "Foundational references that accelerate learning on core topics.",
     price: 120,
   },
   {
@@ -177,19 +191,22 @@ const LEARNING_ITEM_TEMPLATES: ItemTemplate[] = [
   {
     name: "Coding Practice Platform Pro",
     imgSrc: "practicePlatform.png",
-    description: "Regular challenge sets to sharpen problem-solving consistency.",
+    description:
+      "Regular challenge sets to sharpen problem-solving consistency.",
     price: 560,
   },
   {
     name: "Certification Exam Voucher",
     imgSrc: "certVoucher.png",
-    description: "A concrete milestone that turns study into measurable progress.",
+    description:
+      "A concrete milestone that turns study into measurable progress.",
     price: 1200,
   },
   {
     name: "Part-Time Bootcamp Enrollment",
     imgSrc: "bootcamp.png",
-    description: "Mentored, structured learning with deadlines and accountability.",
+    description:
+      "Mentored, structured learning with deadlines and accountability.",
     price: 2500,
   },
   {
@@ -214,7 +231,7 @@ function generatePassiveItems(
     } else if (category === "soft") {
       statImpact = { softSkills: 2 * tier };
     } else if (category === "learning") {
-      statImpact = { learningSkills: 0.5 * tier };
+      statImpact = { learningSkills: 1 * tier };
     } else if (category === "focus") {
       statImpact = {
         focusMax: 5 * tier,
