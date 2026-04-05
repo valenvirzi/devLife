@@ -7,7 +7,7 @@ export interface ItemTemplate {
   price: number;
 }
 
-// TODO: Complete all templates
+// TODO: Complete templates
 // TODO: Generate the images for every item and review each one
 const FOCUS_ITEM_TEMPLATES: ItemTemplate[] = [
   {
