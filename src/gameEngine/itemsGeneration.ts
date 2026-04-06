@@ -57,20 +57,21 @@ const ENERGY_ITEM_TEMPLATES: ItemTemplate[] = [
     price: 120,
   },
   {
-    name: "Desk Stretch Bands",
-    imgSrc: "stretchBands.png",
-    description: "Quick resistance exercises to reset your body between tasks.",
-    price: 260,
-  },
-  {
     name: "Yoga Ball",
     imgSrc: "yogaBall.png",
     description: "A more active seat option that helps reduce desk fatigue.",
+    price: 260,
+  },
+  {
+    name: "Coffee Machine",
+    imgSrc: "coffeeMachine.png",
+    description:
+      "Fresh coffee boosts alertness for longer, more consistent sessions.",
     price: 560,
   },
   {
     name: "Ergonomic Office Chair",
-    imgSrc: "ergonomicChair.png",
+    imgSrc: "officeChair.png",
     description:
       "Better posture support so your energy lasts deeper into the day.",
     price: 1200,
@@ -125,10 +126,10 @@ const PROGRAMMING_ITEM_TEMPLATES: ItemTemplate[] = [
     price: 2500,
   },
   {
-    name: "Pro Workstation Setup",
-    imgSrc: "proWorkstation.png",
+    name: "Brain Chip Implant",
+    imgSrc: "brainChip.png",
     description:
-      "A top-tier development rig built for heavy multitasking and speed.",
+      "Neural acceleration tech that sharpens focus and coding throughput with AI enhancement. ()",
     price: 5200,
   },
 ];
