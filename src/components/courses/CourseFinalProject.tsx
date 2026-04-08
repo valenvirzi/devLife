@@ -28,9 +28,7 @@ const CourseFinalProject = () => {
 
     // TODO: Make bonusProgress come from minigame outcome
     const result = addProgressToCurrentCourseFinalProject(0);
-    if (result.success) {
-      toast.success(t("courses:courses.progressMade"));
-    } else {
+    if (result.error) {
       toast.error(
         result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
       );
