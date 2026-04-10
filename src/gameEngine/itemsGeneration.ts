@@ -84,10 +84,10 @@ const ENERGY_ITEM_TEMPLATES: ItemTemplate[] = [
     price: 2500,
   },
   {
-    name: "Desk Walking Pad",
-    imgSrc: "walkingPad.png",
+    name: "Electric Collar",
+    imgSrc: "electricCollar.png",
     description:
-      "Low-intensity movement while working for sustained all-day stamina.",
+      "A collar that gently encourages you to take walking breaks, boosting circulation and energy levels throughout the day.",
     price: 5200,
   },
 ];
