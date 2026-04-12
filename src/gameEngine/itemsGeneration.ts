@@ -84,7 +84,7 @@ const ENERGY_ITEM_TEMPLATES: ItemTemplate[] = [
     price: 2500,
   },
   {
-    name: "Electric Collar",
+    name: "Efficiency Collar",
     imgSrc: "electricCollar.png",
     description:
       "A collar that gently encourages you to take walking breaks, boosting circulation and energy levels throughout the day.",
