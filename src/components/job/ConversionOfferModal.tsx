@@ -13,6 +13,9 @@ const ConversionOfferModal = () => {
   const hasPendingEvent = useGameStore(
     (state) => state.randomEvents.pendingEvent !== null,
   );
+  const hasActiveScorecard = useGameStore(
+    (state) => state.activeScorecard !== null,
+  );
   const acceptConversionOffer = useGameStore(
     (state) => state.acceptConversionOffer,
   );
@@ -20,9 +23,12 @@ const ConversionOfferModal = () => {
     (state) => state.declineConversionOffer,
   );
 
-  // Wait for any pending Random Event or urgent WeekRecap modal to be dismissed first so modals never stack
+  // Wait for any Career Scorecard, pending Random Event, or urgent WeekRecap modal to be dismissed first so modals never stack
   const isOpen =
-    !!pendingConversionOffer && !hasPendingEvent && !lastWeekRecap?.requiresModal;
+    !!pendingConversionOffer &&
+    !hasActiveScorecard &&
+    !hasPendingEvent &&
+    !lastWeekRecap?.requiresModal;
   if (!pendingConversionOffer || !isOpen) {
     return null;
   }

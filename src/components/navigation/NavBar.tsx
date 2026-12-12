@@ -58,6 +58,13 @@ const NavBar = () => {
   const hasPendingEvent = useGameStore(
     (state) => state.randomEvents.pendingEvent !== null,
   );
+  const hasActiveScorecard = useGameStore(
+    (state) => state.activeScorecard !== null,
+  );
+  const runStatus = useGameStore((state) => state.runStatus);
+
+  const isAdvanceDisabled =
+    hasPendingEvent || hasActiveScorecard || runStatus !== "active";
 
   const advanceWeekLabel = hasPendingEvent
     ? t("events:events.resolveRequiredHint")
@@ -71,13 +78,13 @@ const NavBar = () => {
         ))}
         <button
           className={`bg-button text-button-text absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full p-3 transition-all ${
-            hasPendingEvent
+            isAdvanceDisabled
               ? "cursor-not-allowed opacity-50"
               : "cursor-pointer hover:brightness-110 active:scale-95"
           }`}
           type="button"
-          disabled={hasPendingEvent}
-          aria-disabled={hasPendingEvent}
+          disabled={isAdvanceDisabled}
+          aria-disabled={isAdvanceDisabled}
           onClick={() => advanceWeek()}
           aria-label={advanceWeekLabel}
           title={advanceWeekLabel}

@@ -1,3 +1,4 @@
+import { updateRunPeakMetrics } from "./careerLifecycle";
 import type { CareerRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
@@ -305,10 +306,8 @@ export function acceptJobOffer<T extends CareerRunState>(
 
   const initialTask = generateTask(nextPlayer, cleanJob, rng);
 
-  return {
-    ok: true,
-    job: cleanJob,
-    state: {
+  const nextState = updateRunPeakMetrics(
+    {
       ...state,
       player: nextPlayer,
       currentJob: cleanJob,
@@ -319,6 +318,13 @@ export function acceptJobOffer<T extends CareerRunState>(
       pendingConversionOffer: null,
       availableJobs: state.availableJobs.filter((offer) => offer.id !== jobId),
     },
+    cleanJob,
+  );
+
+  return {
+    ok: true,
+    job: cleanJob,
+    state: nextState,
   };
 }
 

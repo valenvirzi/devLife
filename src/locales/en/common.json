@@ -124,10 +124,10 @@
     "expiredOffers_other": "{{count}} job offers expired",
     "dismiss": "Dismiss week recap",
     "alerts": {
-      "focusDepletedTitle": "Focus Depleted",
-      "focusDepletedMessage": "Your Focus reached 0! Use Decompress or lower your job stress before advancing to avoid Burnout.",
-      "negativeBalanceTitle": "Negative Cash Balance",
-      "negativeBalanceMessage": "You are ${{balance}} in debt. Earn income or reduce weekly expenses soon to avoid Bankruptcy."
+      "focusDepletedTitle": "Burnout Warning (1/2)",
+      "focusDepletedMessage": "Your Focus reached 0! Recover Focus above 0 (use Decompress, Consumables, or lower job stress) before the next Week boundary or you will lose to Burnout.",
+      "negativeBalanceTitle": "Debt Warning ({{debtWeeks}}/{{maxDebtWeeks}})",
+      "negativeBalanceMessage": "You are ${{balance}} in debt (Week {{debtWeeks}} of {{maxDebtWeeks}} grace). Reach $0+ soon—3 consecutive Weeks in debt or falling below -$1,000 causes Bankruptcy."
     }
   }
 }

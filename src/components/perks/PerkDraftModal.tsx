@@ -27,6 +27,10 @@ const PerkDraftModal = () => {
   );
   const pendingPerkDraft = useGameStore((state) => state.pendingPerkDraft);
   const player = useGameStore((state) => state.player);
+  const runStatus = useGameStore((state) => state.runStatus);
+  const hasActiveScorecard = useGameStore(
+    (state) => state.activeScorecard !== null,
+  );
   const closePerkDraftModal = useGameStore(
     (state) => state.closePerkDraftModal,
   );
@@ -38,6 +42,8 @@ const PerkDraftModal = () => {
 
   if (
     !isPerkDraftModalOpen ||
+    hasActiveScorecard ||
+    runStatus !== "active" ||
     player.pendingUpgrades <= 0 ||
     draftPerks.length === 0
   ) {

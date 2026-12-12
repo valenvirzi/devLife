@@ -40,8 +40,11 @@ const WeekRecapDisplay = () => {
   const hasPendingEvent = useGameStore(
     (state) => state.randomEvents.pendingEvent !== null,
   );
+  const hasActiveScorecard = useGameStore(
+    (state) => state.activeScorecard !== null,
+  );
 
-  if (!lastWeekRecap) {
+  if (!lastWeekRecap || hasActiveScorecard) {
     return null;
   }
 

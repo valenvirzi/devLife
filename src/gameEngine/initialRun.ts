@@ -1,3 +1,4 @@
+import type { CareerGoalId, CareerRunStatus } from "./interfaces/CareerGoal";
 import type { CareerScorecard } from "./interfaces/CareerScorecard";
 import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
@@ -18,9 +19,21 @@ export const INITIAL_VITAL_RECOVERY = 15;
 export const DEFAULT_UNLOCKED_THEMES: readonly ThemeId[] = ["dark", "light"];
 export const DEFAULT_THEME: ThemeId = "dark";
 export const DEFAULT_LANGUAGE: SupportedLanguage = "en";
+export const DEFAULT_CAREER_GOAL_ID: CareerGoalId = "climb_to_lead";
 
 export interface CareerRunState {
   isFirstTime: boolean;
+  careerGoalId: CareerGoalId;
+  runStatus: CareerRunStatus;
+  isEndlessMode: boolean;
+  consecutiveZeroFocusWeeks: number;
+  consecutiveDebtWeeks: number;
+  peakSeniority: string;
+  peakSalary: number;
+  totalTasksCompleted: number;
+  promotionsEarned: number;
+  activeScorecard: CareerScorecard | null;
+  hasRecordedRunScorecard: boolean;
   player: Player;
   currentWeek: number;
   currentJobSearchTries: number;
@@ -50,6 +63,8 @@ export type PersistedGameState = CareerRunState & CrossRunMetaState;
 
 export interface InitialRunOptions {
   playerName?: string;
+  careerGoalId?: CareerGoalId;
+  startImmediately?: boolean;
 }
 
 export function createInitialPlayer(name?: string): Player {
@@ -115,8 +130,21 @@ export function createInitialPlayer(name?: string): Player {
 export function createInitialRunState(
   options?: InitialRunOptions,
 ): CareerRunState {
+  const startImmediately = options?.startImmediately ?? false;
+
   return {
-    isFirstTime: true,
+    isFirstTime: !startImmediately,
+    careerGoalId: options?.careerGoalId ?? DEFAULT_CAREER_GOAL_ID,
+    runStatus: startImmediately ? "active" : "setup",
+    isEndlessMode: false,
+    consecutiveZeroFocusWeeks: 0,
+    consecutiveDebtWeeks: 0,
+    peakSeniority: "Unemployed",
+    peakSalary: 0,
+    totalTasksCompleted: 0,
+    promotionsEarned: 0,
+    activeScorecard: null,
+    hasRecordedRunScorecard: false,
     player: createInitialPlayer(options?.playerName),
     currentWeek: 0,
     currentJobSearchTries: 0,
@@ -168,7 +196,10 @@ export function resetCareerRunState(
 
   return {
     ...createInitialRunState(options),
-    careerHistory: state.careerHistory.map((entry) => ({ ...entry })),
+    careerHistory: state.careerHistory.map((entry) => ({
+      ...entry,
+      ...(entry.acquiredPerks ? { acquiredPerks: [...entry.acquiredPerks] } : {}),
+    })),
     unlockedThemes: preservedThemes,
     language: state.language,
     theme: state.theme,

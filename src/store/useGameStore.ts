@@ -5,6 +5,7 @@ import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
 import type { PassiveItem, ShopItem } from "../gameEngine/interfaces/Item";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
+import type { CareerGoalId } from "../gameEngine/interfaces/CareerGoal";
 import type { CareerScorecard } from "../gameEngine/interfaces/CareerScorecard";
 import type { ConversionOffer, Job } from "../gameEngine/interfaces/Job";
 import type {
@@ -61,6 +62,14 @@ import {
   resolveRandomEventChoice,
   type ResolveRandomEventErrorCode,
 } from "../gameEngine/randomEvents";
+import {
+  appendScorecardToHistory,
+  checkImmediateCareerGoalVictory,
+  continueEndlessMode as continueEndlessModeTransition,
+  enterCareerSetup as enterCareerSetupTransition,
+  startNewCareer as startNewCareerTransition,
+  updateRunPeakMetrics,
+} from "../gameEngine/careerLifecycle";
 import {
   createInitialPersistedState,
   resetCareerRunState,
@@ -227,6 +236,12 @@ export interface GameState extends PersistedGameState {
   sellItem: (shopItem: ShopItem) => SellItemActionResult;
 
   resetGame: (options?: InitialRunOptions) => void;
+  startNewCareer: (options: {
+    playerName: string;
+    careerGoalId: CareerGoalId;
+  }) => void;
+  enterCareerSetup: () => void;
+  continueEndlessMode: () => ActionResult;
   recordCareerScorecard: (scorecard: CareerScorecard) => void;
 
   // Settings & Cross-run Meta
@@ -252,7 +267,7 @@ export const useGameStore = create<GameState>()(
 
       advanceWeek: () => {
         const { state: nextState, recap } = advanceWeekTransition(get());
-        if (recap.blockedByPendingEvent) {
+        if (recap.blockedByPendingEvent || recap.blockedByRunEnd) {
           return recap;
         }
         set({
@@ -270,7 +285,20 @@ export const useGameStore = create<GameState>()(
           currentCourseFinalProject: nextState.currentCourseFinalProject,
           weeklyExpenses: nextState.weeklyExpenses,
           randomEvents: nextState.randomEvents,
-          lastWeekRecap: recap,
+          runStatus: nextState.runStatus,
+          consecutiveZeroFocusWeeks: nextState.consecutiveZeroFocusWeeks,
+          consecutiveDebtWeeks: nextState.consecutiveDebtWeeks,
+          peakSeniority: nextState.peakSeniority,
+          peakSalary: nextState.peakSalary,
+          totalTasksCompleted: nextState.totalTasksCompleted,
+          promotionsEarned: nextState.promotionsEarned,
+          activeScorecard: nextState.activeScorecard,
+          hasRecordedRunScorecard: nextState.hasRecordedRunScorecard,
+          careerHistory: nextState.careerHistory,
+          lastWeekRecap: nextState.activeScorecard ? null : recap,
+          isPerkDraftModalOpen: nextState.activeScorecard
+            ? false
+            : get().isPerkDraftModalOpen,
         });
         return recap;
       },
@@ -310,14 +338,21 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const checked = checkImmediateCareerGoalVictory(result.state);
         set({
-          player: result.state.player,
-          currentJob: result.state.currentJob,
-          currentJobTask: result.state.currentJobTask,
-          currentCourseFinalProject: result.state.currentCourseFinalProject,
-          availableJobs: result.state.availableJobs,
-          currentJobSearchTries: result.state.currentJobSearchTries,
-          randomEvents: result.state.randomEvents,
+          player: checked.state.player,
+          currentJob: checked.state.currentJob,
+          currentJobTask: checked.state.currentJobTask,
+          currentCourseFinalProject: checked.state.currentCourseFinalProject,
+          availableJobs: checked.state.availableJobs,
+          currentJobSearchTries: checked.state.currentJobSearchTries,
+          randomEvents: checked.state.randomEvents,
+          peakSeniority: checked.state.peakSeniority,
+          peakSalary: checked.state.peakSalary,
+          runStatus: checked.state.runStatus,
+          activeScorecard: checked.state.activeScorecard,
+          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
+          careerHistory: checked.state.careerHistory,
         });
         return {
           success: true,
@@ -367,15 +402,22 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const checked = checkImmediateCareerGoalVictory(result.state);
         set({
-          player: result.state.player,
-          currentJob: result.state.currentJob,
-          currentJobTask: result.state.currentJobTask,
-          currentJobMissedTasks: result.state.currentJobMissedTasks,
-          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
-          promotionCooldownWeeks: result.state.promotionCooldownWeeks,
-          pendingConversionOffer: result.state.pendingConversionOffer,
-          availableJobs: result.state.availableJobs,
+          player: checked.state.player,
+          currentJob: checked.state.currentJob,
+          currentJobTask: checked.state.currentJobTask,
+          currentJobMissedTasks: checked.state.currentJobMissedTasks,
+          currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
+          promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
+          pendingConversionOffer: checked.state.pendingConversionOffer,
+          availableJobs: checked.state.availableJobs,
+          peakSeniority: checked.state.peakSeniority,
+          peakSalary: checked.state.peakSalary,
+          runStatus: checked.state.runStatus,
+          activeScorecard: checked.state.activeScorecard,
+          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
+          careerHistory: checked.state.careerHistory,
         });
         return { success: true };
       },
@@ -458,17 +500,38 @@ export const useGameStore = create<GameState>()(
             ...state.player,
             currentJobTenure: 0,
           };
+          const updated = updateRunPeakMetrics(
+            {
+              ...state,
+              player: nextPlayer,
+              currentJob: cleanJob,
+              currentJobTask: generateTask(nextPlayer, cleanJob),
+              currentJobMissedTasks: 0,
+              currentJobCompletedTasks: 0,
+              promotionCooldownWeeks: 0,
+              pendingConversionOffer: null,
+              availableJobs: state.availableJobs.filter(
+                (offer) => offer.id !== job.id,
+              ),
+            },
+            cleanJob,
+          );
+          const checked = checkImmediateCareerGoalVictory(updated);
           return {
-            player: nextPlayer,
-            currentJob: cleanJob,
-            currentJobTask: generateTask(nextPlayer, cleanJob),
-            currentJobMissedTasks: 0,
-            currentJobCompletedTasks: 0,
-            promotionCooldownWeeks: 0,
-            pendingConversionOffer: null,
-            availableJobs: state.availableJobs.filter(
-              (offer) => offer.id !== job.id,
-            ),
+            player: checked.state.player,
+            currentJob: checked.state.currentJob,
+            currentJobTask: checked.state.currentJobTask,
+            currentJobMissedTasks: checked.state.currentJobMissedTasks,
+            currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
+            promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
+            pendingConversionOffer: checked.state.pendingConversionOffer,
+            availableJobs: checked.state.availableJobs,
+            peakSeniority: checked.state.peakSeniority,
+            peakSalary: checked.state.peakSalary,
+            runStatus: checked.state.runStatus,
+            activeScorecard: checked.state.activeScorecard,
+            hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
+            careerHistory: checked.state.careerHistory,
           };
         });
         return { success: true };
@@ -531,6 +594,7 @@ export const useGameStore = create<GameState>()(
           player: result.state.player,
           currentJobTask: result.state.currentJobTask,
           currentJobCompletedTasks: result.state.currentJobCompletedTasks,
+          totalTasksCompleted: result.state.totalTasksCompleted,
         });
         return {
           success: true,
@@ -548,15 +612,25 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const checked = result.approved
+          ? checkImmediateCareerGoalVictory(result.state)
+          : { state: result.state };
         set({
-          player: result.state.player,
-          currentJob: result.state.currentJob,
-          currentJobTask: result.state.currentJobTask,
-          currentJobMissedTasks: result.state.currentJobMissedTasks,
-          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
-          promotionCooldownWeeks: result.state.promotionCooldownWeeks,
-          pendingConversionOffer: result.state.pendingConversionOffer,
-          availableJobs: result.state.availableJobs,
+          player: checked.state.player,
+          currentJob: checked.state.currentJob,
+          currentJobTask: checked.state.currentJobTask,
+          currentJobMissedTasks: checked.state.currentJobMissedTasks,
+          currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
+          promotionsEarned: checked.state.promotionsEarned,
+          peakSeniority: checked.state.peakSeniority,
+          peakSalary: checked.state.peakSalary,
+          promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
+          pendingConversionOffer: checked.state.pendingConversionOffer,
+          availableJobs: checked.state.availableJobs,
+          runStatus: checked.state.runStatus,
+          activeScorecard: checked.state.activeScorecard,
+          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
+          careerHistory: checked.state.careerHistory,
         });
         if (result.approved) {
           return {
@@ -579,15 +653,23 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const checked = checkImmediateCareerGoalVictory(result.state);
         set({
-          player: result.state.player,
-          currentJob: result.state.currentJob,
-          currentJobTask: result.state.currentJobTask,
-          currentJobMissedTasks: result.state.currentJobMissedTasks,
-          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
-          promotionCooldownWeeks: result.state.promotionCooldownWeeks,
-          pendingConversionOffer: result.state.pendingConversionOffer,
-          availableJobs: result.state.availableJobs,
+          player: checked.state.player,
+          currentJob: checked.state.currentJob,
+          currentJobTask: checked.state.currentJobTask,
+          currentJobMissedTasks: checked.state.currentJobMissedTasks,
+          currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
+          promotionsEarned: checked.state.promotionsEarned,
+          peakSeniority: checked.state.peakSeniority,
+          peakSalary: checked.state.peakSalary,
+          promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
+          pendingConversionOffer: checked.state.pendingConversionOffer,
+          availableJobs: checked.state.availableJobs,
+          runStatus: checked.state.runStatus,
+          activeScorecard: checked.state.activeScorecard,
+          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
+          careerHistory: checked.state.careerHistory,
         });
         return { success: true, offer: result.offer };
       },
@@ -650,10 +732,15 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const checked = checkImmediateCareerGoalVictory(result.state);
         set({
-          player: result.state.player,
-          currentCourse: result.state.currentCourse,
-          currentCourseFinalProject: result.state.currentCourseFinalProject,
+          player: checked.state.player,
+          currentCourse: checked.state.currentCourse,
+          currentCourseFinalProject: checked.state.currentCourseFinalProject,
+          runStatus: checked.state.runStatus,
+          activeScorecard: checked.state.activeScorecard,
+          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
+          careerHistory: checked.state.careerHistory,
         });
         return { success: true };
       },
@@ -677,9 +764,14 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const checked = checkImmediateCareerGoalVictory(result.state);
         set({
-          player: result.state.player,
-          weeklyExpenses: result.state.weeklyExpenses,
+          player: checked.state.player,
+          weeklyExpenses: checked.state.weeklyExpenses,
+          runStatus: checked.state.runStatus,
+          activeScorecard: checked.state.activeScorecard,
+          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
+          careerHistory: checked.state.careerHistory,
         });
         return {
           success: true,
@@ -709,9 +801,39 @@ export const useGameStore = create<GameState>()(
           lastWeekRecap: null,
           isPerkDraftModalOpen: false,
         })),
+      startNewCareer: (options: {
+        playerName: string;
+        careerGoalId: CareerGoalId;
+      }) =>
+        set((state) => ({
+          ...startNewCareerTransition(state, options),
+          lastWeekRecap: null,
+          isPerkDraftModalOpen: false,
+        })),
+      enterCareerSetup: () =>
+        set((state) => ({
+          ...enterCareerSetupTransition(state),
+          lastWeekRecap: null,
+          isPerkDraftModalOpen: false,
+        })),
+      continueEndlessMode: (): ActionResult => {
+        const result = continueEndlessModeTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          isEndlessMode: result.state.isEndlessMode,
+          runStatus: result.state.runStatus,
+          activeScorecard: result.state.activeScorecard,
+        });
+        return { success: true };
+      },
       recordCareerScorecard: (scorecard: CareerScorecard) =>
         set((state) => ({
-          careerHistory: [scorecard, ...state.careerHistory],
+          careerHistory: appendScorecardToHistory(
+            state.careerHistory,
+            scorecard,
+          ),
         })),
 
       // Settings & Cross-run Meta

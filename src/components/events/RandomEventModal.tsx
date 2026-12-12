@@ -45,13 +45,16 @@ function formatSignedMoney(value: number): string {
 const RandomEventModal = () => {
   const { t } = useTranslation(["common", "events", "errors"]);
   const pendingEvent = useGameStore((state) => state.randomEvents.pendingEvent);
+  const hasActiveScorecard = useGameStore(
+    (state) => state.activeScorecard !== null,
+  );
   const resolveRandomEvent = useGameStore((state) => state.resolveRandomEvent);
 
   const eventDef = pendingEvent
     ? getRandomEventById(pendingEvent.eventId)
     : undefined;
 
-  if (!pendingEvent || !eventDef) {
+  if (hasActiveScorecard || !pendingEvent || !eventDef) {
     return null;
   }
 

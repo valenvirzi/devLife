@@ -8,6 +8,8 @@ import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 import ToastContainer from "../components/ToastContainer";
+import CareerScorecardModal from "../components/career/CareerScorecardModal";
+import NewCareerSetup from "../components/career/NewCareerSetup";
 import ConversionOfferModal from "../components/job/ConversionOfferModal";
 import RandomEventModal from "../components/events/RandomEventModal";
 import PerkDraftModal from "../components/perks/PerkDraftModal";
@@ -20,6 +22,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const language = useGameStore((state) => state.language);
+  const runStatus = useGameStore((state) => state.runStatus);
 
   useEffect(() => {
     if (i18n.language !== language) {
@@ -31,13 +34,20 @@ function RootComponent() {
     <I18nextProvider i18n={i18n}>
       <ThemeProvider>
         <React.Fragment>
-          <Header />
-          <WeekRecapDisplay />
-          <ConversionOfferModal />
-          <RandomEventModal />
-          <PerkDraftModal />
-          <Outlet />
-          <NavBar />
+          {runStatus === "setup" ? (
+            <NewCareerSetup />
+          ) : (
+            <>
+              <Header />
+              <WeekRecapDisplay />
+              <CareerScorecardModal />
+              <ConversionOfferModal />
+              <RandomEventModal />
+              <PerkDraftModal />
+              <Outlet />
+              <NavBar />
+            </>
+          )}
           <ToastContainer />
           {/* <TanStackRouterDevtools position="bottom-right" /> */}
         </React.Fragment>
