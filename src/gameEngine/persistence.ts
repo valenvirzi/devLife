@@ -1,5 +1,6 @@
 import {
   BASE_WEEKLY_LIVING_EXPENSES,
+  DEFAULT_CAREER_GOAL_ID,
   DEFAULT_LANGUAGE,
   DEFAULT_THEME,
   DEFAULT_UNLOCKED_THEMES,
@@ -11,6 +12,7 @@ import {
   type PersistedGameState,
   type SupportedLanguage,
 } from "./initialRun";
+import type { CareerGoalId, CareerRunStatus } from "./interfaces/CareerGoal";
 import type { CareerScorecard } from "./interfaces/CareerScorecard";
 import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
@@ -105,6 +107,32 @@ function sanitizeTheme(value: unknown, unlockedThemes: ThemeId[]): ThemeId {
   return DEFAULT_THEME;
 }
 
+function sanitizeCareerGoalId(value: unknown): CareerGoalId {
+  if (
+    value === "climb_to_lead" ||
+    value === "financial_freedom" ||
+    value === "full_stack_polyglot"
+  ) {
+    return value;
+  }
+  return DEFAULT_CAREER_GOAL_ID;
+}
+
+function sanitizeCareerRunStatus(
+  value: unknown,
+  isFirstTime: boolean,
+): CareerRunStatus {
+  if (
+    value === "setup" ||
+    value === "active" ||
+    value === "completed" ||
+    value === "failed"
+  ) {
+    return value;
+  }
+  return isFirstTime ? "setup" : "active";
+}
+
 function isCareerScorecard(value: unknown): value is CareerScorecard {
   if (!isRecord(value)) return false;
   return (
@@ -122,10 +150,38 @@ function isCareerScorecard(value: unknown): value is CareerScorecard {
   );
 }
 
+function cloneCareerScorecard(entry: CareerScorecard): CareerScorecard {
+  const cloned: CareerScorecard = {
+    id: entry.id,
+    playerName: entry.playerName,
+    completedAt: entry.completedAt,
+    outcome: entry.outcome,
+    grade: entry.grade,
+    weeksPlayed: entry.weeksPlayed,
+    peakSeniority: entry.peakSeniority,
+    netWorth: entry.netWorth,
+    highestLevel: entry.highestLevel,
+    tasksCompleted: entry.tasksCompleted,
+    coursesCompleted: entry.coursesCompleted,
+  };
+  if (entry.careerGoalId) {
+    cloned.careerGoalId = sanitizeCareerGoalId(entry.careerGoalId);
+  }
+  if (typeof entry.peakSalary === "number" && Number.isFinite(entry.peakSalary)) {
+    cloned.peakSalary = entry.peakSalary;
+  }
+  if (Array.isArray(entry.acquiredPerks)) {
+    cloned.acquiredPerks = entry.acquiredPerks.filter(
+      (id): id is string => typeof id === "string",
+    );
+  }
+  return cloned;
+}
+
 function sanitizeMetaState(raw: Record<string, unknown>): CrossRunMetaState {
   const unlockedThemes = sanitizeUnlockedThemes(raw.unlockedThemes);
   const careerHistory = Array.isArray(raw.careerHistory)
-    ? raw.careerHistory.filter(isCareerScorecard).map((entry) => ({ ...entry }))
+    ? raw.careerHistory.filter(isCareerScorecard).map(cloneCareerScorecard)
     : [];
 
   return {
@@ -332,8 +388,65 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
     return createInitialRunState();
   }
 
+  const isFirstTime =
+    typeof raw.isFirstTime === "boolean" ? raw.isFirstTime : true;
+  const currentJob = isRecord(raw.currentJob)
+    ? (raw.currentJob as unknown as Job)
+    : null;
+  const currentJobCompletedTasks =
+    typeof raw.currentJobCompletedTasks === "number" &&
+    Number.isFinite(raw.currentJobCompletedTasks) &&
+    raw.currentJobCompletedTasks >= 0
+      ? Math.floor(raw.currentJobCompletedTasks)
+      : 0;
+
   return {
-    isFirstTime: typeof raw.isFirstTime === "boolean" ? raw.isFirstTime : true,
+    isFirstTime,
+    careerGoalId: sanitizeCareerGoalId(raw.careerGoalId),
+    runStatus: sanitizeCareerRunStatus(raw.runStatus, isFirstTime),
+    isEndlessMode:
+      typeof raw.isEndlessMode === "boolean" ? raw.isEndlessMode : false,
+    consecutiveZeroFocusWeeks:
+      typeof raw.consecutiveZeroFocusWeeks === "number" &&
+      Number.isFinite(raw.consecutiveZeroFocusWeeks) &&
+      raw.consecutiveZeroFocusWeeks >= 0
+        ? Math.floor(raw.consecutiveZeroFocusWeeks)
+        : 0,
+    consecutiveDebtWeeks:
+      typeof raw.consecutiveDebtWeeks === "number" &&
+      Number.isFinite(raw.consecutiveDebtWeeks) &&
+      raw.consecutiveDebtWeeks >= 0
+        ? Math.floor(raw.consecutiveDebtWeeks)
+        : 0,
+    peakSeniority:
+      typeof raw.peakSeniority === "string" && raw.peakSeniority.trim().length > 0
+        ? raw.peakSeniority
+        : (currentJob?.seniorityLevel ?? "Unemployed"),
+    peakSalary:
+      typeof raw.peakSalary === "number" &&
+      Number.isFinite(raw.peakSalary) &&
+      raw.peakSalary >= 0
+        ? raw.peakSalary
+        : (currentJob?.salary ?? 0),
+    totalTasksCompleted:
+      typeof raw.totalTasksCompleted === "number" &&
+      Number.isFinite(raw.totalTasksCompleted) &&
+      raw.totalTasksCompleted >= 0
+        ? Math.floor(raw.totalTasksCompleted)
+        : currentJobCompletedTasks,
+    promotionsEarned:
+      typeof raw.promotionsEarned === "number" &&
+      Number.isFinite(raw.promotionsEarned) &&
+      raw.promotionsEarned >= 0
+        ? Math.floor(raw.promotionsEarned)
+        : 0,
+    activeScorecard: isCareerScorecard(raw.activeScorecard)
+      ? cloneCareerScorecard(raw.activeScorecard)
+      : null,
+    hasRecordedRunScorecard:
+      typeof raw.hasRecordedRunScorecard === "boolean"
+        ? raw.hasRecordedRunScorecard
+        : false,
     player,
     currentWeek:
       typeof raw.currentWeek === "number" && Number.isFinite(raw.currentWeek)
@@ -344,7 +457,7 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
       Number.isFinite(raw.currentJobSearchTries)
         ? raw.currentJobSearchTries
         : 0,
-    currentJob: isRecord(raw.currentJob) ? (raw.currentJob as unknown as Job) : null,
+    currentJob,
     currentJobTask: isRecord(raw.currentJobTask)
       ? (raw.currentJobTask as unknown as Task)
       : null,
@@ -354,12 +467,7 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
       raw.currentJobMissedTasks >= 0
         ? Math.floor(raw.currentJobMissedTasks)
         : 0,
-    currentJobCompletedTasks:
-      typeof raw.currentJobCompletedTasks === "number" &&
-      Number.isFinite(raw.currentJobCompletedTasks) &&
-      raw.currentJobCompletedTasks >= 0
-        ? Math.floor(raw.currentJobCompletedTasks)
-        : 0,
+    currentJobCompletedTasks,
     promotionCooldownWeeks:
       typeof raw.promotionCooldownWeeks === "number" &&
       Number.isFinite(raw.promotionCooldownWeeks) &&
@@ -395,6 +503,17 @@ export function extractPersistedState(
   return {
     // Active Career Run state
     isFirstTime: state.isFirstTime,
+    careerGoalId: state.careerGoalId,
+    runStatus: state.runStatus,
+    isEndlessMode: state.isEndlessMode,
+    consecutiveZeroFocusWeeks: state.consecutiveZeroFocusWeeks,
+    consecutiveDebtWeeks: state.consecutiveDebtWeeks,
+    peakSeniority: state.peakSeniority,
+    peakSalary: state.peakSalary,
+    totalTasksCompleted: state.totalTasksCompleted,
+    promotionsEarned: state.promotionsEarned,
+    activeScorecard: state.activeScorecard,
+    hasRecordedRunScorecard: state.hasRecordedRunScorecard,
     player: state.player,
     currentWeek: state.currentWeek,
     currentJobSearchTries: state.currentJobSearchTries,

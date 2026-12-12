@@ -1,6 +1,7 @@
 import { COMPANIES } from "../data/companies";
 import { JOB_TEMPLATES, type JobTemplate } from "../data/jobs";
 import { roundUpToNearestMultiple } from "../utils/roundAuxFunctions";
+import { updateRunPeakMetrics } from "./careerLifecycle";
 import type { CareerRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
@@ -815,19 +816,22 @@ export function resolveRandomEventChoice<T extends CareerRunState>(
     ? 0
     : state.currentJobSearchTries;
 
-  const nextState: T = {
-    ...state,
-    player: nextPlayer,
-    currentJob: nextCurrentJob,
-    currentJobTask: nextCurrentJobTask,
-    currentCourseFinalProject: nextCourseProject,
-    availableJobs: nextAvailableJobs,
-    currentJobSearchTries: nextJobSearchTries,
-    randomEvents: {
-      ...state.randomEvents,
-      pendingEvent: null,
+  const nextState: T = updateRunPeakMetrics(
+    {
+      ...state,
+      player: nextPlayer,
+      currentJob: nextCurrentJob,
+      currentJobTask: nextCurrentJobTask,
+      currentCourseFinalProject: nextCourseProject,
+      availableJobs: nextAvailableJobs,
+      currentJobSearchTries: nextJobSearchTries,
+      randomEvents: {
+        ...state.randomEvents,
+        pendingEvent: null,
+      },
     },
-  };
+    nextCurrentJob,
+  );
 
   return {
     ok: true,

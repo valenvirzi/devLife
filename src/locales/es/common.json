@@ -124,10 +124,10 @@
     "expiredOffers_other": "{{count}} ofertas de empleo expiraron",
     "dismiss": "Cerrar resumen semanal",
     "alerts": {
-      "focusDepletedTitle": "Cognición Agotada",
-      "focusDepletedMessage": "¡Tu Cognición llegó a 0! Usa Descomprimir o reduce el estrés laboral antes de avanzar para evitar el Burnout.",
-      "negativeBalanceTitle": "Saldo Negativo",
-      "negativeBalanceMessage": "Tienes una deuda de ${{balance}}. Genera ingresos o reduce gastos semanales pronto para evitar la Bancarrota."
+      "focusDepletedTitle": "Alerta de Burnout (1/2)",
+      "focusDepletedMessage": "¡Tu Cognición llegó a 0! Recupérala por encima de 0 (usa Descomprimir, Consumibles o reduce el estrés laboral) antes del próximo límite de Semana o perderás por Burnout.",
+      "negativeBalanceTitle": "Alerta de Deuda ({{debtWeeks}}/{{maxDebtWeeks}})",
+      "negativeBalanceMessage": "Tienes una deuda de ${{balance}} (Semana {{debtWeeks}} de {{maxDebtWeeks}} de gracia). Vuelve a $0+ pronto: 3 Semanas seguidas en deuda o caer por debajo de -$1,000 causa Bancarrota."
     }
   }
 }

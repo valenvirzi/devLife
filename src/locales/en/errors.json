@@ -31,5 +31,6 @@
   "higherLifestyleTierActive": "You already have a higher Lifestyle tier active. Downgrade it first.",
   "insufficient_energy": "Not enough Energy to decompress (requires 25 Energy).",
   "focus_already_full": "Focus is already at maximum.",
+  "cannotContinueEndless": "Only victorious or completed runs can continue in Endless Mode.",
   "unknown": "Something went wrong."
 }

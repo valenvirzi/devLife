@@ -1,6 +1,16 @@
+import {
+  BANKRUPTCY_DEBT_WEEKS_LIMIT,
+  BANKRUPTCY_INSOLVENCY_FLOOR,
+  BURNOUT_ZERO_FOCUS_LIMIT,
+  CAREER_HORIZON_WEEKS,
+  finalizeCareerRunOutcome,
+  isCareerGoalAchieved,
+  updateRunPeakMetrics,
+} from "./careerLifecycle";
 import { advanceCourseDeadline } from "./courseEngine";
 import { expireJobOffers } from "./expireJobOffers";
 import type { CareerRunState } from "./initialRun";
+import type { CareerOutcome } from "./interfaces/CareerScorecard";
 import type { PassiveItem } from "./interfaces/Item";
 import type { RandomEventDefinition } from "./interfaces/RandomEvent";
 import { processWeeklyJobTick } from "./jobEngine";
@@ -45,6 +55,8 @@ export interface WeekRecap {
   requiresModal: boolean;
   triggeredEventId?: string;
   blockedByPendingEvent?: boolean;
+  blockedByRunEnd?: boolean;
+  careerOutcome?: CareerOutcome;
 }
 
 export interface AdvanceWeekOptions {
@@ -62,6 +74,27 @@ export function advanceWeek<T extends CareerRunState>(
   rng: () => number = Math.random,
   options?: AdvanceWeekOptions,
 ): AdvanceWeekResult<T> {
+  if (state.activeScorecard !== null || state.runStatus === "failed") {
+    return {
+      state,
+      recap: {
+        week: state.currentWeek,
+        salary: 0,
+        baseExpenses: 0,
+        weeklyUpkeep: 0,
+        totalExpenses: 0,
+        netCashChange: 0,
+        energyDelta: 0,
+        focusDelta: 0,
+        jobFocusStress: 0,
+        expiredOffersCount: 0,
+        alerts: [],
+        requiresModal: false,
+        blockedByRunEnd: true,
+      },
+    };
+  }
+
   if (state.randomEvents.pendingEvent) {
     return {
       state,
@@ -139,7 +172,7 @@ export function advanceWeek<T extends CareerRunState>(
   };
 
   const jobTick = processWeeklyJobTick(preJobTickState, rng);
-  const postTickState = jobTick.state;
+  const postTickState = updateRunPeakMetrics(jobTick.state, currentJob);
   const nextFocus = postTickState.player.currentFocus;
   const focusDelta = nextFocus - player.currentFocus;
 
@@ -149,34 +182,96 @@ export function advanceWeek<T extends CareerRunState>(
     alerts.push(courseDeadlineTick.alert);
   }
 
-  if (nextFocus === 0) {
+  const nextConsecutiveZeroFocusWeeks =
+    nextFocus === 0 ? state.consecutiveZeroFocusWeeks + 1 : 0;
+  const isBurnoutDefeat =
+    nextConsecutiveZeroFocusWeeks >= BURNOUT_ZERO_FOCUS_LIMIT;
+
+  if (nextFocus === 0 && !isBurnoutDefeat) {
     alerts.push({
       id: "focus_depleted",
       severity: "warning",
       titleKey: "weekRecap.alerts.focusDepletedTitle",
       messageKey: "weekRecap.alerts.focusDepletedMessage",
+      params: {
+        streak: nextConsecutiveZeroFocusWeeks,
+        limit: BURNOUT_ZERO_FOCUS_LIMIT,
+      },
     });
   }
 
-  if (nextMoney < 0) {
+  const nextConsecutiveDebtWeeks =
+    nextMoney < 0 ? state.consecutiveDebtWeeks + 1 : 0;
+  const isInsolvencyDefeat = nextMoney < BANKRUPTCY_INSOLVENCY_FLOOR;
+  const isDebtGraceDefeat =
+    nextConsecutiveDebtWeeks >= BANKRUPTCY_DEBT_WEEKS_LIMIT;
+  const isBankruptcyDefeat = isInsolvencyDefeat || isDebtGraceDefeat;
+
+  if (nextMoney < 0 && !isBankruptcyDefeat) {
     alerts.push({
       id: "negative_balance",
       severity: "warning",
       titleKey: "weekRecap.alerts.negativeBalanceTitle",
       messageKey: "weekRecap.alerts.negativeBalanceMessage",
-      params: { balance: Math.abs(nextMoney) },
+      params: {
+        balance: Math.abs(nextMoney),
+        debtWeeks: nextConsecutiveDebtWeeks,
+        maxDebtWeeks: BANKRUPTCY_DEBT_WEEKS_LIMIT,
+      },
     });
   }
 
+  const trackedState: T = {
+    ...postTickState,
+    consecutiveZeroFocusWeeks: nextConsecutiveZeroFocusWeeks,
+    consecutiveDebtWeeks: nextConsecutiveDebtWeeks,
+  };
+
+  let triggeredOutcome: CareerOutcome | null = null;
+  if (isBurnoutDefeat) {
+    triggeredOutcome = "burnout";
+  } else if (isBankruptcyDefeat) {
+    triggeredOutcome = "bankruptcy";
+  } else if (!trackedState.isEndlessMode) {
+    if (isCareerGoalAchieved(trackedState)) {
+      triggeredOutcome = "goal_achieved";
+    } else if (nextWeek >= CAREER_HORIZON_WEEKS) {
+      triggeredOutcome = "career_horizon";
+    }
+  }
+
+  if (triggeredOutcome) {
+    const finalized = finalizeCareerRunOutcome(trackedState, triggeredOutcome, {
+      itemsCatalog: options?.itemsCatalog,
+    });
+    const recap: WeekRecap = {
+      week: nextWeek,
+      salary,
+      baseExpenses,
+      weeklyUpkeep,
+      totalExpenses,
+      netCashChange,
+      energyDelta,
+      focusDelta,
+      jobFocusStress,
+      expiredOffersCount,
+      alerts,
+      requiresModal: false,
+      careerOutcome: triggeredOutcome,
+    };
+
+    return { state: finalized.state, recap };
+  }
+
   const eventRoll = rollRandomEventForWeek(
-    postTickState,
+    trackedState,
     nextWeek,
     rng,
     options?.randomEventsDeck,
   );
 
   const nextState: T = {
-    ...postTickState,
+    ...trackedState,
     randomEvents: eventRoll.randomEvents,
   };
   const recap: WeekRecap = {

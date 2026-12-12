@@ -16,6 +16,8 @@ import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
 import { InputModal } from "../components/modals";
 import { toast } from "../store/useToastStore";
 import DecompressButton from "../components/DecompressButton";
+import CareerGoalCard from "../components/career/CareerGoalCard";
+import CareerHistorySection from "../components/career/CareerHistorySection";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -116,6 +118,8 @@ function RouteComponent() {
       </section>
 
       <hr className="border-border" />
+      <CareerGoalCard />
+      <hr className="border-border" />
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">{t("stats.recovery")}</h2>
         <DecompressButton />
@@ -141,10 +145,7 @@ function RouteComponent() {
       <hr className="border-border" />
       <PlayerSkillsSection />
       <hr className="border-border" />
-      <section className="flex flex-col">
-        <h2 className="text-lg font-semibold">Job</h2>
-        {/* TODO: Finish Job Stats Section */}
-      </section>
+      <CareerHistorySection />
     </main>
   );
 }

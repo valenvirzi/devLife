@@ -1,3 +1,5 @@
+import type { CareerGoalId } from "./CareerGoal";
+
 export type CareerGrade = "S" | "A" | "B" | "C" | "D";
 
 export type CareerOutcome =
@@ -11,12 +13,14 @@ export interface CareerScorecard {
   playerName: string;
   completedAt: string;
   outcome: CareerOutcome;
-  careerGoalId?: string;
+  careerGoalId?: CareerGoalId;
   grade: CareerGrade;
   weeksPlayed: number;
   peakSeniority: string;
+  peakSalary?: number;
   netWorth: number;
   highestLevel: number;
   tasksCompleted: number;
   coursesCompleted: number;
+  acquiredPerks?: string[];
 }

@@ -2,6 +2,7 @@ import { COMPANIES, type Company } from "../data/companies";
 import { JOB_TEMPLATES } from "../data/jobs";
 import { roundUpToNearestMultiple } from "../utils/roundAuxFunctions";
 import type { WeekRecapAlert } from "./advanceWeek";
+import { updateRunPeakMetrics } from "./careerLifecycle";
 import { getSortedJobRequirements } from "./getSortedJobRequirements";
 import type { CareerRunState } from "./initialRun";
 import type { ConversionOffer, Job } from "./interfaces/Job";
@@ -330,25 +331,31 @@ export function requestPromotion<T extends CareerRunState>(
     };
     const nextTask = generateTask(nextPlayer, readiness.nextJob, rng);
 
-    return {
-      ok: true,
-      approved: true,
-      promotedJob: readiness.nextJob,
-      salaryRaise: readiness.salaryRaise,
-      approvalChancePercent: readiness.approvalChancePercent,
-      state: {
+    const promotedState = updateRunPeakMetrics(
+      {
         ...state,
         player: nextPlayer,
         currentJob: readiness.nextJob,
         currentJobTask: nextTask,
         currentJobMissedTasks: 0,
         currentJobCompletedTasks: 0,
+        promotionsEarned: state.promotionsEarned + 1,
         promotionCooldownWeeks: 0,
         pendingConversionOffer: null,
         availableJobs: state.availableJobs.filter(
           (offer) => offer.id !== readiness.nextJob.id,
         ),
       },
+      readiness.nextJob,
+    );
+
+    return {
+      ok: true,
+      approved: true,
+      promotedJob: readiness.nextJob,
+      salaryRaise: readiness.salaryRaise,
+      approvalChancePercent: readiness.approvalChancePercent,
+      state: promotedState,
     };
   }
 
@@ -379,22 +386,28 @@ export function acceptConversionOffer<T extends CareerRunState>(
   };
   const nextTask = generateTask(nextPlayer, offer.offeredJob, rng);
 
-  return {
-    ok: true,
-    offer,
-    state: {
+  const convertedState = updateRunPeakMetrics(
+    {
       ...state,
       player: nextPlayer,
       currentJob: offer.offeredJob,
       currentJobTask: nextTask,
       currentJobMissedTasks: 0,
       currentJobCompletedTasks: 0,
+      promotionsEarned: state.promotionsEarned + 1,
       promotionCooldownWeeks: 0,
       pendingConversionOffer: null,
       availableJobs: state.availableJobs.filter(
         (job) => job.id !== offer.offeredJob.id,
       ),
     },
+    offer.offeredJob,
+  );
+
+  return {
+    ok: true,
+    offer,
+    state: convertedState,
   };
 }
 
@@ -534,6 +547,7 @@ export function claimJobTaskReward<T extends CareerRunState>(
       player: nextPlayer,
       currentJobTask: newTask,
       currentJobCompletedTasks: state.currentJobCompletedTasks + 1,
+      totalTasksCompleted: state.totalTasksCompleted + 1,
     },
   };
 }
