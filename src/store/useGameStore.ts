@@ -11,6 +11,12 @@ import type {
   AppliedRandomEventSummary,
   RandomEventChoiceId,
 } from "../gameEngine/interfaces/RandomEvent";
+import type { PerkDefinition } from "../gameEngine/interfaces/Perk";
+import {
+  openPerkDraft as openPerkDraftTransition,
+  selectPerk as selectPerkTransition,
+  type PerkDraftErrorCode,
+} from "../gameEngine/perks";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
 import { generateTask } from "../gameEngine/taskGeneration";
 import {
@@ -120,10 +126,32 @@ export type WorkTaskActionResult =
       success: true;
       progressAdded: number;
       bonusProgress: number;
+      wasCritical: boolean;
+      critBonus: number;
       energySpent: number;
       isCompleted: boolean;
     }
   | { success: false; error: string };
+
+export type WorkProjectActionResult =
+  | {
+      success: true;
+      progressAdded: number;
+      bonusProgressApplied: number;
+      wasCritical: boolean;
+      critBonus: number;
+      energySpent: number;
+      isCompleted: boolean;
+    }
+  | { success: false; error: string };
+
+export type OpenPerkDraftActionResult =
+  | { success: true; draft: PerkDefinition[] }
+  | { success: false; error: PerkDraftErrorCode };
+
+export type SelectPerkActionResult =
+  | { success: true; perk: PerkDefinition; stackCount: number }
+  | { success: false; error: PerkDraftErrorCode };
 
 export type ClaimTaskActionResult =
   | ({
@@ -159,6 +187,7 @@ export type ResolveRandomEventActionResult =
 export interface GameState extends PersistedGameState {
   // Ephemeral Run UI State (not persisted)
   lastWeekRecap: WeekRecap | null;
+  isPerkDraftModalOpen: boolean;
 
   // Game Logic
   setIsFirstTime: (isFirstTime: boolean) => void;
@@ -167,6 +196,9 @@ export interface GameState extends PersistedGameState {
   setPlayer: (player: Player) => void;
   advanceWeek: () => WeekRecap;
   dismissWeekRecap: () => void;
+  openPerkDraftModal: () => OpenPerkDraftActionResult;
+  closePerkDraftModal: () => void;
+  selectPerk: (perkId: string) => SelectPerkActionResult;
   resolveRandomEvent: (
     choiceId: RandomEventChoiceId,
   ) => ResolveRandomEventActionResult;
@@ -188,7 +220,7 @@ export interface GameState extends PersistedGameState {
   dropCurrentCourse: () => ActionResult;
   addProgressToCurrentCourseFinalProject: (
     bonusProgress?: number,
-  ) => ActionResult;
+  ) => WorkProjectActionResult;
   claimCompletedCourseRewards: () => ActionResult;
   consumeItem: (shopItem: ShopItem) => ConsumeItemActionResult;
   buyItem: (shopItem: ShopItem) => BuyItemActionResult;
@@ -208,6 +240,7 @@ export const useGameStore = create<GameState>()(
     (set, get) => ({
       ...createInitialPersistedState(),
       lastWeekRecap: null,
+      isPerkDraftModalOpen: false,
 
       // Game Logic
       setIsFirstTime: (isFirstTime) => set({ isFirstTime }),
@@ -242,6 +275,34 @@ export const useGameStore = create<GameState>()(
         return recap;
       },
       dismissWeekRecap: () => set({ lastWeekRecap: null }),
+      openPerkDraftModal: (): OpenPerkDraftActionResult => {
+        const result = openPerkDraftTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          pendingPerkDraft: result.state.pendingPerkDraft,
+          isPerkDraftModalOpen: true,
+        });
+        return { success: true, draft: result.draft };
+      },
+      closePerkDraftModal: () => set({ isPerkDraftModalOpen: false }),
+      selectPerk: (perkId: string): SelectPerkActionResult => {
+        const result = selectPerkTransition(get(), perkId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          pendingPerkDraft: result.state.pendingPerkDraft,
+          isPerkDraftModalOpen: false,
+        });
+        return {
+          success: true,
+          perk: result.perk,
+          stackCount: result.stackCount,
+        };
+      },
       resolveRandomEvent: (
         choiceId: RandomEventChoiceId,
       ): ResolveRandomEventActionResult => {
@@ -455,6 +516,8 @@ export const useGameStore = create<GameState>()(
           success: true,
           progressAdded: result.progressAdded,
           bonusProgress: result.bonusProgress,
+          wasCritical: result.wasCritical,
+          critBonus: result.critBonus,
           energySpent: result.energySpent,
           isCompleted: result.isCompleted,
         };
@@ -563,7 +626,7 @@ export const useGameStore = create<GameState>()(
       },
       addProgressToCurrentCourseFinalProject: (
         bonusProgress = 0,
-      ): ActionResult => {
+      ): WorkProjectActionResult => {
         const result = workOnCourseFinalProjectTransition(get(), bonusProgress);
         if (!result.ok) {
           return { success: false, error: result.error };
@@ -572,7 +635,15 @@ export const useGameStore = create<GameState>()(
           player: result.state.player,
           currentCourseFinalProject: result.state.currentCourseFinalProject,
         });
-        return { success: true };
+        return {
+          success: true,
+          progressAdded: result.progressAdded,
+          bonusProgressApplied: result.bonusProgressApplied,
+          wasCritical: result.wasCritical,
+          critBonus: result.critBonus,
+          energySpent: result.energySpent,
+          isCompleted: result.isCompleted,
+        };
       },
       claimCompletedCourseRewards: (): ActionResult => {
         const result = claimCourseFinalProjectRewardsTransition(get());
@@ -636,6 +707,7 @@ export const useGameStore = create<GameState>()(
         set((state) => ({
           ...resetCareerRunState(state, options),
           lastWeekRecap: null,
+          isPerkDraftModalOpen: false,
         })),
       recordCareerScorecard: (scorecard: CareerScorecard) =>
         set((state) => ({

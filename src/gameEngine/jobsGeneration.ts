@@ -136,7 +136,7 @@ export function generateJobOffers(
   }
 
   const REMOTE_JOB_CHANCE = 0.5;
-  const GOOD_FIT_CHANCE = 0.2 + player.goodFitChance;
+  const GOOD_FIT_CHANCE = Math.min(1, 0.2 + player.goodFitChance);
   const maxAttempts =
     player.maxJobSearchResults * (3 + alreadyAvailableJobs.length + (currentJob ? 1 : 0));
 

@@ -5,6 +5,11 @@ import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
 import { isCourseAvailable } from "./isCourseAvailable";
 import { isCourseCompleted } from "./isCourseCompleted";
+import {
+  applyPerkXpBonus,
+  getEffectiveWorkEnergyCost,
+  rollLuckyBreakCrit,
+} from "./perks";
 import { addExpToPlayer } from "./playerExpFunctions";
 import { increasePlayerSkills } from "./playerSkillsFunctions";
 import {
@@ -121,6 +126,8 @@ export type WorkOnFinalProjectResult<
       energySpent: number;
       progressAdded: number;
       bonusProgressApplied: number;
+      wasCritical: boolean;
+      critBonus: number;
       isCompleted: boolean;
     }
   | {
@@ -151,6 +158,7 @@ export type ClaimCourseRewardsResult<
 export function workOnCourseFinalProject<T extends CareerRunState>(
   state: T,
   bonusProgress = 0,
+  rng: () => number = Math.random,
 ): WorkOnFinalProjectResult<T> {
   const { currentCourse, currentCourseFinalProject, player } = state;
 
@@ -165,17 +173,24 @@ export function workOnCourseFinalProject<T extends CareerRunState>(
     return { ok: false, error: "finalProjectAlreadyCompleted" };
   }
 
-  const energyCost = Math.max(0, currentCourse.statImpact.energy);
+  const energyCost = getEffectiveWorkEnergyCost(
+    player,
+    Math.max(0, currentCourse.statImpact.energy),
+  );
   if (calculateUpdatedMainStat(player.currentEnergy, energyCost) < 0) {
     return { ok: false, error: "notEnoughEnergy" };
   }
 
-  const safeBonus = Math.max(0, bonusProgress);
+  const baseProgress = player.learningSkills;
+  const { wasCritical, critBonus } = rollLuckyBreakCrit(
+    player,
+    baseProgress,
+    rng,
+  );
+  const safeBonus = Math.max(0, bonusProgress) + critBonus;
   const nextProgress = Math.min(
     currentCourseFinalProject.requiredProgress,
-    currentCourseFinalProject.currentProgress +
-      player.learningSkills +
-      safeBonus,
+    currentCourseFinalProject.currentProgress + baseProgress + safeBonus,
   );
   const nextEnergy = updatedPlayerMainStat(
     player.currentEnergy,
@@ -200,6 +215,8 @@ export function workOnCourseFinalProject<T extends CareerRunState>(
     energySpent: player.currentEnergy - nextEnergy,
     progressAdded: nextProgress - currentCourseFinalProject.currentProgress,
     bonusProgressApplied: safeBonus,
+    wasCritical,
+    critBonus,
     isCompleted,
   };
 }
@@ -220,7 +237,8 @@ export function claimCourseFinalProjectRewards<T extends CareerRunState>(
     return { ok: false, error: "finalProjectNotCompleted" };
   }
 
-  const updatedXpPlayer = addExpToPlayer(player, currentCourse.rewardExp);
+  const rewardExp = applyPerkXpBonus(player, currentCourse.rewardExp);
+  const updatedXpPlayer = addExpToPlayer(player, rewardExp);
   const updatedSkills = increasePlayerSkills(player, currentCourse.skillImpact);
   const completedCoursesIds = player.completedCoursesIds.includes(
     currentCourse.id,
@@ -243,7 +261,7 @@ export function claimCourseFinalProjectRewards<T extends CareerRunState>(
       currentCourseFinalProject: null,
     },
     completedCourse: currentCourse,
-    rewardExp: currentCourse.rewardExp,
+    rewardExp,
     learningSkillGain: 1,
     skillImpact: currentCourse.skillImpact,
   };

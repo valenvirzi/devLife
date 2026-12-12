@@ -1,9 +1,14 @@
 import { useGameStore } from "../../store/useGameStore";
 import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
 import { calculateWeeklyExpenses } from "../../gameEngine/advanceWeek";
+import {
+  getEffectiveJobFocusStress,
+  getEffectiveWeeklySalary,
+} from "../../gameEngine/perks";
 import ProgressBar from "../ProgressBar";
 import ToggleIndexLink from "./ToggleIndexLink";
 import {
+  ArrowBigUpDash,
   Brain,
   CalendarClock,
   ChevronRight,
@@ -17,7 +22,7 @@ import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
 
 const Header = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["common", "perks", "errors"]);
   const [showAlert, setShowAlert] = useState<boolean>(false);
   const {
     player,
@@ -25,11 +30,12 @@ const Header = () => {
     currentJob,
     hasReadStorageWarning,
     setHasReadStorageWarning,
+    openPerkDraftModal,
   } = useGameStore();
 
   const totalWeeklyExpenses = calculateWeeklyExpenses(player);
-  const weeklySalary = currentJob?.salary ?? 0;
-  const jobFocusStress = Math.max(0, currentJob?.statImpact.focus ?? 0);
+  const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
+  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
 
   const handleOpenAlert = () => {
     setShowAlert(true);
@@ -69,19 +75,33 @@ const Header = () => {
     <header className="bg-background border-b-text-muted/50 sticky top-0 z-20 flex flex-col gap-2 border-b pt-4">
       <section className="flex items-stretch justify-between px-5">
         <div className="flex flex-col gap-0.5">
-          <div className="flex items-stretch gap-2">
+          <div className="flex items-center gap-2">
             <ToggleIndexLink pathTo="/settings" className="self-center">
               <Settings2 className="h-6 w-6" />
             </ToggleIndexLink>
             <ToggleIndexLink
               pathTo="/player"
-              className={`flex items-center hover:cursor-pointer ${player.pendingUpgrades > 0 ? "animate-pulse" : ""}`}
+              className="flex items-center hover:cursor-pointer"
             >
               <h1 className="text-xl font-bold tracking-tight">
                 {player.name}
               </h1>
               <ChevronRight strokeWidth={3} className="h-5 w-5" />
             </ToggleIndexLink>
+            {player.pendingUpgrades > 0 && (
+              <button
+                type="button"
+                onClick={() => openPerkDraftModal()}
+                aria-label={t("perks:header.claimUpgradeAria", {
+                  count: player.pendingUpgrades,
+                })}
+                title={t("perks:header.claimUpgradeTooltip")}
+                className="bg-xp/20 border-xp text-xp hover:bg-xp/30 inline-flex animate-pulse cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold transition-transform active:scale-95"
+              >
+                <ArrowBigUpDash className="h-4 w-4 shrink-0" />
+                <span>{player.pendingUpgrades}</span>
+              </button>
+            )}
           </div>
 
           <div className="text-xp flex items-center justify-between gap-2 text-sm font-semibold">

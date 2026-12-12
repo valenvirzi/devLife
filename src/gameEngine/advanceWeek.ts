@@ -4,6 +4,10 @@ import type { CareerRunState } from "./initialRun";
 import type { PassiveItem } from "./interfaces/Item";
 import type { RandomEventDefinition } from "./interfaces/RandomEvent";
 import { processWeeklyJobTick } from "./jobEngine";
+import {
+  getEffectiveJobFocusStress,
+  getEffectiveWeeklySalary,
+} from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
 import { rollRandomEventForWeek } from "./randomEvents";
 import {
@@ -89,7 +93,7 @@ export function advanceWeek<T extends CareerRunState>(
 
   const { baseExpenses, weeklyUpkeep, totalExpenses } =
     calculateWeeklyExpenseBreakdown(player, options?.itemsCatalog);
-  const salary = currentJob?.salary ?? 0;
+  const salary = getEffectiveWeeklySalary(player, currentJob);
   const netCashChange = salary - totalExpenses;
   const nextMoney = player.money + netCashChange;
 
@@ -104,7 +108,7 @@ export function advanceWeek<T extends CareerRunState>(
     state.currentCourseFinalProject,
   );
 
-  const jobFocusStress = Math.max(0, currentJob?.statImpact.focus ?? 0);
+  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
   const recoveredFocus = clampStatValue(
     player.currentFocus + player.focusRecovery - jobFocusStress,
     player.focusMax,

@@ -7,6 +7,7 @@ import {
 import { useTranslation } from "react-i18next";
 import type { Task } from "../../gameEngine/interfaces/Task";
 import { calculateTaskRewardBreakdown } from "../../gameEngine/jobEngine";
+import { getEffectiveWorkEnergyCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import { toast } from "../../store/useToastStore";
 import ProgressBar from "../ProgressBar";
@@ -16,8 +17,9 @@ interface JobTaskProps {
 }
 
 const JobTask = ({ task }: JobTaskProps) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["common", "jobs", "perks", "errors"]);
   const {
+    player,
     currentJob,
     addProgressToCurrentJobTask,
     claimJobTaskRewards,
@@ -29,8 +31,12 @@ const JobTask = ({ task }: JobTaskProps) => {
   );
 
   const isComplete = task.currentProgress >= task.requiredProgress;
+  const effectiveEnergyCost = getEffectiveWorkEnergyCost(
+    player,
+    task.costPerProgress,
+  );
   const rewardPreview = currentJob
-    ? calculateTaskRewardBreakdown(currentJob, task)
+    ? calculateTaskRewardBreakdown(currentJob, task, player)
     : null;
 
   const handleWorkOnTask = () => {
@@ -38,6 +44,12 @@ const JobTask = ({ task }: JobTaskProps) => {
     if (!result.success) {
       toast.error(t(`errors:${result.error ?? "unknown"}`));
       return;
+    }
+
+    if (result.wasCritical) {
+      toast.success(
+        t("perks:notifications.luckyBreakCrit", { bonus: result.critBonus }),
+      );
     }
 
     if (result.isCompleted) {
@@ -54,12 +66,18 @@ const JobTask = ({ task }: JobTaskProps) => {
 
     const extraParts: string[] = [];
     if (result.bonusXp > 0) {
-      extraParts.push(
-        t("jobs:task.bonusXpNote", {
-          bonusXp: result.bonusXp,
-          percent: result.learningBonusPercent,
-        }),
-      );
+      if (result.learningBonusPercent > 0) {
+        extraParts.push(
+          t("jobs:task.bonusXpNote", {
+            bonusXp: result.bonusXp,
+            percent: result.learningBonusPercent,
+          }),
+        );
+      } else {
+        extraParts.push(
+          `+${result.bonusXp} ${t("perks:notifications.perkXpNote")}`,
+        );
+      }
     }
     if (result.softSkillsGained > 0) {
       extraParts.push(
@@ -137,7 +155,7 @@ const JobTask = ({ task }: JobTaskProps) => {
               <div className="flex items-center gap-0.5">
                 <Zap strokeWidth={3} className="text-energy-stat h-4 w-4" />
                 <span className="text-energy-stat font-medium tracking-wide">
-                  {task.costPerProgress}
+                  {effectiveEnergyCost}
                 </span>
               </div>
             )}
@@ -155,7 +173,13 @@ const JobTask = ({ task }: JobTaskProps) => {
               </span>
               {rewardPreview && rewardPreview.bonusXp > 0 && (
                 <span className="text-xp text-xs">
-                  (+{rewardPreview.learningBonusPercent}%)
+                  (+
+                  {rewardPreview.baseXp > 0
+                    ? Math.round(
+                        (rewardPreview.bonusXp / rewardPreview.baseXp) * 100,
+                      )
+                    : rewardPreview.learningBonusPercent}
+                  %)
                 </span>
               )}
             </li>

@@ -35,6 +35,7 @@ export interface CareerRunState {
   currentCourseFinalProject: FinalProject | null;
   weeklyExpenses: number;
   randomEvents: RandomEventHistoryState;
+  pendingPerkDraft: string[] | null;
 }
 
 export interface CrossRunMetaState {
@@ -61,6 +62,7 @@ export function createInitialPlayer(name?: string): Player {
     level: 1,
     currentXp: 0,
     pendingUpgrades: 0,
+    acquiredPerks: [],
     currentFocus: INITIAL_VITAL_MAX,
     focusMax: INITIAL_VITAL_MAX,
     currentEnergy: INITIAL_VITAL_MAX,
@@ -133,6 +135,7 @@ export function createInitialRunState(
       recentEventIds: [],
       pendingEvent: null,
     },
+    pendingPerkDraft: null,
   };
 }
 

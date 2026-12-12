@@ -31,5 +31,10 @@
   "higherLifestyleTierActive": "Ya tienes un nivel superior de Estilo de vida activo. Baja de nivel primero.",
   "insufficient_energy": "Energía insuficiente para descomprimir (requiere 25 de Energía).",
   "focus_already_full": "La Cognición ya está al máximo.",
+  "noPendingUpgrades": "No tienes mejoras pendientes para reclamar.",
+  "noEligiblePerks": "Todos los Perks ya están al máximo de acumulaciones en esta carrera.",
+  "unknownPerk": "No se encontró ese Perk.",
+  "perkNotInDraft": "Ese Perk no forma parte de la selección actual.",
+  "perkMaxStacksReached": "Ya alcanzaste el máximo de acumulaciones para este Perk.",
   "unknown": "Algo salió mal."
 }

@@ -10,6 +10,7 @@ import NavBar from "../components/navigation/NavBar";
 import ToastContainer from "../components/ToastContainer";
 import ConversionOfferModal from "../components/job/ConversionOfferModal";
 import RandomEventModal from "../components/events/RandomEventModal";
+import PerkDraftModal from "../components/perks/PerkDraftModal";
 import WeekRecapDisplay from "../components/week/WeekRecapDisplay";
 import { useGameStore } from "../store/useGameStore";
 
@@ -34,6 +35,7 @@ function RootComponent() {
           <WeekRecapDisplay />
           <ConversionOfferModal />
           <RandomEventModal />
+          <PerkDraftModal />
           <Outlet />
           <NavBar />
           <ToastContainer />

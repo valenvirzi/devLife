@@ -190,6 +190,7 @@ function sanitizePlayer(value: unknown): Player | null {
       Number.isFinite(value.pendingUpgrades)
         ? value.pendingUpgrades
         : fallback.pendingUpgrades,
+    acquiredPerks: sanitizeStringArray(value.acquiredPerks),
     currentFocus:
       typeof value.currentFocus === "number" &&
       Number.isFinite(value.currentFocus)
@@ -386,6 +387,11 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
         ? raw.weeklyExpenses
         : BASE_WEEKLY_LIVING_EXPENSES,
     randomEvents: sanitizeRandomEventState(raw.randomEvents),
+    pendingPerkDraft: (() => {
+      if (!Array.isArray(raw.pendingPerkDraft)) return null;
+      const sanitized = sanitizeStringArray(raw.pendingPerkDraft);
+      return sanitized.length > 0 ? sanitized : null;
+    })(),
   };
 }
 
@@ -409,6 +415,7 @@ export function extractPersistedState(
     currentCourseFinalProject: state.currentCourseFinalProject,
     weeklyExpenses: state.weeklyExpenses,
     randomEvents: state.randomEvents,
+    pendingPerkDraft: state.pendingPerkDraft,
 
     // Cross-run Meta state
     careerHistory: state.careerHistory,

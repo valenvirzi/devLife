@@ -225,6 +225,38 @@ describe("version 1 persistence round-trip", () => {
     });
   });
 
+  it("persists acquiredPerks and pendingPerkDraft across version 1 saves and defaults cleanly when absent", () => {
+    const saved = createInitialPersistedState({ playerName: "Ada" });
+    saved.player.acquiredPerks = ["deep_reserves", "lucky_break"];
+    saved.pendingPerkDraft = ["negotiator", "flow_state", "wide_net"];
+
+    const migrated = migratePersistedState(saved, PERSISTENCE_VERSION);
+    expect(migrated.player.acquiredPerks).toEqual([
+      "deep_reserves",
+      "lucky_break",
+    ]);
+    expect(migrated.pendingPerkDraft).toEqual([
+      "negotiator",
+      "flow_state",
+      "wide_net",
+    ]);
+
+    const legacyV1WithoutPerks: Record<string, unknown> = {
+      ...saved,
+      player: { ...saved.player },
+    };
+    delete (legacyV1WithoutPerks.player as Record<string, unknown>)
+      .acquiredPerks;
+    delete legacyV1WithoutPerks.pendingPerkDraft;
+
+    const defaulted = migratePersistedState(
+      legacyV1WithoutPerks,
+      PERSISTENCE_VERSION,
+    );
+    expect(defaulted.player.acquiredPerks).toEqual([]);
+    expect(defaulted.pendingPerkDraft).toBeNull();
+  });
+
   it("extracts only serializable run and meta fields without store actions", () => {
     const storeLike = {
       ...createInitialPersistedState({ playerName: "Grace" }),

@@ -9,6 +9,12 @@ import type { Player } from "./interfaces/Player";
 import type { Task } from "./interfaces/Task";
 import { calculateJobApplicationOdds } from "./jobApplications";
 import { buildJobFromTemplateAndCompany } from "./jobsGeneration";
+import {
+  applyPerkXpBonus,
+  getAggregatedPerkEffects,
+  getEffectiveWorkEnergyCost,
+  rollLuckyBreakCrit,
+} from "./perks";
 import { addExpToPlayer } from "./playerExpFunctions";
 import { clampStatValue } from "./playerStatsFunctions";
 import { generateTask } from "./taskGeneration";
@@ -64,6 +70,8 @@ export type WorkOnJobTaskResult<T extends CareerRunState = CareerRunState> =
       state: T;
       progressAdded: number;
       bonusProgress: number;
+      wasCritical: boolean;
+      critBonus: number;
       energySpent: number;
       isCompleted: boolean;
     }
@@ -268,9 +276,16 @@ export function evaluatePromotionReadiness(
     Math.round((nextOdds.skillMatchPercent - MIN_PROMOTION_SKILL_MATCH_PERCENT) * 0.5),
   );
   const missedTasksPenalty = state.currentJobMissedTasks * 15;
+  const perkPromotionBonus =
+    getAggregatedPerkEffects(player).promotionOddsBonusPercent;
 
   const rawApproval =
-    45 + softSkillsBonus + tenureBonus + skillExcessBonus - missedTasksPenalty;
+    45 +
+    softSkillsBonus +
+    tenureBonus +
+    skillExcessBonus +
+    perkPromotionBonus -
+    missedTasksPenalty;
   const approvalChancePercent = Math.max(
     MIN_PROMOTION_APPROVAL_PERCENT,
     Math.min(MAX_PROMOTION_APPROVAL_PERCENT, rawApproval),
@@ -419,13 +434,18 @@ export function declineConversionOffer<T extends CareerRunState>(
 export function calculateTaskRewardBreakdown(
   job: Job,
   task: Task,
+  player?: Pick<Player, "acquiredPerks">,
 ): TaskRewardBreakdown {
   const baseXp = task.rewardExp;
   const learningBonusPercent = Math.max(0, job.statImpact.learningSkills ?? 0);
-  const rawBonusXp = Math.round((baseXp * learningBonusPercent) / 100);
-  const bonusXp =
-    learningBonusPercent > 0 && baseXp > 0 ? Math.max(1, rawBonusXp) : 0;
-  const totalXp = baseXp + bonusXp;
+  const rawJobBonusXp = Math.round((baseXp * learningBonusPercent) / 100);
+  const jobBonusXp =
+    learningBonusPercent > 0 && baseXp > 0 ? Math.max(1, rawJobBonusXp) : 0;
+  const prePerkTotalXp = baseXp + jobBonusXp;
+  const totalXp = player
+    ? applyPerkXpBonus(player, prePerkTotalXp)
+    : prePerkTotalXp;
+  const bonusXp = totalXp - baseXp;
 
   const jobSoftSkills = Math.max(0, job.statImpact.softSkills ?? 0);
   const softSkillsGained =
@@ -446,6 +466,7 @@ export function calculateTaskRewardBreakdown(
 export function workOnJobTask<T extends CareerRunState>(
   state: T,
   bonusProgress = 0,
+  rng: () => number = Math.random,
 ): WorkOnJobTaskResult<T> {
   if (!state.currentJob) {
     return { ok: false, error: "noActiveJob" };
@@ -460,17 +481,27 @@ export function workOnJobTask<T extends CareerRunState>(
     return { ok: false, error: "taskAlreadyCompleted" };
   }
 
-  if (state.player.currentEnergy < task.costPerProgress) {
+  const effectiveEnergyCost = getEffectiveWorkEnergyCost(
+    state.player,
+    task.costPerProgress,
+  );
+  if (state.player.currentEnergy < effectiveEnergyCost) {
     return { ok: false, error: "notEnoughEnergy" };
   }
 
-  const safeBonus = Math.max(0, bonusProgress);
-  const totalAdded = state.player.programmingSkills + safeBonus;
+  const baseProgress = state.player.programmingSkills;
+  const { wasCritical, critBonus } = rollLuckyBreakCrit(
+    state.player,
+    baseProgress,
+    rng,
+  );
+  const safeBonus = Math.max(0, bonusProgress) + critBonus;
+  const totalAdded = baseProgress + safeBonus;
   const rawNextProgress = task.currentProgress + totalAdded;
   const isCompleted = rawNextProgress >= task.requiredProgress;
   const nextProgress = isCompleted ? task.requiredProgress : rawNextProgress;
   const nextEnergy = clampStatValue(
-    state.player.currentEnergy - task.costPerProgress,
+    state.player.currentEnergy - effectiveEnergyCost,
     state.player.energyMax,
   );
 
@@ -478,6 +509,8 @@ export function workOnJobTask<T extends CareerRunState>(
     ok: true,
     progressAdded: nextProgress - task.currentProgress,
     bonusProgress: safeBonus,
+    wasCritical,
+    critBonus,
     energySpent: state.player.currentEnergy - nextEnergy,
     isCompleted,
     state: {
@@ -511,7 +544,11 @@ export function claimJobTaskReward<T extends CareerRunState>(
     return { ok: false, error: "taskNotCompleted" };
   }
 
-  const breakdown = calculateTaskRewardBreakdown(state.currentJob, task);
+  const breakdown = calculateTaskRewardBreakdown(
+    state.currentJob,
+    task,
+    state.player,
+  );
   const xpUpdate = addExpToPlayer(state.player, breakdown.totalXp);
   const leveledUp = (xpUpdate.level ?? state.player.level) > state.player.level;
 
@@ -624,7 +661,8 @@ export function processWeeklyJobTick<T extends CareerRunState>(
     const tenure = nextPlayer.currentJobTenure ?? 0;
 
     if (learningBonus > 0) {
-      const weeklyXp = Math.max(1, Math.round(learningBonus * 5));
+      const baseWeeklyXp = Math.max(1, Math.round(learningBonus * 5));
+      const weeklyXp = applyPerkXpBonus(nextPlayer, baseWeeklyXp);
       const xpUpdate = addExpToPlayer(nextPlayer, weeklyXp);
       nextPlayer = {
         ...nextPlayer,

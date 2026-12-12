@@ -1,6 +1,7 @@
 import type { CareerRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
+import { getAggregatedPerkEffects } from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
 import { generateTask } from "./taskGeneration";
 
@@ -165,10 +166,13 @@ export function calculateJobApplicationOdds(
     Math.max(0, (Math.log10(Math.max(1, job.otherApplicants)) - 1) * 0.08),
   );
 
-  const rawHireChancePercent = Math.round(
-    (baseChance + softSkillsBonus + excessExperienceBonus - competitionPenalty) *
-      100,
-  );
+  const perkInterviewBonus =
+    getAggregatedPerkEffects(player).interviewOddsBonusPercent;
+  const rawHireChancePercent =
+    Math.round(
+      (baseChance + softSkillsBonus + excessExperienceBonus - competitionPenalty) *
+        100,
+    ) + perkInterviewBonus;
   const hireChancePercent = Math.max(
     MIN_HIRE_CHANCE_PERCENT,
     Math.min(MAX_HIRE_CHANCE_PERCENT, rawHireChancePercent),

@@ -1,6 +1,10 @@
 import { Brain, DollarSign, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { calculateWeeklyExpenseBreakdown } from "../../gameEngine/advanceWeek";
+import {
+  getEffectiveJobFocusStress,
+  getEffectiveWeeklySalary,
+} from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import DecompressButton from "../DecompressButton";
 
@@ -11,9 +15,9 @@ const WeeklyOutlookCard = () => {
 
   const { baseExpenses, weeklyUpkeep, totalExpenses } =
     calculateWeeklyExpenseBreakdown(player);
-  const salary = currentJob?.salary ?? 0;
+  const salary = getEffectiveWeeklySalary(player, currentJob);
   const netCash = salary - totalExpenses;
-  const jobFocusStress = Math.max(0, currentJob?.statImpact.focus ?? 0);
+  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
   const netFocus = player.focusRecovery - jobFocusStress;
 
   return (

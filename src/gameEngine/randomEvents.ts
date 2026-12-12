@@ -13,6 +13,7 @@ import type {
   RandomEventHistoryState,
 } from "./interfaces/RandomEvent";
 import { calculateStatImpact } from "./jobsGeneration";
+import { applyPerkXpBonus } from "./perks";
 import { addExpToPlayer } from "./playerExpFunctions";
 import { increasePlayerSkills } from "./playerSkillsFunctions";
 import { clampStatValue } from "./playerStatsFunctions";
@@ -690,7 +691,9 @@ export function resolveRandomEventChoice<T extends CareerRunState>(
   );
   const actualFocusDelta = nextFocus - player.currentFocus;
 
-  const expGained = Math.max(0, effects.expDelta ?? 0);
+  const baseExpGained = Math.max(0, effects.expDelta ?? 0);
+  const expGained =
+    baseExpGained > 0 ? applyPerkXpBonus(player, baseExpGained) : 0;
   const xpUpdate = expGained > 0 ? addExpToPlayer(player, expGained) : {};
   const nextLevel = xpUpdate.level ?? player.level;
   const nextXp = xpUpdate.currentXp ?? player.currentXp;
