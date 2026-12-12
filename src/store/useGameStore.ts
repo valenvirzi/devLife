@@ -7,6 +7,10 @@ import type { PassiveItem, ShopItem } from "../gameEngine/interfaces/Item";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
 import type { CareerScorecard } from "../gameEngine/interfaces/CareerScorecard";
 import type { ConversionOffer, Job } from "../gameEngine/interfaces/Job";
+import type {
+  AppliedRandomEventSummary,
+  RandomEventChoiceId,
+} from "../gameEngine/interfaces/RandomEvent";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
 import { generateTask } from "../gameEngine/taskGeneration";
 import {
@@ -47,6 +51,10 @@ import {
   type ConsumeShopItemErrorCode,
   type SellShopItemErrorCode,
 } from "../gameEngine/shopEngine";
+import {
+  resolveRandomEventChoice,
+  type ResolveRandomEventErrorCode,
+} from "../gameEngine/randomEvents";
 import {
   createInitialPersistedState,
   resetCareerRunState,
@@ -144,6 +152,10 @@ export type ConversionActionResult =
   | { success: true; offer: ConversionOffer }
   | { success: false; error: string };
 
+export type ResolveRandomEventActionResult =
+  | { success: true; summary: AppliedRandomEventSummary }
+  | { success: false; error: ResolveRandomEventErrorCode };
+
 export interface GameState extends PersistedGameState {
   // Ephemeral Run UI State (not persisted)
   lastWeekRecap: WeekRecap | null;
@@ -155,6 +167,9 @@ export interface GameState extends PersistedGameState {
   setPlayer: (player: Player) => void;
   advanceWeek: () => WeekRecap;
   dismissWeekRecap: () => void;
+  resolveRandomEvent: (
+    choiceId: RandomEventChoiceId,
+  ) => ResolveRandomEventActionResult;
   decompress: () => DecompressActionResult;
   applyToJob: (jobId: string) => ApplyJobActionResult;
   acceptJobOffer: (jobId: string) => ActionResult;
@@ -204,6 +219,9 @@ export const useGameStore = create<GameState>()(
 
       advanceWeek: () => {
         const { state: nextState, recap } = advanceWeekTransition(get());
+        if (recap.blockedByPendingEvent) {
+          return recap;
+        }
         set({
           player: nextState.player,
           currentWeek: nextState.currentWeek,
@@ -218,11 +236,33 @@ export const useGameStore = create<GameState>()(
           currentCourse: nextState.currentCourse,
           currentCourseFinalProject: nextState.currentCourseFinalProject,
           weeklyExpenses: nextState.weeklyExpenses,
+          randomEvents: nextState.randomEvents,
           lastWeekRecap: recap,
         });
         return recap;
       },
       dismissWeekRecap: () => set({ lastWeekRecap: null }),
+      resolveRandomEvent: (
+        choiceId: RandomEventChoiceId,
+      ): ResolveRandomEventActionResult => {
+        const result = resolveRandomEventChoice(get(), choiceId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentJob: result.state.currentJob,
+          currentJobTask: result.state.currentJobTask,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
+          availableJobs: result.state.availableJobs,
+          currentJobSearchTries: result.state.currentJobSearchTries,
+          randomEvents: result.state.randomEvents,
+        });
+        return {
+          success: true,
+          summary: result.summary,
+        };
+      },
       decompress: (): DecompressActionResult => {
         const result = decompressTransition(get());
         if (!result.ok) {

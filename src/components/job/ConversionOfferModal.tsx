@@ -10,6 +10,9 @@ const ConversionOfferModal = () => {
     (state) => state.pendingConversionOffer,
   );
   const lastWeekRecap = useGameStore((state) => state.lastWeekRecap);
+  const hasPendingEvent = useGameStore(
+    (state) => state.randomEvents.pendingEvent !== null,
+  );
   const acceptConversionOffer = useGameStore(
     (state) => state.acceptConversionOffer,
   );
@@ -17,8 +20,9 @@ const ConversionOfferModal = () => {
     (state) => state.declineConversionOffer,
   );
 
-  // Wait for any urgent WeekRecap modal to be dismissed first so modals never stack
-  const isOpen = !!pendingConversionOffer && !lastWeekRecap?.requiresModal;
+  // Wait for any pending Random Event or urgent WeekRecap modal to be dismissed first so modals never stack
+  const isOpen =
+    !!pendingConversionOffer && !hasPendingEvent && !lastWeekRecap?.requiresModal;
   if (!pendingConversionOffer || !isOpen) {
     return null;
   }

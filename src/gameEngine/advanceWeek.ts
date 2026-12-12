@@ -2,8 +2,10 @@ import { advanceCourseDeadline } from "./courseEngine";
 import { expireJobOffers } from "./expireJobOffers";
 import type { CareerRunState } from "./initialRun";
 import type { PassiveItem } from "./interfaces/Item";
+import type { RandomEventDefinition } from "./interfaces/RandomEvent";
 import { processWeeklyJobTick } from "./jobEngine";
 import { clampStatValue } from "./playerStatsFunctions";
+import { rollRandomEventForWeek } from "./randomEvents";
 import {
   calculateWeeklyExpenseBreakdown,
   calculateWeeklyExpenses,
@@ -41,10 +43,13 @@ export interface WeekRecap {
   expiredOffersCount: number;
   alerts: WeekRecapAlert[];
   requiresModal: boolean;
+  triggeredEventId?: string;
+  blockedByPendingEvent?: boolean;
 }
 
 export interface AdvanceWeekOptions {
   itemsCatalog?: readonly PassiveItem[];
+  randomEventsDeck?: readonly RandomEventDefinition[];
 }
 
 export interface AdvanceWeekResult<T extends CareerRunState = CareerRunState> {
@@ -57,6 +62,28 @@ export function advanceWeek<T extends CareerRunState>(
   rng: () => number = Math.random,
   options?: AdvanceWeekOptions,
 ): AdvanceWeekResult<T> {
+  if (state.randomEvents.pendingEvent) {
+    return {
+      state,
+      recap: {
+        week: state.currentWeek,
+        salary: 0,
+        baseExpenses: 0,
+        weeklyUpkeep: 0,
+        totalExpenses: 0,
+        netCashChange: 0,
+        energyDelta: 0,
+        focusDelta: 0,
+        jobFocusStress: 0,
+        expiredOffersCount: 0,
+        alerts: [],
+        requiresModal: false,
+        triggeredEventId: state.randomEvents.pendingEvent.eventId,
+        blockedByPendingEvent: true,
+      },
+    };
+  }
+
   const { player, currentJob } = state;
   const nextWeek = state.currentWeek + 1;
 
@@ -112,8 +139,8 @@ export function advanceWeek<T extends CareerRunState>(
   };
 
   const jobTick = processWeeklyJobTick(preJobTickState, rng);
-  const nextState = jobTick.state;
-  const nextFocus = nextState.player.currentFocus;
+  const postTickState = jobTick.state;
+  const nextFocus = postTickState.player.currentFocus;
   const focusDelta = nextFocus - player.currentFocus;
 
   const alerts: WeekRecapAlert[] = [...jobTick.alerts];
@@ -141,6 +168,17 @@ export function advanceWeek<T extends CareerRunState>(
     });
   }
 
+  const eventRoll = rollRandomEventForWeek(
+    postTickState,
+    nextWeek,
+    rng,
+    options?.randomEventsDeck,
+  );
+
+  const nextState: T = {
+    ...postTickState,
+    randomEvents: eventRoll.randomEvents,
+  };
   const recap: WeekRecap = {
     week: nextWeek,
     salary,
@@ -158,6 +196,9 @@ export function advanceWeek<T extends CareerRunState>(
       alerts.some(
         (alert) => alert.severity === "warning" || alert.severity === "danger",
       ),
+    ...(eventRoll.triggeredEvent
+      ? { triggeredEventId: eventRoll.triggeredEvent.id }
+      : {}),
   };
 
   return { state: nextState, recap };

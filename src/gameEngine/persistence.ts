@@ -16,6 +16,10 @@ import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
 import type { ConversionOffer, Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
+import type {
+  PendingRandomEvent,
+  RandomEventHistoryState,
+} from "./interfaces/RandomEvent";
 import type { Task } from "./interfaces/Task";
 import type { ThemeId } from "./interfaces/Theme";
 
@@ -285,6 +289,43 @@ function sanitizePlayer(value: unknown): Player | null {
   };
 }
 
+function sanitizePendingRandomEvent(value: unknown): PendingRandomEvent | null {
+  if (!isRecord(value)) return null;
+  if (
+    typeof value.eventId === "string" &&
+    value.eventId.trim().length > 0 &&
+    typeof value.triggeredWeek === "number" &&
+    Number.isFinite(value.triggeredWeek)
+  ) {
+    return {
+      eventId: value.eventId,
+      triggeredWeek: value.triggeredWeek,
+    };
+  }
+  return null;
+}
+
+function sanitizeRandomEventState(value: unknown): RandomEventHistoryState {
+  if (!isRecord(value)) {
+    return {
+      weeksSinceLastEvent: 0,
+      recentEventIds: [],
+      pendingEvent: null,
+    };
+  }
+
+  return {
+    weeksSinceLastEvent:
+      typeof value.weeksSinceLastEvent === "number" &&
+      Number.isFinite(value.weeksSinceLastEvent) &&
+      value.weeksSinceLastEvent >= 0
+        ? Math.floor(value.weeksSinceLastEvent)
+        : 0,
+    recentEventIds: sanitizeStringArray(value.recentEventIds),
+    pendingEvent: sanitizePendingRandomEvent(value.pendingEvent),
+  };
+}
+
 function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
   const player = sanitizePlayer(raw.player);
   if (!player) {
@@ -344,6 +385,7 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
       Number.isFinite(raw.weeklyExpenses)
         ? raw.weeklyExpenses
         : BASE_WEEKLY_LIVING_EXPENSES,
+    randomEvents: sanitizeRandomEventState(raw.randomEvents),
   };
 }
 
@@ -366,6 +408,7 @@ export function extractPersistedState(
     currentCourse: state.currentCourse,
     currentCourseFinalProject: state.currentCourseFinalProject,
     weeklyExpenses: state.weeklyExpenses,
+    randomEvents: state.randomEvents,
 
     // Cross-run Meta state
     careerHistory: state.careerHistory,

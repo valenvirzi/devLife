@@ -3,6 +3,7 @@ import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
 import type { ConversionOffer, Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
+import type { RandomEventHistoryState } from "./interfaces/RandomEvent";
 import type { Task } from "./interfaces/Task";
 import type { ThemeId } from "./interfaces/Theme";
 
@@ -33,6 +34,7 @@ export interface CareerRunState {
   currentCourse: Course | null;
   currentCourseFinalProject: FinalProject | null;
   weeklyExpenses: number;
+  randomEvents: RandomEventHistoryState;
 }
 
 export interface CrossRunMetaState {
@@ -126,6 +128,11 @@ export function createInitialRunState(
     currentCourse: null,
     currentCourseFinalProject: null,
     weeklyExpenses: BASE_WEEKLY_LIVING_EXPENSES,
+    randomEvents: {
+      weeksSinceLastEvent: 0,
+      recentEventIds: [],
+      pendingEvent: null,
+    },
   };
 }
 

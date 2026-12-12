@@ -190,6 +190,41 @@ describe("version 1 persistence round-trip", () => {
     expect(migrated.hasReadStorageWarning).toBe(true);
   });
 
+  it("persists randomEvents cooldown, recent history, and pendingEvent across version 1 saves and defaults cleanly when absent", () => {
+    const saved = createInitialPersistedState({ playerName: "Ada" });
+    saved.randomEvents = {
+      weeksSinceLastEvent: 4,
+      recentEventIds: ["production_outage", "weekend_hackathon"],
+      pendingEvent: {
+        eventId: "recruiter_cold_dm",
+        triggeredWeek: 12,
+      },
+    };
+
+    const migrated = migratePersistedState(saved, PERSISTENCE_VERSION);
+    expect(migrated.randomEvents).toEqual({
+      weeksSinceLastEvent: 4,
+      recentEventIds: ["production_outage", "weekend_hackathon"],
+      pendingEvent: {
+        eventId: "recruiter_cold_dm",
+        triggeredWeek: 12,
+      },
+    });
+
+    // Older v1 payload without randomEvents field defaults cleanly
+    const legacyV1WithoutEvents: Record<string, unknown> = { ...saved };
+    delete legacyV1WithoutEvents.randomEvents;
+    const defaulted = migratePersistedState(
+      legacyV1WithoutEvents,
+      PERSISTENCE_VERSION,
+    );
+    expect(defaulted.randomEvents).toEqual({
+      weeksSinceLastEvent: 0,
+      recentEventIds: [],
+      pendingEvent: null,
+    });
+  });
+
   it("extracts only serializable run and meta fields without store actions", () => {
     const storeLike = {
       ...createInitialPersistedState({ playerName: "Grace" }),

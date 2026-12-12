@@ -3,7 +3,13 @@ import { createInitialRunState } from "./initialRun";
 import type { PassiveItem } from "./interfaces/Item";
 import type { Job } from "./interfaces/Job";
 import { advanceWeek } from "./advanceWeek";
+import { FREE_COURSES } from "./coursesGeneration";
 import { decompress } from "./decompress";
+import { generateFinalProject } from "./finalProjectGeneration";
+import {
+  MIN_WEEKS_BETWEEN_EVENTS,
+  resolveRandomEventChoice,
+} from "./randomEvents";
 
 function makeJob(overrides: Partial<Job> = {}): Job {
   return {
@@ -218,5 +224,103 @@ describe("advanceWeek", () => {
     expect(run.player.currentJobTenure).toBe(3);
     expect(tick.recap.requiresModal).toBe(false);
     expect(tick.recap.alerts).toEqual([]);
+  });
+
+  it("triggers Random Events on schedule during advanceWeek and locks advancement until resolved", () => {
+    let run = createInitialRunState();
+    run.currentJob = makeJob({
+      salary: 300,
+      statImpact: { focus: 5, energy: 10 },
+    });
+
+    // Weeks 1..5 are inside the cooldown window: no Random Event triggers
+    for (let week = 1; week < MIN_WEEKS_BETWEEN_EVENTS; week++) {
+      const tick = advanceWeek(run, () => 0);
+      run = tick.state;
+      expect(run.currentWeek).toBe(week);
+      expect(run.randomEvents.pendingEvent).toBeNull();
+      expect(run.randomEvents.weeksSinceLastEvent).toBe(week);
+      expect(tick.recap.triggeredEventId).toBeUndefined();
+    }
+
+    // Week 6 with rng = 0 triggers an eligible Random Event
+    const triggerTick = advanceWeek(run, () => 0);
+    run = triggerTick.state;
+    expect(run.currentWeek).toBe(6);
+    expect(run.randomEvents.pendingEvent).not.toBeNull();
+    expect(triggerTick.recap.triggeredEventId).toBe(
+      run.randomEvents.pendingEvent?.eventId,
+    );
+    expect(run.randomEvents.weeksSinceLastEvent).toBe(0);
+
+    // Attempting to advance Week while pendingEvent is unresolved is locked
+    const blockedTick = advanceWeek(run, () => 0);
+    expect(blockedTick.state.currentWeek).toBe(6);
+    expect(blockedTick.state.player.money).toBe(run.player.money);
+    expect(blockedTick.recap.blockedByPendingEvent).toBe(true);
+    expect(blockedTick.recap.triggeredEventId).toBe(
+      run.randomEvents.pendingEvent?.eventId,
+    );
+
+    // Resolving the Random Event unlocks Week advancement
+    const resolved = resolveRandomEventChoice(run, "b", () => 0.5);
+    expect(resolved.ok).toBe(true);
+    if (!resolved.ok) return;
+    run = resolved.state;
+    expect(run.randomEvents.pendingEvent).toBeNull();
+
+    const resumedTick = advanceWeek(run, () => 0);
+    expect(resumedTick.state.currentWeek).toBe(7);
+    expect(resumedTick.recap.blockedByPendingEvent).toBeUndefined();
+    expect(resumedTick.state.randomEvents.weeksSinceLastEvent).toBe(1);
+  });
+
+  it("combines course expiry penalty, missed job task penalty, focus_depleted alert, and random event roll in one week", () => {
+    const run = createInitialRunState();
+    const course = Object.values(FREE_COURSES.languagesCourses).flat()[0];
+    run.currentWeek = 5;
+    run.randomEvents.weeksSinceLastEvent = MIN_WEEKS_BETWEEN_EVENTS - 1;
+    run.player.currentFocus = 20; // 20 + 15 recovery - 10 job stress = 25; -10 course expiry = 15; -15 missed task = 0
+    run.currentJob = makeJob({
+      salary: 250,
+      statImpact: { focus: 10, energy: 10 },
+    });
+    run.currentJobTask = {
+      name: "Critical hotfix",
+      duration: 1,
+      requiredProgress: 100,
+      currentProgress: 20,
+      costPerProgress: 10,
+      rewardExp: 50,
+      difficulty: 2,
+    };
+    run.currentCourse = { ...course, duration: 1 };
+    run.currentCourseFinalProject = {
+      ...generateFinalProject(course),
+      currentProgress: 0,
+    };
+
+    const { state, recap } = advanceWeek(run, () => 0);
+
+    // Course expired and cleared (#5)
+    expect(state.currentCourse).toBeNull();
+    expect(state.currentCourseFinalProject).toBeNull();
+    // Missed task recorded (#6)
+    expect(state.currentJobMissedTasks).toBe(1);
+    // Focus combines recovery - job stress - course expiry - missed task = 0
+    expect(state.player.currentFocus).toBe(0);
+    expect(recap.focusDelta).toBe(-20);
+    // All three alerts present & modal required
+    expect(recap.alerts.map((a) => a.id)).toEqual([
+      "task_missed",
+      "course_expired",
+      "focus_depleted",
+    ]);
+    expect(recap.requiresModal).toBe(true);
+    // Random event rolled on post-tick state (#8)
+    expect(state.randomEvents.pendingEvent).not.toBeNull();
+    expect(recap.triggeredEventId).toBe(
+      state.randomEvents.pendingEvent?.eventId,
+    );
   });
 });

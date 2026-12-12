@@ -1,9 +1,254 @@
 {
   "events": {
-    "title": "Event",
+    "title": "Random Event",
+    "badge": "Week {{week}} Event",
     "positive": "Great news!",
     "negative": "Oh no!",
     "neutral": "Interesting...",
-    "choice": "What will you do?"
+    "choice": "Choose how to respond",
+    "resolveRequiredHint": "Resolve this event before advancing to the next Week.",
+    "categories": {
+      "work": "Workplace",
+      "career": "Career",
+      "personal": "Dev Life",
+      "market": "Job Market",
+      "stress": "Wellbeing"
+    },
+    "outcome": {
+      "levelUp_one": "Level Up! (+{{count}} pending upgrade)",
+      "levelUp_other": "Level Up! (+{{count}} pending upgrades)",
+      "bonusOffer_one": "+{{count}} Job Offer added",
+      "bonusOffer_other": "+{{count}} Job Offers added",
+      "searchReset": "Job search tries refreshed",
+      "salaryRaise": "+${{amount}}/wk salary raise",
+      "taskProgress": "+{{amount}} Job Task progress",
+      "courseProgress": "+{{amount}} Final Project progress"
+    }
+  },
+  "deck": {
+    "weekend_hackathon": {
+      "title": "Weekend Hackathon",
+      "prompt": "A 48-hour local hackathon kicks off tonight with a cash prize pool and local tech founders judging demos on Sunday.",
+      "choices": {
+        "a": {
+          "label": "Build & Ship All Weekend",
+          "preview": "-30 Energy, -10 Focus · +$200, +180 XP, +2 Programming",
+          "outcome": "You shipped a working demo by Sunday evening and took home a prize!"
+        },
+        "b": {
+          "label": "Attend Talks & Network",
+          "preview": "-10 Energy · +10 Focus, +60 XP, +2 Soft Skills",
+          "outcome": "You skipped the sleepless crunch, traded stories with builders, and left inspired."
+        }
+      }
+    },
+    "recruiter_cold_dm": {
+      "title": "Recruiter Cold DM",
+      "prompt": "A technical recruiter messages you about an unlisted opening that looks tailored to your current stack and wants a quick intro call.",
+      "choices": {
+        "a": {
+          "label": "Take the Intro Call",
+          "preview": "-15 Energy, -5 Focus · +1 Job Offer, resets Job Searches, +1 Soft Skills",
+          "outcome": "The call clicked—a fresh Job Offer landed on your board and your market searches refreshed."
+        },
+        "b": {
+          "label": "Politely Decline & Stay Focused",
+          "preview": "+12 Focus, +40 XP",
+          "outcome": "You protected your calendar and kept your headspace clear for what matters now."
+        }
+      }
+    },
+    "open_source_spotlight": {
+      "title": "Open-Source PR Spotlight",
+      "prompt": "A pull request you merged into a popular library just hit the front page, and maintainers are pinging you to shepherd follow-up fixes.",
+      "choices": {
+        "a": {
+          "label": "Maintain the Feature Thread",
+          "preview": "-20 Energy, -5 Focus · +140 XP, +2 Programming, +5 JS/TS, +1 Job Offer",
+          "outcome": "Your thorough follow-up impressed maintainers and caught a hiring manager's eye."
+        },
+        "b": {
+          "label": "Celebrate & Step Back",
+          "preview": "+10 Focus, +80 XP, +1 Soft Skills",
+          "outcome": "You thanked the community, banked the credit, and avoided maintainer burnout."
+        }
+      }
+    },
+    "surprise_laptop_repair": {
+      "title": "Surprise Laptop Repair",
+      "prompt": "Mid-compile, your laptop fans scream and the screen starts flickering. Waiting it out isn't an option.",
+      "choices": {
+        "a": {
+          "label": "Pay for Express Repair",
+          "preview": "-$160 Cash · +10 Energy, +10 Focus",
+          "outcome": "The shop swapped the thermal paste and display cable same-day—your setup hums again."
+        },
+        "b": {
+          "label": "DIY Fix with Spare Parts",
+          "preview": "-25 Energy, -10 Focus · +2 Learning, +70 XP",
+          "outcome": "A late night with tiny screws and forums paid off. You kept your cash and learned hardware triage."
+        }
+      }
+    },
+    "tech_meetup_panel": {
+      "title": "Local Tech Meetup Panel",
+      "prompt": "A speaker dropped out of tonight's developer meetup, and the organizer asks if you can jump onto the lightning-talk panel.",
+      "choices": {
+        "a": {
+          "label": "Take the Mic",
+          "preview": "-15 Energy, -8 Focus · +3 Soft Skills, +90 XP, +1 Job Offer",
+          "outcome": "Your candid answers won the room over, and an engineering lead shared an open role afterward."
+        },
+        "b": {
+          "label": "Sit in the Audience",
+          "preview": "-5 Energy · +8 Focus, +2 Learning, +50 XP",
+          "outcome": "You took crisp notes from the front row without the stage adrenaline."
+        }
+      }
+    },
+    "isp_outage_crunch": {
+      "title": "ISP Outage at Home",
+      "prompt": "Your home fiber drops completely right as you hit flow state, and the status page estimates a full-day outage.",
+      "choices": {
+        "a": {
+          "label": "Grab a Coworking Day Pass",
+          "preview": "-$45 Cash · +12 Focus, +80 XP",
+          "outcome": "Fast Wi-Fi and a quiet booth turned an annoying outage into one of your sharpest days."
+        },
+        "b": {
+          "label": "Tether & Troubleshoot Offline",
+          "preview": "-15 Energy, -8 Focus · +2 Programming, +3 SQL",
+          "outcome": "Working off local docs and test databases was rough, but sharpened your low-level chops."
+        }
+      }
+    },
+    "algorithm_study_group": {
+      "title": "Algorithm Study Group",
+      "prompt": "A few local developers invite you to their weekly whiteboarding and system-design drill session.",
+      "choices": {
+        "a": {
+          "label": "Drill Whiteboard Problems",
+          "preview": "-20 Energy, -5 Focus · +2 Programming, +2 Learning, +100 XP",
+          "outcome": "Grinding graph traversals and edge cases left you tired, yet noticeably faster at problem solving."
+        },
+        "b": {
+          "label": "Swap War Stories & Unwind",
+          "preview": "+15 Focus, +2 Soft Skills",
+          "outcome": "Laughing over infamous production bugs with peers took a real weight off your shoulders."
+        }
+      }
+    },
+    "freelance_bug_bounty": {
+      "title": "Micro Bug Bounty",
+      "prompt": "A small SaaS team posts an urgent one-night bounty to squash a gnarly regression before their launch tomorrow.",
+      "choices": {
+        "a": {
+          "label": "Squash the Bug for Cash",
+          "preview": "-25 Energy, -10 Focus · +$220 Cash, +60 XP",
+          "outcome": "You isolated the race condition, shipped a clean patch, and collected the bounty."
+        },
+        "b": {
+          "label": "Pass & Guard Your Evening",
+          "preview": "+15 Energy, +10 Focus",
+          "outcome": "You closed the laptop early, slept well, and woke up recharged for the Week."
+        }
+      }
+    },
+    "production_outage": {
+      "title": "Production Outage",
+      "prompt": "Pager alerts erupt at 2 AM—checkout latency is spiking across production and error budgets are burning fast!",
+      "choices": {
+        "a": {
+          "label": "Lead the Hotfix Rollback",
+          "preview": "-30 Energy, -15 Focus · +$250 bonus, +160 XP, +2 Programming, +25 Task Progress",
+          "outcome": "You stabilized production before sunrise, earning an on-call bonus and huge team respect."
+        },
+        "b": {
+          "label": "Follow Runbook & Hand Off",
+          "preview": "-10 Energy · +5 Focus, +1 Soft Skills, +40 XP",
+          "outcome": "You triaged cleanly, documented the timeline, and handed off to the primary rotation without burning out."
+        }
+      }
+    },
+    "architecture_review": {
+      "title": "Architecture Review Debate",
+      "prompt": "Senior engineers are deadlocked between shipping a quick patch now or refactoring a core service before the next milestone.",
+      "choices": {
+        "a": {
+          "label": "Champion the Clean Refactor",
+          "preview": "-20 Energy, -10 Focus · +2 Programming, +4 Front-end/Back-end, +120 XP",
+          "outcome": "Your benchmark prototype settled the debate and leveled up your systems intuition."
+        },
+        "b": {
+          "label": "Facilitate a Pragmatic Compromise",
+          "preview": "-10 Energy · +5 Focus, +3 Soft Skills, +3 Team Lead, +70 XP",
+          "outcome": "You aligned both sides on a phased rollout, showing real technical leadership."
+        }
+      }
+    },
+    "manager_comp_checkin": {
+      "title": "Unexpected Manager Check-In",
+      "prompt": "Your manager pulls you aside after a strong sprint to praise your reliability and asks what would support you best this quarter.",
+      "choices": {
+        "a": {
+          "label": "Negotiate a Merit Raise",
+          "preview": "-10 Energy, -5 Focus · +5% Salary Raise, +1 Soft Skills",
+          "outcome": "You brought clear impact notes to the table and locked in a permanent pay bump."
+        },
+        "b": {
+          "label": "Ask for Paid Recharge Days",
+          "preview": "+25 Energy, +25 Focus",
+          "outcome": "Your manager approved extra paid days off—you returned feeling brand new."
+        }
+      }
+    },
+    "legacy_spaghetti_module": {
+      "title": "Legacy Spaghetti Module",
+      "prompt": "You uncover an undocumented 3,000-line module from 2016 sitting directly in the path of your team's current deliverable.",
+      "choices": {
+        "a": {
+          "label": "Document & Write Tests",
+          "preview": "-25 Energy, -8 Focus · +2 Learning, +130 XP, +30 Task Progress",
+          "outcome": "Adding characterization tests untangled the mess and sped up your current Job Task."
+        },
+        "b": {
+          "label": "Isolate Behind an Adapter",
+          "preview": "-10 Energy · +8 Focus, +1 Programming, +60 XP",
+          "outcome": "You wrapped the chaos behind a clean seam and kept your sprint stress under control."
+        }
+      }
+    },
+    "burnout_checkin": {
+      "title": "Burnout Check-In",
+      "prompt": "A close friend notices you've been staring at terminal logs past midnight all week and checks in on how you're holding up.",
+      "choices": {
+        "a": {
+          "label": "Unplug for the Weekend",
+          "preview": "-15 Energy · +30 Focus, +1 Soft Skills",
+          "outcome": "Stepping away from screens cleared the mental fog and pulled you back from the brink."
+        },
+        "b": {
+          "label": "Power Through the Sprint",
+          "preview": "-10 Focus · +$120 Cash, +110 XP, +2 Programming",
+          "outcome": "You pushed through the fatigue for extra output and pay, though your nerves feel frayed."
+        }
+      }
+    },
+    "mentor_office_hours": {
+      "title": "Mentor Office Hours",
+      "prompt": "An instructor from your active Course opens a surprise 1-on-1 code review slot for students this Week.",
+      "choices": {
+        "a": {
+          "label": "Pair on Your Final Project",
+          "preview": "-15 Energy, -5 Focus · +40 Final Project Progress, +3 Learning, +90 XP",
+          "outcome": "Live feedback unblocked two tricky bugs and rocketed your Final Project forward."
+        },
+        "b": {
+          "label": "Ask Career & Stack Advice",
+          "preview": "+12 Focus, +2 Soft Skills, +60 XP, +1 Job Offer",
+          "outcome": "Their roadmap calmed your doubts and they passed along a hiring referral from their network."
+        }
+      }
+    }
   }
 }

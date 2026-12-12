@@ -9,6 +9,7 @@ import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 import ToastContainer from "../components/ToastContainer";
 import ConversionOfferModal from "../components/job/ConversionOfferModal";
+import RandomEventModal from "../components/events/RandomEventModal";
 import WeekRecapDisplay from "../components/week/WeekRecapDisplay";
 import { useGameStore } from "../store/useGameStore";
 
@@ -32,6 +33,7 @@ function RootComponent() {
           <Header />
           <WeekRecapDisplay />
           <ConversionOfferModal />
+          <RandomEventModal />
           <Outlet />
           <NavBar />
           <ToastContainer />
