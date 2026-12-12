@@ -19,7 +19,11 @@ import esAchievements from "../locales/es/achievements.json";
 import esTutorial from "../locales/es/tutorial.json";
 import esErrors from "../locales/es/errors.json";
 import esShop from "../locales/es/shop.json";
-import { useGameStore } from "../store/useGameStore";
+import {
+  GAME_STORAGE_KEY,
+  parseStoredEnvelope,
+} from "../gameEngine/persistence";
+import { DEFAULT_LANGUAGE, type SupportedLanguage } from "../gameEngine/initialRun";
 
 const resources = {
   en: {
@@ -44,15 +48,35 @@ const resources = {
   },
 };
 
-const { language } = useGameStore.getState();
+function getInitialLanguage(): SupportedLanguage {
+  if (typeof window === "undefined") return DEFAULT_LANGUAGE;
+  try {
+    const raw = window.localStorage.getItem(GAME_STORAGE_KEY);
+    const envelope = parseStoredEnvelope(raw);
+    const state = envelope?.state;
+    if (
+      state &&
+      typeof state === "object" &&
+      "language" in state &&
+      (state.language === "en" || state.language === "es")
+    ) {
+      return state.language;
+    }
+  } catch {
+    // Ignore storage access errors and use fallback language
+  }
+  return DEFAULT_LANGUAGE;
+}
+
+const initialLanguage = getInitialLanguage();
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: "en",
-    lng: language,
+    fallbackLng: DEFAULT_LANGUAGE,
+    lng: initialLanguage,
     ns: [
       "common",
       "jobs",

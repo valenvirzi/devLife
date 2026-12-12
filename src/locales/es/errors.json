@@ -13,5 +13,9 @@
   "noActiveFinalProject": "No hay proyecto final activo.",
   "finalProjectAlreadyCompleted": "El proyecto final ya está completado.",
   "finalProjectNotCompleted": "El proyecto final aún no está completado.",
+  "noActiveJob": "No tienes un empleo activo.",
+  "itemAlreadyOwned": "Ya posees este objeto.",
+  "itemIsNotConsumable": "Este objeto no es consumible.",
+  "itemNotOwned": "No posees este objeto.",
   "unknown": "Algo salió mal."
 }

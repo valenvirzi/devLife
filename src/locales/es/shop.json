@@ -7,6 +7,11 @@
     "softSkills": "Habilidades blandas",
     "learning": "Aprendizaje",
     "consumable": "Consumible",
-    "purchased": "Comprado"
+    "purchased": "Comprado",
+    "buy": "Comprar",
+    "buyItemTitle": "Confirmar Compra",
+    "buyItemConfirm": "¿Estás seguro de que deseas comprar {{name}} por ${{cost}}?",
+    "purchaseCancelled": "Compra cancelada.",
+    "itemPurchased": "¡Objeto comprado!"
   }
 }

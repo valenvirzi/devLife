@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Bookmark,
   Brain,
@@ -13,6 +14,7 @@ import { useGameStore } from "../../store/useGameStore";
 import { getSortedJobRequirements } from "../../gameEngine/getSortedJobRequirements";
 import { useTranslation } from "react-i18next";
 import { toast } from "../../store/useToastStore";
+import { ConfirmModal } from "../modals";
 
 const SkillTag = ({
   name,
@@ -49,27 +51,39 @@ const JobOfferCard = ({ job }: { job: Job }) => {
     toggleBookmarkJob,
   } = useGameStore();
   const { t } = useTranslation();
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
   const requirementsList = getSortedJobRequirements(player, job.requirements);
 
-  const handleApply = () => {
-    // TODO: Change this to a "Submit Application" flow where there's a chance of rejection based on player stats
-    const shouldConfirmJobChange = !!currentJob && currentJob.id !== job.id;
-
-    if (
-      shouldConfirmJobChange &&
-      !confirm(t("Are you sure you want to leave your current job?"))
-    ) {
-      toast.info(t("jobs:jobs.quitCancelled"));
-      return;
-    }
-
+  const executeJobStart = () => {
     const result = startJob(job);
     if (result.success) {
       generateNewJobTask();
     } else {
       toast.error(t(`errors:${result.error ?? "unknown"}`));
     }
+  };
+
+  const handleApply = () => {
+    // TODO: Change this to a "Submit Application" flow where there's a chance of rejection based on player stats
+    const shouldConfirmJobChange = !!currentJob && currentJob.id !== job.id;
+
+    if (shouldConfirmJobChange) {
+      setIsConfirmOpen(true);
+      return;
+    }
+
+    executeJobStart();
+  };
+
+  const handleConfirmLeaveJob = () => {
+    setIsConfirmOpen(false);
+    executeJobStart();
+  };
+
+  const handleCancelLeaveJob = () => {
+    setIsConfirmOpen(false);
+    toast.info(t("jobs:jobs.quitCancelled"));
   };
 
   const handleBookmarkJob = () => {
@@ -246,6 +260,14 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           </button>
         </div>
       </div>
+      <ConfirmModal
+        isOpen={isConfirmOpen}
+        title={t("jobs:jobs.leaveJobTitle")}
+        message={t("jobs:jobs.leaveJobConfirm")}
+        variant="warning"
+        onConfirm={handleConfirmLeaveJob}
+        onCancel={handleCancelLeaveJob}
+      />
     </div>
   );
 };

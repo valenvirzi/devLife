@@ -7,6 +7,11 @@
     "softSkills": "Soft Skills",
     "learning": "Learning",
     "consumable": "Consumable",
-    "purchased": "Purchased"
+    "purchased": "Purchased",
+    "buy": "Buy",
+    "buyItemTitle": "Confirm Purchase",
+    "buyItemConfirm": "Are you sure you want to buy {{name}} for ${{cost}}?",
+    "purchaseCancelled": "Purchase cancelled.",
+    "itemPurchased": "Item purchased!"
   }
 }

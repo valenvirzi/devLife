@@ -1,8 +1,12 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type { Player } from "../gameEngine/interfaces/Player";
 import type { Job } from "../gameEngine/interfaces/Job";
 import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
+import type { ShopItem } from "../gameEngine/interfaces/Item";
+import type { ThemeId } from "../gameEngine/interfaces/Theme";
+import type { CareerScorecard } from "../gameEngine/interfaces/CareerScorecard";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
 import { generateTask } from "../gameEngine/taskGeneration";
 import {
@@ -10,41 +14,30 @@ import {
   updatedPlayerMainStat,
 } from "../gameEngine/playerStatsFunctions";
 import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
-import { persist } from "zustand/middleware";
-import type { ThemeId } from "../gameEngine/interfaces/Theme";
-import i18n from "../i18n/config";
 import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailableJobsAmountPossible";
 import { expireJobOffers } from "../gameEngine/expireJobOffers";
-import type { FinalProject } from "../gameEngine/interfaces/FinalProject";
 import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
 import { increasePlayerSkills } from "../gameEngine/playerSkillsFunctions";
-import type { ShopItem } from "../gameEngine/interfaces/Item";
 import { applyItemEffectsToPlayer } from "../gameEngine/ItemEffectsFunctions";
+import {
+  createInitialPersistedState,
+  resetCareerRunState,
+  type InitialRunOptions,
+  type PersistedGameState,
+  type SupportedLanguage,
+} from "../gameEngine/initialRun";
+import {
+  GAME_STORAGE_KEY,
+  PERSISTENCE_VERSION,
+  createVersionedPersistStorage,
+  extractPersistedState,
+  mergePersistedState,
+  migratePersistedState,
+} from "../gameEngine/persistence";
 
 export type ActionResult = { success: boolean; error?: string };
 
-interface GameState {
-  // GAME STATE
-  isFirstTime: boolean;
-  hasReadStorageWarning: boolean;
-  player: Player;
-  currentWeek: number;
-  currentJobSearchTries: number;
-  currentJob: Job | null;
-  currentJobTask: Task | null;
-  availableJobs: Job[];
-  currentCourse: Course | null;
-  currentCourseFinalProject: FinalProject | null;
-  weeklyExpenses: number;
-  achievementsUnlockedIds: string[];
-
-  // UI/SETTINGS
-  language: string;
-  soundVolume: number;
-  musicVolume: number;
-  theme: ThemeId;
-  unlockedThemes: ThemeId[];
-
+export interface GameState extends PersistedGameState {
   // Game Logic
   setIsFirstTime: (isFirstTime: boolean) => void;
   setHasReadStorageWarning: (hasRead: boolean) => void;
@@ -69,94 +62,19 @@ interface GameState {
   consumeItem: (shopItem: ShopItem) => ActionResult;
   buyItem: (shopItem: ShopItem) => ActionResult;
 
-  resetGame: () => void;
+  resetGame: (options?: InitialRunOptions) => void;
+  recordCareerScorecard: (scorecard: CareerScorecard) => void;
 
-  // Settings
-  setLanguage: (language: "en" | "es") => void;
-  setSoundVolume: (volume: number) => void;
-  setMusicVolume: (volume: number) => void;
+  // Settings & Cross-run Meta
+  setLanguage: (language: SupportedLanguage) => void;
   setTheme: (themeId: ThemeId) => void;
   unlockTheme: (themeId: ThemeId) => void;
 }
 
-// TODO: Catch errors and show user-friendly messages in the UI.
-
-//TODO: Add a feature to save some job offers as bookmarked but with the chance of them expiring after each week.
-
 export const useGameStore = create<GameState>()(
   persist(
     (set, get) => ({
-      // GAME STATE
-      isFirstTime: true,
-      hasReadStorageWarning: false,
-      player: {
-        name: "Player",
-        age: 936, // In weeks, game's time unit
-        money: 1000,
-        level: 1,
-        currentXp: 40,
-        pendingUpgrades: 0,
-        currentFocus: 80,
-        focusMax: 140,
-        currentEnergy: 80,
-        energyMax: 140,
-        focusRecovery: 15,
-        energyRecovery: 15,
-        learningSkills: 30,
-        programmingSkills: 70,
-        softSkills: 50,
-        goodFitChance: 0.3,
-        maxJobSearchResults: 3,
-        maxJobSearchTries: 2,
-        jobExpirationReductionFactor: 0,
-        bookmarkedJobsLimit: 3,
-
-        experience: 40,
-        skills: {
-          languages: {
-            html: 80,
-            css: 80,
-            javaScript: 90,
-            typeScript: 90,
-          },
-          frameworks: {
-            react: 80,
-            tailwind: 80,
-            nextJS: 70,
-          },
-          specializations: {
-            frontEnd: 90,
-            backEnd: 80,
-            devOps: 80,
-            teamLead: 95,
-          },
-        },
-
-        currentJobTenure: undefined,
-        completedCoursesIds: [],
-        ownedPassiveItemsIds: [],
-        ownedConsumableItems: {},
-        acquaintancesIds: [],
-        friendsIds: [],
-        boughtCoursesIds: [],
-      },
-      currentWeek: 0,
-      currentJobSearchTries: 0,
-      currentJob: null,
-      currentJobTask: null,
-      availableJobs: [],
-      currentCourse: null,
-      currentCourseFinalProject: null,
-      currentCourseProgress: 0,
-      weeklyExpenses: 0,
-      achievementsUnlockedIds: [],
-
-      // UI/SETTINGS
-      language: "en",
-      soundVolume: 70,
-      musicVolume: 50,
-      theme: "dark",
-      unlockedThemes: ["dark", "light"],
+      ...createInitialPersistedState(),
 
       // Game Logic
       setIsFirstTime: (isFirstTime) => set({ isFirstTime }),
@@ -591,76 +509,15 @@ export const useGameStore = create<GameState>()(
         });
         return result;
       },
-      resetGame: () =>
-        set(() => ({
-          isFirstTime: true,
-          hasReadStorageWarning: false,
-          player: {
-            name: "Player",
-            age: 936, // In weeks, game's time unit
-            money: 100,
-            level: 1,
-            currentXp: 0,
-            pendingUpgrades: 0,
-            currentFocus: 100,
-            focusMax: 100,
-            currentEnergy: 100,
-            energyMax: 100,
-            focusRecovery: 15,
-            energyRecovery: 15,
-            learningSkills: 30,
-            programmingSkills: 70,
-            softSkills: 50,
-            goodFitChance: 0.3,
-            maxJobSearchResults: 3,
-            maxJobSearchTries: 2,
-            jobExpirationReductionFactor: 0,
-            bookmarkedJobsLimit: 3,
-            experience: 0,
-            skills: {
-              languages: {
-                html: 10,
-                css: 10,
-                javaScript: 10,
-                typeScript: 10,
-              },
-              frameworks: {
-                react: 10,
-                tailwind: 10,
-                nextJS: 10,
-              },
-              specializations: {
-                frontEnd: 10,
-                backEnd: 10,
-                devOps: 10,
-                teamLead: 10,
-              },
-            },
-            currentJobTenure: undefined,
-            boughtCoursesIds: [],
-            completedCoursesIds: [],
-            ownedPassiveItemsIds: [],
-            ownedConsumableItems: {},
-            acquaintancesIds: [],
-            friendsIds: [],
-          },
-          currentWeek: 0,
-          currentJob: null,
-          currentJobTask: null,
-          currentJobSearchTries: 0,
-          availableJobs: [],
-          currentCourse: null,
-          currentCourseFinalProject: null,
-          weeklyExpenses: 0,
+      resetGame: (options?: InitialRunOptions) =>
+        set((state) => resetCareerRunState(state, options)),
+      recordCareerScorecard: (scorecard: CareerScorecard) =>
+        set((state) => ({
+          careerHistory: [scorecard, ...state.careerHistory],
         })),
 
-      // Settings
-      setLanguage: (language) => {
-        set({ language });
-        i18n.changeLanguage(language);
-      },
-      setSoundVolume: (soundVolume: number) => set({ soundVolume }),
-      setMusicVolume: (musicVolume: number) => set({ musicVolume }),
+      // Settings & Cross-run Meta
+      setLanguage: (language: SupportedLanguage) => set({ language }),
       setTheme: (themeId: ThemeId) => set({ theme: themeId }),
       unlockTheme: (themeId: ThemeId) =>
         set((state) => {
@@ -670,6 +527,16 @@ export const useGameStore = create<GameState>()(
           return state;
         }),
     }),
-    { name: "dev-life-game-state" },
+    {
+      name: GAME_STORAGE_KEY,
+      version: PERSISTENCE_VERSION,
+      storage: createVersionedPersistStorage<PersistedGameState>(
+        () => localStorage,
+      ),
+      partialize: (state): PersistedGameState => extractPersistedState(state),
+      migrate: migratePersistedState,
+      merge: (persistedState, currentState) =>
+        mergePersistedState(persistedState, currentState),
+    },
   ),
 );

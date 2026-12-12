@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowBigUpDash, Clock, Zap } from "lucide-react";
 import type { Course } from "../../gameEngine/interfaces/Course";
 import DifficultyIndicator from "./DifficultyIndicator";
@@ -6,6 +7,7 @@ import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
 import { toast } from "../../store/useToastStore";
+import { ConfirmModal } from "../modals";
 
 const CourseCard = (course: Course) => {
   const {
@@ -15,6 +17,7 @@ const CourseCard = (course: Course) => {
     generateNewCourseFinalProject,
   } = useGameStore();
   const { t } = useTranslation();
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const available = isCourseAvailable(player, course);
   const completed = isCourseCompleted(player, course);
   const currentlyEnrolled = currentCourse?.id === course.id;
@@ -29,22 +32,7 @@ const CourseCard = (course: Course) => {
     return `${t("courses:courses.buyFor")} $${course.cost}`;
   };
 
-  const handleStartCourse = () => {
-    const shouldConfirmReplacement =
-      !!currentCourse && currentCourse.id !== course.id;
-
-    if (
-      shouldConfirmReplacement &&
-      !confirm(
-        t(
-          "Are you sure you want to replace your current course? Current progress will be lost.",
-        ),
-      )
-    ) {
-      toast.info(t("courses:courses.enrollmentCancelled"));
-      return;
-    }
-
+  const executeEnrollment = () => {
     const result = enrollInCourse(course);
     if (result.success) {
       generateNewCourseFinalProject();
@@ -54,6 +42,28 @@ const CourseCard = (course: Course) => {
         result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
       );
     }
+  };
+
+  const handleStartCourse = () => {
+    const shouldConfirmReplacement =
+      !!currentCourse && currentCourse.id !== course.id;
+
+    if (shouldConfirmReplacement) {
+      setIsConfirmOpen(true);
+      return;
+    }
+
+    executeEnrollment();
+  };
+
+  const handleConfirmReplace = () => {
+    setIsConfirmOpen(false);
+    executeEnrollment();
+  };
+
+  const handleCancelReplace = () => {
+    setIsConfirmOpen(false);
+    toast.info(t("courses:courses.enrollmentCancelled"));
   };
 
   let borderColor = "";
@@ -157,6 +167,14 @@ const CourseCard = (course: Course) => {
       >
         {getButtonLabel()}
       </button>
+      <ConfirmModal
+        isOpen={isConfirmOpen}
+        title={t("courses:courses.replaceCourseTitle")}
+        message={t("courses:courses.replaceCourseConfirm")}
+        variant="warning"
+        onConfirm={handleConfirmReplace}
+        onCancel={handleCancelReplace}
+      />
     </article>
   );
 };

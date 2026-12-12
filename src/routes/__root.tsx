@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useEffect } from "react";
 import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { I18nextProvider } from "react-i18next";
 // import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
@@ -7,12 +8,21 @@ import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 import ToastContainer from "../components/ToastContainer";
+import { useGameStore } from "../store/useGameStore";
 
 export const Route = createRootRoute({
   component: RootComponent,
 });
 
 function RootComponent() {
+  const language = useGameStore((state) => state.language);
+
+  useEffect(() => {
+    if (i18n.language !== language) {
+      void i18n.changeLanguage(language);
+    }
+  }, [language]);
+
   return (
     <I18nextProvider i18n={i18n}>
       <ThemeProvider>

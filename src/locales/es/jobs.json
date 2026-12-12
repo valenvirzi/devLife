@@ -31,6 +31,10 @@
     "weeksLeft": "semanas restantes",
     "workOnTask": "Trabajar en la Tarea",
     "quitJob": "Renunciar al Empleo",
+    "quitJobTitle": "¿Renunciar al Empleo Actual?",
+    "quitJobConfirm": "¿Estás seguro de que deseas renunciar a tu empleo actual?",
+    "leaveJobTitle": "¿Dejar Empleo Actual?",
+    "leaveJobConfirm": "¿Estás seguro de que deseas dejar tu empleo actual por este nuevo puesto?",
     "quit": "Renunciaste a tu empleo",
     "quitCancelled": "Decidiste quedarte en tu empleo"
   },

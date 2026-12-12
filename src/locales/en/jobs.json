@@ -31,6 +31,10 @@
     "weeksLeft": "weeks left",
     "workOnTask": "Work on the Task",
     "quitJob": "Quit Job",
+    "quitJobTitle": "Quit Current Job?",
+    "quitJobConfirm": "Are you sure you want to quit your current job?",
+    "leaveJobTitle": "Leave Current Job?",
+    "leaveJobConfirm": "Are you sure you want to leave your current job for this new role?",
     "quit": "You quit your job",
     "quitCancelled": "You decided to stay at your job"
   },

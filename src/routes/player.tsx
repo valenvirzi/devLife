@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useGameStore } from "../store/useGameStore";
 import {
@@ -12,6 +13,8 @@ import { useTranslation } from "react-i18next";
 import ProgressBarStatSection from "../components/player/ProgressBarStatSection";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
+import { InputModal } from "../components/modals";
+import { toast } from "../store/useToastStore";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -20,12 +23,12 @@ export const Route = createFileRoute("/player")({
 function RouteComponent() {
   const { player, changePlayerName } = useGameStore();
   const { t } = useTranslation();
+  const [isEditNameOpen, setIsEditNameOpen] = useState(false);
 
-  const handleEdit = () => {
-    const newName = prompt("Enter your new name:", player.name);
-    if (newName && newName.trim() !== "") {
-      changePlayerName(newName.trim());
-    }
+  const handleSubmitName = (newName: string) => {
+    setIsEditNameOpen(false);
+    changePlayerName(newName);
+    toast.success(t("common.playerNameUpdated"));
   };
 
   const xp = {
@@ -67,12 +70,23 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-2 p-5">
       <button
-        onClick={handleEdit}
-        className="flex items-center gap-2 self-start"
+        type="button"
+        onClick={() => setIsEditNameOpen(true)}
+        className="flex cursor-pointer items-center gap-2 self-start"
       >
         <h1 className="text-3xl font-semibold">{player.name}</h1>
         <Pencil className="h-4 w-4" />
       </button>
+      <InputModal
+        isOpen={isEditNameOpen}
+        title={t("common.editPlayerNameTitle")}
+        label={t("common.editPlayerNameLabel")}
+        initialValue={player.name}
+        placeholder={t("common.editPlayerNamePlaceholder")}
+        emptyErrorMessage={t("common.editPlayerNameEmptyError")}
+        onSubmit={handleSubmitName}
+        onCancel={() => setIsEditNameOpen(false)}
+      />
       <section className="flex flex-col gap-1">
         {/* TODO: Add experience section with pending upgrades button */}
         <h2 className="text-lg font-semibold">Experience</h2>
