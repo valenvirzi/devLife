@@ -7,11 +7,102 @@
     "softSkills": "Soft Skills",
     "learning": "Learning",
     "consumable": "Consumable",
+    "consumables": "Consumables",
+    "consumablesSubtitle": "Single-use boosts stored in your bag for on-demand Energy and Focus recovery.",
+    "lifestyle": "Lifestyle",
+    "lifestyleSubtitle": "Tiered Housing and Commute upgrades with Weekly Upkeep. Upgrading replaces your prior tier cleanly with no double rent.",
+    "housing": "Housing",
+    "commute": "Commute",
+    "passiveItems": "Passive Items",
+    "passiveItemsSubtitle": "Permanent upgrades that boost your stats. Subscriptions add Weekly Upkeep; sell any owned item anytime for 50% back.",
     "purchased": "Purchased",
     "buy": "Buy",
+    "buyFor": "Buy · ${{cost}}",
+    "upgrade": "Upgrade",
+    "upgradeFor": "Upgrade · ${{cost}}",
+    "sell": "Sell",
+    "sellFor": "Sell · +${{refund}}",
+    "downgrade": "Downgrade",
+    "downgradeFor": "Downgrade · +${{refund}}",
+    "unaffordablePrice": "Need ${{cost}}",
+    "higherTierActive": "Higher Tier Active",
+    "activeBadge": "Active",
+    "ownedBadge": "Owned",
+    "supersededBadge": "Superseded",
+    "inBagCount": "In Bag: ×{{count}}",
+    "tierLabel": "Tier {{tier}}",
+    "weeklyUpkeepTooltip": "Adds ${{upkeep}} per week to your living expenses",
+    "bonuses": "Bonuses",
+    "instantEffect": "Instant Effect",
+    "activeSlotLabel": "Active: {{name}}",
+    "baselineFreeLabel": "Baseline (Free)",
+    "weeklyBurnSummary": "Weekly: ${{base}} base + ${{upkeep}} upkeep = ${{total}}/wk",
     "buyItemTitle": "Confirm Purchase",
-    "buyItemConfirm": "Are you sure you want to buy {{name}} for ${{cost}}?",
+    "buyItemConfirm": "Buy {{name}} for ${{cost}}?",
+    "buyUpkeepItemConfirm": "Buy {{name}} for ${{cost}}?\nThis adds ${{upkeep}}/wk to your Weekly Upkeep.",
+    "upgradeLifestyleTitle": "Upgrade Lifestyle?",
+    "upgradeLifestyleConfirm": "Upgrade from {{previousName}} to {{name}} for ${{cost}}?\nYour previous tier's bonuses and upkeep will be replaced (new upkeep: ${{upkeep}}/wk).",
+    "sellItemTitle": "Sell Passive Item?",
+    "sellItemConfirm": "Sell {{name}} for ${{refund}} (50% resale value)?\nIts stat bonuses will be reverted and your Energy/Focus will clamp to the updated maxes. You can buy it again later at full price.",
+    "sellUpkeepItemConfirm": "Sell {{name}} for ${{refund}} (50% resale value)?\nIts stat bonuses will be reverted, ${{upkeep}}/wk upkeep will stop immediately, and your vitals will clamp to the updated maxes.",
+    "downgradeLifestyleTitle": "Downgrade Lifestyle?",
+    "downgradeLifestyleConfirm": "Downgrade {{name}} back to the free baseline tier for ${{refund}} (50% resale value)?\nIts bonuses and ${{upkeep}}/wk upkeep will be removed, and you will take a one-time -{{focusPenalty}} Focus hit (clamped to minimum 1).",
     "purchaseCancelled": "Purchase cancelled.",
-    "itemPurchased": "Item purchased!"
+    "itemPurchased": "Item purchased!",
+    "itemPurchasedNamed": "Purchased {{name}}!",
+    "lifestyleUpgraded": "Upgraded lifestyle to {{name}}!",
+    "itemSold": "Sold {{name}} for +${{refund}}.",
+    "lifestyleDowngraded": "Downgraded {{name}} (+${{refund}}, -{{focusPenalty}} Focus).",
+    "inventoryStripTitle": "Consumables Bag",
+    "inventoryCount": "{{count}} ready",
+    "inventoryEmptyShop": "No consumables in your bag yet — grab a quick boost below.",
+    "inventoryEmptyDashboard": "No consumables ready. Stock up in the Shop for emergency recovery.",
+    "visitShop": "Open Shop",
+    "use": "Use",
+    "useConsumableAria": "Use {{name}} ({{count}} owned): {{effect}}",
+    "consumableUsedWithDelta": "Used {{name}}: {{deltas}}.",
+    "consumableUsedNoChange": "Used {{name}} (vitals already at limit)."
+  },
+  "items": {
+    "lifestyle-housing-1-shared-room": {
+      "name": "Shared Room",
+      "description": "A quiet room of your own with better rest than crashing on a couch."
+    },
+    "lifestyle-housing-2-studio-apartment": {
+      "name": "Studio Apartment",
+      "description": "Your own private studio for uninterrupted deep work and solid sleep."
+    },
+    "lifestyle-housing-3-modern-condo": {
+      "name": "Modern Condo",
+      "description": "Bright, soundproof living space with top-tier comfort and recovery."
+    },
+    "lifestyle-commute-1-bus-pass": {
+      "name": "Bus Pass",
+      "description": "Reliable transit that saves your legs and gives you quiet reading time."
+    },
+    "lifestyle-commute-2-used-car": {
+      "name": "Used Car",
+      "description": "Flexible door-to-door travel that cuts weekly commute fatigue."
+    },
+    "lifestyle-commute-3-ev": {
+      "name": "Electric Vehicle",
+      "description": "Whisper-quiet, effortless commuting that leaves you energized."
+    },
+    "consumable-1-espresso-shot": {
+      "name": "Espresso Shot",
+      "description": "A quick shot of caffeine for an immediate Energy boost."
+    },
+    "consumable-2-mindful-walk": {
+      "name": "Mindful Walk",
+      "description": "Step away from the screen to clear your head and restore Focus."
+    },
+    "consumable-3-energy-drink": {
+      "name": "Energy Drink",
+      "description": "A massive jolt of Energy that leaves your Focus slightly jittery."
+    },
+    "consumable-4-weekend-getaway": {
+      "name": "Weekend Getaway",
+      "description": "Unplug completely for a couple days to recharge both Energy and Focus."
+    }
   }
 }

@@ -3,7 +3,11 @@ export type ItemCategory =
   | "energy"
   | "programming"
   | "soft"
-  | "learning";
+  | "learning"
+  | "lifestyle"
+  | "consumable";
+
+export type LifestyleSlot = "housing" | "commute";
 
 export interface ItemBase {
   id: string;
@@ -18,6 +22,7 @@ export interface ItemBase {
 export interface PassiveItem extends ItemBase {
   itemType: "passive";
   weeklyUpkeep?: number;
+  lifestyleSlot?: LifestyleSlot;
   statImpact: {
     focusMax?: number;
     energyMax?: number;

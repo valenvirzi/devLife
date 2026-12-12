@@ -9,9 +9,11 @@
   },
   "stats": {
     "energy": "Energía",
+    "currentEnergy": "Energía",
     "energyMax": "Energía Máxima",
     "energyRecovery": "Recuperación de Energía",
     "focus": "Cognición",
+    "currentFocus": "Cognición",
     "focusMax": "Cognición Máxima",
     "focusRecovery": "Recuperación de Cognición",
     "xp": "XP",
