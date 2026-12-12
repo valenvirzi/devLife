@@ -53,6 +53,9 @@ const NavItem = ({
 };
 
 const NavBar = () => {
+  const { t } = useTranslation();
+  const advanceWeek = useGameStore((state) => state.advanceWeek);
+
   return (
     <nav className="bg-background border-border text-text fixed right-0 bottom-0 left-0 z-30 border-t p-3">
       <ul className="relative flex items-center gap-1 text-sm">
@@ -62,6 +65,9 @@ const NavBar = () => {
         <button
           className="bg-button text-button-text absolute bottom-6 left-1/2 flex -translate-x-1/2 cursor-pointer items-center justify-center rounded-full p-3 transition-all hover:brightness-110 active:scale-95"
           type="button"
+          onClick={() => advanceWeek()}
+          aria-label={t("navigation.advanceWeek")}
+          title={t("navigation.advanceWeek")}
         >
           <FastForward className="relative left-[1px] h-9 w-9" />
         </button>

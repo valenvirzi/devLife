@@ -15,7 +15,15 @@ import {
 } from "../gameEngine/playerStatsFunctions";
 import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
 import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailableJobsAmountPossible";
-import { expireJobOffers } from "../gameEngine/expireJobOffers";
+import {
+  advanceWeek as advanceWeekTransition,
+  calculateWeeklyExpenses,
+  type WeekRecap,
+} from "../gameEngine/advanceWeek";
+import {
+  decompress as decompressTransition,
+  type DecompressErrorCode,
+} from "../gameEngine/decompress";
 import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
 import { increasePlayerSkills } from "../gameEngine/playerSkillsFunctions";
 import { applyItemEffectsToPlayer } from "../gameEngine/ItemEffectsFunctions";
@@ -37,13 +45,22 @@ import {
 
 export type ActionResult = { success: boolean; error?: string };
 
+export type DecompressActionResult =
+  | { success: true; energySpent: number; focusGained: number }
+  | { success: false; error: DecompressErrorCode };
+
 export interface GameState extends PersistedGameState {
+  // Ephemeral Run UI State (not persisted)
+  lastWeekRecap: WeekRecap | null;
+
   // Game Logic
   setIsFirstTime: (isFirstTime: boolean) => void;
   setHasReadStorageWarning: (hasRead: boolean) => void;
   changePlayerName: (name: string) => void;
   setPlayer: (player: Player) => void;
-  advanceWeek: () => void;
+  advanceWeek: () => WeekRecap;
+  dismissWeekRecap: () => void;
+  decompress: () => DecompressActionResult;
   applyToJob: (job: Job) => void;
   updateJobSearchResults: (player: Player) => ActionResult;
   toggleBookmarkJob: (jobId: string) => ActionResult;
@@ -75,6 +92,7 @@ export const useGameStore = create<GameState>()(
   persist(
     (set, get) => ({
       ...createInitialPersistedState(),
+      lastWeekRecap: null,
 
       // Game Logic
       setIsFirstTime: (isFirstTime) => set({ isFirstTime }),
@@ -85,40 +103,29 @@ export const useGameStore = create<GameState>()(
       setPlayer: (player) => set({ player }),
 
       advanceWeek: () => {
-        // TODO: Finish this function
-        // TODO: Expire random jobs (later make item that makes that less likely)
-
-        set((state) => {
-          return {
-            player: {
-              ...state.player,
-              age: state.player.age + 1,
-              currentEnergy: updatedPlayerMainStat(
-                state.player.currentEnergy,
-                state.player.energyMax,
-                0,
-                state.player.energyRecovery,
-              ),
-              currentFocus: updatedPlayerMainStat(
-                state.player.currentFocus,
-                state.player.focusMax,
-                state.currentJob?.statImpact.focus || 0,
-                state.player.focusRecovery,
-              ),
-              experience: state.player.experience + (state.currentJob ? 1 : 0),
-              money:
-                state.player.money -
-                state.weeklyExpenses +
-                (state.currentJob?.salary || 0),
-              currentJobTenure: state.currentJob
-                ? (state.player.currentJobTenure || 0) + 1
-                : undefined,
-            },
-            currentWeek: state.currentWeek + 1,
-            currentJobSearchTries: 0,
-            availableJobs: expireJobOffers(state.player, state.availableJobs),
-          };
+        const { state: nextState, recap } = advanceWeekTransition(get());
+        set({
+          player: nextState.player,
+          currentWeek: nextState.currentWeek,
+          currentJobSearchTries: nextState.currentJobSearchTries,
+          availableJobs: nextState.availableJobs,
+          weeklyExpenses: nextState.weeklyExpenses,
+          lastWeekRecap: recap,
         });
+        return recap;
+      },
+      dismissWeekRecap: () => set({ lastWeekRecap: null }),
+      decompress: (): DecompressActionResult => {
+        const result = decompressTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({ player: result.state.player });
+        return {
+          success: true,
+          energySpent: result.energySpent,
+          focusGained: result.focusGained,
+        };
       },
       // TODO: Add Job Application simulation with chance of rejection based on player stats, job requirements and other applicants + randomness.
       // Apply shouldn't automatically set the job as currentJob.
@@ -440,15 +447,17 @@ export const useGameStore = create<GameState>()(
               state.player,
               shopItem,
             );
+            const nextPlayer: Player = {
+              ...updatedPlayer,
+              money: updatedPlayer.money - shopItem.cost,
+              ownedPassiveItemsIds: [
+                ...state.player.ownedPassiveItemsIds,
+                shopItem.id,
+              ],
+            };
             return {
-              player: {
-                ...updatedPlayer,
-                money: updatedPlayer.money - shopItem.cost,
-                ownedPassiveItemsIds: [
-                  ...state.player.ownedPassiveItemsIds,
-                  shopItem.id,
-                ],
-              },
+              player: nextPlayer,
+              weeklyExpenses: calculateWeeklyExpenses(nextPlayer),
             };
           }
 
@@ -510,7 +519,10 @@ export const useGameStore = create<GameState>()(
         return result;
       },
       resetGame: (options?: InitialRunOptions) =>
-        set((state) => resetCareerRunState(state, options)),
+        set((state) => ({
+          ...resetCareerRunState(state, options),
+          lastWeekRecap: null,
+        })),
       recordCareerScorecard: (scorecard: CareerScorecard) =>
         set((state) => ({
           careerHistory: [scorecard, ...state.careerHistory],

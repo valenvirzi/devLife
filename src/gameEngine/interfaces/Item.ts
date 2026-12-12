@@ -17,6 +17,7 @@ export interface ItemBase {
 
 export interface PassiveItem extends ItemBase {
   itemType: "passive";
+  weeklyUpkeep?: number;
   statImpact: {
     focusMax?: number;
     energyMax?: number;

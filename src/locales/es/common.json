@@ -36,10 +36,12 @@
     "nextWeek": "Próx. semana",
     "clickHere": "Clic aquí",
     "week": "Semana",
+    "weekShort": "sem",
     "weeksLeft": "semanas restantes",
     "save": "Guardar",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
+    "continue": "Continuar",
     "delete": "Eliminar",
     "close": "Cerrar",
     "complete": "Completado",
@@ -90,5 +92,40 @@
     "settings": "Configuración",
     "theme": "Tema",
     "language": "Idioma"
+  },
+  "decompress": {
+    "action": "Descomprimir",
+    "description": "Convierte Energía sobrante en recuperación inmediata de Cognición.",
+    "costReward": "-{{energy}} Energía → +{{focus}} Cognición",
+    "success": "Descompresión: -{{energy}} Energía, +{{focus}} Cognición."
+  },
+  "weeklyOutlook": {
+    "title": "Resumen Semanal",
+    "cashflow": "Flujo Semanal",
+    "salary": "Salario",
+    "livingExpenses": "Gastos Básicos",
+    "weeklyUpkeep": "Mantenimiento",
+    "expenses": "Gastos",
+    "net": "Neto",
+    "vitalRates": "Vitales Próx. Semana",
+    "jobStress": "Estrés Laboral",
+    "netFocus": "Cognición Neta"
+  },
+  "weekRecap": {
+    "title": "Resumen de Semana {{week}}",
+    "alertTitle": "Semana {{week}} — Atención Requerida",
+    "salary": "Salario",
+    "expenses": "Gastos",
+    "upkeep": "Mantenimiento",
+    "netCash": "Efectivo Neto",
+    "expiredOffers_one": "{{count}} oferta de empleo expiró",
+    "expiredOffers_other": "{{count}} ofertas de empleo expiraron",
+    "dismiss": "Cerrar resumen semanal",
+    "alerts": {
+      "focusDepletedTitle": "Cognición Agotada",
+      "focusDepletedMessage": "¡Tu Cognición llegó a 0! Usa Descomprimir o reduce el estrés laboral antes de avanzar para evitar el Burnout.",
+      "negativeBalanceTitle": "Saldo Negativo",
+      "negativeBalanceMessage": "Tienes una deuda de ${{balance}}. Genera ingresos o reduce gastos semanales pronto para evitar la Bancarrota."
+    }
   }
 }

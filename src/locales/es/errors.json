@@ -17,5 +17,7 @@
   "itemAlreadyOwned": "Ya posees este objeto.",
   "itemIsNotConsumable": "Este objeto no es consumible.",
   "itemNotOwned": "No posees este objeto.",
+  "insufficient_energy": "Energía insuficiente para descomprimir (requiere 25 de Energía).",
+  "focus_already_full": "La Cognición ya está al máximo.",
   "unknown": "Algo salió mal."
 }

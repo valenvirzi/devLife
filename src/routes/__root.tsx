@@ -8,6 +8,7 @@ import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 import ToastContainer from "../components/ToastContainer";
+import WeekRecapDisplay from "../components/week/WeekRecapDisplay";
 import { useGameStore } from "../store/useGameStore";
 
 export const Route = createRootRoute({
@@ -28,6 +29,7 @@ function RootComponent() {
       <ThemeProvider>
         <React.Fragment>
           <Header />
+          <WeekRecapDisplay />
           <Outlet />
           <NavBar />
           <ToastContainer />

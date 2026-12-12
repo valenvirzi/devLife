@@ -36,10 +36,12 @@
     "nextWeek": "Next week",
     "clickHere": "Click here",
     "week": "Week",
+    "weekShort": "wk",
     "weeksLeft": "weeks left",
     "save": "Save",
     "cancel": "Cancel",
     "confirm": "Confirm",
+    "continue": "Continue",
     "delete": "Delete",
     "close": "Close",
     "complete": "Complete",
@@ -90,5 +92,40 @@
     "settings": "Settings",
     "theme": "Theme",
     "language": "Language"
+  },
+  "decompress": {
+    "action": "Decompress",
+    "description": "Convert spare Energy into immediate Focus recovery.",
+    "costReward": "-{{energy}} Energy → +{{focus}} Focus",
+    "success": "Decompressed: -{{energy}} Energy, +{{focus}} Focus."
+  },
+  "weeklyOutlook": {
+    "title": "Weekly Outlook",
+    "cashflow": "Cashflow",
+    "salary": "Salary",
+    "livingExpenses": "Living Expenses",
+    "weeklyUpkeep": "Weekly Upkeep",
+    "expenses": "Expenses",
+    "net": "Net",
+    "vitalRates": "Next Week Vitals",
+    "jobStress": "Job Stress",
+    "netFocus": "Net Focus"
+  },
+  "weekRecap": {
+    "title": "Week {{week}} Recap",
+    "alertTitle": "Week {{week}} — Attention Needed",
+    "salary": "Salary",
+    "expenses": "Expenses",
+    "upkeep": "Upkeep",
+    "netCash": "Net Cash",
+    "expiredOffers_one": "{{count}} job offer expired",
+    "expiredOffers_other": "{{count}} job offers expired",
+    "dismiss": "Dismiss week recap",
+    "alerts": {
+      "focusDepletedTitle": "Focus Depleted",
+      "focusDepletedMessage": "Your Focus reached 0! Use Decompress or lower your job stress before advancing to avoid Burnout.",
+      "negativeBalanceTitle": "Negative Cash Balance",
+      "negativeBalanceMessage": "You are ${{balance}} in debt. Earn income or reduce weekly expenses soon to avoid Bankruptcy."
+    }
   }
 }

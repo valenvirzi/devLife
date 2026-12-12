@@ -1,5 +1,6 @@
 import { useGameStore } from "../../store/useGameStore";
 import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
+import { calculateWeeklyExpenses } from "../../gameEngine/advanceWeek";
 import ProgressBar from "../ProgressBar";
 import ToggleIndexLink from "./ToggleIndexLink";
 import {
@@ -21,9 +22,14 @@ const Header = () => {
   const {
     player,
     currentWeek,
+    currentJob,
     hasReadStorageWarning,
     setHasReadStorageWarning,
   } = useGameStore();
+
+  const totalWeeklyExpenses = calculateWeeklyExpenses(player);
+  const weeklySalary = currentJob?.salary ?? 0;
+  const jobFocusStress = Math.max(0, currentJob?.statImpact.focus ?? 0);
 
   const handleOpenAlert = () => {
     setShowAlert(true);
@@ -40,6 +46,7 @@ const Header = () => {
       current: player.currentEnergy,
       max: player.energyMax,
       recovery: player.energyRecovery,
+      stress: 0,
       border: "border-energy-stat",
       bg: "bg-energy-stat",
       text: "text-energy-stat",
@@ -50,6 +57,7 @@ const Header = () => {
       current: player.currentFocus,
       max: player.focusMax,
       recovery: player.focusRecovery,
+      stress: jobFocusStress,
       border: "border-focus-stat",
       bg: "bg-focus-stat",
       text: "text-focus-stat",
@@ -107,8 +115,24 @@ const Header = () => {
         {showAlert && <StorageWarning handleReadAlert={handleReadAlert} />}
 
         <div className="flex flex-col items-end justify-around">
-          <div className="text-money flex items-center gap-1 text-right text-xl font-bold">
-            <span>${player.money}</span>
+          <div
+            className={`flex items-center gap-1 text-right text-xl font-bold ${
+              player.money < 0 ? "text-error" : "text-money"
+            }`}
+          >
+            <span>
+              {player.money < 0
+                ? `-$${Math.abs(player.money)}`
+                : `$${player.money}`}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-xs font-medium">
+            {weeklySalary > 0 && (
+              <span className="text-money">+${weeklySalary}</span>
+            )}
+            <span className="text-error">
+              -${totalWeeklyExpenses}/{t("common.weekShort")}
+            </span>
           </div>
           <div className="text-text-muted flex items-center gap-1 text-sm">
             <CalendarClock className="h-4 w-4" />
@@ -130,6 +154,7 @@ const Header = () => {
               current={stat.current}
               max={stat.max}
               recovery={stat.recovery}
+              stress={stat.stress}
             />
             <hr className="border-border" />
           </div>

@@ -15,6 +15,7 @@ import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
 import { InputModal } from "../components/modals";
 import { toast } from "../store/useToastStore";
+import DecompressButton from "../components/DecompressButton";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -114,6 +115,11 @@ function RouteComponent() {
         </div>
       </section>
 
+      <hr className="border-border" />
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">{t("stats.recovery")}</h2>
+        <DecompressButton />
+      </section>
       <hr className="border-border" />
       <section className="flex flex-col">
         <h2 className="text-lg font-semibold">{t("stats.attributes")}</h2>

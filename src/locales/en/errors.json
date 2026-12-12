@@ -17,5 +17,7 @@
   "itemAlreadyOwned": "You already own this item.",
   "itemIsNotConsumable": "This item cannot be consumed.",
   "itemNotOwned": "You don't own this item.",
+  "insufficient_energy": "Not enough Energy to decompress (requires 25 Energy).",
+  "focus_already_full": "Focus is already at maximum.",
   "unknown": "Something went wrong."
 }
