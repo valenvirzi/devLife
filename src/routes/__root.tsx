@@ -8,6 +8,7 @@ import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 import ToastContainer from "../components/ToastContainer";
+import RandomEventModal from "../components/events/RandomEventModal";
 import WeekRecapDisplay from "../components/week/WeekRecapDisplay";
 import { useGameStore } from "../store/useGameStore";
 
@@ -30,6 +31,7 @@ function RootComponent() {
         <React.Fragment>
           <Header />
           <WeekRecapDisplay />
+          <RandomEventModal />
           <Outlet />
           <NavBar />
           <ToastContainer />

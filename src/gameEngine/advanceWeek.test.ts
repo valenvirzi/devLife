@@ -4,6 +4,10 @@ import type { PassiveItem } from "./interfaces/Item";
 import type { Job } from "./interfaces/Job";
 import { advanceWeek } from "./advanceWeek";
 import { decompress } from "./decompress";
+import {
+  MIN_WEEKS_BETWEEN_EVENTS,
+  resolveRandomEventChoice,
+} from "./randomEvents";
 
 function makeJob(overrides: Partial<Job> = {}): Job {
   return {
@@ -218,5 +222,54 @@ describe("advanceWeek", () => {
     expect(run.player.currentJobTenure).toBe(3);
     expect(tick.recap.requiresModal).toBe(false);
     expect(tick.recap.alerts).toEqual([]);
+  });
+
+  it("triggers Random Events on schedule during advanceWeek and locks advancement until resolved", () => {
+    let run = createInitialRunState();
+    run.currentJob = makeJob({
+      salary: 300,
+      statImpact: { focus: 5, energy: 10 },
+    });
+
+    // Weeks 1..5 are inside the cooldown window: no Random Event triggers
+    for (let week = 1; week < MIN_WEEKS_BETWEEN_EVENTS; week++) {
+      const tick = advanceWeek(run, () => 0);
+      run = tick.state;
+      expect(run.currentWeek).toBe(week);
+      expect(run.randomEvents.pendingEvent).toBeNull();
+      expect(run.randomEvents.weeksSinceLastEvent).toBe(week);
+      expect(tick.recap.triggeredEventId).toBeUndefined();
+    }
+
+    // Week 6 with rng = 0 triggers an eligible Random Event
+    const triggerTick = advanceWeek(run, () => 0);
+    run = triggerTick.state;
+    expect(run.currentWeek).toBe(6);
+    expect(run.randomEvents.pendingEvent).not.toBeNull();
+    expect(triggerTick.recap.triggeredEventId).toBe(
+      run.randomEvents.pendingEvent?.eventId,
+    );
+    expect(run.randomEvents.weeksSinceLastEvent).toBe(0);
+
+    // Attempting to advance Week while pendingEvent is unresolved is locked
+    const blockedTick = advanceWeek(run, () => 0);
+    expect(blockedTick.state.currentWeek).toBe(6);
+    expect(blockedTick.state.player.money).toBe(run.player.money);
+    expect(blockedTick.recap.blockedByPendingEvent).toBe(true);
+    expect(blockedTick.recap.triggeredEventId).toBe(
+      run.randomEvents.pendingEvent?.eventId,
+    );
+
+    // Resolving the Random Event unlocks Week advancement
+    const resolved = resolveRandomEventChoice(run, "b", () => 0.5);
+    expect(resolved.ok).toBe(true);
+    if (!resolved.ok) return;
+    run = resolved.state;
+    expect(run.randomEvents.pendingEvent).toBeNull();
+
+    const resumedTick = advanceWeek(run, () => 0);
+    expect(resumedTick.state.currentWeek).toBe(7);
+    expect(resumedTick.recap.blockedByPendingEvent).toBeUndefined();
+    expect(resumedTick.state.randomEvents.weeksSinceLastEvent).toBe(1);
   });
 });

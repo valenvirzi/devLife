@@ -37,6 +37,9 @@ const WeekRecapDisplay = () => {
   const { t } = useTranslation();
   const lastWeekRecap = useGameStore((state) => state.lastWeekRecap);
   const dismissWeekRecap = useGameStore((state) => state.dismissWeekRecap);
+  const hasPendingEvent = useGameStore(
+    (state) => state.randomEvents.pendingEvent !== null,
+  );
 
   if (!lastWeekRecap) {
     return null;
@@ -58,6 +61,9 @@ const WeekRecapDisplay = () => {
   } = lastWeekRecap;
 
   if (requiresModal) {
+    if (hasPendingEvent) {
+      return null;
+    }
     return (
       <Modal
         isOpen={true}
