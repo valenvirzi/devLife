@@ -5,18 +5,22 @@ interface ToggleIndexLinkProps {
   pathTo: string;
   children: ReactNode;
   className?: string;
+  /** Called on every click. Return true to suppress the default navigation. */
+  onTap?: () => boolean | void;
 }
 
 const ToggleIndexLink = ({
   pathTo,
   children,
   className,
+  onTap,
 }: ToggleIndexLinkProps) => {
   const location = useLocation();
   const navigate = useNavigate();
   const isActive = location.pathname === pathTo;
 
   const handleClick = () => {
+    if (onTap?.() === true) return;
     if (isActive) {
       window.history.back();
     } else {

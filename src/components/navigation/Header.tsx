@@ -16,7 +16,8 @@ import {
   TriangleAlert,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { toast } from "../../store/useToastStore";
 import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
@@ -31,11 +32,28 @@ const Header = () => {
     hasReadStorageWarning,
     setHasReadStorageWarning,
     openPerkDraftModal,
+    unlockAllThemes,
   } = useGameStore();
+  const settingsTapsRef = useRef({ count: 0, last: 0 });
 
   const totalWeeklyExpenses = calculateWeeklyExpenses(player);
   const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
   const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
+
+  // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every theme.
+  const handleSettingsTap = () => {
+    const now = Date.now();
+    const taps = settingsTapsRef.current;
+    taps.count = now - taps.last < 1500 ? taps.count + 1 : 1;
+    taps.last = now;
+    if (taps.count < 2) return false;
+    if (taps.count >= 4) {
+      taps.count = 0;
+      unlockAllThemes();
+      toast.success(t("common:themes.allUnlockedToast"));
+    }
+    return true; // keep the user on the current page during the tap streak
+  };
 
   const handleOpenAlert = () => {
     setShowAlert(true);
@@ -76,7 +94,11 @@ const Header = () => {
       <section className="flex items-stretch justify-between px-5">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-center gap-2">
-            <ToggleIndexLink pathTo="/settings" className="self-center">
+            <ToggleIndexLink
+              pathTo="/settings"
+              className="self-center"
+              onTap={handleSettingsTap}
+            >
               <Settings2 className="h-6 w-6" />
             </ToggleIndexLink>
             <ToggleIndexLink

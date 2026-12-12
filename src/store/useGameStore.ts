@@ -4,7 +4,7 @@ import type { Player } from "../gameEngine/interfaces/Player";
 import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
 import type { PassiveItem, ShopItem } from "../gameEngine/interfaces/Item";
-import type { ThemeId } from "../gameEngine/interfaces/Theme";
+import { ALL_THEME_IDS, type ThemeId } from "../gameEngine/interfaces/Theme";
 import type { CareerGoalId } from "../gameEngine/interfaces/CareerGoal";
 import type { CareerScorecard } from "../gameEngine/interfaces/CareerScorecard";
 import type { ConversionOffer, Job } from "../gameEngine/interfaces/Job";
@@ -271,6 +271,7 @@ export interface GameState extends PersistedGameState {
   setLanguage: (language: SupportedLanguage) => void;
   setTheme: (themeId: ThemeId) => void;
   unlockTheme: (themeId: ThemeId) => void;
+  unlockAllThemes: () => void;
 }
 
 export const useGameStore = create<GameState>()(
@@ -943,6 +944,8 @@ export const useGameStore = create<GameState>()(
           }
           return { unlockedThemes: [...state.unlockedThemes, themeId] };
         }),
+      unlockAllThemes: () =>
+        set(() => ({ unlockedThemes: [...ALL_THEME_IDS] })),
     }),
     {
       name: GAME_STORAGE_KEY,
