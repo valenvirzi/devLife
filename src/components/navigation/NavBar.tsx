@@ -71,13 +71,13 @@ const NavBar = () => {
     : t("common:navigation.advanceWeek");
 
   return (
-    <nav className="bg-background border-border text-text fixed right-0 bottom-0 left-0 z-30 border-t p-3">
-      <ul className="relative flex items-center gap-1 text-sm">
+    <nav className="ui-nav fixed right-0 bottom-0 left-0 z-30 p-3">
+      <ul className="relative mx-auto flex max-w-3xl items-center gap-1 text-sm">
         {NAV_ITEMS.map((item) => (
           <NavItem key={item.to} {...item} />
         ))}
         <button
-          className={`bg-button text-button-text absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full p-3 transition-all ${
+          className={`ui-fab absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full p-3 transition-all ${
             isAdvanceDisabled
               ? "cursor-not-allowed opacity-50"
               : "cursor-pointer hover:brightness-110 active:scale-95"

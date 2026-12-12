@@ -1,53 +1,353 @@
-import type { Theme } from "../gameEngine/interfaces/Theme";
+import type { Theme, ThemeId } from "../gameEngine/interfaces/Theme";
 
-export const THEMES: Record<string, Theme> = {
+export const THEMES: Record<ThemeId, Theme> = {
   dark: {
     id: "dark",
+    category: "default",
     name: "Dark Mode",
+    nameKey: "themes.items.dark.name",
+    descriptionKey: "themes.items.dark.description",
     colors: {
-      primary: "#3b82f6", // blue-500
-      secondary: "#a78bfa", // violet-400
-      background: "#0f172a", // slate-950
-      surface: "#1e293b", // slate-800
-      text: "#f1f5f9", // slate-100
-      textMuted: "#94a3b8", // slate-400
-      accent: "#0496FF", // emerald-500
-      success: "#10b981", // emerald-500
-      warning: "#f59e0b", // amber-500
-      error: "#ef4444", // red-500
-      border: "#334155", // slate-700
-      energyStat: "oklch(90.5% 0.182 98.111)", // yellow-300
-      focusStat: "#8b5cf6", // violet-500
-      button: "#3b82f6", // blue-500
-      buttonText: "#f1f5f9", // slate-100
-      xp: "#0ea5e9", // cyan-500
-      money: "#10b981", // emerald-500
+      primary: "#3b82f6",
+      secondary: "#a78bfa",
+      background: "#0b1120",
+      surface: "#162033",
+      text: "#f1f5f9",
+      textMuted: "#94a3b8",
+      accent: "#38bdf8",
+      success: "#34d399",
+      warning: "#fbbf24",
+      error: "#f87171",
+      border: "#2b3a55",
+      energyStat: "#facc15",
+      focusStat: "#a78bfa",
+      button: "#2563eb",
+      buttonText: "#f8fafc",
+      xp: "#38bdf8",
+      money: "#34d399",
+    },
+    preview: {
+      radius: "12px",
+      borderWidth: "1px",
+      shadow: "0 4px 14px rgba(2, 6, 23, 0.45)",
     },
     isUnlockable: false,
   },
 
   light: {
     id: "light",
+    category: "default",
     name: "Light Mode",
+    nameKey: "themes.items.light.name",
+    descriptionKey: "themes.items.light.description",
     colors: {
-      primary: "#1d4ed8", // blue-700
-      secondary: "#9333ea", // purple-600
-      background: "#f8fafc", // slate-50
-      surface: "#f1f5f9", // slate-100
-      text: "#0f172a", // slate-950
-      textMuted: "#64748b", // slate-500
-      accent: "#059669", // emerald-600
-      success: "#059669", // emerald-600
-      warning: "#d97706", // amber-600
-      error: "#dc2626", // red-600
-      border: "#cbd5e1", // slate-300
-      energyStat: "oklch(90.5% 0.182 98.111)", // yellow-300
-      focusStat: "#7c3aed", // violet-600
-      button: "#1d4ed8", // blue-700
-      buttonText: "#f1f5f9", // slate-100
-      xp: "#0284c7", // cyan-600
-      money: "#059669", // emerald-600
+      primary: "#1d4ed8",
+      secondary: "#7c3aed",
+      background: "#f1f5f9",
+      surface: "#ffffff",
+      text: "#0f172a",
+      textMuted: "#475569",
+      accent: "#0284c7",
+      success: "#047857",
+      warning: "#b45309",
+      error: "#dc2626",
+      border: "#cbd5e1",
+      energyStat: "#ca8a04",
+      focusStat: "#6d28d9",
+      button: "#1d4ed8",
+      buttonText: "#ffffff",
+      xp: "#0369a1",
+      money: "#047857",
+    },
+    preview: {
+      radius: "12px",
+      borderWidth: "1px",
+      shadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
     },
     isUnlockable: false,
   },
+
+  monokai: {
+    id: "monokai",
+    category: "dev-palette",
+    name: "Monokai",
+    nameKey: "themes.items.monokai.name",
+    descriptionKey: "themes.items.monokai.description",
+    colors: {
+      primary: "#a6e22e",
+      secondary: "#ae81ff",
+      background: "#272822",
+      surface: "#32332c",
+      text: "#f8f8f2",
+      textMuted: "#a59f85",
+      accent: "#66d9ef",
+      success: "#a6e22e",
+      warning: "#fd971f",
+      error: "#f92672",
+      border: "#49483e",
+      energyStat: "#e6db74",
+      focusStat: "#ae81ff",
+      button: "#a6e22e",
+      buttonText: "#1e1f1a",
+      xp: "#66d9ef",
+      money: "#a6e22e",
+    },
+    preview: {
+      radius: "10px",
+      borderWidth: "1px",
+      shadow: "0 4px 12px rgba(0, 0, 0, 0.4)",
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.monokai",
+  },
+
+  dracula: {
+    id: "dracula",
+    category: "dev-palette",
+    name: "Dracula",
+    nameKey: "themes.items.dracula.name",
+    descriptionKey: "themes.items.dracula.description",
+    colors: {
+      primary: "#bd93f9",
+      secondary: "#ff79c6",
+      background: "#282a36",
+      surface: "#343746",
+      text: "#f8f8f2",
+      textMuted: "#a4b2de",
+      accent: "#8be9fd",
+      success: "#50fa7b",
+      warning: "#ffb86c",
+      error: "#ff6e6e",
+      border: "#4a4e69",
+      energyStat: "#f1fa8c",
+      focusStat: "#bd93f9",
+      button: "#bd93f9",
+      buttonText: "#1e1f29",
+      xp: "#8be9fd",
+      money: "#50fa7b",
+    },
+    preview: {
+      radius: "12px",
+      borderWidth: "1px",
+      shadow: "0 6px 18px rgba(18, 19, 28, 0.55)",
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.dracula",
+  },
+
+  "crt-terminal": {
+    id: "crt-terminal",
+    category: "dev-palette",
+    name: "CRT Terminal",
+    nameKey: "themes.items.crt-terminal.name",
+    descriptionKey: "themes.items.crt-terminal.description",
+    colors: {
+      primary: "#33ff88",
+      secondary: "#ffb000",
+      background: "#050b07",
+      surface: "#0b1810",
+      text: "#5cff9d",
+      textMuted: "#44b876",
+      accent: "#7dffb3",
+      success: "#33ff88",
+      warning: "#ffb000",
+      error: "#ff5c5c",
+      border: "#1f6b3e",
+      energyStat: "#ffca3a",
+      focusStat: "#5ce1e6",
+      button: "#24e073",
+      buttonText: "#031208",
+      xp: "#5ce1e6",
+      money: "#33ff88",
+    },
+    preview: {
+      radius: "3px",
+      borderWidth: "1px",
+      shadow: "0 0 12px rgba(51, 255, 136, 0.22)",
+      ambientBg:
+        "repeating-linear-gradient(0deg, rgba(51, 255, 136, 0.06) 0px, rgba(51, 255, 136, 0.06) 1px, transparent 1px, transparent 3px)",
+      isMonospace: true,
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.crt-terminal",
+  },
+
+  "synthwave-84": {
+    id: "synthwave-84",
+    category: "dev-palette",
+    name: "Synthwave '84",
+    nameKey: "themes.items.synthwave-84.name",
+    descriptionKey: "themes.items.synthwave-84.description",
+    colors: {
+      primary: "#ff5ca8",
+      secondary: "#36f9f6",
+      background: "#19132e",
+      surface: "#261b47",
+      text: "#fdf2ff",
+      textMuted: "#c4b0e8",
+      accent: "#36f9f6",
+      success: "#72f1b8",
+      warning: "#fede5d",
+      error: "#ff5e78",
+      border: "#6842c2",
+      energyStat: "#fede5d",
+      focusStat: "#ff7edb",
+      button: "#ff4da6",
+      buttonText: "#130926",
+      xp: "#36f9f6",
+      money: "#72f1b8",
+    },
+    preview: {
+      radius: "10px",
+      borderWidth: "1px",
+      shadow: "0 0 16px rgba(255, 77, 166, 0.25)",
+      ambientBg:
+        "linear-gradient(135deg, rgba(255, 77, 166, 0.2) 0%, rgba(25, 19, 46, 0.9) 55%, rgba(54, 249, 246, 0.18) 100%)",
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.synthwave-84",
+  },
+
+  "neo-brutalism": {
+    id: "neo-brutalism",
+    category: "ui-style",
+    name: "Neo-Brutalism",
+    nameKey: "themes.items.neo-brutalism.name",
+    descriptionKey: "themes.items.neo-brutalism.description",
+    colors: {
+      primary: "#2563eb",
+      secondary: "#9333ea",
+      background: "#fff6dc",
+      surface: "#ffffff",
+      text: "#111111",
+      textMuted: "#44403c",
+      accent: "#c026d3",
+      success: "#15803d",
+      warning: "#b45309",
+      error: "#dc2626",
+      border: "#111111",
+      energyStat: "#ca8a04",
+      focusStat: "#7e22ce",
+      button: "#ffe600",
+      buttonText: "#111111",
+      xp: "#1d4ed8",
+      money: "#15803d",
+    },
+    preview: {
+      radius: "2px",
+      borderWidth: "3px",
+      shadow: "4px 4px 0px #111111",
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.neo-brutalism",
+  },
+
+  neumorphism: {
+    id: "neumorphism",
+    category: "ui-style",
+    name: "Neumorphism",
+    nameKey: "themes.items.neumorphism.name",
+    descriptionKey: "themes.items.neumorphism.description",
+    colors: {
+      primary: "#2563eb",
+      secondary: "#7c3aed",
+      background: "#e2e8f0",
+      surface: "#e2e8f0",
+      text: "#1e293b",
+      textMuted: "#475569",
+      accent: "#0284c7",
+      success: "#047857",
+      warning: "#b45309",
+      error: "#dc2626",
+      border: "#cfd8e3",
+      energyStat: "#b45309",
+      focusStat: "#6d28d9",
+      button: "#2563eb",
+      buttonText: "#f8fafc",
+      xp: "#0369a1",
+      money: "#047857",
+    },
+    preview: {
+      radius: "16px",
+      borderWidth: "1px",
+      shadow: "5px 5px 10px #bec8d6, -5px -5px 10px #ffffff",
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.neumorphism",
+  },
+
+  claymorphism: {
+    id: "claymorphism",
+    category: "ui-style",
+    name: "Claymorphism",
+    nameKey: "themes.items.claymorphism.name",
+    descriptionKey: "themes.items.claymorphism.description",
+    colors: {
+      primary: "#6d28d9",
+      secondary: "#db2777",
+      background: "#ede9fe",
+      surface: "#faf7ff",
+      text: "#231942",
+      textMuted: "#574b7a",
+      accent: "#0d9488",
+      success: "#047857",
+      warning: "#c2410c",
+      error: "#e11d48",
+      border: "#ddd6fe",
+      energyStat: "#c2410c",
+      focusStat: "#7c3aed",
+      button: "#7c3aed",
+      buttonText: "#ffffff",
+      xp: "#0284c7",
+      money: "#047857",
+    },
+    preview: {
+      radius: "20px",
+      borderWidth: "2px",
+      shadow:
+        "0 8px 18px -4px rgba(91, 66, 168, 0.25), inset -4px -4px 8px rgba(139, 92, 246, 0.16), inset 4px 4px 8px rgba(255, 255, 255, 0.9)",
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.claymorphism",
+  },
+
+  "liquid-glass": {
+    id: "liquid-glass",
+    category: "ui-style",
+    name: "Liquid Glass",
+    nameKey: "themes.items.liquid-glass.name",
+    descriptionKey: "themes.items.liquid-glass.description",
+    colors: {
+      primary: "#60a5fa",
+      secondary: "#c084fc",
+      background: "#0b1224",
+      surface: "rgba(22, 34, 62, 0.56)",
+      text: "#f8fafc",
+      textMuted: "#cbd5e1",
+      accent: "#38bdf8",
+      success: "#34d399",
+      warning: "#fbbf24",
+      error: "#fb7185",
+      border: "rgba(255, 255, 255, 0.26)",
+      energyStat: "#fde047",
+      focusStat: "#c084fc",
+      button: "#38bdf8",
+      buttonText: "#071526",
+      xp: "#38bdf8",
+      money: "#34d399",
+    },
+    preview: {
+      radius: "18px",
+      borderWidth: "1px",
+      shadow:
+        "0 8px 24px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+      ambientBg:
+        "radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.45), transparent 55%), radial-gradient(circle at 80% 80%, rgba(192, 132, 252, 0.45), transparent 55%), #0b1224",
+      isGlass: true,
+    },
+    isUnlockable: true,
+    unlockRequirementKey: "themes.unlockHints.liquid-glass",
+  },
 };
+
+export const THEME_LIST: readonly Theme[] = Object.values(THEMES);

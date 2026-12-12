@@ -85,6 +85,29 @@ import {
   mergePersistedState,
   migratePersistedState,
 } from "../gameEngine/persistence";
+import {
+  evaluateThemeUnlocks,
+  isValidThemeId,
+} from "../gameEngine/themeUnlocks";
+import { THEMES } from "../data/themes";
+import i18n from "../i18n/config";
+import { toast } from "./useToastStore";
+
+function notifyThemeUnlocks(newlyUnlocked: readonly ThemeId[]): void {
+  for (const themeId of newlyUnlocked) {
+    const themeDef = THEMES[themeId];
+    if (!themeDef) continue;
+    const themeName = i18n.t(themeDef.nameKey, {
+      defaultValue: themeDef.name,
+    });
+    toast.success(
+      i18n.t("themes.unlockedToast", {
+        theme: themeName,
+        defaultValue: `Theme unlocked: ${themeName}! Check Settings to try it out.`,
+      }),
+    );
+  }
+}
 
 export type ActionResult = { success: boolean; error?: string };
 
@@ -270,36 +293,40 @@ export const useGameStore = create<GameState>()(
         if (recap.blockedByPendingEvent || recap.blockedByRunEnd) {
           return recap;
         }
+        const { state: unlockedState, newlyUnlocked } =
+          evaluateThemeUnlocks(nextState);
         set({
-          player: nextState.player,
-          currentWeek: nextState.currentWeek,
-          currentJobSearchTries: nextState.currentJobSearchTries,
-          currentJob: nextState.currentJob,
-          currentJobTask: nextState.currentJobTask,
-          currentJobMissedTasks: nextState.currentJobMissedTasks,
-          currentJobCompletedTasks: nextState.currentJobCompletedTasks,
-          promotionCooldownWeeks: nextState.promotionCooldownWeeks,
-          pendingConversionOffer: nextState.pendingConversionOffer,
-          availableJobs: nextState.availableJobs,
-          currentCourse: nextState.currentCourse,
-          currentCourseFinalProject: nextState.currentCourseFinalProject,
-          weeklyExpenses: nextState.weeklyExpenses,
-          randomEvents: nextState.randomEvents,
-          runStatus: nextState.runStatus,
-          consecutiveZeroFocusWeeks: nextState.consecutiveZeroFocusWeeks,
-          consecutiveDebtWeeks: nextState.consecutiveDebtWeeks,
-          peakSeniority: nextState.peakSeniority,
-          peakSalary: nextState.peakSalary,
-          totalTasksCompleted: nextState.totalTasksCompleted,
-          promotionsEarned: nextState.promotionsEarned,
-          activeScorecard: nextState.activeScorecard,
-          hasRecordedRunScorecard: nextState.hasRecordedRunScorecard,
-          careerHistory: nextState.careerHistory,
-          lastWeekRecap: nextState.activeScorecard ? null : recap,
-          isPerkDraftModalOpen: nextState.activeScorecard
+          player: unlockedState.player,
+          currentWeek: unlockedState.currentWeek,
+          currentJobSearchTries: unlockedState.currentJobSearchTries,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          currentCourse: unlockedState.currentCourse,
+          currentCourseFinalProject: unlockedState.currentCourseFinalProject,
+          weeklyExpenses: unlockedState.weeklyExpenses,
+          randomEvents: unlockedState.randomEvents,
+          runStatus: unlockedState.runStatus,
+          consecutiveZeroFocusWeeks: unlockedState.consecutiveZeroFocusWeeks,
+          consecutiveDebtWeeks: unlockedState.consecutiveDebtWeeks,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          totalTasksCompleted: unlockedState.totalTasksCompleted,
+          promotionsEarned: unlockedState.promotionsEarned,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
+          lastWeekRecap: unlockedState.activeScorecard ? null : recap,
+          isPerkDraftModalOpen: unlockedState.activeScorecard
             ? false
             : get().isPerkDraftModalOpen,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return recap;
       },
       dismissWeekRecap: () => set({ lastWeekRecap: null }),
@@ -320,11 +347,16 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          result.state,
+        );
         set({
-          player: result.state.player,
-          pendingPerkDraft: result.state.pendingPerkDraft,
+          player: unlockedState.player,
+          pendingPerkDraft: unlockedState.pendingPerkDraft,
+          unlockedThemes: unlockedState.unlockedThemes,
           isPerkDraftModalOpen: false,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return {
           success: true,
           perk: result.perk,
@@ -339,21 +371,26 @@ export const useGameStore = create<GameState>()(
           return { success: false, error: result.error };
         }
         const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
         set({
-          player: checked.state.player,
-          currentJob: checked.state.currentJob,
-          currentJobTask: checked.state.currentJobTask,
-          currentCourseFinalProject: checked.state.currentCourseFinalProject,
-          availableJobs: checked.state.availableJobs,
-          currentJobSearchTries: checked.state.currentJobSearchTries,
-          randomEvents: checked.state.randomEvents,
-          peakSeniority: checked.state.peakSeniority,
-          peakSalary: checked.state.peakSalary,
-          runStatus: checked.state.runStatus,
-          activeScorecard: checked.state.activeScorecard,
-          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
-          careerHistory: checked.state.careerHistory,
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentCourseFinalProject: unlockedState.currentCourseFinalProject,
+          availableJobs: unlockedState.availableJobs,
+          currentJobSearchTries: unlockedState.currentJobSearchTries,
+          randomEvents: unlockedState.randomEvents,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return {
           success: true,
           summary: result.summary,
@@ -403,22 +440,27 @@ export const useGameStore = create<GameState>()(
           return { success: false, error: result.error };
         }
         const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
         set({
-          player: checked.state.player,
-          currentJob: checked.state.currentJob,
-          currentJobTask: checked.state.currentJobTask,
-          currentJobMissedTasks: checked.state.currentJobMissedTasks,
-          currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
-          promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
-          pendingConversionOffer: checked.state.pendingConversionOffer,
-          availableJobs: checked.state.availableJobs,
-          peakSeniority: checked.state.peakSeniority,
-          peakSalary: checked.state.peakSalary,
-          runStatus: checked.state.runStatus,
-          activeScorecard: checked.state.activeScorecard,
-          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
-          careerHistory: checked.state.careerHistory,
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return { success: true };
       },
       declineJobOffer: (jobId: string): ActionResult => {
@@ -490,6 +532,7 @@ export const useGameStore = create<GameState>()(
         return result;
       },
       startJob: (job): ActionResult => {
+        let newlyUnlockedThemes: ThemeId[] = [];
         set((state) => {
           const cleanJob: Job = {
             ...job,
@@ -517,23 +560,29 @@ export const useGameStore = create<GameState>()(
             cleanJob,
           );
           const checked = checkImmediateCareerGoalVictory(updated);
+          const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+            checked.state,
+          );
+          newlyUnlockedThemes = newlyUnlocked;
           return {
-            player: checked.state.player,
-            currentJob: checked.state.currentJob,
-            currentJobTask: checked.state.currentJobTask,
-            currentJobMissedTasks: checked.state.currentJobMissedTasks,
-            currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
-            promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
-            pendingConversionOffer: checked.state.pendingConversionOffer,
-            availableJobs: checked.state.availableJobs,
-            peakSeniority: checked.state.peakSeniority,
-            peakSalary: checked.state.peakSalary,
-            runStatus: checked.state.runStatus,
-            activeScorecard: checked.state.activeScorecard,
-            hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
-            careerHistory: checked.state.careerHistory,
+            player: unlockedState.player,
+            currentJob: unlockedState.currentJob,
+            currentJobTask: unlockedState.currentJobTask,
+            currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+            currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+            promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+            pendingConversionOffer: unlockedState.pendingConversionOffer,
+            availableJobs: unlockedState.availableJobs,
+            peakSeniority: unlockedState.peakSeniority,
+            peakSalary: unlockedState.peakSalary,
+            runStatus: unlockedState.runStatus,
+            activeScorecard: unlockedState.activeScorecard,
+            hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+            careerHistory: unlockedState.careerHistory,
+            unlockedThemes: unlockedState.unlockedThemes,
           };
         });
+        notifyThemeUnlocks(newlyUnlockedThemes);
         return { success: true };
       },
       quitJob: (): ActionResult => {
@@ -590,12 +639,17 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          result.state,
+        );
         set({
-          player: result.state.player,
-          currentJobTask: result.state.currentJobTask,
-          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
-          totalTasksCompleted: result.state.totalTasksCompleted,
+          player: unlockedState.player,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          totalTasksCompleted: unlockedState.totalTasksCompleted,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return {
           success: true,
           baseXp: result.baseXp,
@@ -615,23 +669,28 @@ export const useGameStore = create<GameState>()(
         const checked = result.approved
           ? checkImmediateCareerGoalVictory(result.state)
           : { state: result.state };
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
         set({
-          player: checked.state.player,
-          currentJob: checked.state.currentJob,
-          currentJobTask: checked.state.currentJobTask,
-          currentJobMissedTasks: checked.state.currentJobMissedTasks,
-          currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
-          promotionsEarned: checked.state.promotionsEarned,
-          peakSeniority: checked.state.peakSeniority,
-          peakSalary: checked.state.peakSalary,
-          promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
-          pendingConversionOffer: checked.state.pendingConversionOffer,
-          availableJobs: checked.state.availableJobs,
-          runStatus: checked.state.runStatus,
-          activeScorecard: checked.state.activeScorecard,
-          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
-          careerHistory: checked.state.careerHistory,
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionsEarned: unlockedState.promotionsEarned,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         if (result.approved) {
           return {
             success: true,
@@ -654,23 +713,28 @@ export const useGameStore = create<GameState>()(
           return { success: false, error: result.error };
         }
         const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
         set({
-          player: checked.state.player,
-          currentJob: checked.state.currentJob,
-          currentJobTask: checked.state.currentJobTask,
-          currentJobMissedTasks: checked.state.currentJobMissedTasks,
-          currentJobCompletedTasks: checked.state.currentJobCompletedTasks,
-          promotionsEarned: checked.state.promotionsEarned,
-          peakSeniority: checked.state.peakSeniority,
-          peakSalary: checked.state.peakSalary,
-          promotionCooldownWeeks: checked.state.promotionCooldownWeeks,
-          pendingConversionOffer: checked.state.pendingConversionOffer,
-          availableJobs: checked.state.availableJobs,
-          runStatus: checked.state.runStatus,
-          activeScorecard: checked.state.activeScorecard,
-          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
-          careerHistory: checked.state.careerHistory,
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionsEarned: unlockedState.promotionsEarned,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return { success: true, offer: result.offer };
       },
       declineConversionOffer: (): ConversionActionResult => {
@@ -733,15 +797,20 @@ export const useGameStore = create<GameState>()(
           return { success: false, error: result.error };
         }
         const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
         set({
-          player: checked.state.player,
-          currentCourse: checked.state.currentCourse,
-          currentCourseFinalProject: checked.state.currentCourseFinalProject,
-          runStatus: checked.state.runStatus,
-          activeScorecard: checked.state.activeScorecard,
-          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
-          careerHistory: checked.state.careerHistory,
+          player: unlockedState.player,
+          currentCourse: unlockedState.currentCourse,
+          currentCourseFinalProject: unlockedState.currentCourseFinalProject,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return { success: true };
       },
       buyItem: (shopItem: ShopItem): BuyItemActionResult => {
@@ -749,10 +818,15 @@ export const useGameStore = create<GameState>()(
         if (!result.ok) {
           return { success: false, error: result.error };
         }
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          result.state,
+        );
         set({
-          player: result.state.player,
-          weeklyExpenses: result.state.weeklyExpenses,
+          player: unlockedState.player,
+          weeklyExpenses: unlockedState.weeklyExpenses,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return {
           success: true,
           costPaid: result.costPaid,
@@ -765,14 +839,19 @@ export const useGameStore = create<GameState>()(
           return { success: false, error: result.error };
         }
         const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
         set({
-          player: checked.state.player,
-          weeklyExpenses: checked.state.weeklyExpenses,
-          runStatus: checked.state.runStatus,
-          activeScorecard: checked.state.activeScorecard,
-          hasRecordedRunScorecard: checked.state.hasRecordedRunScorecard,
-          careerHistory: checked.state.careerHistory,
+          player: unlockedState.player,
+          weeklyExpenses: unlockedState.weeklyExpenses,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
+        notifyThemeUnlocks(newlyUnlocked);
         return {
           success: true,
           refund: result.refund,
@@ -828,23 +907,41 @@ export const useGameStore = create<GameState>()(
         });
         return { success: true };
       },
-      recordCareerScorecard: (scorecard: CareerScorecard) =>
-        set((state) => ({
-          careerHistory: appendScorecardToHistory(
+      recordCareerScorecard: (scorecard: CareerScorecard) => {
+        let newlyUnlockedThemes: ThemeId[] = [];
+        set((state) => {
+          const nextHistory = appendScorecardToHistory(
             state.careerHistory,
             scorecard,
-          ),
-        })),
+          );
+          const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks({
+            ...state,
+            careerHistory: nextHistory,
+          });
+          newlyUnlockedThemes = newlyUnlocked;
+          return {
+            careerHistory: nextHistory,
+            unlockedThemes: unlockedState.unlockedThemes,
+          };
+        });
+        notifyThemeUnlocks(newlyUnlockedThemes);
+      },
 
       // Settings & Cross-run Meta
       setLanguage: (language: SupportedLanguage) => set({ language }),
-      setTheme: (themeId: ThemeId) => set({ theme: themeId }),
+      setTheme: (themeId: ThemeId) =>
+        set((state) => {
+          if (!isValidThemeId(themeId) || !state.unlockedThemes.includes(themeId)) {
+            return state;
+          }
+          return { theme: themeId };
+        }),
       unlockTheme: (themeId: ThemeId) =>
         set((state) => {
-          if (!state.unlockedThemes.includes(themeId)) {
-            return { unlockedThemes: [...state.unlockedThemes, themeId] };
+          if (!isValidThemeId(themeId) || state.unlockedThemes.includes(themeId)) {
+            return state;
           }
-          return state;
+          return { unlockedThemes: [...state.unlockedThemes, themeId] };
         }),
     }),
     {

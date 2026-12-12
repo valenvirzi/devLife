@@ -24,6 +24,7 @@ import type {
 } from "./interfaces/RandomEvent";
 import type { Task } from "./interfaces/Task";
 import type { ThemeId } from "./interfaces/Theme";
+import { isValidThemeId } from "./themeUnlocks";
 
 export const GAME_STORAGE_KEY = "dev-life-game-state";
 export const PERSISTENCE_VERSION = 1;
@@ -87,21 +88,14 @@ function sanitizeLanguage(value: unknown): SupportedLanguage {
 
 function sanitizeUnlockedThemes(value: unknown): ThemeId[] {
   const validExtras = Array.isArray(value)
-    ? value.filter(
-        (item): item is ThemeId =>
-          typeof item === "string" && item.trim().length > 0,
-      )
+    ? value.filter((item): item is ThemeId => isValidThemeId(item))
     : [];
 
   return Array.from(new Set([...DEFAULT_UNLOCKED_THEMES, ...validExtras]));
 }
 
 function sanitizeTheme(value: unknown, unlockedThemes: ThemeId[]): ThemeId {
-  if (
-    typeof value === "string" &&
-    value.trim().length > 0 &&
-    unlockedThemes.includes(value)
-  ) {
+  if (isValidThemeId(value) && unlockedThemes.includes(value)) {
     return value;
   }
   return DEFAULT_THEME;
