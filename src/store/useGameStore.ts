@@ -1,14 +1,29 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Player } from "../gameEngine/interfaces/Player";
-import type { Job } from "../gameEngine/interfaces/Job";
 import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
 import type { ShopItem } from "../gameEngine/interfaces/Item";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
 import type { CareerScorecard } from "../gameEngine/interfaces/CareerScorecard";
+import type { ConversionOffer, Job } from "../gameEngine/interfaces/Job";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
 import { generateTask } from "../gameEngine/taskGeneration";
+import {
+  acceptJobOffer as acceptJobOfferTransition,
+  applyToJobOffer as applyToJobOfferTransition,
+  declineJobOffer as declineJobOfferTransition,
+  type ApplicationGap,
+  type JobApplicationOdds,
+} from "../gameEngine/jobApplications";
+import {
+  acceptConversionOffer as acceptConversionOfferTransition,
+  claimJobTaskReward as claimJobTaskRewardTransition,
+  declineConversionOffer as declineConversionOfferTransition,
+  requestPromotion as requestPromotionTransition,
+  workOnJobTask as workOnJobTaskTransition,
+  type TaskRewardBreakdown,
+} from "../gameEngine/jobEngine";
 import {
   calculateUpdatedMainStat,
   updatedPlayerMainStat,
@@ -49,6 +64,55 @@ export type DecompressActionResult =
   | { success: true; energySpent: number; focusGained: number }
   | { success: false; error: DecompressErrorCode };
 
+export type ApplyJobActionResult =
+  | { success: true; accepted: true; job: Job; odds: JobApplicationOdds }
+  | {
+      success: true;
+      accepted: false;
+      job: Job;
+      odds: JobApplicationOdds;
+      focusPenalty: number;
+      biggestGap: ApplicationGap;
+    }
+  | { success: false; error: string };
+
+export type WorkTaskActionResult =
+  | {
+      success: true;
+      progressAdded: number;
+      bonusProgress: number;
+      energySpent: number;
+      isCompleted: boolean;
+    }
+  | { success: false; error: string };
+
+export type ClaimTaskActionResult =
+  | ({
+      success: true;
+      leveledUp: boolean;
+    } & TaskRewardBreakdown)
+  | { success: false; error: string };
+
+export type RequestPromotionActionResult =
+  | {
+      success: true;
+      approved: true;
+      promotedJob: Job;
+      salaryRaise: number;
+      approvalChancePercent: number;
+    }
+  | {
+      success: true;
+      approved: false;
+      cooldownWeeks: number;
+      approvalChancePercent: number;
+    }
+  | { success: false; error: string };
+
+export type ConversionActionResult =
+  | { success: true; offer: ConversionOffer }
+  | { success: false; error: string };
+
 export interface GameState extends PersistedGameState {
   // Ephemeral Run UI State (not persisted)
   lastWeekRecap: WeekRecap | null;
@@ -61,14 +125,19 @@ export interface GameState extends PersistedGameState {
   advanceWeek: () => WeekRecap;
   dismissWeekRecap: () => void;
   decompress: () => DecompressActionResult;
-  applyToJob: (job: Job) => void;
+  applyToJob: (jobId: string) => ApplyJobActionResult;
+  acceptJobOffer: (jobId: string) => ActionResult;
+  declineJobOffer: (jobId: string) => ActionResult;
   updateJobSearchResults: (player: Player) => ActionResult;
   toggleBookmarkJob: (jobId: string) => ActionResult;
   startJob: (job: Job) => ActionResult;
   quitJob: () => ActionResult;
   generateNewJobTask: () => void;
-  addProgressToCurrentJobTask: (bonusProgress?: number) => ActionResult;
-  claimJobTaskRewards: () => ActionResult;
+  addProgressToCurrentJobTask: (bonusProgress?: number) => WorkTaskActionResult;
+  claimJobTaskRewards: () => ClaimTaskActionResult;
+  requestPromotion: () => RequestPromotionActionResult;
+  acceptConversionOffer: () => ConversionActionResult;
+  declineConversionOffer: () => ConversionActionResult;
   enrollInCourse: (course: Course) => ActionResult;
   dropCurrentCourse: () => ActionResult;
   generateNewCourseFinalProject: () => void;
@@ -108,6 +177,12 @@ export const useGameStore = create<GameState>()(
           player: nextState.player,
           currentWeek: nextState.currentWeek,
           currentJobSearchTries: nextState.currentJobSearchTries,
+          currentJob: nextState.currentJob,
+          currentJobTask: nextState.currentJobTask,
+          currentJobMissedTasks: nextState.currentJobMissedTasks,
+          currentJobCompletedTasks: nextState.currentJobCompletedTasks,
+          promotionCooldownWeeks: nextState.promotionCooldownWeeks,
+          pendingConversionOffer: nextState.pendingConversionOffer,
           availableJobs: nextState.availableJobs,
           weeklyExpenses: nextState.weeklyExpenses,
           lastWeekRecap: recap,
@@ -127,10 +202,59 @@ export const useGameStore = create<GameState>()(
           focusGained: result.focusGained,
         };
       },
-      // TODO: Add Job Application simulation with chance of rejection based on player stats, job requirements and other applicants + randomness.
-      // Apply shouldn't automatically set the job as currentJob.
-
-      applyToJob: (job) => set({ currentJob: job }),
+      applyToJob: (jobId: string): ApplyJobActionResult => {
+        const result = applyToJobOfferTransition(get(), jobId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          availableJobs: result.state.availableJobs,
+        });
+        if (result.accepted) {
+          return {
+            success: true,
+            accepted: true,
+            job: result.job,
+            odds: result.odds,
+          };
+        }
+        return {
+          success: true,
+          accepted: false,
+          job: result.job,
+          odds: result.odds,
+          focusPenalty: result.focusPenalty,
+          biggestGap: result.biggestGap,
+        };
+      },
+      acceptJobOffer: (jobId: string): ActionResult => {
+        const result = acceptJobOfferTransition(get(), jobId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentJob: result.state.currentJob,
+          currentJobTask: result.state.currentJobTask,
+          currentJobMissedTasks: result.state.currentJobMissedTasks,
+          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
+          promotionCooldownWeeks: result.state.promotionCooldownWeeks,
+          pendingConversionOffer: result.state.pendingConversionOffer,
+          availableJobs: result.state.availableJobs,
+        });
+        return { success: true };
+      },
+      declineJobOffer: (jobId: string): ActionResult => {
+        const result = declineJobOfferTransition(get(), jobId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          availableJobs: result.state.availableJobs,
+        });
+        return { success: true };
+      },
       updateJobSearchResults: (player: Player): ActionResult => {
         let result: ActionResult = { success: false };
         set((state) => {
@@ -143,8 +267,15 @@ export const useGameStore = create<GameState>()(
             result = { success: false, error: "maxAvailableJobsReached" };
             return {};
           } else {
-            // TODO: Make sure that the new jobs offered are unique and not already in the availableJobs list
-            const newJobs: Job[] = lookForJobs(player, state.availableJobs);
+            const newJobs: Job[] = lookForJobs(
+              player,
+              state.availableJobs,
+              state.currentJob,
+            );
+            if (newJobs.length === 0) {
+              result = { success: false, error: "maxAvailableJobsReached" };
+              return {};
+            }
             result = { success: true };
             return {
               availableJobs: [...state.availableJobs, ...newJobs],
@@ -183,9 +314,28 @@ export const useGameStore = create<GameState>()(
         return result;
       },
       startJob: (job): ActionResult => {
-        set({
-          currentJob: job,
-          currentJobTask: null,
+        set((state) => {
+          const cleanJob: Job = {
+            ...job,
+            isBookmarked: false,
+            applicationStatus: undefined,
+          };
+          const nextPlayer: Player = {
+            ...state.player,
+            currentJobTenure: 0,
+          };
+          return {
+            player: nextPlayer,
+            currentJob: cleanJob,
+            currentJobTask: generateTask(nextPlayer, cleanJob),
+            currentJobMissedTasks: 0,
+            currentJobCompletedTasks: 0,
+            promotionCooldownWeeks: 0,
+            pendingConversionOffer: null,
+            availableJobs: state.availableJobs.filter(
+              (offer) => offer.id !== job.id,
+            ),
+          };
         });
         return { success: true };
       },
@@ -197,6 +347,10 @@ export const useGameStore = create<GameState>()(
         set((state) => ({
           currentJob: null,
           currentJobTask: null,
+          currentJobMissedTasks: 0,
+          currentJobCompletedTasks: 0,
+          promotionCooldownWeeks: 0,
+          pendingConversionOffer: null,
           player: {
             ...state.player,
             currentJobTenure: undefined,
@@ -213,83 +367,103 @@ export const useGameStore = create<GameState>()(
             return { currentJobTask: newTask };
           }
         }),
-      addProgressToCurrentJobTask: (bonusProgress = 0): ActionResult => {
-        // TODO: Make bonusProgress come from minigame's result, and possibly from items or perks.
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentJobTask) {
-            result = { success: false, error: "noActiveTask" };
-            return {};
-          } else if (
-            state.currentJobTask.currentProgress >=
-            state.currentJobTask.requiredProgress
-          ) {
-            result = { success: false, error: "taskAlreadyCompleted" };
-            return {};
-          } else if (
-            calculateUpdatedMainStat(
-              state.player.currentEnergy,
-              state.currentJobTask.costPerProgress,
-            ) < 0
-          ) {
-            result = { success: false, error: "notEnoughEnergy" };
-            return {};
-          } else {
-            const updatedProgress =
-              state.currentJobTask.currentProgress +
-              state.player.programmingSkills +
-              bonusProgress;
-            const updatedEnergy = updatedPlayerMainStat(
-              state.player.currentEnergy,
-              state.player.energyMax,
-              state.currentJobTask.costPerProgress,
-            );
-            const isCompleted =
-              updatedProgress >= state.currentJobTask.requiredProgress;
-            result = { success: true };
-            return {
-              player: {
-                ...state.player,
-                currentEnergy: updatedEnergy,
-              },
-              currentJobTask: {
-                ...state.currentJobTask,
-                currentProgress: isCompleted
-                  ? state.currentJobTask.requiredProgress
-                  : updatedProgress,
-              },
-            };
-          }
+      addProgressToCurrentJobTask: (
+        bonusProgress = 0,
+      ): WorkTaskActionResult => {
+        const result = workOnJobTaskTransition(get(), bonusProgress);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentJobTask: result.state.currentJobTask,
         });
-        return result;
+        return {
+          success: true,
+          progressAdded: result.progressAdded,
+          bonusProgress: result.bonusProgress,
+          energySpent: result.energySpent,
+          isCompleted: result.isCompleted,
+        };
       },
-      claimJobTaskRewards: (): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentJobTask) {
-            result = { success: false, error: "noActiveTask" };
-            return {};
-          } else if (
-            state.currentJobTask.currentProgress <
-            state.currentJobTask.requiredProgress
-          ) {
-            result = { success: false, error: "taskNotCompleted" };
-            return {};
-          } else {
-            const updatedXpPlayer = addExpToPlayer(
-              state.player,
-              state.currentJobTask.rewardExp,
-            );
-            result = { success: true };
-            return {
-              player: {
-                ...state.player,
-                ...updatedXpPlayer,
-              },
-            };
-          }
+      claimJobTaskRewards: (): ClaimTaskActionResult => {
+        const result = claimJobTaskRewardTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentJobTask: result.state.currentJobTask,
+          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
         });
-        return result;
+        return {
+          success: true,
+          baseXp: result.baseXp,
+          bonusXp: result.bonusXp,
+          totalXp: result.totalXp,
+          learningBonusPercent: result.learningBonusPercent,
+          softSkillsGained: result.softSkillsGained,
+          learningSkillsGained: result.learningSkillsGained,
+          leveledUp: result.leveledUp,
+        };
+      },
+      requestPromotion: (): RequestPromotionActionResult => {
+        const result = requestPromotionTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentJob: result.state.currentJob,
+          currentJobTask: result.state.currentJobTask,
+          currentJobMissedTasks: result.state.currentJobMissedTasks,
+          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
+          promotionCooldownWeeks: result.state.promotionCooldownWeeks,
+          pendingConversionOffer: result.state.pendingConversionOffer,
+          availableJobs: result.state.availableJobs,
+        });
+        if (result.approved) {
+          return {
+            success: true,
+            approved: true,
+            promotedJob: result.promotedJob,
+            salaryRaise: result.salaryRaise,
+            approvalChancePercent: result.approvalChancePercent,
+          };
+        }
+        return {
+          success: true,
+          approved: false,
+          cooldownWeeks: result.cooldownWeeks,
+          approvalChancePercent: result.approvalChancePercent,
+        };
+      },
+      acceptConversionOffer: (): ConversionActionResult => {
+        const result = acceptConversionOfferTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentJob: result.state.currentJob,
+          currentJobTask: result.state.currentJobTask,
+          currentJobMissedTasks: result.state.currentJobMissedTasks,
+          currentJobCompletedTasks: result.state.currentJobCompletedTasks,
+          promotionCooldownWeeks: result.state.promotionCooldownWeeks,
+          pendingConversionOffer: result.state.pendingConversionOffer,
+          availableJobs: result.state.availableJobs,
+        });
+        return { success: true, offer: result.offer };
+      },
+      declineConversionOffer: (): ConversionActionResult => {
+        const result = declineConversionOfferTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          pendingConversionOffer: result.state.pendingConversionOffer,
+        });
+        return { success: true, offer: result.offer };
       },
       enrollInCourse: (course): ActionResult => {
         const state = get();

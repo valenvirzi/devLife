@@ -1,6 +1,7 @@
 import { expireJobOffers } from "./expireJobOffers";
 import type { CareerRunState } from "./initialRun";
 import type { PassiveItem } from "./interfaces/Item";
+import { processWeeklyJobTick } from "./jobEngine";
 import { clampStatValue } from "./playerStatsFunctions";
 import {
   calculateWeeklyExpenseBreakdown,
@@ -71,16 +72,39 @@ export function advanceWeek<T extends CareerRunState>(
   const energyDelta = nextEnergy - player.currentEnergy;
 
   const jobFocusStress = Math.max(0, currentJob?.statImpact.focus ?? 0);
-  const nextFocus = clampStatValue(
+  const baseNextFocus = clampStatValue(
     player.currentFocus + player.focusRecovery - jobFocusStress,
     player.focusMax,
   );
-  const focusDelta = nextFocus - player.currentFocus;
 
   const remainingJobs = expireJobOffers(player, state.availableJobs, rng);
   const expiredOffersCount = state.availableJobs.length - remainingJobs.length;
 
-  const alerts: WeekRecapAlert[] = [];
+  const preJobTickState: T = {
+    ...state,
+    player: {
+      ...player,
+      age: player.age + 1,
+      money: nextMoney,
+      currentEnergy: nextEnergy,
+      currentFocus: baseNextFocus,
+      experience: player.experience + (currentJob ? 1 : 0),
+      currentJobTenure: currentJob
+        ? (player.currentJobTenure ?? 0) + 1
+        : undefined,
+    },
+    currentWeek: nextWeek,
+    currentJobSearchTries: 0,
+    availableJobs: remainingJobs,
+    weeklyExpenses: totalExpenses,
+  };
+
+  const jobTick = processWeeklyJobTick(preJobTickState, rng);
+  const nextState = jobTick.state;
+  const nextFocus = nextState.player.currentFocus;
+  const focusDelta = nextFocus - player.currentFocus;
+
+  const alerts: WeekRecapAlert[] = [...jobTick.alerts];
 
   if (nextFocus === 0) {
     alerts.push({
@@ -101,25 +125,6 @@ export function advanceWeek<T extends CareerRunState>(
     });
   }
 
-  const nextState: T = {
-    ...state,
-    player: {
-      ...player,
-      age: player.age + 1,
-      money: nextMoney,
-      currentEnergy: nextEnergy,
-      currentFocus: nextFocus,
-      experience: player.experience + (currentJob ? 1 : 0),
-      currentJobTenure: currentJob
-        ? (player.currentJobTenure ?? 0) + 1
-        : undefined,
-    },
-    currentWeek: nextWeek,
-    currentJobSearchTries: 0,
-    availableJobs: remainingJobs,
-    weeklyExpenses: totalExpenses,
-  };
-
   const recap: WeekRecap = {
     week: nextWeek,
     salary,
@@ -132,9 +137,11 @@ export function advanceWeek<T extends CareerRunState>(
     jobFocusStress,
     expiredOffersCount,
     alerts,
-    requiresModal: alerts.some(
-      (alert) => alert.severity === "warning" || alert.severity === "danger",
-    ),
+    requiresModal:
+      jobTick.requiresModal ||
+      alerts.some(
+        (alert) => alert.severity === "warning" || alert.severity === "danger",
+      ),
   };
 
   return { state: nextState, recap };

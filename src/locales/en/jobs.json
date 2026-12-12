@@ -14,6 +14,7 @@
     "weeklyCost": "Weekly Cost",
     "taskCost": "Task Cost",
     "contract": "Contract",
+    "contractWeeks": "{{weeks}} weeks",
     "indefinite": "Indefinite",
     "applicants": "Applicants",
     "minExperience": "Min. Experience",
@@ -37,6 +38,67 @@
     "leaveJobConfirm": "Are you sure you want to leave your current job for this new role?",
     "quit": "You quit your job",
     "quitCancelled": "You decided to stay at your job"
+  },
+  "application": {
+    "skillMatch": "Skill Match",
+    "hireChance": "Hire Chance",
+    "statusRejected": "Rejected",
+    "statusDeclined": "Declined",
+    "statusOffered": "Offer Received",
+    "reviewOffer": "Review Job Offer",
+    "offerModalTitle": "Job Offer Received!",
+    "offerModalMessage": "{{company}} offered you the {{seniority}} {{title}} position at ${{salary}}/week!",
+    "offerQuitWarning": "Accepting this offer will leave your current role ({{currentSeniority}} {{currentTitle}} at {{currentCompany}}).",
+    "acceptOffer": "Accept Offer",
+    "switchJobConfirm": "Leave Current Job & Accept",
+    "declineOffer": "Decline Offer",
+    "acceptedToast": "Welcome aboard! Started as {{seniority}} {{title}} at {{company}}.",
+    "declinedToast": "You declined the job offer from {{company}}.",
+    "rejectedToast": "{{company}} rejected your application (-{{focusLoss}} Focus). Biggest gap: {{gap}}.",
+    "gapExperience": "Experience ({{current}}/{{required}} wks)",
+    "gapProgramming": "Programming Skills (Lv.{{current}}/{{required}})",
+    "gapSkill": "{{skill}} (Lv.{{current}}/{{required}})",
+    "gapCompetition": "High competition ({{applicants}} applicants)",
+    "gapSoftSkills": "Soft Skills (Lv.{{current}})"
+  },
+  "task": {
+    "completedReadyToClaim": "Job Task completed! Claim your rewards.",
+    "rewardsClaimed": "Task completed! Earned +{{xp}} XP",
+    "bonusXpNote": "+{{bonusXp}} from +{{percent}}% job bonus"
+  },
+  "currentJob": {
+    "tenure": "Tenure: {{weeks}} wks",
+    "contractRemaining": "Contract: {{weeks}} wks left",
+    "missedStrikes": "Strikes: {{strikes}}/{{max}}"
+  },
+  "promotion": {
+    "title": "Promotion Readiness",
+    "tenureRequirement": "Tenure at company",
+    "tasksRequirement": "Completed Job Tasks",
+    "skillsRequirement": "Next-tier skills",
+    "approvalChance": "Est. approval: {{chance}}%",
+    "requestButton": "Request Promotion",
+    "cooldownButton": "Cooldown: {{weeks}}w",
+    "approvedToast": "Promoted to {{seniority}} {{title}}! New salary: ${{salary}}/wk (+${{raise}}).",
+    "deniedToast": "Promotion request denied. You can request again in {{weeks}} weeks."
+  },
+  "conversion": {
+    "modalTitle": "Conversion Offer!",
+    "modalMessage": "Congratulations! Your {{fromSeniority}} contract at {{company}} concluded with strong performance. They offered to convert you into {{nextSeniority}} {{nextTitle}}!",
+    "acceptButton": "Accept Conversion",
+    "declineButton": "Decline & Move On",
+    "acceptedToast": "Converted to {{seniority}} {{title}} at {{company}}!",
+    "declinedToast": "You declined the conversion offer from {{company}}. Your experience has been preserved."
+  },
+  "recap": {
+    "taskMissedTitle": "Job Task Deadline Missed",
+    "taskMissedMessage": "You missed the deadline for \"{{taskName}}\" (-{{focusPenalty}} Focus). Strike {{strikes}}/{{maxStrikes}} — a replacement task was assigned.",
+    "firedTitle": "Fired from {{company}}",
+    "firedMessage": "After missing 3 Job Task deadlines, {{company}} let you go from {{jobTitle}}. Your earned experience was preserved.",
+    "conversionOfferTitle": "Contract Conversion Offer",
+    "conversionOfferMessage": "{{company}} wants to convert your contract into {{nextSeniority}} {{nextTitle}}!",
+    "contractEndedTitle": "Fixed-Term Contract Concluded",
+    "contractEndedMessage": "Your {{seniority}} {{jobTitle}} contract at {{company}} ended without a conversion offer. Your experience was preserved."
   },
   "filter": {
     "filtersAndSorting": "Filters & Sorting",

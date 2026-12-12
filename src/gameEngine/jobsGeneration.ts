@@ -8,32 +8,32 @@ import {
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 
-// TODO: Review this code and look for optimizations
-
-// TODO: Add some randomness to the required skills of the jobs
 function getBestFitTemplate(
   player: Player,
-  templates: JobTemplate[],
+  templates: readonly JobTemplate[],
+  rng: () => number = Math.random,
 ): JobTemplate {
   let bestFitTemplate = templates[0];
   let highestScore = -1;
-  const SCORE_MODIFIER = 0.2; // This modifier applies to the final score so that the best fits are not always the same every time.
+  const SCORE_MODIFIER = 0.2;
 
   for (const template of templates) {
     let currentScore = 0;
     let maxPossibleScore = 0;
 
-    // Score based on minExperience
-    currentScore += Math.min(
-      100,
-      (player.experience / template.baseRequirements.minExperience) * 100,
-    );
+    // Score based on minExperience (guard against 0/0 = NaN for entry-level roles)
+    const minExperience = template.baseRequirements.minExperience;
+    currentScore +=
+      minExperience <= 0
+        ? 100
+        : Math.min(100, (player.experience / minExperience) * 100);
     maxPossibleScore += 100;
 
     // Score based on specializations
     for (const specialization in template.baseRequirements.specializations) {
       const requiredSkill =
         template.baseRequirements.specializations[specialization];
+      if (requiredSkill <= 0) continue;
       const playerSkill = player.skills.specializations[specialization] || 0;
       currentScore += Math.min(100, (playerSkill / requiredSkill) * 100);
       maxPossibleScore += 100;
@@ -42,6 +42,7 @@ function getBestFitTemplate(
     // Score based on programming languages
     for (const language in template.baseRequirements.languages) {
       const requiredSkill = template.baseRequirements.languages[language];
+      if (requiredSkill <= 0) continue;
       const playerSkill = player.skills.languages[language] || 0;
       currentScore += Math.min(100, (playerSkill / requiredSkill) * 100);
       maxPossibleScore += 100;
@@ -50,18 +51,16 @@ function getBestFitTemplate(
     // Score based on frameworks
     for (const framework in template.baseRequirements.frameworks) {
       const requiredSkill = template.baseRequirements.frameworks[framework];
+      if (requiredSkill <= 0) continue;
       const playerSkill = player.skills.frameworks[framework] || 0;
       currentScore += Math.min(100, (playerSkill / requiredSkill) * 100);
       maxPossibleScore += 100;
     }
 
-    // Calculation of the average score of the template
-    const templateScore = currentScore / maxPossibleScore;
+    const templateScore =
+      maxPossibleScore > 0 ? currentScore / maxPossibleScore : 1;
+    const finalScore = templateScore + rng() * SCORE_MODIFIER;
 
-    // Addition of a small random element to the score to prevent the same offer from coming up multiple times
-    const finalScore = templateScore + Math.random() * SCORE_MODIFIER;
-
-    // If the final score is higher than the previously obtained high score, replace the high score with the new one, and replace the best fit template with the one that got the highest score so far.
     if (finalScore > highestScore) {
       highestScore = finalScore;
       bestFitTemplate = template;
@@ -71,95 +70,121 @@ function getBestFitTemplate(
   return bestFitTemplate;
 }
 
-// Type to store the combination of template and company
 type OfferedJobKey = string;
 
-// Function to generate the key from the IDs
-function getOfferedJobKey(
+export function getOfferedJobKey(
   templateId: string,
   companyId: string,
 ): OfferedJobKey {
   return `${templateId}-${companyId}`;
 }
 
+export function buildJobFromTemplateAndCompany(
+  template: JobTemplate,
+  company: Company,
+  isRemote: boolean,
+): Job {
+  const applicantsModifier = isRemote ? 1.2 : 1;
+  const otherApplicants =
+    template.otherApplicants * company.prestige * applicantsModifier;
+
+  return {
+    id: getOfferedJobKey(template.id, company.id),
+    title: template.title,
+    description: template.description,
+    seniorityLevel: template.seniorityLevel,
+    company: company.name,
+    salary: roundUpToNearestMultiple(
+      template.baseSalary * company.salaryModifier,
+      10,
+    ),
+    salaryModifier: company.salaryModifier,
+    duration: template.duration ? template.duration : undefined,
+    isRemote,
+    isBookmarked: false,
+    requirements: template.baseRequirements,
+    otherApplicants: Math.floor(otherApplicants),
+    statImpact: calculateStatImpact(template, company, isRemote),
+    promotions: template.basePromotions,
+  };
+}
+
 export function generateJobOffers(
   player: Player,
-  jobTemplates: JobTemplate[],
-  companies: Company[],
-  alreadyAvailableJobs: Job[] = [],
+  jobTemplates: readonly JobTemplate[],
+  companies: readonly Company[],
+  alreadyAvailableJobs: readonly Job[] = [],
+  currentJob: Job | null = null,
+  rng: () => number = Math.random,
 ): Job[] {
+  if (
+    jobTemplates.length === 0 ||
+    companies.length === 0 ||
+    player.maxJobSearchResults <= 0
+  ) {
+    return [];
+  }
+
   const offers: Job[] = [];
-  const offeredJobsThisBatch = new Set<OfferedJobKey>();
+  const excludedKeys = new Set<OfferedJobKey>();
 
-  // Create a set of already-available job keys for quick lookup
-  const alreadyAvailableKeys = new Set(
-    alreadyAvailableJobs.map((job) =>
-      getOfferedJobKey(
-        job.id.split("-")[0], // Extract template ID
-        job.id.split("-")[1], // Extract company ID
-      ),
-    ),
-  );
+  for (const job of alreadyAvailableJobs) {
+    excludedKeys.add(job.id);
+  }
+  if (currentJob) {
+    excludedKeys.add(currentJob.id);
+  }
 
-  // TODO: Later the player will be able to affect this number with upgrades.
   const REMOTE_JOB_CHANCE = 0.5;
-  // TODO: Later the player will be able to affect this number with upgrades.
-  const GOOD_FIT_CHANCE = 0.2 + player.goodFitChance; // Chance to get a job offer that is a good fit for the player's skills versus a random job offer.
-  // Loop to generate the required number of unique offers
-  // Scale attempts based on how many jobs are already available
+  const GOOD_FIT_CHANCE = 0.2 + player.goodFitChance;
   const maxAttempts =
-    player.maxJobSearchResults * (3 + alreadyAvailableJobs.length);
+    player.maxJobSearchResults * (3 + alreadyAvailableJobs.length + (currentJob ? 1 : 0));
+
   let attempts = 0;
   while (offers.length < player.maxJobSearchResults && attempts < maxAttempts) {
-    // numberOfOffers * 2 is the limit of attempts to generate a new (unique) job offer, set in order to not loop for ever
-    let template;
-
-    const isRemoteJob = Math.random() > REMOTE_JOB_CHANCE; // TODO: Later the player will be able to affect this number with upgrades.
-
-    if (Math.random() < GOOD_FIT_CHANCE) {
-      template = getBestFitTemplate(player, jobTemplates);
-    } else {
-      template = getRandomElement(jobTemplates);
-    }
-
-    const company = getRandomElement(companies);
+    const isRemoteJob = rng() > REMOTE_JOB_CHANCE;
+    const template =
+      rng() < GOOD_FIT_CHANCE
+        ? getBestFitTemplate(player, jobTemplates, rng)
+        : getRandomElement(jobTemplates, rng);
+    const company = getRandomElement(companies, rng);
     const jobKey = getOfferedJobKey(template.id, company.id);
 
-    const applicantsModifier = isRemoteJob ? 1.2 : 1;
-    const otherApplicants =
-      template.otherApplicants * company.prestige * applicantsModifier;
-
-    // Check if the job has already been offered in this batch or is currently available
-    if (
-      !offeredJobsThisBatch.has(jobKey) &&
-      !alreadyAvailableKeys.has(jobKey)
-    ) {
-      // Creation of the new Job object dynamically based on template and company
-      const newJob: Job = {
-        id: `${template.id}-${company.id}`,
-        title: template.title,
-        description: template.description,
-        seniorityLevel: template.seniorityLevel,
-        company: company.name,
-        salary: roundUpToNearestMultiple(
-          template.baseSalary * company.salaryModifier,
-          10,
-        ),
-        salaryModifier: company.salaryModifier,
-        duration: template.duration ? template.duration : undefined,
-        isRemote: isRemoteJob,
-        isBookmarked: false,
-        requirements: template.baseRequirements,
-        otherApplicants: Math.floor(otherApplicants),
-        statImpact: calculateStatImpact(template, company, isRemoteJob),
-        promotions: template.basePromotions,
-      };
-
-      offers.push(newJob);
-      offeredJobsThisBatch.add(jobKey);
+    if (!excludedKeys.has(jobKey)) {
+      offers.push(buildJobFromTemplateAndCompany(template, company, isRemoteJob));
+      excludedKeys.add(jobKey);
     }
 
     attempts++;
+  }
+
+  // Deterministic fallback across remaining unseen (template, company) pairs
+  // so collisions never return fewer unique offers when valid combinations remain.
+  if (offers.length < player.maxJobSearchResults) {
+    const remainingPairs: Array<{ template: JobTemplate; company: Company }> = [];
+    for (const template of jobTemplates) {
+      for (const company of companies) {
+        const jobKey = getOfferedJobKey(template.id, company.id);
+        if (!excludedKeys.has(jobKey)) {
+          remainingPairs.push({ template, company });
+        }
+      }
+    }
+
+    while (
+      offers.length < player.maxJobSearchResults &&
+      remainingPairs.length > 0
+    ) {
+      const idx = Math.min(
+        remainingPairs.length - 1,
+        Math.max(0, Math.floor(rng() * remainingPairs.length)),
+      );
+      const [{ template, company }] = remainingPairs.splice(idx, 1);
+      const isRemoteJob = rng() > REMOTE_JOB_CHANCE;
+      const jobKey = getOfferedJobKey(template.id, company.id);
+      offers.push(buildJobFromTemplateAndCompany(template, company, isRemoteJob));
+      excludedKeys.add(jobKey);
+    }
   }
 
   return offers;
@@ -194,13 +219,16 @@ export function calculateStatImpact(
 
 export function lookForJobs(
   player: Player,
-  alreadyAvailableJobs: Job[] = [],
+  alreadyAvailableJobs: readonly Job[] = [],
+  currentJob: Job | null = null,
+  rng: () => number = Math.random,
 ): Job[] {
-  const newJobs = generateJobOffers(
+  return generateJobOffers(
     player,
     JOB_TEMPLATES,
     COMPANIES,
     alreadyAvailableJobs,
+    currentJob,
+    rng,
   );
-  return newJobs;
 }
