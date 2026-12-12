@@ -129,5 +129,72 @@
       "negativeBalanceTitle": "Alerta de Deuda ({{debtWeeks}}/{{maxDebtWeeks}})",
       "negativeBalanceMessage": "Tienes una deuda de ${{balance}} (Semana {{debtWeeks}} de {{maxDebtWeeks}} de gracia). Vuelve a $0+ pronto: 3 Semanas seguidas en deuda o caer por debajo de -$1,000 causa Bancarrota."
     }
+  },
+  "themes": {
+    "title": "Temas",
+    "unlocked": "Desbloqueado",
+    "locked": "Bloqueado",
+    "selected": "Activo",
+    "select": "Usar tema",
+    "unlockHintLabel": "Cómo desbloquear",
+    "galleryHint": "Completa hitos para desbloquear temas de forma permanente en todas tus Carreras.",
+    "unlockedToast": "¡Tema desbloqueado: {{theme}}! Revisa Ajustes para probarlo.",
+    "categories": {
+      "default": "Predeterminado",
+      "dev-palette": "Paleta Dev",
+      "ui-style": "Estilo de UI"
+    },
+    "items": {
+      "dark": {
+        "name": "Modo oscuro",
+        "description": "Superficies azul marino profundo con acentos azules nítidos."
+      },
+      "light": {
+        "name": "Modo claro",
+        "description": "Paleta diurna limpia y de alto contraste."
+      },
+      "monokai": {
+        "name": "Monokai",
+        "description": "La clásica paleta de editor con toques lima y cian."
+      },
+      "dracula": {
+        "name": "Dracula",
+        "description": "Tema nocturno en tonos púrpura y rosa."
+      },
+      "crt-terminal": {
+        "name": "Terminal CRT",
+        "description": "Monoespaciada en verde fósforo con líneas de barrido."
+      },
+      "synthwave-84": {
+        "name": "Synthwave '84",
+        "description": "Magenta y cian neón sobre una cuadrícula retro."
+      },
+      "neo-brutalism": {
+        "name": "Neo-Brutalismo",
+        "description": "Bordes gruesos, sombras duras desplazadas y bloques contundentes."
+      },
+      "neumorphism": {
+        "name": "Neumorfismo",
+        "description": "Superficies táctiles suaves con doble sombra extruida."
+      },
+      "claymorphism": {
+        "name": "Claymorfismo",
+        "description": "Tarjetas 3D redondeadas e hinchadas con profundidad interna."
+      },
+      "liquid-glass": {
+        "name": "Cristal líquido",
+        "description": "Superficies translúcidas esmeriladas sobre un degradado de malla luminoso."
+      }
+    },
+    "unlockHints": {
+      "monokai": "Completa 3 Cursos",
+      "dracula": "Sobrevive 1 año (52 semanas)",
+      "crt-terminal": "Completa 10 Tareas de trabajo",
+      "synthwave-84": "Alcanza $25.000 en efectivo en una sola carrera",
+      "neo-brutalism": "Consigue tu primer Ascenso",
+      "neumorphism": "Posee 5 Objetos pasivos a la vez",
+      "claymorphism": "Alcanza el nivel Semi-Senior (Mid-Level)",
+      "liquid-glass": "Gana cualquier Carrera"
+    }
   }
 }

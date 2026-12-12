@@ -129,5 +129,72 @@
       "negativeBalanceTitle": "Debt Warning ({{debtWeeks}}/{{maxDebtWeeks}})",
       "negativeBalanceMessage": "You are ${{balance}} in debt (Week {{debtWeeks}} of {{maxDebtWeeks}} grace). Reach $0+ soon—3 consecutive Weeks in debt or falling below -$1,000 causes Bankruptcy."
     }
+  },
+  "themes": {
+    "title": "Themes",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "selected": "Active",
+    "select": "Use theme",
+    "unlockHintLabel": "How to unlock",
+    "galleryHint": "Complete milestones to permanently unlock new themes across every Career Run.",
+    "unlockedToast": "Theme unlocked: {{theme}}! Check Settings to try it out.",
+    "categories": {
+      "default": "Default",
+      "dev-palette": "Dev Palette",
+      "ui-style": "UI Style"
+    },
+    "items": {
+      "dark": {
+        "name": "Dark Mode",
+        "description": "Deep navy surfaces with crisp blue accents."
+      },
+      "light": {
+        "name": "Light Mode",
+        "description": "Clean, high-contrast daylight palette."
+      },
+      "monokai": {
+        "name": "Monokai",
+        "description": "The classic editor palette with lime and cyan highlights."
+      },
+      "dracula": {
+        "name": "Dracula",
+        "description": "Moody purple-and-pink night theme."
+      },
+      "crt-terminal": {
+        "name": "CRT Terminal",
+        "description": "Phosphor green monospace with scanlines."
+      },
+      "synthwave-84": {
+        "name": "Synthwave '84",
+        "description": "Neon magenta and cyan over a retro grid."
+      },
+      "neo-brutalism": {
+        "name": "Neo-Brutalism",
+        "description": "Thick borders, hard offset shadows and punchy blocks."
+      },
+      "neumorphism": {
+        "name": "Neumorphism",
+        "description": "Soft, extruded dual-shadow tactile surfaces."
+      },
+      "claymorphism": {
+        "name": "Claymorphism",
+        "description": "Puffy, rounded 3D cards with inner depth."
+      },
+      "liquid-glass": {
+        "name": "Liquid Glass",
+        "description": "Frosted translucent surfaces over a glowing mesh gradient."
+      }
+    },
+    "unlockHints": {
+      "monokai": "Complete 3 Courses",
+      "dracula": "Survive 1 Year (52 Weeks)",
+      "crt-terminal": "Complete 10 Job Tasks",
+      "synthwave-84": "Reach $25,000 cash in a single run",
+      "neo-brutalism": "Earn your first Promotion",
+      "neumorphism": "Own 5 Passive Items at once",
+      "claymorphism": "Reach Mid-Level seniority",
+      "liquid-glass": "Win any Career Run"
+    }
   }
 }

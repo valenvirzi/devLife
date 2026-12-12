@@ -132,7 +132,7 @@ const Modal = ({
         aria-labelledby={title ? titleId : undefined}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className={`bg-surface text-text border-border relative flex max-h-[90vh] w-full flex-col gap-4 overflow-y-auto rounded-lg border p-5 shadow-xl outline-none ${SIZE_CLASSES[size]}`}
+        className={`ui-modal relative flex max-h-[90vh] w-full flex-col gap-4 overflow-y-auto p-5 outline-none ${SIZE_CLASSES[size]}`}
       >
         {(title || (showCloseButton && onClose)) && (
           <div className="flex items-start justify-between gap-3">

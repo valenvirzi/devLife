@@ -1,4 +1,3 @@
-import * as React from "react";
 import { useEffect } from "react";
 import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { I18nextProvider } from "react-i18next";
@@ -33,7 +32,7 @@ function RootComponent() {
   return (
     <I18nextProvider i18n={i18n}>
       <ThemeProvider>
-        <React.Fragment>
+        <div className="app-shell">
           {runStatus === "setup" ? (
             <NewCareerSetup />
           ) : (
@@ -50,7 +49,7 @@ function RootComponent() {
           )}
           <ToastContainer />
           {/* <TanStackRouterDevtools position="bottom-right" /> */}
-        </React.Fragment>
+        </div>
       </ThemeProvider>
     </I18nextProvider>
   );
