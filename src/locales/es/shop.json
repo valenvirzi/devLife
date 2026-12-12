@@ -7,11 +7,102 @@
     "softSkills": "Habilidades blandas",
     "learning": "Aprendizaje",
     "consumable": "Consumible",
+    "consumables": "Consumibles",
+    "consumablesSubtitle": "Impulsos de un solo uso guardados en tu mochila para recuperar Energía y Cognición al instante.",
+    "lifestyle": "Estilo de vida",
+    "lifestyleSubtitle": "Mejoras por niveles de Vivienda y Transporte con Mantenimiento Semanal. Subir de nivel reemplaza el nivel anterior sin pagar doble alquiler.",
+    "housing": "Vivienda",
+    "commute": "Transporte",
+    "passiveItems": "Objetos pasivos",
+    "passiveItemsSubtitle": "Mejoras permanentes que potencian tus atributos. Las suscripciones suman Mantenimiento Semanal; vende cualquier objeto por el 50% cuando quieras.",
     "purchased": "Comprado",
     "buy": "Comprar",
+    "buyFor": "Comprar · ${{cost}}",
+    "upgrade": "Mejorar",
+    "upgradeFor": "Mejorar · ${{cost}}",
+    "sell": "Vender",
+    "sellFor": "Vender · +${{refund}}",
+    "downgrade": "Bajar nivel",
+    "downgradeFor": "Bajar nivel · +${{refund}}",
+    "unaffordablePrice": "Requiere ${{cost}}",
+    "higherTierActive": "Nivel superior activo",
+    "activeBadge": "Activo",
+    "ownedBadge": "En propiedad",
+    "supersededBadge": "Superado",
+    "inBagCount": "En mochila: ×{{count}}",
+    "tierLabel": "Nivel {{tier}}",
+    "weeklyUpkeepTooltip": "Suma ${{upkeep}} por semana a tus gastos semanales",
+    "bonuses": "Bonificaciones",
+    "instantEffect": "Efecto inmediato",
+    "activeSlotLabel": "Activo: {{name}}",
+    "baselineFreeLabel": "Básico (Gratis)",
+    "weeklyBurnSummary": "Semanal: ${{base}} base + ${{upkeep}} mant. = ${{total}}/sem",
     "buyItemTitle": "Confirmar Compra",
-    "buyItemConfirm": "¿Estás seguro de que deseas comprar {{name}} por ${{cost}}?",
+    "buyItemConfirm": "¿Comprar {{name}} por ${{cost}}?",
+    "buyUpkeepItemConfirm": "¿Comprar {{name}} por ${{cost}}?\nEsto suma ${{upkeep}}/sem a tu Mantenimiento Semanal.",
+    "upgradeLifestyleTitle": "¿Mejorar estilo de vida?",
+    "upgradeLifestyleConfirm": "¿Mejorar de {{previousName}} a {{name}} por ${{cost}}?\nSe reemplazarán las bonificaciones y el mantenimiento del nivel anterior (nuevo mantenimiento: ${{upkeep}}/sem).",
+    "sellItemTitle": "¿Vender objeto pasivo?",
+    "sellItemConfirm": "¿Vender {{name}} por ${{refund}} (50% de reventa)?\nSe revertirán sus bonificaciones y tu Energía/Cognición se ajustarán a los nuevos máximos. Podrás comprarlo de nuevo a precio completo.",
+    "sellUpkeepItemConfirm": "¿Vender {{name}} por ${{refund}} (50% de reventa)?\nSe revertirán sus bonificaciones, se eliminará el mantenimiento de ${{upkeep}}/sem y tus vitales se ajustarán a los nuevos máximos.",
+    "downgradeLifestyleTitle": "¿Bajar estilo de vida?",
+    "downgradeLifestyleConfirm": "¿Volver al nivel básico gratuito desde {{name}} por ${{refund}} (50% de reventa)?\nSe quitarán sus bonificaciones y el mantenimiento de ${{upkeep}}/sem, y sufrirás una penalización única de -{{focusPenalty}} de Cognición (mínimo 1).",
     "purchaseCancelled": "Compra cancelada.",
-    "itemPurchased": "¡Objeto comprado!"
+    "itemPurchased": "¡Objeto comprado!",
+    "itemPurchasedNamed": "¡Compraste {{name}}!",
+    "lifestyleUpgraded": "¡Estilo de vida mejorado a {{name}}!",
+    "itemSold": "Vendiste {{name}} por +${{refund}}.",
+    "lifestyleDowngraded": "Bajaste {{name}} (+${{refund}}, -{{focusPenalty}} Cognición).",
+    "inventoryStripTitle": "Mochila de Consumibles",
+    "inventoryCount": "{{count}} listos",
+    "inventoryEmptyShop": "Aún no tienes consumibles en tu mochila — compra un impulso rápido abajo.",
+    "inventoryEmptyDashboard": "Sin consumibles listos. Compra en la Tienda para recuperaciones de emergencia.",
+    "visitShop": "Ir a la Tienda",
+    "use": "Usar",
+    "useConsumableAria": "Usar {{name}} ({{count}} disponibles): {{effect}}",
+    "consumableUsedWithDelta": "Usaste {{name}}: {{deltas}}.",
+    "consumableUsedNoChange": "Usaste {{name}} (vitales ya al límite)."
+  },
+  "items": {
+    "lifestyle-housing-1-shared-room": {
+      "name": "Habitación Compartida",
+      "description": "Un espacio tranquilo propio para descansar mejor que en un sofá."
+    },
+    "lifestyle-housing-2-studio-apartment": {
+      "name": "Monoambiente",
+      "description": "Tu propio estudio privado para trabajar sin interrupciones y dormir bien."
+    },
+    "lifestyle-housing-3-modern-condo": {
+      "name": "Departamento Moderno",
+      "description": "Espacio luminoso e insonorizado con comodidad y recuperación de primer nivel."
+    },
+    "lifestyle-commute-1-bus-pass": {
+      "name": "Pase de Transporte",
+      "description": "Viaje confiable que ahorra energías y te da tiempo tranquilo de lectura."
+    },
+    "lifestyle-commute-2-used-car": {
+      "name": "Auto Usado",
+      "description": "Traslado flexible puerta a puerta que reduce el cansancio semanal."
+    },
+    "lifestyle-commute-3-ev": {
+      "name": "Vehículo Eléctrico",
+      "description": "Viaje silencioso y sin esfuerzo que te mantiene con energía."
+    },
+    "consumable-1-espresso-shot": {
+      "name": "Shot de Espresso",
+      "description": "Una dosis rápida de cafeína para un impulso inmediato de Energía."
+    },
+    "consumable-2-mindful-walk": {
+      "name": "Caminata Consciente",
+      "description": "Aléjate de la pantalla para despejar la mente y recuperar Cognición."
+    },
+    "consumable-3-energy-drink": {
+      "name": "Bebida Energética",
+      "description": "Una gran descarga de Energía que deja tu Cognición algo agitada."
+    },
+    "consumable-4-weekend-getaway": {
+      "name": "Escapada de Fin de Semana",
+      "description": "Desconéctate por completo unos días para recargar Energía y Cognición."
+    }
   }
 }

@@ -20,6 +20,8 @@
   "itemAlreadyOwned": "Ya posees este objeto.",
   "itemIsNotConsumable": "Este objeto no es consumible.",
   "itemNotOwned": "No posees este objeto.",
+  "itemNotSellable": "Este objeto no se puede vender.",
+  "higherLifestyleTierActive": "Ya tienes un nivel superior de Estilo de vida activo. Baja de nivel primero.",
   "insufficient_energy": "Energía insuficiente para descomprimir (requiere 25 de Energía).",
   "focus_already_full": "La Cognición ya está al máximo.",
   "unknown": "Algo salió mal."

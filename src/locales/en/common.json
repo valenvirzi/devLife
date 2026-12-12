@@ -9,9 +9,11 @@
   },
   "stats": {
     "energy": "Energy",
+    "currentEnergy": "Energy",
     "energyMax": "Max Energy",
     "energyRecovery": "Energy Recovery",
     "focus": "Focus",
+    "currentFocus": "Focus",
     "focusMax": "Max Focus",
     "focusRecovery": "Focus Recovery",
     "xp": "XP",

@@ -4,7 +4,7 @@ import type { Player } from "../gameEngine/interfaces/Player";
 import type { Job } from "../gameEngine/interfaces/Job";
 import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
-import type { ShopItem } from "../gameEngine/interfaces/Item";
+import type { PassiveItem, ShopItem } from "../gameEngine/interfaces/Item";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
 import type { CareerScorecard } from "../gameEngine/interfaces/CareerScorecard";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
@@ -17,7 +17,6 @@ import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
 import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailableJobsAmountPossible";
 import {
   advanceWeek as advanceWeekTransition,
-  calculateWeeklyExpenses,
   type WeekRecap,
 } from "../gameEngine/advanceWeek";
 import {
@@ -30,7 +29,14 @@ import {
   enrollInCourse as enrollInCourseTransition,
   workOnCourseFinalProject as workOnCourseFinalProjectTransition,
 } from "../gameEngine/courseEngine";
-import { applyItemEffectsToPlayer } from "../gameEngine/ItemEffectsFunctions";
+import {
+  buyShopItem as buyShopItemTransition,
+  consumeShopItem as consumeShopItemTransition,
+  sellShopItem as sellShopItemTransition,
+  type BuyShopItemErrorCode,
+  type ConsumeShopItemErrorCode,
+  type SellShopItemErrorCode,
+} from "../gameEngine/shopEngine";
 import {
   createInitialPersistedState,
   resetCareerRunState,
@@ -52,6 +58,32 @@ export type ActionResult = { success: boolean; error?: string };
 export type DecompressActionResult =
   | { success: true; energySpent: number; focusGained: number }
   | { success: false; error: DecompressErrorCode };
+
+export type BuyItemActionResult =
+  | {
+      success: true;
+      costPaid: number;
+      replacedLifestyleItem: PassiveItem | null;
+    }
+  | { success: false; error: BuyShopItemErrorCode };
+
+export type SellItemActionResult =
+  | {
+      success: true;
+      refund: number;
+      focusPenaltyApplied: number;
+      isLifestyleDowngrade: boolean;
+    }
+  | { success: false; error: SellShopItemErrorCode };
+
+export type ConsumeItemActionResult =
+  | {
+      success: true;
+      energyDelta: number;
+      focusDelta: number;
+      remainingQuantity: number;
+    }
+  | { success: false; error: ConsumeShopItemErrorCode };
 
 export interface GameState extends PersistedGameState {
   // Ephemeral Run UI State (not persisted)
@@ -79,8 +111,9 @@ export interface GameState extends PersistedGameState {
     bonusProgress?: number,
   ) => ActionResult;
   claimCompletedCourseRewards: () => ActionResult;
-  consumeItem: (shopItem: ShopItem) => ActionResult;
-  buyItem: (shopItem: ShopItem) => ActionResult;
+  consumeItem: (shopItem: ShopItem) => ConsumeItemActionResult;
+  buyItem: (shopItem: ShopItem) => BuyItemActionResult;
+  sellItem: (shopItem: ShopItem) => SellItemActionResult;
 
   resetGame: (options?: InitialRunOptions) => void;
   recordCareerScorecard: (scorecard: CareerScorecard) => void;
@@ -344,99 +377,51 @@ export const useGameStore = create<GameState>()(
         });
         return { success: true };
       },
-      buyItem: (shopItem: ShopItem): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (state.player.money < shopItem.cost) {
-            result = { success: false, error: "notEnoughMoney" };
-            return {};
-          }
-
-          if (
-            shopItem.itemType === "passive" &&
-            state.player.ownedPassiveItemsIds.includes(shopItem.id)
-          ) {
-            result = { success: false, error: "itemAlreadyOwned" };
-            return {};
-          }
-
-          result = { success: true };
-
-          if (shopItem.itemType === "passive") {
-            const updatedPlayer = applyItemEffectsToPlayer(
-              state.player,
-              shopItem,
-            );
-            const nextPlayer: Player = {
-              ...updatedPlayer,
-              money: updatedPlayer.money - shopItem.cost,
-              ownedPassiveItemsIds: [
-                ...state.player.ownedPassiveItemsIds,
-                shopItem.id,
-              ],
-            };
-            return {
-              player: nextPlayer,
-              weeklyExpenses: calculateWeeklyExpenses(nextPlayer),
-            };
-          }
-
-          const currentConsumableAmount =
-            state.player.ownedConsumableItems[shopItem.id] ?? 0;
-
-          return {
-            player: {
-              ...state.player,
-              money: state.player.money - shopItem.cost,
-              ownedConsumableItems: {
-                ...state.player.ownedConsumableItems,
-                [shopItem.id]: currentConsumableAmount + 1,
-              },
-            },
-          };
+      buyItem: (shopItem: ShopItem): BuyItemActionResult => {
+        const result = buyShopItemTransition(get(), shopItem);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          weeklyExpenses: result.state.weeklyExpenses,
         });
-        return result;
+        return {
+          success: true,
+          costPaid: result.costPaid,
+          replacedLifestyleItem: result.replacedLifestyleItem,
+        };
       },
-      consumeItem: (shopItem: ShopItem): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (shopItem.itemType !== "consumable") {
-            result = { success: false, error: "itemIsNotConsumable" };
-            return {};
-          }
-
-          const currentConsumableAmount =
-            state.player.ownedConsumableItems[shopItem.id] ?? 0;
-
-          if (currentConsumableAmount <= 0) {
-            result = { success: false, error: "itemNotOwned" };
-            return {};
-          }
-
-          result = { success: true };
-          const updatedPlayer = applyItemEffectsToPlayer(
-            state.player,
-            shopItem,
-          );
-
-          const updatedConsumableItems = {
-            ...state.player.ownedConsumableItems,
-          };
-          if (currentConsumableAmount === 1) {
-            updatedConsumableItems[shopItem.id] = 0;
-            delete updatedConsumableItems[shopItem.id];
-          } else {
-            updatedConsumableItems[shopItem.id] = currentConsumableAmount - 1;
-          }
-
-          return {
-            player: {
-              ...updatedPlayer,
-              ownedConsumableItems: updatedConsumableItems,
-            },
-          };
+      sellItem: (shopItem: ShopItem): SellItemActionResult => {
+        const result = sellShopItemTransition(get(), shopItem);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          weeklyExpenses: result.state.weeklyExpenses,
         });
-        return result;
+        return {
+          success: true,
+          refund: result.refund,
+          focusPenaltyApplied: result.focusPenaltyApplied,
+          isLifestyleDowngrade: result.isLifestyleDowngrade,
+        };
+      },
+      consumeItem: (shopItem: ShopItem): ConsumeItemActionResult => {
+        const result = consumeShopItemTransition(get(), shopItem);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+        });
+        return {
+          success: true,
+          energyDelta: result.energyDelta,
+          focusDelta: result.focusDelta,
+          remainingQuantity: result.remainingQuantity,
+        };
       },
       resetGame: (options?: InitialRunOptions) =>
         set((state) => ({

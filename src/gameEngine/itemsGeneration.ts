@@ -1,10 +1,16 @@
-import type { ItemCategory, PassiveItem } from "./interfaces/Item";
+import type {
+  ConsumableItem,
+  ItemCategory,
+  PassiveItem,
+  ShopItem,
+} from "./interfaces/Item";
 
 export interface ItemTemplate {
   name: string;
   imgSrc: string;
   description: string;
   price: number;
+  weeklyUpkeep?: number;
 }
 
 // TODO: Complete templates
@@ -28,6 +34,7 @@ const FOCUS_ITEM_TEMPLATES: ItemTemplate[] = [
     imgSrc: "distractionBlocker.png",
     description: "Stops doom-scrolling during coding sessions.",
     price: 560,
+    weeklyUpkeep: 6,
   },
   {
     name: "Noise-Canceling Headphones",
@@ -129,7 +136,7 @@ const PROGRAMMING_ITEM_TEMPLATES: ItemTemplate[] = [
     name: "Brain Chip Implant",
     imgSrc: "brainChip.png",
     description:
-      "Neural acceleration tech that sharpens focus and coding throughput with AI enhancement. ()",
+      "Neural acceleration tech that sharpens focus and coding throughput with AI enhancement.",
     price: 5200,
   },
 ];
@@ -161,6 +168,7 @@ const SOFT_ITEM_TEMPLATES: ItemTemplate[] = [
     description:
       "Structured speaking practice to improve clarity and confidence.",
     price: 1200,
+    weeklyUpkeep: 15,
   },
   {
     name: "Leadership Workshop",
@@ -174,6 +182,7 @@ const SOFT_ITEM_TEMPLATES: ItemTemplate[] = [
     imgSrc: "executiveCoaching.png",
     description: "Premium one-on-one coaching for high-stakes communication.",
     price: 5200,
+    weeklyUpkeep: 45,
   },
 ];
 const LEARNING_ITEM_TEMPLATES: ItemTemplate[] = [
@@ -189,6 +198,7 @@ const LEARNING_ITEM_TEMPLATES: ItemTemplate[] = [
     imgSrc: "courseSubscription.png",
     description: "Guided video learning with practical projects and exercises.",
     price: 260,
+    weeklyUpkeep: 10,
   },
   {
     name: "Coding Practice Platform Pro",
@@ -196,6 +206,7 @@ const LEARNING_ITEM_TEMPLATES: ItemTemplate[] = [
     description:
       "Regular challenge sets to sharpen problem-solving consistency.",
     price: 560,
+    weeklyUpkeep: 15,
   },
   {
     name: "Certification Exam Voucher",
@@ -255,6 +266,9 @@ function generatePassiveItems(
       imgSrc: template.imgSrc,
       cost: template.price,
       tier: tier,
+      ...(template.weeklyUpkeep !== undefined
+        ? { weeklyUpkeep: template.weeklyUpkeep }
+        : {}),
       statImpact: statImpact,
     };
   });
@@ -287,11 +301,201 @@ export const LEARNING_ITEMS: PassiveItem[] = generatePassiveItems(
   "learning",
 );
 
-// Probably will delete this and access each category separately.
+export const HOUSING_ITEMS: PassiveItem[] = [
+  {
+    id: "lifestyle-housing-1-shared-room",
+    name: "Shared Room",
+    category: "lifestyle",
+    itemType: "passive",
+    lifestyleSlot: "housing",
+    description:
+      "A quiet room of your own with better rest than crashing on a couch.",
+    imgSrc: "sharedRoom.png",
+    cost: 300,
+    tier: 1,
+    weeklyUpkeep: 35,
+    statImpact: {
+      focusRecovery: 3,
+      energyRecovery: 2,
+      focusMax: 5,
+    },
+  },
+  {
+    id: "lifestyle-housing-2-studio-apartment",
+    name: "Studio Apartment",
+    category: "lifestyle",
+    itemType: "passive",
+    lifestyleSlot: "housing",
+    description:
+      "Your own private studio for uninterrupted deep work and solid sleep.",
+    imgSrc: "studioApartment.png",
+    cost: 900,
+    tier: 2,
+    weeklyUpkeep: 85,
+    statImpact: {
+      focusRecovery: 7,
+      energyRecovery: 5,
+      focusMax: 15,
+    },
+  },
+  {
+    id: "lifestyle-housing-3-modern-condo",
+    name: "Modern Condo",
+    category: "lifestyle",
+    itemType: "passive",
+    lifestyleSlot: "housing",
+    description:
+      "Bright, soundproof living space with top-tier comfort and recovery.",
+    imgSrc: "modernCondo.png",
+    cost: 2400,
+    tier: 3,
+    weeklyUpkeep: 180,
+    statImpact: {
+      focusRecovery: 13,
+      energyRecovery: 10,
+      focusMax: 25,
+      energyMax: 10,
+    },
+  },
+];
+
+export const COMMUTE_ITEMS: PassiveItem[] = [
+  {
+    id: "lifestyle-commute-1-bus-pass",
+    name: "Bus Pass",
+    category: "lifestyle",
+    itemType: "passive",
+    lifestyleSlot: "commute",
+    description:
+      "Reliable transit that saves your legs and gives you quiet reading time.",
+    imgSrc: "busPass.png",
+    cost: 150,
+    tier: 1,
+    weeklyUpkeep: 20,
+    statImpact: {
+      energyRecovery: 4,
+      focusRecovery: 2,
+    },
+  },
+  {
+    id: "lifestyle-commute-2-used-car",
+    name: "Used Car",
+    category: "lifestyle",
+    itemType: "passive",
+    lifestyleSlot: "commute",
+    description: "Flexible door-to-door travel that cuts weekly commute fatigue.",
+    imgSrc: "usedCar.png",
+    cost: 1100,
+    tier: 2,
+    weeklyUpkeep: 65,
+    statImpact: {
+      energyRecovery: 8,
+      focusRecovery: 4,
+      energyMax: 10,
+    },
+  },
+  {
+    id: "lifestyle-commute-3-ev",
+    name: "Electric Vehicle",
+    category: "lifestyle",
+    itemType: "passive",
+    lifestyleSlot: "commute",
+    description:
+      "Whisper-quiet, effortless commuting that leaves you energized.",
+    imgSrc: "electricVehicle.png",
+    cost: 3200,
+    tier: 3,
+    weeklyUpkeep: 110,
+    statImpact: {
+      energyRecovery: 14,
+      focusRecovery: 8,
+      energyMax: 20,
+    },
+  },
+];
+
+export const LIFESTYLE_ITEMS: PassiveItem[] = [
+  ...HOUSING_ITEMS,
+  ...COMMUTE_ITEMS,
+];
+
+export const CONSUMABLE_ITEMS: ConsumableItem[] = [
+  {
+    id: "consumable-1-espresso-shot",
+    name: "Espresso Shot",
+    category: "consumable",
+    itemType: "consumable",
+    description: "A quick shot of caffeine for an immediate Energy boost.",
+    imgSrc: "espressoShot.png",
+    cost: 25,
+    tier: 1,
+    consumeEffect: {
+      currentEnergy: 20,
+    },
+  },
+  {
+    id: "consumable-2-mindful-walk",
+    name: "Mindful Walk",
+    category: "consumable",
+    itemType: "consumable",
+    description:
+      "Step away from the screen to clear your head and restore Focus.",
+    imgSrc: "mindfulWalk.png",
+    cost: 30,
+    tier: 2,
+    consumeEffect: {
+      currentFocus: 20,
+    },
+  },
+  {
+    id: "consumable-3-energy-drink",
+    name: "Energy Drink",
+    category: "consumable",
+    itemType: "consumable",
+    description:
+      "A massive jolt of Energy that leaves your Focus slightly jittery.",
+    imgSrc: "energyDrink.png",
+    cost: 40,
+    tier: 3,
+    consumeEffect: {
+      currentEnergy: 40,
+      currentFocus: -10,
+    },
+  },
+  {
+    id: "consumable-4-weekend-getaway",
+    name: "Weekend Getaway",
+    category: "consumable",
+    itemType: "consumable",
+    description:
+      "Unplug completely for a couple days to recharge both Energy and Focus.",
+    imgSrc: "weekendGetaway.png",
+    cost: 120,
+    tier: 4,
+    consumeEffect: {
+      currentEnergy: 35,
+      currentFocus: 35,
+    },
+  },
+];
+
 export const ALL_ITEMS: PassiveItem[] = [
   ...FOCUS_ITEMS,
   ...ENERGY_ITEMS,
   ...PROGRAMMING_ITEMS,
   ...SOFT_ITEMS,
   ...LEARNING_ITEMS,
+  ...LIFESTYLE_ITEMS,
 ];
+
+export const ALL_SHOP_ITEMS: ShopItem[] = [...ALL_ITEMS, ...CONSUMABLE_ITEMS];
+
+export function getShopItemById(itemId: string): ShopItem | undefined {
+  return ALL_SHOP_ITEMS.find((item) => item.id === itemId);
+}
+
+export function getConsumableItemById(
+  itemId: string,
+): ConsumableItem | undefined {
+  return CONSUMABLE_ITEMS.find((item) => item.id === itemId);
+}
