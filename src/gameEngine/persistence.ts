@@ -14,7 +14,7 @@ import {
 import type { CareerScorecard } from "./interfaces/CareerScorecard";
 import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
-import type { Job } from "./interfaces/Job";
+import type { ConversionOffer, Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 import type { Task } from "./interfaces/Task";
 import type { ThemeId } from "./interfaces/Theme";
@@ -307,6 +307,29 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
     currentJobTask: isRecord(raw.currentJobTask)
       ? (raw.currentJobTask as unknown as Task)
       : null,
+    currentJobMissedTasks:
+      typeof raw.currentJobMissedTasks === "number" &&
+      Number.isFinite(raw.currentJobMissedTasks) &&
+      raw.currentJobMissedTasks >= 0
+        ? Math.floor(raw.currentJobMissedTasks)
+        : 0,
+    currentJobCompletedTasks:
+      typeof raw.currentJobCompletedTasks === "number" &&
+      Number.isFinite(raw.currentJobCompletedTasks) &&
+      raw.currentJobCompletedTasks >= 0
+        ? Math.floor(raw.currentJobCompletedTasks)
+        : 0,
+    promotionCooldownWeeks:
+      typeof raw.promotionCooldownWeeks === "number" &&
+      Number.isFinite(raw.promotionCooldownWeeks) &&
+      raw.promotionCooldownWeeks >= 0
+        ? Math.floor(raw.promotionCooldownWeeks)
+        : 0,
+    pendingConversionOffer:
+      isRecord(raw.pendingConversionOffer) &&
+      isRecord(raw.pendingConversionOffer.offeredJob)
+        ? (raw.pendingConversionOffer as unknown as ConversionOffer)
+        : null,
     availableJobs: Array.isArray(raw.availableJobs)
       ? (raw.availableJobs.filter(isRecord) as unknown as Job[])
       : [],
@@ -335,6 +358,10 @@ export function extractPersistedState(
     currentJobSearchTries: state.currentJobSearchTries,
     currentJob: state.currentJob,
     currentJobTask: state.currentJobTask,
+    currentJobMissedTasks: state.currentJobMissedTasks,
+    currentJobCompletedTasks: state.currentJobCompletedTasks,
+    promotionCooldownWeeks: state.promotionCooldownWeeks,
+    pendingConversionOffer: state.pendingConversionOffer,
     availableJobs: state.availableJobs,
     currentCourse: state.currentCourse,
     currentCourseFinalProject: state.currentCourseFinalProject,

@@ -1,7 +1,7 @@
 import type { CareerScorecard } from "./interfaces/CareerScorecard";
 import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
-import type { Job } from "./interfaces/Job";
+import type { ConversionOffer, Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 import type { Task } from "./interfaces/Task";
 import type { ThemeId } from "./interfaces/Theme";
@@ -25,6 +25,10 @@ export interface CareerRunState {
   currentJobSearchTries: number;
   currentJob: Job | null;
   currentJobTask: Task | null;
+  currentJobMissedTasks: number;
+  currentJobCompletedTasks: number;
+  promotionCooldownWeeks: number;
+  pendingConversionOffer: ConversionOffer | null;
   availableJobs: Job[];
   currentCourse: Course | null;
   currentCourseFinalProject: FinalProject | null;
@@ -114,6 +118,10 @@ export function createInitialRunState(
     currentJobSearchTries: 0,
     currentJob: null,
     currentJobTask: null,
+    currentJobMissedTasks: 0,
+    currentJobCompletedTasks: 0,
+    promotionCooldownWeeks: 0,
+    pendingConversionOffer: null,
     availableJobs: [],
     currentCourse: null,
     currentCourseFinalProject: null,

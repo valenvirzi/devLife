@@ -1,8 +1,15 @@
+import {
+  ArrowBigUpDash,
+  BookOpen,
+  MessageSquare,
+  Zap,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Task } from "../../gameEngine/interfaces/Task";
+import { calculateTaskRewardBreakdown } from "../../gameEngine/jobEngine";
 import { useGameStore } from "../../store/useGameStore";
+import { toast } from "../../store/useToastStore";
 import ProgressBar from "../ProgressBar";
-import { ArrowBigUpDash, Zap } from "lucide-react";
 
 interface JobTaskProps {
   task: Task;
@@ -11,30 +18,68 @@ interface JobTaskProps {
 const JobTask = ({ task }: JobTaskProps) => {
   const { t } = useTranslation();
   const {
+    currentJob,
     addProgressToCurrentJobTask,
     claimJobTaskRewards,
-    generateNewJobTask,
   } = useGameStore();
 
-  // Calculate percentage and clamp between 0-100
   const percentage = Math.min(
     100,
     Math.max(0, (task.currentProgress / task.requiredProgress) * 100),
   );
 
   const isComplete = task.currentProgress >= task.requiredProgress;
+  const rewardPreview = currentJob
+    ? calculateTaskRewardBreakdown(currentJob, task)
+    : null;
 
   const handleWorkOnTask = () => {
-    // TODO: Make currentEnergy always visible in the UI, specially when working on tasks and final projects, so the player can make informed decisions about when to work on them and when to rest, and also so they can see the impact of their energy stat on their work sessions. This will also allow us to implement mechanics that interact with energy in a more transparent way, like energy boosts or penalties based on certain actions or outcomes.
-    // TODO: Make bonusProgress come from minigame outcome
-    // TODO: Finish the toast behavior in this function
-    addProgressToCurrentJobTask();
+    const result = addProgressToCurrentJobTask();
+    if (!result.success) {
+      toast.error(t(`errors:${result.error ?? "unknown"}`));
+      return;
+    }
+
+    if (result.isCompleted) {
+      toast.info(t("jobs:task.completedReadyToClaim"));
+    }
   };
 
   const handleClaimRewards = () => {
-    // TODO: Finish the toast behavior in this function
-    claimJobTaskRewards();
-    generateNewJobTask();
+    const result = claimJobTaskRewards();
+    if (!result.success) {
+      toast.error(t(`errors:${result.error ?? "unknown"}`));
+      return;
+    }
+
+    const extraParts: string[] = [];
+    if (result.bonusXp > 0) {
+      extraParts.push(
+        t("jobs:task.bonusXpNote", {
+          bonusXp: result.bonusXp,
+          percent: result.learningBonusPercent,
+        }),
+      );
+    }
+    if (result.softSkillsGained > 0) {
+      extraParts.push(
+        `+${result.softSkillsGained} ${t("stats.softSkills")}`,
+      );
+    }
+    if (result.learningSkillsGained > 0) {
+      extraParts.push(
+        `+${result.learningSkillsGained} ${t("stats.learningSkills")}`,
+      );
+    }
+
+    const baseMessage = t("jobs:task.rewardsClaimed", {
+      xp: result.totalXp,
+    });
+    toast.success(
+      extraParts.length > 0
+        ? `${baseMessage} (${extraParts.join(", ")})`
+        : baseMessage,
+    );
   };
 
   return (
@@ -102,10 +147,36 @@ const JobTask = ({ task }: JobTaskProps) => {
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("common.rewards")}
           </span>
-          <li className="flex items-center gap-1">
-            <ArrowBigUpDash className="text-xp h-5 w-5" />
-            <span className="font-semibold">+{task.rewardExp} XP</span>
-          </li>
+          <ul className="flex flex-wrap items-center gap-3 text-sm">
+            <li className="flex items-center gap-1">
+              <ArrowBigUpDash className="text-xp h-5 w-5" />
+              <span className="font-semibold">
+                +{rewardPreview ? rewardPreview.totalXp : task.rewardExp} XP
+              </span>
+              {rewardPreview && rewardPreview.bonusXp > 0 && (
+                <span className="text-xp text-xs">
+                  (+{rewardPreview.learningBonusPercent}%)
+                </span>
+              )}
+            </li>
+            {rewardPreview && rewardPreview.softSkillsGained > 0 && (
+              <li className="text-accent flex items-center gap-1 text-xs font-semibold">
+                <MessageSquare className="h-3.5 w-3.5" />
+                <span>
+                  +{rewardPreview.softSkillsGained} {t("stats.softSkills")}
+                </span>
+              </li>
+            )}
+            {rewardPreview && rewardPreview.learningSkillsGained > 0 && (
+              <li className="text-primary flex items-center gap-1 text-xs font-semibold">
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>
+                  +{rewardPreview.learningSkillsGained}{" "}
+                  {t("stats.learningSkills")}
+                </span>
+              </li>
+            )}
+          </ul>
         </div>
       </div>
     </div>

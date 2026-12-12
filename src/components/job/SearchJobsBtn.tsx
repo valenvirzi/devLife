@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, Search } from "lucide-react";
 import { useGameStore } from "../../store/useGameStore";
+import { toast } from "../../store/useToastStore";
 
 const SearchJobsBtn = () => {
   const { t } = useTranslation();
@@ -8,7 +9,10 @@ const SearchJobsBtn = () => {
     useGameStore();
 
   const handleUpdateJobs = () => {
-    updateJobSearchResults(player);
+    const result = updateJobSearchResults(player);
+    if (!result.success) {
+      toast.error(t(`errors:${result.error ?? "unknown"}`));
+    }
   };
 
   return (

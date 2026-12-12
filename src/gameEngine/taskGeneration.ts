@@ -32,7 +32,11 @@ const TASK_NAMES: string[][] = [
   ],
 ];
 
-export function generateTask(player: Player, currentJob: Job): Task {
+export function generateTask(
+  player: Player,
+  currentJob: Job,
+  rng: () => number = Math.random,
+): Task {
   const PLAYER_CAPABILITIES_TASK_THRESHOLD_EASY_NORMAL = 30;
   const PLAYER_CAPABILITIES_TASK_THRESHOLD_NORMAL_HARD = 60;
 
@@ -50,10 +54,17 @@ export function generateTask(player: Player, currentJob: Job): Task {
           PLAYER_CAPABILITIES_TASK_THRESHOLD_NORMAL_HARD
         ? 2
         : 3;
-  const taskDifficulty = Math.floor(Math.random() * playerCapabilities) + 1;
+  const taskDifficulty = Math.min(
+    playerCapabilities,
+    Math.max(1, Math.floor(rng() * playerCapabilities) + 1),
+  );
+  const difficultyPool = TASK_NAMES[taskDifficulty - 1];
   const taskName =
-    TASK_NAMES[taskDifficulty - 1][
-      Math.floor(Math.random() * TASK_NAMES[taskDifficulty - 1].length)
+    difficultyPool[
+      Math.min(
+        difficultyPool.length - 1,
+        Math.max(0, Math.floor(rng() * difficultyPool.length)),
+      )
     ];
   const generatedTask: Task = {
     name: taskName,

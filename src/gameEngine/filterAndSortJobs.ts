@@ -36,7 +36,8 @@ export function sortJobs(
         break;
       case "xpBonus":
         comparator =
-          a.requirements.minExperience - b.requirements.minExperience;
+          (a.statImpact.learningSkills ?? 0) -
+          (b.statImpact.learningSkills ?? 0);
         break;
       case "applicants":
         comparator = a.otherApplicants - b.otherApplicants;
