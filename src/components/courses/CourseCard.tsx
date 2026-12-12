@@ -10,12 +10,7 @@ import { toast } from "../../store/useToastStore";
 import { ConfirmModal } from "../modals";
 
 const CourseCard = (course: Course) => {
-  const {
-    player,
-    currentCourse,
-    enrollInCourse,
-    generateNewCourseFinalProject,
-  } = useGameStore();
+  const { player, currentCourse, enrollInCourse } = useGameStore();
   const { t } = useTranslation();
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const available = isCourseAvailable(player, course);
@@ -35,7 +30,6 @@ const CourseCard = (course: Course) => {
   const executeEnrollment = () => {
     const result = enrollInCourse(course);
     if (result.success) {
-      generateNewCourseFinalProject();
       toast.success(t("courses:courses.enrolled"));
     } else {
       toast.error(

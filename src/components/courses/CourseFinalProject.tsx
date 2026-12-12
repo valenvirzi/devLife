@@ -52,8 +52,16 @@ const CourseFinalProject = () => {
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("courses:courses.finalProject")}
           </span>
-          <span className={`text-text-muted text-sm font-medium`}>
-            {currentCourse?.duration ?? 0} {t("common.weeksLeft")}
+          <span
+            className={`text-sm font-medium ${
+              !isComplete && (currentCourse?.duration ?? 0) <= 1
+                ? "text-warning font-bold"
+                : "text-text-muted"
+            }`}
+          >
+            {t("courses:courses.weeksLeft", {
+              count: currentCourse?.duration ?? 0,
+            })}
           </span>
         </div>
 

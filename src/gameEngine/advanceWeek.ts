@@ -1,3 +1,4 @@
+import { advanceCourseDeadline } from "./courseEngine";
 import { expireJobOffers } from "./expireJobOffers";
 import type { CareerRunState } from "./initialRun";
 import type { PassiveItem } from "./interfaces/Item";
@@ -70,9 +71,18 @@ export function advanceWeek<T extends CareerRunState>(
   );
   const energyDelta = nextEnergy - player.currentEnergy;
 
+  const courseDeadlineTick = advanceCourseDeadline(
+    state.currentCourse,
+    state.currentCourseFinalProject,
+  );
+
   const jobFocusStress = Math.max(0, currentJob?.statImpact.focus ?? 0);
-  const nextFocus = clampStatValue(
+  const recoveredFocus = clampStatValue(
     player.currentFocus + player.focusRecovery - jobFocusStress,
+    player.focusMax,
+  );
+  const nextFocus = clampStatValue(
+    recoveredFocus - courseDeadlineTick.focusPenalty,
     player.focusMax,
   );
   const focusDelta = nextFocus - player.currentFocus;
@@ -81,6 +91,10 @@ export function advanceWeek<T extends CareerRunState>(
   const expiredOffersCount = state.availableJobs.length - remainingJobs.length;
 
   const alerts: WeekRecapAlert[] = [];
+
+  if (courseDeadlineTick.alert) {
+    alerts.push(courseDeadlineTick.alert);
+  }
 
   if (nextFocus === 0) {
     alerts.push({
@@ -117,6 +131,8 @@ export function advanceWeek<T extends CareerRunState>(
     currentWeek: nextWeek,
     currentJobSearchTries: 0,
     availableJobs: remainingJobs,
+    currentCourse: courseDeadlineTick.currentCourse,
+    currentCourseFinalProject: courseDeadlineTick.currentCourseFinalProject,
     weeklyExpenses: totalExpenses,
   };
 

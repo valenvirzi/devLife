@@ -112,6 +112,7 @@ const LEVELS = [
     experienceWeeks: 365,
     progSkill: 95,
     specializationFactor: 0.95,
+    teamLeadRequired: 60,
     applicantsFactor: 0.15,
     duration: undefined,
     statImpact: { focus: 35, energy: 30, learningSkills: 0, softSkills: 7 },
@@ -167,6 +168,9 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
             family.baseSpecializations,
             level.specializationFactor || 0,
           );
+          if (level.teamLeadRequired) {
+            specializations.teamLead = level.teamLeadRequired;
+          }
           const languages = {
             ...multiplyRecord(
               family.baseLanguages,
@@ -262,6 +266,9 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
           family.baseSpecializations,
           level.specializationFactor || 0,
         );
+        if (level.teamLeadRequired) {
+          specializations.teamLead = level.teamLeadRequired;
+        }
         const languages = multiplyRecord(
           family.baseLanguages,
           level.specializationFactor || 0,

@@ -24,8 +24,12 @@ import {
   decompress as decompressTransition,
   type DecompressErrorCode,
 } from "../gameEngine/decompress";
-import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
-import { increasePlayerSkills } from "../gameEngine/playerSkillsFunctions";
+import {
+  claimCourseFinalProjectRewards as claimCourseFinalProjectRewardsTransition,
+  dropCurrentCourse as dropCurrentCourseTransition,
+  enrollInCourse as enrollInCourseTransition,
+  workOnCourseFinalProject as workOnCourseFinalProjectTransition,
+} from "../gameEngine/courseEngine";
 import { applyItemEffectsToPlayer } from "../gameEngine/ItemEffectsFunctions";
 import {
   createInitialPersistedState,
@@ -71,9 +75,8 @@ export interface GameState extends PersistedGameState {
   claimJobTaskRewards: () => ActionResult;
   enrollInCourse: (course: Course) => ActionResult;
   dropCurrentCourse: () => ActionResult;
-  generateNewCourseFinalProject: () => void;
   addProgressToCurrentCourseFinalProject: (
-    bonusProgress: number,
+    bonusProgress?: number,
   ) => ActionResult;
   claimCompletedCourseRewards: () => ActionResult;
   consumeItem: (shopItem: ShopItem) => ActionResult;
@@ -109,6 +112,8 @@ export const useGameStore = create<GameState>()(
           currentWeek: nextState.currentWeek,
           currentJobSearchTries: nextState.currentJobSearchTries,
           availableJobs: nextState.availableJobs,
+          currentCourse: nextState.currentCourse,
+          currentCourseFinalProject: nextState.currentCourseFinalProject,
           weeklyExpenses: nextState.weeklyExpenses,
           lastWeekRecap: recap,
         });
@@ -292,137 +297,52 @@ export const useGameStore = create<GameState>()(
         return result;
       },
       enrollInCourse: (course): ActionResult => {
-        const state = get();
-        if (state.player.money < course.cost) {
-          return { success: false, error: "notEnoughMoney" };
+        const result = enrollInCourseTransition(get(), course);
+        if (!result.ok) {
+          return { success: false, error: result.error };
         }
-        set((state) => ({
-          currentCourse: course,
-          currentCourseFinalProject: null,
-          player: {
-            ...state.player,
-            money: state.player.money - course.cost,
-          },
-        }));
+        set({
+          player: result.state.player,
+          currentCourse: result.state.currentCourse,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
+        });
         return { success: true };
       },
       dropCurrentCourse: (): ActionResult => {
-        const state = get();
-        if (!state.currentCourse) {
-          return { success: false, error: "noActiveCourse" };
+        const result = dropCurrentCourseTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
         }
-        set(() => ({
-          currentCourse: null,
-          currentCourseFinalProject: null,
-        }));
-        return { success: true };
-      },
-      generateNewCourseFinalProject: () => {
-        set((state) => {
-          if (!state.currentCourse) {
-            return {};
-          } else {
-            return {
-              currentCourseFinalProject: generateFinalProject(
-                state.currentCourse,
-              ),
-            };
-          }
+        set({
+          currentCourse: result.state.currentCourse,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
         });
+        return { success: true };
       },
       addProgressToCurrentCourseFinalProject: (
         bonusProgress = 0,
       ): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentCourseFinalProject) {
-            result = { success: false, error: "noActiveFinalProject" };
-            return {};
-          } else if (
-            state.currentCourseFinalProject.currentProgress >=
-            state.currentCourseFinalProject.requiredProgress
-          ) {
-            result = { success: false, error: "finalProjectAlreadyCompleted" };
-            return {};
-          } else if (
-            calculateUpdatedMainStat(
-              state.player.currentEnergy,
-              state.currentCourse?.statImpact.energy,
-            ) < 0
-          ) {
-            result = { success: false, error: "notEnoughEnergy" };
-            return {};
-          } else {
-            const updatedProgress =
-              state.currentCourseFinalProject.currentProgress +
-              state.player.learningSkills +
-              bonusProgress;
-            const updatedEnergy = updatedPlayerMainStat(
-              state.player.currentEnergy,
-              state.player.energyMax,
-              state.currentCourse?.statImpact.energy,
-            );
-            const isCompleted =
-              updatedProgress >=
-              state.currentCourseFinalProject.requiredProgress;
-            result = { success: true };
-            return {
-              player: {
-                ...state.player,
-                currentEnergy: updatedEnergy,
-              },
-              currentCourseFinalProject: {
-                ...state.currentCourseFinalProject,
-                currentProgress: isCompleted
-                  ? state.currentCourseFinalProject.requiredProgress
-                  : updatedProgress,
-              },
-            };
-          }
+        const result = workOnCourseFinalProjectTransition(get(), bonusProgress);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
         });
-        return result;
+        return { success: true };
       },
       claimCompletedCourseRewards: (): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentCourse || !state.currentCourseFinalProject) {
-            result = { success: false, error: "noActiveCourse" };
-            return {};
-          } else if (
-            state.currentCourseFinalProject.currentProgress <
-            state.currentCourseFinalProject.requiredProgress
-          ) {
-            result = { success: false, error: "finalProjectNotCompleted" };
-            return {};
-          } else {
-            result = { success: true };
-            const updatedXpPlayer = addExpToPlayer(
-              state.player,
-              state.currentCourse.rewardExp,
-            );
-            const updatedSkillsPlayer = increasePlayerSkills(
-              state.player,
-              state.currentCourse.skillImpact,
-            );
-            return {
-              player: {
-                ...state.player,
-                ...updatedXpPlayer,
-                learningSkills: state.player.learningSkills + 1, // Each completed course increases learning skills by 1
-                skills: {
-                  ...updatedSkillsPlayer,
-                },
-                completedCoursesIds: [
-                  ...state.player.completedCoursesIds,
-                  state.currentCourse.id,
-                ],
-              },
-              currentCourse: null,
-              currentCourseFinalProject: null,
-            };
-          }
+        const result = claimCourseFinalProjectRewardsTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentCourse: result.state.currentCourse,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
         });
-        return result;
+        return { success: true };
       },
       buyItem: (shopItem: ShopItem): ActionResult => {
         let result: ActionResult = { success: false };

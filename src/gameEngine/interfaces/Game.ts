@@ -15,7 +15,6 @@ export interface Game {
   availableJobs: Job[];
   // Courses
   currentCourse: Course | null;
-  currentCourseProgress: number;
   // Projects TODO:
   // currentPersonalProject: Project | null;
   // Items TODO:

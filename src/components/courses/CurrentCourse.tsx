@@ -41,12 +41,12 @@ const CurrentCourse = () => {
                     >
                       <ArrowBigUpDash className="text-xp h-5 w-5" />
                       <span>
-                        {tech.toUpperCase()}: +{impact}
+                        {t(`skills.${tech}`)}: +{impact}
                       </span>
                     </li>
                   );
                 })
-              : "No skills";
+              : t("courses:courses.noSkills");
           })()}
           <li className="flex items-center gap-1">
             <ArrowBigUpDash className="text-xp h-5 w-5" />
