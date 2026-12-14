@@ -1,0 +1,127 @@
+{
+  "modal": {
+    "title": "Perk Draft",
+    "subtitle": "Choose one permanent Perk to shape this Career Run.",
+    "pendingCount_one": "{{count}} upgrade ready",
+    "pendingCount_other": "{{count}} upgrades ready",
+    "chooseOneHint": "Select 1 of 3",
+    "selectButton": "Choose Perk"
+  },
+  "header": {
+    "claimUpgradeAria": "Open Perk Draft ({{count}} pending upgrades)",
+    "claimUpgradeTooltip": "Claim level-up Perk Draft"
+  },
+  "profile": {
+    "experienceHeading": "Experience",
+    "currentBuildTitle": "Active Perks",
+    "totalPerks_one": "{{count}} Perk",
+    "totalPerks_other": "{{count}} Perks",
+    "emptyBuild": "No Perks drafted yet. Level up by completing Job Tasks, Courses, and Random Events to draft permanent Perks for this Career Run."
+  },
+  "rarity": {
+    "common": "Common",
+    "rare": "Rare"
+  },
+  "buckets": {
+    "vitalsGrowth": "Vitals & Growth",
+    "careerMarket": "Career Market",
+    "luckEfficiency": "Luck & Efficiency"
+  },
+  "notifications": {
+    "perkAcquired": "Perk acquired: {{name}} ({{effect}})",
+    "luckyBreakCrit": "Lucky Break! Critical burst added +{{bonus}} bonus progress!",
+    "perkXpNote": "from Perk XP bonus"
+  },
+  "pool": {
+    "deep_reserves": {
+      "name": "Deep Reserves",
+      "description": "Expand your weekly Energy pool and recharge immediately so you can juggle harder tasks and study.",
+      "effectSummary": "+15 Max Energy"
+    },
+    "iron_will": {
+      "name": "Iron Will",
+      "description": "Build stronger mental endurance to absorb stressful deadlines and stay far away from Burnout.",
+      "effectSummary": "+15 Max Focus"
+    },
+    "second_wind": {
+      "name": "Second Wind",
+      "description": "Recover more Energy at the start of every Week to maintain a steady output.",
+      "effectSummary": "+4 Energy Recovery/wk"
+    },
+    "zen_routine": {
+      "name": "Zen Routine",
+      "description": "Structured weekly wind-down habits restore extra Focus every Week.",
+      "effectSummary": "+4 Focus Recovery/wk"
+    },
+    "code_craftsman": {
+      "name": "Code Craftsman",
+      "description": "Sharpen both your engineering execution and team communication permanently.",
+      "effectSummary": "+4 Programming, +2 Soft Skills"
+    },
+    "polymath_mind": {
+      "name": "Polymath Mind",
+      "description": "Accelerate Final Project progress and earn extra XP from every Job Task, Course, and Random Event.",
+      "effectSummary": "+4 Learning, +15% XP Gain"
+    },
+    "relentless_hunter": {
+      "name": "Relentless Hunter",
+      "description": "Scout the job market more aggressively with an extra weekly job search attempt.",
+      "effectSummary": "+1 Job Search Try/wk"
+    },
+    "wide_net": {
+      "name": "Wide Net",
+      "description": "Pull more Job Offers into every search batch to find stronger companies faster.",
+      "effectSummary": "+1 Job Offer per Search"
+    },
+    "curated_feed": {
+      "name": "Curated Feed",
+      "description": "Tune your job alerts so searches surface roles aligned with your skills and experience.",
+      "effectSummary": "+15% Good-Fit Job Chance"
+    },
+    "organized_tracker": {
+      "name": "Organized Tracker",
+      "description": "Track more open Job Offers side by side while preparing for interviews.",
+      "effectSummary": "+3 Bookmarked Job Slots"
+    },
+    "recruiter_rapport": {
+      "name": "Recruiter Rapport",
+      "description": "Keep recruiters warm so your bookmarked Job Offers are much less likely to expire each Week.",
+      "effectSummary": "+10% Bookmarked Retention"
+    },
+    "headhunter_magnet": {
+      "name": "Headhunter Magnet",
+      "description": "Top recruiters seek you out—boosting search volume, batch size, and role fit all at once.",
+      "effectSummary": "+1 Search Try, +1 Result, +15% Fit"
+    },
+    "lucky_break": {
+      "name": "Lucky Break",
+      "description": "Every Job Task or Final Project work session has a chance to spark a 2× critical progress burst.",
+      "effectSummary": "+20% Chance for 2× Progress"
+    },
+    "negotiator": {
+      "name": "Negotiator",
+      "description": "Command interviews and performance reviews with sharper framing and confidence.",
+      "effectSummary": "+10% Hire & +12% Promotion Odds"
+    },
+    "flow_state": {
+      "name": "Flow State",
+      "description": "Slip into deep focus effortlessly, reducing the Energy cost of Job Tasks and Final Projects.",
+      "effectSummary": "-4 Energy per Work Session"
+    },
+    "stress_buffer": {
+      "name": "Stress Buffer",
+      "description": "Healthy boundaries blunt the weekly Focus drain of demanding engineering roles.",
+      "effectSummary": "-3 Weekly Job Stress"
+    },
+    "fast_learner": {
+      "name": "Fast Learner",
+      "description": "Absorb concepts quickly for faster Final Projects and steadily higher XP across the run.",
+      "effectSummary": "+2 Learning, +10% XP Gain"
+    },
+    "salary_savvy": {
+      "name": "Salary Savvy",
+      "description": "Optimize compensation reviews and perks to boost your weekly paycheck.",
+      "effectSummary": "+8% Weekly Salary"
+    }
+  }
+}

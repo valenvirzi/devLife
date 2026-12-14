@@ -1,12 +1,14 @@
 import { useTranslation } from "react-i18next";
+import { getEffectiveWorkEnergyCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
 import { Zap } from "lucide-react";
 import { toast } from "../../store/useToastStore";
 
 const CourseFinalProject = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["common", "courses", "perks", "errors"]);
   const {
+    player,
     currentCourse,
     currentCourseFinalProject,
     addProgressToCurrentCourseFinalProject,
@@ -14,6 +16,10 @@ const CourseFinalProject = () => {
   } = useGameStore();
   const currentProgress = currentCourseFinalProject?.currentProgress ?? 0;
   const requiredProgress = currentCourseFinalProject?.requiredProgress ?? 1;
+  const effectiveEnergyCost = getEffectiveWorkEnergyCost(
+    player,
+    currentCourse?.statImpact.energy ?? 0,
+  );
   const percentage = Math.min(
     100,
     Math.max(0, (currentProgress / requiredProgress) * 100),
@@ -24,13 +30,17 @@ const CourseFinalProject = () => {
     : false;
 
   const handleWorkOnFinalProject = () => {
-    // TODO: Make currentEnergy always visible in the UI, specially when working on tasks and final projects, so the player can make informed decisions about when to work on them and when to rest, and also so they can see the impact of their energy stat on their work sessions. This will also allow us to implement mechanics that interact with energy in a more transparent way, like energy boosts or penalties based on certain actions or outcomes.
-
-    // TODO: Make bonusProgress come from minigame outcome
     const result = addProgressToCurrentCourseFinalProject(0);
-    if (result.error) {
+    if (!result.success) {
       toast.error(
         result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
+      );
+      return;
+    }
+
+    if (result.wasCritical) {
+      toast.success(
+        t("perks:notifications.luckyBreakCrit", { bonus: result.critBonus }),
       );
     }
   };
@@ -52,8 +62,16 @@ const CourseFinalProject = () => {
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("courses:courses.finalProject")}
           </span>
-          <span className={`text-text-muted text-sm font-medium`}>
-            {currentCourse?.duration ?? 0} {t("common.weeksLeft")}
+          <span
+            className={`text-sm font-medium ${
+              !isComplete && (currentCourse?.duration ?? 0) <= 1
+                ? "text-warning font-bold"
+                : "text-text-muted"
+            }`}
+          >
+            {t("courses:courses.weeksLeft", {
+              count: currentCourse?.duration ?? 0,
+            })}
           </span>
         </div>
 
@@ -87,7 +105,7 @@ const CourseFinalProject = () => {
       </div>
       <div className="flex items-center gap-1">
         <button
-          className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold transition-all active:scale-95 ${isComplete ? "bg-success text-button-text hover:brightness-110" : "bg-button text-button-text hover:brightness-110"}`}
+          className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
           type="button"
           onClick={isComplete ? handleClaimRewards : handleWorkOnFinalProject}
         >
@@ -98,9 +116,9 @@ const CourseFinalProject = () => {
           </span>
           {isComplete ? null : (
             <div className="flex items-center gap-0.5">
-              <Zap strokeWidth={3} className="text-energy-stat h-4 w-4" />
-              <span className="text-energy-stat font-medium tracking-wide">
-                {currentCourse?.statImpact.energy ?? 0}
+              <Zap strokeWidth={3} className="h-4 w-4" aria-hidden="true" />
+              <span className="font-medium tracking-wide">
+                {effectiveEnergyCost}
               </span>
             </div>
           )}

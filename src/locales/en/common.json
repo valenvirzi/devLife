@@ -9,9 +9,11 @@
   },
   "stats": {
     "energy": "Energy",
+    "currentEnergy": "Energy",
     "energyMax": "Max Energy",
     "energyRecovery": "Energy Recovery",
     "focus": "Focus",
+    "currentFocus": "Focus",
     "focusMax": "Max Focus",
     "focusRecovery": "Focus Recovery",
     "xp": "XP",
@@ -36,10 +38,12 @@
     "nextWeek": "Next week",
     "clickHere": "Click here",
     "week": "Week",
+    "weekShort": "wk",
     "weeksLeft": "weeks left",
     "save": "Save",
     "cancel": "Cancel",
     "confirm": "Confirm",
+    "continue": "Continue",
     "delete": "Delete",
     "close": "Close",
     "complete": "Complete",
@@ -47,10 +51,18 @@
     "rewards": "Rewards",
     "results": "results",
     "pendingUpgrades": "Pending Upgrades",
-    "resetGame": "Reset Game",
-    "resetGameConfirm": "Are you sure you want to reset the game\nThis action cannot be undone.\n(Settings and Achievements will be preserved.)",
-    "clearLocalStorage": "Clear Local Storage",
-    "clearLocalStorageConfirm": "Are you sure you want to clear all local storage for this site?\nThis action cannot be undone.",
+    "resetGame": "Reset Career Run",
+    "resetGameTitle": "Reset Career Run?",
+    "resetGameConfirm": "Are you sure you want to reset your current career run?\nThis action cannot be undone.\nSettings, Unlockable Themes, and Career History will be preserved.",
+    "resetGameSuccess": "Started a fresh career run.",
+    "clearLocalStorage": "Clear All Saved Data",
+    "clearLocalStorageTitle": "Clear All Saved Data?",
+    "clearLocalStorageConfirm": "Are you sure you want to clear all saved data for this site?\nThis will permanently erase your Career Run, Career History, Unlockable Themes, and settings.",
+    "editPlayerNameTitle": "Edit Player Name",
+    "editPlayerNameLabel": "Player Name",
+    "editPlayerNamePlaceholder": "Enter your name",
+    "editPlayerNameEmptyError": "Please enter a valid name.",
+    "playerNameUpdated": "Player name updated.",
     "storageWarning": "Storage warning",
     "storageWarningMsg": "This game uses local storage to save your progress. Clearing your local storage or using a different browser/device will result in loss of your saved data.",
     "understand": "I Understand",
@@ -82,5 +94,108 @@
     "settings": "Settings",
     "theme": "Theme",
     "language": "Language"
+  },
+  "decompress": {
+    "action": "Decompress",
+    "description": "Convert spare Energy into immediate Focus recovery.",
+    "costReward": "-{{energy}} Energy → +{{focus}} Focus",
+    "success": "Decompressed: -{{energy}} Energy, +{{focus}} Focus."
+  },
+  "weeklyOutlook": {
+    "title": "Weekly Outlook",
+    "cashflow": "Cashflow",
+    "salary": "Salary",
+    "livingExpenses": "Living Expenses",
+    "weeklyUpkeep": "Weekly Upkeep",
+    "expenses": "Expenses",
+    "net": "Net",
+    "vitalRates": "Next Week Vitals",
+    "jobStress": "Job Stress",
+    "netFocus": "Net Focus"
+  },
+  "weekRecap": {
+    "title": "Week {{week}} Recap",
+    "alertTitle": "Week {{week}} — Attention Needed",
+    "salary": "Salary",
+    "expenses": "Expenses",
+    "upkeep": "Upkeep",
+    "netCash": "Net Cash",
+    "expiredOffers_one": "{{count}} job offer expired",
+    "expiredOffers_other": "{{count}} job offers expired",
+    "dismiss": "Dismiss week recap",
+    "alerts": {
+      "focusDepletedTitle": "Burnout Warning (1/2)",
+      "focusDepletedMessage": "Your Focus reached 0! Recover Focus above 0 (use Decompress, Consumables, or lower job stress) before the next Week boundary or you will lose to Burnout.",
+      "negativeBalanceTitle": "Debt Warning ({{debtWeeks}}/{{maxDebtWeeks}})",
+      "negativeBalanceMessage": "You are ${{balance}} in debt (Week {{debtWeeks}} of {{maxDebtWeeks}} grace). Reach $0+ soon—3 consecutive Weeks in debt or falling below -$1,000 causes Bankruptcy."
+    }
+  },
+  "themes": {
+    "title": "Themes",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "selected": "Active",
+    "select": "Use theme",
+    "unlockHintLabel": "How to unlock",
+    "galleryHint": "Complete milestones to permanently unlock new themes across every Career Run.",
+    "unlockedToast": "Theme unlocked: {{theme}}! Check Settings to try it out.",
+    "categories": {
+      "default": "Default",
+      "dev-palette": "Dev Palette",
+      "ui-style": "UI Style"
+    },
+    "items": {
+      "dark": {
+        "name": "Dark Mode",
+        "description": "Deep navy surfaces with crisp blue accents."
+      },
+      "light": {
+        "name": "Light Mode",
+        "description": "Clean, high-contrast daylight palette."
+      },
+      "monokai": {
+        "name": "Monokai",
+        "description": "The classic editor palette with lime and cyan highlights."
+      },
+      "dracula": {
+        "name": "Dracula",
+        "description": "Moody purple-and-pink night theme."
+      },
+      "crt-terminal": {
+        "name": "CRT Terminal",
+        "description": "Phosphor green monospace with scanlines."
+      },
+      "synthwave-84": {
+        "name": "Synthwave '84",
+        "description": "Neon magenta and cyan over a retro grid."
+      },
+      "neo-brutalism": {
+        "name": "Neo-Brutalism",
+        "description": "Thick borders, hard offset shadows and punchy blocks."
+      },
+      "neumorphism": {
+        "name": "Neumorphism",
+        "description": "Soft, extruded dual-shadow tactile surfaces."
+      },
+      "claymorphism": {
+        "name": "Claymorphism",
+        "description": "Puffy, rounded 3D cards with inner depth."
+      },
+      "liquid-glass": {
+        "name": "Liquid Glass",
+        "description": "Frosted translucent surfaces over a glowing mesh gradient."
+      }
+    },
+    "unlockHints": {
+      "monokai": "Complete 3 Courses",
+      "dracula": "Survive 1 Year (52 Weeks)",
+      "crt-terminal": "Complete 10 Job Tasks",
+      "synthwave-84": "Reach $25,000 cash in a single run",
+      "neo-brutalism": "Earn your first Promotion",
+      "neumorphism": "Own 5 Passive Items at once",
+      "claymorphism": "Reach Mid-Level seniority",
+      "liquid-glass": "Win any Career Run"
+    },
+    "allUnlockedToast": "All themes unlocked (tester shortcut)."
   }
 }

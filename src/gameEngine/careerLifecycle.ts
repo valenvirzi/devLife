@@ -1,0 +1,526 @@
+import {
+  DEFAULT_CAREER_GOAL_ID,
+  resetCareerRunState,
+  type CareerRunState,
+  type PersistedGameState,
+} from "./initialRun";
+import type {
+  CareerGoalDefinition,
+  CareerGoalId,
+  CareerGoalProgress,
+} from "./interfaces/CareerGoal";
+import type {
+  CareerGrade,
+  CareerOutcome,
+  CareerScorecard,
+} from "./interfaces/CareerScorecard";
+import type { PassiveItem } from "./interfaces/Item";
+import type { Job } from "./interfaces/Job";
+import type { Player } from "./interfaces/Player";
+import { ALL_ITEMS } from "./itemsGeneration";
+import { getItemResaleValue } from "./shopEngine";
+
+export const CAREER_HORIZON_WEEKS = 520;
+export const BURNOUT_ZERO_FOCUS_LIMIT = 2;
+export const BANKRUPTCY_DEBT_WEEKS_LIMIT = 3;
+export const BANKRUPTCY_INSOLVENCY_FLOOR = -1000;
+export const FINANCIAL_FREEDOM_TARGET_MONEY = 50000;
+export const POLYGLOT_TARGET_SKILL = 75;
+
+export const SENIORITY_RANK_ORDER: readonly string[] = [
+  "Unemployed",
+  "Intern",
+  "Trainee",
+  "Junior",
+  "Mid-Level",
+  "Senior",
+  "Lead",
+];
+
+export const CAREER_GOALS: readonly CareerGoalDefinition[] = [
+  {
+    id: "climb_to_lead",
+    titleKey: "career:goals.climb_to_lead.title",
+    descriptionKey: "career:goals.climb_to_lead.description",
+    targetSummaryKey: "career:goals.climb_to_lead.target",
+    targetValue: SENIORITY_RANK_ORDER.length - 1,
+  },
+  {
+    id: "financial_freedom",
+    titleKey: "career:goals.financial_freedom.title",
+    descriptionKey: "career:goals.financial_freedom.description",
+    targetSummaryKey: "career:goals.financial_freedom.target",
+    targetValue: FINANCIAL_FREEDOM_TARGET_MONEY,
+  },
+  {
+    id: "full_stack_polyglot",
+    titleKey: "career:goals.full_stack_polyglot.title",
+    descriptionKey: "career:goals.full_stack_polyglot.description",
+    targetSummaryKey: "career:goals.full_stack_polyglot.target",
+    targetValue: POLYGLOT_TARGET_SKILL,
+  },
+];
+
+export function getCareerGoalById(goalId: CareerGoalId): CareerGoalDefinition {
+  return (
+    CAREER_GOALS.find((goal) => goal.id === goalId) ??
+    CAREER_GOALS.find((goal) => goal.id === DEFAULT_CAREER_GOAL_ID)!
+  );
+}
+
+export function getSeniorityRank(seniority: string): number {
+  const index = SENIORITY_RANK_ORDER.indexOf(seniority);
+  return index >= 0 ? index : 0;
+}
+
+export function getHigherSeniority(
+  currentPeak: string,
+  candidate?: string | null,
+): string {
+  if (!candidate) return currentPeak;
+  return getSeniorityRank(candidate) > getSeniorityRank(currentPeak)
+    ? candidate
+    : currentPeak;
+}
+
+export function updateRunPeakMetrics<T extends CareerRunState>(
+  state: T,
+  job?: Job | null,
+): T {
+  const candidateJob = job !== undefined ? job : state.currentJob;
+  if (!candidateJob) return state;
+
+  const nextPeakSeniority = getHigherSeniority(
+    state.peakSeniority,
+    candidateJob.seniorityLevel,
+  );
+  const nextPeakSalary = Math.max(state.peakSalary, candidateJob.salary);
+
+  if (
+    nextPeakSeniority === state.peakSeniority &&
+    nextPeakSalary === state.peakSalary
+  ) {
+    return state;
+  }
+
+  return {
+    ...state,
+    peakSeniority: nextPeakSeniority,
+    peakSalary: nextPeakSalary,
+  };
+}
+
+export function startNewCareer<T extends PersistedGameState>(
+  state: T,
+  options: { playerName: string; careerGoalId: CareerGoalId },
+): T {
+  const fresh = resetCareerRunState(state, {
+    playerName: options.playerName,
+    careerGoalId: options.careerGoalId,
+    startImmediately: true,
+  });
+
+  return {
+    ...state,
+    ...fresh,
+  };
+}
+
+export function enterCareerSetup<T extends PersistedGameState>(state: T): T {
+  const fresh = resetCareerRunState(state, {
+    startImmediately: false,
+  });
+
+  return {
+    ...state,
+    ...fresh,
+  };
+}
+
+export function evaluateCareerGoalProgress(
+  state: CareerRunState,
+): CareerGoalProgress {
+  const goalId = state.careerGoalId;
+
+  if (goalId === "climb_to_lead") {
+    const currentSeniority = state.currentJob?.seniorityLevel ?? "Unemployed";
+    const currentRank = getSeniorityRank(currentSeniority);
+    const targetRank = SENIORITY_RANK_ORDER.length - 1;
+    const isAchieved = currentSeniority === "Lead";
+    const progressPercent = Math.min(
+      100,
+      Math.round((currentRank / targetRank) * 100),
+    );
+
+    return {
+      goalId,
+      isAchieved,
+      progressPercent,
+      currentValue: currentRank,
+      targetValue: targetRank,
+      currentSeniority,
+    };
+  }
+
+  if (goalId === "financial_freedom") {
+    const currentMoney = state.player.money;
+    const isAchieved = currentMoney >= FINANCIAL_FREEDOM_TARGET_MONEY;
+    const clampedMoney = Math.max(0, currentMoney);
+    const progressPercent = Math.min(
+      100,
+      Math.round((clampedMoney / FINANCIAL_FREEDOM_TARGET_MONEY) * 100),
+    );
+
+    return {
+      goalId,
+      isAchieved,
+      progressPercent,
+      currentValue: currentMoney,
+      targetValue: FINANCIAL_FREEDOM_TARGET_MONEY,
+    };
+  }
+
+  // full_stack_polyglot
+  const frontEndSkill = state.player.skills.specializations.frontEnd ?? 0;
+  const backEndSkill = state.player.skills.specializations.backEnd ?? 0;
+  const isAchieved =
+    frontEndSkill >= POLYGLOT_TARGET_SKILL &&
+    backEndSkill >= POLYGLOT_TARGET_SKILL;
+  const cappedFrontEnd = Math.min(POLYGLOT_TARGET_SKILL, Math.max(0, frontEndSkill));
+  const cappedBackEnd = Math.min(POLYGLOT_TARGET_SKILL, Math.max(0, backEndSkill));
+  const progressPercent = Math.min(
+    100,
+    Math.round(((cappedFrontEnd + cappedBackEnd) / (POLYGLOT_TARGET_SKILL * 2)) * 100),
+  );
+
+  return {
+    goalId,
+    isAchieved,
+    progressPercent,
+    currentValue: Math.min(frontEndSkill, backEndSkill),
+    targetValue: POLYGLOT_TARGET_SKILL,
+    frontEndSkill,
+    backEndSkill,
+  };
+}
+
+export function isCareerGoalAchieved(state: CareerRunState): boolean {
+  return evaluateCareerGoalProgress(state).isAchieved;
+}
+
+const SENIORITY_GRADE_POINTS: Readonly<Record<string, number>> = {
+  Unemployed: 0,
+  Intern: 4,
+  Trainee: 8,
+  Junior: 14,
+  "Mid-Level": 20,
+  Senior: 25,
+  Lead: 30,
+};
+
+const GRADE_RANK: Readonly<Record<CareerGrade, number>> = {
+  D: 1,
+  C: 2,
+  B: 3,
+  A: 4,
+  S: 5,
+};
+
+export interface CareerGradeBreakdown {
+  grade: CareerGrade;
+  score: number;
+}
+
+export interface BuildScorecardOptions {
+  id?: string;
+  completedAt?: string;
+  itemsCatalog?: readonly PassiveItem[];
+}
+
+export type ContinueEndlessErrorCode = "cannotContinueEndless";
+
+export type ContinueEndlessResult<T extends CareerRunState = CareerRunState> =
+  | { ok: true; state: T }
+  | { ok: false; error: ContinueEndlessErrorCode };
+
+export interface CareerHistorySummary {
+  totalRuns: number;
+  victories: number;
+  bestGrade: CareerGrade | null;
+  bestRun: CareerScorecard | null;
+  highestNetWorth: number;
+  longestRunWeeks: number;
+}
+
+function getPlayerAcquiredPerks(player: Player): string[] {
+  return Array.isArray(player.acquiredPerks) ? [...player.acquiredPerks] : [];
+}
+
+export function calculateNetWorth(
+  state: CareerRunState,
+  itemsCatalog: readonly PassiveItem[] = ALL_ITEMS,
+): number {
+  const catalogById = new Map(itemsCatalog.map((item) => [item.id, item]));
+  let assetsResaleValue = 0;
+
+  for (const itemId of state.player.ownedPassiveItemsIds) {
+    const item = catalogById.get(itemId);
+    if (item) {
+      assetsResaleValue += getItemResaleValue(item);
+    }
+  }
+
+  return state.player.money + assetsResaleValue;
+}
+
+export function calculateCareerGrade(
+  state: CareerRunState,
+  outcome: CareerOutcome,
+  itemsCatalog: readonly PassiveItem[] = ALL_ITEMS,
+): CareerGradeBreakdown {
+  const peakSeniority = getHigherSeniority(
+    state.peakSeniority,
+    state.currentJob?.seniorityLevel,
+  );
+  const seniorityPoints = SENIORITY_GRADE_POINTS[peakSeniority] ?? 0;
+
+  const netWorth = calculateNetWorth(state, itemsCatalog);
+  const netWorthPoints = Math.min(
+    25,
+    Math.floor((Math.max(0, netWorth) / FINANCIAL_FREEDOM_TARGET_MONEY) * 25),
+  );
+
+  const levelPoints = Math.min(10, Math.max(0, state.player.level - 1));
+  const specs = Object.values(state.player.skills.specializations);
+  const topSpec = specs.length > 0 ? Math.max(...specs) : 0;
+  const avgCoreAttr =
+    (state.player.programmingSkills +
+      state.player.softSkills +
+      state.player.learningSkills) /
+    3;
+  const skillMasteryPoints = Math.min(
+    10,
+    Math.round((topSpec + avgCoreAttr) / 20),
+  );
+
+  const taskPoints = Math.min(10, Math.floor(state.totalTasksCompleted / 3));
+  const coursePoints = Math.min(
+    5,
+    Math.floor(state.player.completedCoursesIds.length / 2),
+  );
+
+  const outcomeBonus =
+    outcome === "goal_achieved" ? 15 : outcome === "career_horizon" ? 5 : 0;
+
+  const score =
+    seniorityPoints +
+    netWorthPoints +
+    levelPoints +
+    skillMasteryPoints +
+    taskPoints +
+    coursePoints +
+    outcomeBonus;
+
+  let grade: CareerGrade;
+  if (score >= 80) {
+    grade = "S";
+  } else if (score >= 62) {
+    grade = "A";
+  } else if (score >= 42) {
+    grade = "B";
+  } else if (score >= 22) {
+    grade = "C";
+  } else {
+    grade = "D";
+  }
+
+  // Defeated runs (Burnout or Bankruptcy) cap out at Grade B
+  const isDefeat = outcome === "burnout" || outcome === "bankruptcy";
+  if (isDefeat && (grade === "S" || grade === "A")) {
+    grade = "B";
+  }
+
+  return { grade, score };
+}
+
+export function buildCareerScorecard(
+  state: CareerRunState,
+  outcome: CareerOutcome,
+  options?: BuildScorecardOptions,
+): CareerScorecard {
+  const completedAt = options?.completedAt ?? new Date().toISOString();
+  const id =
+    options?.id ?? `run-${completedAt}-${state.currentWeek}-${outcome}`;
+  const peakSeniority = getHigherSeniority(
+    state.peakSeniority,
+    state.currentJob?.seniorityLevel,
+  );
+  const peakSalary = Math.max(state.peakSalary, state.currentJob?.salary ?? 0);
+  const netWorth = calculateNetWorth(state, options?.itemsCatalog);
+  const { grade } = calculateCareerGrade(state, outcome, options?.itemsCatalog);
+  const acquiredPerks = getPlayerAcquiredPerks(state.player);
+
+  return {
+    id,
+    playerName: state.player.name,
+    completedAt,
+    outcome,
+    careerGoalId: state.careerGoalId,
+    grade,
+    weeksPlayed: state.currentWeek,
+    peakSeniority,
+    peakSalary,
+    netWorth,
+    highestLevel: state.player.level,
+    tasksCompleted: state.totalTasksCompleted,
+    coursesCompleted: state.player.completedCoursesIds.length,
+    acquiredPerks,
+  };
+}
+
+export function appendScorecardToHistory(
+  history: readonly CareerScorecard[],
+  scorecard: CareerScorecard,
+): CareerScorecard[] {
+  if (history.some((entry) => entry.id === scorecard.id)) {
+    return [...history];
+  }
+  return [scorecard, ...history];
+}
+
+function isPersistedWithHistory(
+  state: CareerRunState,
+): state is PersistedGameState {
+  return (
+    "careerHistory" in state &&
+    Array.isArray((state as Partial<PersistedGameState>).careerHistory)
+  );
+}
+
+export function finalizeCareerRunOutcome<T extends CareerRunState>(
+  state: T,
+  outcome: CareerOutcome,
+  options?: BuildScorecardOptions,
+): { state: T; scorecard: CareerScorecard } {
+  const withPeaks = updateRunPeakMetrics(state);
+  const scorecard = buildCareerScorecard(withPeaks, outcome, options);
+  const isDefeat = outcome === "burnout" || outcome === "bankruptcy";
+
+  let nextState: T = {
+    ...withPeaks,
+    runStatus: isDefeat ? "failed" : "completed",
+    activeScorecard: scorecard,
+  };
+
+  if (isPersistedWithHistory(nextState) && !nextState.hasRecordedRunScorecard) {
+    nextState = {
+      ...nextState,
+      careerHistory: appendScorecardToHistory(nextState.careerHistory, scorecard),
+      hasRecordedRunScorecard: true,
+    };
+  }
+
+  return { state: nextState, scorecard };
+}
+
+export function checkImmediateCareerGoalVictory<T extends CareerRunState>(
+  state: T,
+  options?: BuildScorecardOptions,
+): { state: T; scorecard: CareerScorecard | null } {
+  const withPeaks = updateRunPeakMetrics(state);
+
+  if (
+    withPeaks.runStatus !== "active" ||
+    withPeaks.isEndlessMode ||
+    withPeaks.activeScorecard !== null
+  ) {
+    return { state: withPeaks, scorecard: null };
+  }
+
+  if (!isCareerGoalAchieved(withPeaks)) {
+    return { state: withPeaks, scorecard: null };
+  }
+
+  return finalizeCareerRunOutcome(withPeaks, "goal_achieved", options);
+}
+
+export function continueEndlessMode<T extends CareerRunState>(
+  state: T,
+): ContinueEndlessResult<T> {
+  const scorecard = state.activeScorecard;
+  const canContinue =
+    scorecard !== null &&
+    (scorecard.outcome === "goal_achieved" ||
+      scorecard.outcome === "career_horizon");
+
+  if (!canContinue) {
+    return { ok: false, error: "cannotContinueEndless" };
+  }
+
+  return {
+    ok: true,
+    state: {
+      ...state,
+      isEndlessMode: true,
+      runStatus: "active",
+      activeScorecard: null,
+    },
+  };
+}
+
+export function isVictoryOutcome(outcome: CareerOutcome): boolean {
+  return outcome === "goal_achieved" || outcome === "career_horizon";
+}
+
+export function summarizeCareerHistory(
+  history: readonly CareerScorecard[],
+): CareerHistorySummary {
+  if (history.length === 0) {
+    return {
+      totalRuns: 0,
+      victories: 0,
+      bestGrade: null,
+      bestRun: null,
+      highestNetWorth: 0,
+      longestRunWeeks: 0,
+    };
+  }
+
+  let victories = 0;
+  let bestRun: CareerScorecard = history[0];
+  let highestNetWorth = history[0].netWorth;
+  let longestRunWeeks = history[0].weeksPlayed;
+
+  for (const entry of history) {
+    if (isVictoryOutcome(entry.outcome)) {
+      victories += 1;
+    }
+    if (entry.netWorth > highestNetWorth) {
+      highestNetWorth = entry.netWorth;
+    }
+    if (entry.weeksPlayed > longestRunWeeks) {
+      longestRunWeeks = entry.weeksPlayed;
+    }
+
+    const entryGradeRank = GRADE_RANK[entry.grade];
+    const bestGradeRank = GRADE_RANK[bestRun.grade];
+    if (
+      entryGradeRank > bestGradeRank ||
+      (entryGradeRank === bestGradeRank && entry.netWorth > bestRun.netWorth) ||
+      (entryGradeRank === bestGradeRank &&
+        entry.netWorth === bestRun.netWorth &&
+        entry.weeksPlayed > bestRun.weeksPlayed)
+    ) {
+      bestRun = entry;
+    }
+  }
+
+  return {
+    totalRuns: history.length,
+    victories,
+    bestGrade: bestRun.grade,
+    bestRun,
+    highestNetWorth,
+    longestRunWeeks,
+  };
+}

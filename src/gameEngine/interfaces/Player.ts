@@ -5,6 +5,7 @@ export interface Player {
   level: number;
   currentXp: number;
   pendingUpgrades: number;
+  acquiredPerks: string[];
 
   // Base stats
   // Current stats

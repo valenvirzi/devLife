@@ -1,24 +1,17 @@
+import { useState } from "react";
 import { Ban } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../store/useGameStore";
 import { toast } from "../../store/useToastStore";
+import { ConfirmModal } from "../modals";
 
 const DropCourseBtn = () => {
   const { t } = useTranslation();
   const { dropCurrentCourse } = useGameStore();
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-  const handleDropCourse = () => {
-    if (
-      !confirm(
-        t(
-          "Are you sure you want to drop your current course? All progress will be lost.",
-        ),
-      )
-    ) {
-      toast.info(t("courses:courses.dropCancelled"));
-      return;
-    }
-
+  const handleConfirmDrop = () => {
+    setIsConfirmOpen(false);
     const result = dropCurrentCourse();
     if (result.success) {
       toast.success(t("courses:courses.dropped"));
@@ -27,15 +20,31 @@ const DropCourseBtn = () => {
     }
   };
 
+  const handleCancelDrop = () => {
+    setIsConfirmOpen(false);
+    toast.info(t("courses:courses.dropCancelled"));
+  };
+
   return (
-    <button
-      className="border-error text-error bg-error/20 flex cursor-pointer items-center justify-center gap-1 rounded-sm border p-1"
-      onClick={handleDropCourse}
-      type="button"
-    >
-      <Ban className="h-4 w-4" />
-      <span className="text-xs">{t("courses:courses.dropCourse")}</span>
-    </button>
+    <>
+      <button
+        className="ui-button-danger flex cursor-pointer items-center justify-center gap-1 p-1"
+        onClick={() => setIsConfirmOpen(true)}
+        type="button"
+      >
+        <Ban className="h-4 w-4" />
+        <span className="text-xs">{t("courses:courses.dropCourse")}</span>
+      </button>
+      <ConfirmModal
+        isOpen={isConfirmOpen}
+        title={t("courses:courses.dropCourseTitle")}
+        message={t("courses:courses.dropCourseConfirm")}
+        confirmLabel={t("courses:courses.dropCourse")}
+        variant="danger"
+        onConfirm={handleConfirmDrop}
+        onCancel={handleCancelDrop}
+      />
+    </>
   );
 };
 

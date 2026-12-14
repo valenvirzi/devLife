@@ -1,9 +1,254 @@
 {
   "events": {
-    "title": "Evento",
+    "title": "Evento Aleatorio",
+    "badge": "Evento de Semana {{week}}",
     "positive": "¡Excelentes noticias!",
-    "negative": "¡No!",
+    "negative": "¡Oh no!",
     "neutral": "Interesante...",
-    "choice": "¿Qué harás?"
+    "choice": "Elige cómo responder",
+    "resolveRequiredHint": "Resuelve este evento antes de avanzar a la siguiente Semana.",
+    "categories": {
+      "work": "Trabajo",
+      "career": "Carrera",
+      "personal": "Vida Dev",
+      "market": "Mercado Laboral",
+      "stress": "Bienestar"
+    },
+    "outcome": {
+      "levelUp_one": "¡Subiste de nivel! (+{{count}} mejora pendiente)",
+      "levelUp_other": "¡Subiste de nivel! (+{{count}} mejoras pendientes)",
+      "bonusOffer_one": "+{{count}} Oferta de Empleo añadida",
+      "bonusOffer_other": "+{{count}} Ofertas de Empleo añadidas",
+      "searchReset": "Búsquedas de empleo restauradas",
+      "salaryRaise": "+${{amount}}/sem de aumento salarial",
+      "taskProgress": "+{{amount}} progreso en Tarea Laboral",
+      "courseProgress": "+{{amount}} progreso en Proyecto Final"
+    }
+  },
+  "deck": {
+    "weekend_hackathon": {
+      "title": "Hackathon de Fin de Semana",
+      "prompt": "Hoy arranca un hackathon local de 48 horas con premios en efectivo y fundadores tech evaluando demos el domingo.",
+      "choices": {
+        "a": {
+          "label": "Programar y Entregar Todo el Finde",
+          "preview": "-30 Energía, -10 Cognición · +$200, +180 XP, +2 Programación",
+          "outcome": "¡Lanzaste una demo funcional el domingo por la tarde y te llevaste un premio!"
+        },
+        "b": {
+          "label": "Asistir a Charlas y Hacer Networking",
+          "preview": "-10 Energía · +10 Cognición, +60 XP, +2 Habilidades Blandas",
+          "outcome": "Evitaste el desvelo extremo, charlaste con colegas y volviste con nuevas ideas."
+        }
+      }
+    },
+    "recruiter_cold_dm": {
+      "title": "Mensaje Frío de Reclutador",
+      "prompt": "Una persona de reclutamiento técnico te escribe por una vacante confidencial que encaja con tu stack y propone una llamada breve.",
+      "choices": {
+        "a": {
+          "label": "Tomar la Llamada Introductoria",
+          "preview": "-15 Energía, -5 Cognición · +1 Oferta de Empleo, reinicia Búsquedas, +1 Hab. Blandas",
+          "outcome": "La charla fluyó genial: llegó una nueva Oferta de Empleo a tu tablero y renovaste tus búsquedas."
+        },
+        "b": {
+          "label": "Rechazar con Cortesía y Seguir Enfocado",
+          "preview": "+12 Cognición, +40 XP",
+          "outcome": "Protegiste tu agenda y mantuviste la mente despejada para tus prioridades actuales."
+        }
+      }
+    },
+    "open_source_spotlight": {
+      "title": "PR Destacado en Open Source",
+      "prompt": "Un pull request tuyo en una librería popular llegó a portada y los mantenedores te piden liderar los ajustes de seguimiento.",
+      "choices": {
+        "a": {
+          "label": "Mantener el Hilo de la Funcionalidad",
+          "preview": "-20 Energía, -5 Cognición · +140 XP, +2 Programación, +5 JS/TS, +1 Oferta",
+          "outcome": "Tu seguimiento impecable impresionó a la comunidad y llamó la atención de un líder técnico."
+        },
+        "b": {
+          "label": "Celebrar y Dar un Paso Atrás",
+          "preview": "+10 Cognición, +80 XP, +1 Habilidades Blandas",
+          "outcome": "Agradeciste el reconocimiento, capitalizaste el logro y evitaste el desgaste del mantenimiento."
+        }
+      }
+    },
+    "surprise_laptop_repair": {
+      "title": "Reparación Sorpresa de Laptop",
+      "prompt": "En plena compilación, los ventiladores de tu laptop rugen y la pantalla empieza a parpadear. No puedes ignorarlo.",
+      "choices": {
+        "a": {
+          "label": "Pagar Reparación Exprés",
+          "preview": "-$160 Efectivo · +10 Energía, +10 Cognición",
+          "outcome": "El taller cambió pasta térmica y flex el mismo día; tu equipo vuelve a volar."
+        },
+        "b": {
+          "label": "Arreglarla Tú con Repuestos",
+          "preview": "-25 Energía, -10 Cognición · +2 Aprendizaje, +70 XP",
+          "outcome": "Una madrugada entre destornilladores y foros dio fruto: ahorraste dinero y aprendiste diagnóstico de hardware."
+        }
+      }
+    },
+    "tech_meetup_panel": {
+      "title": "Panel en Meetup Tech Local",
+      "prompt": "Se cayó un ponente del meetup de esta noche y la organización te pregunta si te sumas al panel de charlas relámpago.",
+      "choices": {
+        "a": {
+          "label": "Subir al Micrófono",
+          "preview": "-15 Energía, -8 Cognición · +3 Hab. Blandas, +90 XP, +1 Oferta de Empleo",
+          "outcome": "Tus respuestas honestas conquistaron a la sala y un engineering lead te compartió una vacante."
+        },
+        "b": {
+          "label": "Escuchar desde el Público",
+          "preview": "-5 Energía · +8 Cognición, +2 Aprendizaje, +50 XP",
+          "outcome": "Tomaste apuntes valiosos desde primera fila sin la adrenalina del escenario."
+        }
+      }
+    },
+    "isp_outage_crunch": {
+      "title": "Corte de Internet en Casa",
+      "prompt": "Tu fibra óptica cae por completo justo cuando entrabas en estado de flujo, y el proveedor estima un corte de todo el día.",
+      "choices": {
+        "a": {
+          "label": "Pagar Pase Diario de Coworking",
+          "preview": "-$45 Efectivo · +12 Cognición, +80 XP",
+          "outcome": "Wi-Fi veloz y una cabina silenciosa convirtieron el corte en una jornada súper productiva."
+        },
+        "b": {
+          "label": "Usar Datos y Depurar Sin Conexión",
+          "preview": "-15 Energía, -8 Cognición · +2 Programación, +3 SQL",
+          "outcome": "Trabajar con documentación local y bases de prueba fue duro, pero afiló tus habilidades técnicas."
+        }
+      }
+    },
+    "algorithm_study_group": {
+      "title": "Grupo de Estudio de Algoritmos",
+      "prompt": "Un grupo de desarrolladores te invita a su sesión semanal de práctica de entrevistas técnicas y diseño de sistemas.",
+      "choices": {
+        "a": {
+          "label": "Practicar Ejercicios en Pizarra",
+          "preview": "-20 Energía, -5 Cognición · +2 Programación, +2 Aprendizaje, +100 XP",
+          "outcome": "Resolver grafos y casos borde te dejó cansado, pero notablemente más ágil para pensar soluciones."
+        },
+        "b": {
+          "label": "Compartir Anécdotas y Relajarte",
+          "preview": "+15 Cognición, +2 Habilidades Blandas",
+          "outcome": "Reírte de bugs históricos con colegas te quitó un gran peso de encima."
+        }
+      }
+    },
+    "freelance_bug_bounty": {
+      "title": "Micro Recompensa por Bug",
+      "prompt": "Un pequeño equipo SaaS publica una recompensa urgente por una noche para corregir una regresión antes de su lanzamiento.",
+      "choices": {
+        "a": {
+          "label": "Cazar el Bug por Efectivo",
+          "preview": "-25 Energía, -10 Cognición · +$220 Efectivo, +60 XP",
+          "outcome": "Aislaste la condición de carrera, enviaste un parche limpio y cobraste la recompensa."
+        },
+        "b": {
+          "label": "Pasar y Proteger tu Noche",
+          "preview": "+15 Energía, +10 Cognición",
+          "outcome": "Cerraste la laptop temprano, dormiste de maravilla y amaneciste con pilas cargadas."
+        }
+      }
+    },
+    "production_outage": {
+      "title": "Caída en Producción",
+      "prompt": "¡Las alertas suenan a las 2 AM! La latencia del checkout se dispara en producción y los errores se acumulan rápido.",
+      "choices": {
+        "a": {
+          "label": "Liderar el Rollback de Emergencia",
+          "preview": "-30 Energía, -15 Cognición · +$250 bono, +160 XP, +2 Programación, +25 Progreso Tarea",
+          "outcome": "Estabilizaste producción antes del amanecer, ganando un bono de guardia y el respeto del equipo."
+        },
+        "b": {
+          "label": "Seguir el Runbook y Hacer Traspaso",
+          "preview": "-10 Energía · +5 Cognición, +1 Habilidades Blandas, +40 XP",
+          "outcome": "Documentaste el incidente con calma y lo traspasaste a la guardia principal sin quemarte."
+        }
+      }
+    },
+    "architecture_review": {
+      "title": "Debate de Arquitectura",
+      "prompt": "El equipo senior está dividido entre lanzar un parche rápido hoy o refactorizar un servicio clave antes del próximo hito.",
+      "choices": {
+        "a": {
+          "label": "Impulsar el Refactor Limpio",
+          "preview": "-20 Energía, -10 Cognición · +2 Programación, +4 Front-end/Back-end, +120 XP",
+          "outcome": "Tu prototipo con métricas zanjó el debate y elevó tu criterio de arquitectura."
+        },
+        "b": {
+          "label": "Facilitar un Acuerdo Pragmático",
+          "preview": "-10 Energía · +5 Cognición, +3 Hab. Blandas, +3 Team Lead, +70 XP",
+          "outcome": "Alineaste a ambas posturas en un despliegue gradual, demostrando liderazgo técnico."
+        }
+      }
+    },
+    "manager_comp_checkin": {
+      "title": "Charla Inesperada con tu Manager",
+      "prompt": "Tu manager te aparta tras un gran sprint para reconocer tu constancia y te pregunta qué te ayudaría más este trimestre.",
+      "choices": {
+        "a": {
+          "label": "Negociar un Aumento por Mérito",
+          "preview": "-10 Energía, -5 Cognición · +5% Aumento Salarial, +1 Habilidades Blandas",
+          "outcome": "Llegaste con evidencias claras de tu impacto y conseguiste un aumento salarial permanente."
+        },
+        "b": {
+          "label": "Pedir Días Pagos de Recarga",
+          "preview": "+25 Energía, +25 Cognición",
+          "outcome": "Tu manager aprobó días libres pagos adicionales y regresaste completamente renovado."
+        }
+      }
+    },
+    "legacy_spaghetti_module": {
+      "title": "Módulo Legacy Espagueti",
+      "prompt": "Te topas con un módulo sin documentación de 3.000 líneas de 2016 justo en medio del entregable actual de tu equipo.",
+      "choices": {
+        "a": {
+          "label": "Documentar y Escribir Tests",
+          "preview": "-25 Energía, -8 Cognición · +2 Aprendizaje, +130 XP, +30 Progreso Tarea",
+          "outcome": "Los tests de caracterización desenredaron el código y aceleraron tu Tarea Laboral."
+        },
+        "b": {
+          "label": "Aislarlo Detrás de un Adaptador",
+          "preview": "-10 Energía · +8 Cognición, +1 Programación, +60 XP",
+          "outcome": "Encapsulaste el caos tras una interfaz limpia y mantuviste el estrés del sprint a raya."
+        }
+      }
+    },
+    "burnout_checkin": {
+      "title": "Chequeo de Burnout",
+      "prompt": "Una amistad cercana nota que llevas toda la semana pegado a logs de terminal pasada la medianoche y te pregunta cómo estás.",
+      "choices": {
+        "a": {
+          "label": "Desconectarte el Fin de Semana",
+          "preview": "-15 Energía · +30 Cognición, +1 Habilidades Blandas",
+          "outcome": "Alejarte de las pantallas despejó la niebla mental y te sacó del borde del agotamiento."
+        },
+        "b": {
+          "label": "Empujar Hasta Terminar el Sprint",
+          "preview": "-10 Cognición · +$120 Efectivo, +110 XP, +2 Programación",
+          "outcome": "Soportaste el cansancio por resultados y dinero extra, aunque terminaste con los nervios tensos."
+        }
+      }
+    },
+    "mentor_office_hours": {
+      "title": "Tutoría con Mentor del Curso",
+      "prompt": "Un instructor de tu Curso activo abre un espacio sorpresa de revisión de código 1 a 1 esta Semana.",
+      "choices": {
+        "a": {
+          "label": "Hacer Pairing en tu Proyecto Final",
+          "preview": "-15 Energía, -5 Cognición · +40 Progreso Proyecto Final, +3 Aprendizaje, +90 XP",
+          "outcome": "El feedback en vivo destrabó dos bugs difíciles e impulsó tu Proyecto Final."
+        },
+        "b": {
+          "label": "Pedir Consejos de Carrera y Stack",
+          "preview": "+12 Cognición, +2 Habilidades Blandas, +60 XP, +1 Oferta de Empleo",
+          "outcome": "Su guía despejó tus dudas y además te compartió una recomendación laboral de su red."
+        }
+      }
+    }
   }
 }

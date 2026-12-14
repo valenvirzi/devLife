@@ -10,6 +10,7 @@ interface MainStatHeaderProps {
   current: number;
   max: number;
   recovery: number;
+  stress?: number;
 }
 
 export default function MainStatHeader({
@@ -20,8 +21,17 @@ export default function MainStatHeader({
   current,
   max,
   recovery,
+  stress = 0,
 }: MainStatHeaderProps) {
   const { t } = useTranslation();
+  const netRate = recovery - stress;
+  const formattedRate = netRate >= 0 ? `+${netRate}` : `${netRate}`;
+  const rateColorClass =
+    netRate < 0
+      ? "text-error"
+      : stress > 0 && netRate === 0
+        ? "text-warning"
+        : "";
 
   return (
     <div className="flex items-center gap-2 px-5">
@@ -43,10 +53,13 @@ export default function MainStatHeader({
       </article>
       <article
         className={`${border} relative flex items-center justify-center self-stretch rounded-full border p-1 px-2`}
+        title={stress > 0 ? `+${recovery} - ${stress}` : undefined}
       >
-        <div className="flex items-center justify-center text-xs">
-          <span className="font-semibold">+{recovery}</span>
-          <span className="text-text-muted">/{t("common.week")}</span>
+        <div className="flex items-center justify-center text-xs whitespace-nowrap">
+          <span className={`font-semibold ${rateColorClass}`}>
+            {formattedRate}
+          </span>
+          <span className="text-text-muted">/{t("common.weekShort")}</span>
         </div>
       </article>
     </div>

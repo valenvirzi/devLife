@@ -1,0 +1,106 @@
+{
+  "setup": {
+    "eyebrow": "Nueva Carrera",
+    "title": "Inicia tu Carrera de Desarrollador",
+    "subtitle": "Comienza a los 18 años con $250 y 520 Semanas para dejar huella. Equilibra Energía, Cognición, habilidades y dinero para lograr tu Meta de Carrera antes del Burnout o la Bancarrota.",
+    "nameLabel": "Nombre del Desarrollador",
+    "namePlaceholder": "Ingresa tu nombre (ej. Ada)",
+    "nameError": "Por favor, ingresa un nombre para iniciar tu Carrera.",
+    "goalSectionTitle": "Elige tu Meta de Carrera",
+    "goalSectionHint": "Completa tu meta antes de tiempo o alcanza el Horizonte de Carrera de 520 Semanas para recibir tu Boleta de Carrera.",
+    "baselineSummary": "Base: 18 años · $250 · 100 Energía y Cognición · $40/sem gastos",
+    "startButton": "Iniciar Carrera",
+    "selectedBadge": "Seleccionada"
+  },
+  "goals": {
+    "climb_to_lead": {
+      "title": "Ascender a Lead",
+      "description": "Escala en la carrera de ingeniería y consigue cualquier puesto de nivel Lead.",
+      "target": "Ocupar un puesto Lead"
+    },
+    "financial_freedom": {
+      "title": "Libertad Financiera",
+      "description": "Haz crecer tus ingresos, controla el Mantenimiento semanal y ahorra $50,000 en efectivo.",
+      "target": "Alcanzar $50,000 en efectivo"
+    },
+    "full_stack_polyglot": {
+      "title": "Políglota Full-Stack",
+      "description": "Domina ambos lados del stack alcanzando nivel 75 en Front-end y Back-end.",
+      "target": "Front-end 75 y Back-end 75"
+    }
+  },
+  "goalCard": {
+    "title": "Meta de Carrera",
+    "endlessBadge": "Modo Sin Fin",
+    "horizonProgress": "Horizonte de Carrera: Semana {{current}} / {{max}}",
+    "achievedBadge": "Meta Lograda",
+    "seniorityProgress": "Puesto actual: {{current}} → Lead",
+    "moneyProgress": "${{current}} / ${{target}} en efectivo",
+    "polyglotProgress": "Front-end {{frontEnd}}/{{target}} · Back-end {{backEnd}}/{{target}}",
+    "burnoutRisk": "Alerta Burnout: {{streak}}/{{limit}} sem en 0 Cognición",
+    "debtWarning": "Gracia de deuda: {{weeks}}/{{limit}} sem en deuda"
+  },
+  "scorecard": {
+    "titleVictory": "¡Meta de Carrera Lograda!",
+    "titleHorizon": "¡Horizonte de 520 Semanas Alcanzado!",
+    "titleBurnout": "Carrera Terminada — Burnout",
+    "titleBankruptcy": "Carrera Terminada — Bancarrota",
+    "subtitleGoalAchieved": "¡Felicidades, {{name}}! Lograste {{goal}} en {{weeks}} Semanas.",
+    "subtitleCareerHorizon": "¡Has completado una carrera de 10 años (520 Semanas), {{name}}!",
+    "subtitleBurnout": "Tu Cognición quedó en 0 durante dos límites de Semana consecutivos. Usa Descomprimir, consumibles o reduce el estrés laboral en tu próxima carrera para evitar el Burnout.",
+    "subtitleBankruptcy": "Tus finanzas superaron el período de gracia de deuda o cayeron por debajo del límite de insolvencia de -$1,000. Controla tu Mantenimiento semanal y vende Objetos Pasivos a tiempo en tu próxima carrera.",
+    "gradeLabel": "Calificación de Carrera",
+    "grades": {
+      "S": "Legendaria",
+      "A": "Sobresaliente",
+      "B": "Destacada",
+      "C": "Prometedora",
+      "D": "Carrera Inicial"
+    },
+    "metrics": {
+      "weeksPlayed": "Semanas Jugadas",
+      "peakSeniority": "Seniority Máximo",
+      "peakSalary": "Salario Máximo",
+      "netWorth": "Patrimonio Neto",
+      "highestLevel": "Nivel Máximo",
+      "tasksCompleted": "Tareas Completadas",
+      "coursesCompleted": "Cursos Completados",
+      "careerGoal": "Meta de Carrera",
+      "perksTitle": "Perks Activos",
+      "noPerks": "No se adquirieron Perks en esta carrera."
+    },
+    "actions": {
+      "continueEndless": "Continuar Sin Fin",
+      "startNewCareer": "Iniciar Nueva Carrera"
+    },
+    "endlessToast": "¡Modo Sin Fin activado! Sigue impulsando tu carrera mientras evites el Burnout y la Bancarrota."
+  },
+  "history": {
+    "title": "Historial de Carreras",
+    "emptyTitle": "Aún no hay Carreras completadas",
+    "emptyDescription": "Completa una Carrera logrando tu Meta, llegando al Horizonte de 520 Semanas o por derrota para registrar tu Boleta de Carrera aquí permanentemente.",
+    "totalRuns": "Carreras",
+    "victories": "Victorias",
+    "bestGrade": "Mejor Nota",
+    "bestRunTitle": "Mejor Carrera Destacada",
+    "highestNetWorth": "Mejor Patrimonio",
+    "weeksLabel": "{{weeks}} sem",
+    "tasksLabel": "{{count}} tareas",
+    "coursesLabel": "{{count}} cursos",
+    "outcomes": {
+      "goal_achieved": "Meta Lograda",
+      "career_horizon": "Horizonte de Carrera",
+      "burnout": "Burnout",
+      "bankruptcy": "Bancarrota"
+    }
+  },
+  "seniorities": {
+    "Unemployed": "Desempleado",
+    "Intern": "Pasante",
+    "Trainee": "Trainee",
+    "Junior": "Junior",
+    "Mid-Level": "Semi-Senior",
+    "Senior": "Senior",
+    "Lead": "Lead"
+  }
+}

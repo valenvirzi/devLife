@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useGameStore } from "../store/useGameStore";
 import {
@@ -12,20 +13,35 @@ import { useTranslation } from "react-i18next";
 import ProgressBarStatSection from "../components/player/ProgressBarStatSection";
 import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
+import { InputModal } from "../components/modals";
+import ActivePerksSection from "../components/perks/ActivePerksSection";
+import { toast } from "../store/useToastStore";
+import DecompressButton from "../components/DecompressButton";
+import CareerGoalCard from "../components/career/CareerGoalCard";
+import CareerHistorySection from "../components/career/CareerHistorySection";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const { player, changePlayerName } = useGameStore();
-  const { t } = useTranslation();
+  const { player, changePlayerName, openPerkDraftModal } = useGameStore();
+  const { t } = useTranslation(["common", "perks", "errors"]);
+  const [isEditNameOpen, setIsEditNameOpen] = useState(false);
 
-  const handleEdit = () => {
-    const newName = prompt("Enter your new name:", player.name);
-    if (newName && newName.trim() !== "") {
-      changePlayerName(newName.trim());
+  const handleOpenPerkDraft = () => {
+    const result = openPerkDraftModal();
+    if (!result.success) {
+      toast.error(
+        t(`errors:${result.error}`, { defaultValue: t("errors:unknown") }),
+      );
     }
+  };
+
+  const handleSubmitName = (newName: string) => {
+    setIsEditNameOpen(false);
+    changePlayerName(newName);
+    toast.success(t("common.playerNameUpdated"));
   };
 
   const xp = {
@@ -67,15 +83,27 @@ function RouteComponent() {
   return (
     <main className="flex flex-col gap-2 p-5">
       <button
-        onClick={handleEdit}
-        className="flex items-center gap-2 self-start"
+        type="button"
+        onClick={() => setIsEditNameOpen(true)}
+        className="flex cursor-pointer items-center gap-2 self-start"
       >
         <h1 className="text-3xl font-semibold">{player.name}</h1>
         <Pencil className="h-4 w-4" />
       </button>
+      <InputModal
+        isOpen={isEditNameOpen}
+        title={t("common.editPlayerNameTitle")}
+        label={t("common.editPlayerNameLabel")}
+        initialValue={player.name}
+        placeholder={t("common.editPlayerNamePlaceholder")}
+        emptyErrorMessage={t("common.editPlayerNameEmptyError")}
+        onSubmit={handleSubmitName}
+        onCancel={() => setIsEditNameOpen(false)}
+      />
       <section className="flex flex-col gap-1">
-        {/* TODO: Add experience section with pending upgrades button */}
-        <h2 className="text-lg font-semibold">Experience</h2>
+        <h2 className="text-lg font-semibold">
+          {t("perks:profile.experienceHeading")}
+        </h2>
         <div className="flex gap-2 py-2 text-sm">
           <ProgressBarStatSection
             border={xp.border}
@@ -86,8 +114,13 @@ function RouteComponent() {
             icon={xp.icon}
           />
           <button
-            className={`relative flex items-center justify-center border ${xp.border} bg-xp/20 mt-2 aspect-square rounded-lg p-4 text-sm font-semibold transition-all ${player.pendingUpgrades > 0 ? "animate-pulse cursor-pointer active:scale-95" : "cursor-not-allowed opacity-70"}`}
+            className={`ui-button-secondary relative mt-2 flex aspect-square items-center justify-center p-4 text-sm font-semibold ${xp.border} ${player.pendingUpgrades > 0 ? "animate-pulse cursor-pointer" : ""}`}
             disabled={player.pendingUpgrades <= 0}
+            onClick={handleOpenPerkDraft}
+            aria-label={t("perks:header.claimUpgradeAria", {
+              count: player.pendingUpgrades,
+            })}
+            title={t("perks:header.claimUpgradeTooltip")}
             type="button"
           >
             <ArrowBigUpDash className={`h-8 w-8`} />
@@ -100,6 +133,15 @@ function RouteComponent() {
         </div>
       </section>
 
+      <hr className="border-border" />
+      <CareerGoalCard />
+      <hr className="border-border" />
+      <ActivePerksSection />
+      <hr className="border-border" />
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">{t("stats.recovery")}</h2>
+        <DecompressButton />
+      </section>
       <hr className="border-border" />
       <section className="flex flex-col">
         <h2 className="text-lg font-semibold">{t("stats.attributes")}</h2>
@@ -121,10 +163,7 @@ function RouteComponent() {
       <hr className="border-border" />
       <PlayerSkillsSection />
       <hr className="border-border" />
-      <section className="flex flex-col">
-        <h2 className="text-lg font-semibold">Job</h2>
-        {/* TODO: Finish Job Stats Section */}
-      </section>
+      <CareerHistorySection />
     </main>
   );
 }

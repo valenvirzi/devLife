@@ -122,10 +122,11 @@ The `JOB_TEMPLATES` array in `src/data/jobs.ts` is a long static array. The comm
 
 ## Testing & Validation
 
-- No test suite is currently configured; add Jest/Vitest if adding complex game logic
+- Unit tests run via Vitest (`npm test` / `npm run test:watch`)
 - Manual testing via `npm run dev` and inspecting player/job state in the console
-- ESLint catches type and hook-rule violations during development
+- ESLint (`npm run lint`) catches type and hook-rule violations during development
 - TypeScript compilation (`npm run build`) validates all type safety
+- Work, specs, and tickets are tracked in GitHub Issues (`valenvirzi/devLife`); see `AGENTS.md` and `docs/agents/`
 
 ## Notes for AI Agents
 

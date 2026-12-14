@@ -1,162 +1,285 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type { Player } from "../gameEngine/interfaces/Player";
-import type { Job } from "../gameEngine/interfaces/Job";
 import type { Task } from "../gameEngine/interfaces/Task";
 import type { Course } from "../gameEngine/interfaces/Course";
+import type { PassiveItem, ShopItem } from "../gameEngine/interfaces/Item";
+import { ALL_THEME_IDS, type ThemeId } from "../gameEngine/interfaces/Theme";
+import type { CareerGoalId } from "../gameEngine/interfaces/CareerGoal";
+import type { CareerScorecard } from "../gameEngine/interfaces/CareerScorecard";
+import type { ConversionOffer, Job } from "../gameEngine/interfaces/Job";
+import type {
+  AppliedRandomEventSummary,
+  RandomEventChoiceId,
+} from "../gameEngine/interfaces/RandomEvent";
+import type { PerkDefinition } from "../gameEngine/interfaces/Perk";
+import {
+  openPerkDraft as openPerkDraftTransition,
+  selectPerk as selectPerkTransition,
+  type PerkDraftErrorCode,
+} from "../gameEngine/perks";
 import { lookForJobs } from "../gameEngine/jobsGeneration";
 import { generateTask } from "../gameEngine/taskGeneration";
 import {
-  calculateUpdatedMainStat,
-  updatedPlayerMainStat,
-} from "../gameEngine/playerStatsFunctions";
-import { addExpToPlayer } from "../gameEngine/playerExpFunctions";
-import { persist } from "zustand/middleware";
-import type { ThemeId } from "../gameEngine/interfaces/Theme";
-import i18n from "../i18n/config";
+  acceptJobOffer as acceptJobOfferTransition,
+  applyToJobOffer as applyToJobOfferTransition,
+  declineJobOffer as declineJobOfferTransition,
+  type ApplicationGap,
+  type JobApplicationOdds,
+} from "../gameEngine/jobApplications";
+import {
+  acceptConversionOffer as acceptConversionOfferTransition,
+  claimJobTaskReward as claimJobTaskRewardTransition,
+  declineConversionOffer as declineConversionOfferTransition,
+  requestPromotion as requestPromotionTransition,
+  workOnJobTask as workOnJobTaskTransition,
+  type TaskRewardBreakdown,
+} from "../gameEngine/jobEngine";
 import { getMaxAvailableJobsAmountPossible } from "../gameEngine/getMaxAvailableJobsAmountPossible";
-import { expireJobOffers } from "../gameEngine/expireJobOffers";
-import type { FinalProject } from "../gameEngine/interfaces/FinalProject";
-import { generateFinalProject } from "../gameEngine/finalProjectGeneration";
-import { increasePlayerSkills } from "../gameEngine/playerSkillsFunctions";
-import type { ShopItem } from "../gameEngine/interfaces/Item";
-import { applyItemEffectsToPlayer } from "../gameEngine/ItemEffectsFunctions";
+import {
+  advanceWeek as advanceWeekTransition,
+  type WeekRecap,
+} from "../gameEngine/advanceWeek";
+import {
+  decompress as decompressTransition,
+  type DecompressErrorCode,
+} from "../gameEngine/decompress";
+import {
+  claimCourseFinalProjectRewards as claimCourseFinalProjectRewardsTransition,
+  dropCurrentCourse as dropCurrentCourseTransition,
+  enrollInCourse as enrollInCourseTransition,
+  workOnCourseFinalProject as workOnCourseFinalProjectTransition,
+} from "../gameEngine/courseEngine";
+import {
+  buyShopItem as buyShopItemTransition,
+  consumeShopItem as consumeShopItemTransition,
+  sellShopItem as sellShopItemTransition,
+  type BuyShopItemErrorCode,
+  type ConsumeShopItemErrorCode,
+  type SellShopItemErrorCode,
+} from "../gameEngine/shopEngine";
+import {
+  resolveRandomEventChoice,
+  type ResolveRandomEventErrorCode,
+} from "../gameEngine/randomEvents";
+import {
+  appendScorecardToHistory,
+  checkImmediateCareerGoalVictory,
+  continueEndlessMode as continueEndlessModeTransition,
+  enterCareerSetup as enterCareerSetupTransition,
+  startNewCareer as startNewCareerTransition,
+  updateRunPeakMetrics,
+} from "../gameEngine/careerLifecycle";
+import {
+  createInitialPersistedState,
+  resetCareerRunState,
+  type InitialRunOptions,
+  type PersistedGameState,
+  type SupportedLanguage,
+} from "../gameEngine/initialRun";
+import {
+  GAME_STORAGE_KEY,
+  PERSISTENCE_VERSION,
+  createVersionedPersistStorage,
+  extractPersistedState,
+  mergePersistedState,
+  migratePersistedState,
+} from "../gameEngine/persistence";
+import {
+  evaluateThemeUnlocks,
+  isValidThemeId,
+} from "../gameEngine/themeUnlocks";
+import { THEMES } from "../data/themes";
+import i18n from "../i18n/config";
+import { toast } from "./useToastStore";
+
+function notifyThemeUnlocks(newlyUnlocked: readonly ThemeId[]): void {
+  for (const themeId of newlyUnlocked) {
+    const themeDef = THEMES[themeId];
+    if (!themeDef) continue;
+    const themeName = i18n.t(themeDef.nameKey, {
+      defaultValue: themeDef.name,
+    });
+    toast.success(
+      i18n.t("themes.unlockedToast", {
+        theme: themeName,
+        defaultValue: `Theme unlocked: ${themeName}! Check Settings to try it out.`,
+      }),
+    );
+  }
+}
 
 export type ActionResult = { success: boolean; error?: string };
 
-interface GameState {
-  // GAME STATE
-  isFirstTime: boolean;
-  hasReadStorageWarning: boolean;
-  player: Player;
-  currentWeek: number;
-  currentJobSearchTries: number;
-  currentJob: Job | null;
-  currentJobTask: Task | null;
-  availableJobs: Job[];
-  currentCourse: Course | null;
-  currentCourseFinalProject: FinalProject | null;
-  weeklyExpenses: number;
-  achievementsUnlockedIds: string[];
+export type DecompressActionResult =
+  | { success: true; energySpent: number; focusGained: number }
+  | { success: false; error: DecompressErrorCode };
 
-  // UI/SETTINGS
-  language: string;
-  soundVolume: number;
-  musicVolume: number;
-  theme: ThemeId;
-  unlockedThemes: ThemeId[];
+export type BuyItemActionResult =
+  | {
+      success: true;
+      costPaid: number;
+      replacedLifestyleItem: PassiveItem | null;
+    }
+  | { success: false; error: BuyShopItemErrorCode };
+
+export type SellItemActionResult =
+  | {
+      success: true;
+      refund: number;
+      focusPenaltyApplied: number;
+      isLifestyleDowngrade: boolean;
+    }
+  | { success: false; error: SellShopItemErrorCode };
+
+export type ConsumeItemActionResult =
+  | {
+      success: true;
+      energyDelta: number;
+      focusDelta: number;
+      remainingQuantity: number;
+    }
+  | { success: false; error: ConsumeShopItemErrorCode };
+
+export type ApplyJobActionResult =
+  | { success: true; accepted: true; job: Job; odds: JobApplicationOdds }
+  | {
+      success: true;
+      accepted: false;
+      job: Job;
+      odds: JobApplicationOdds;
+      focusPenalty: number;
+      biggestGap: ApplicationGap;
+    }
+  | { success: false; error: string };
+
+export type WorkTaskActionResult =
+  | {
+      success: true;
+      progressAdded: number;
+      bonusProgress: number;
+      wasCritical: boolean;
+      critBonus: number;
+      energySpent: number;
+      isCompleted: boolean;
+    }
+  | { success: false; error: string };
+
+export type WorkProjectActionResult =
+  | {
+      success: true;
+      progressAdded: number;
+      bonusProgressApplied: number;
+      wasCritical: boolean;
+      critBonus: number;
+      energySpent: number;
+      isCompleted: boolean;
+    }
+  | { success: false; error: string };
+
+export type OpenPerkDraftActionResult =
+  | { success: true; draft: PerkDefinition[] }
+  | { success: false; error: PerkDraftErrorCode };
+
+export type SelectPerkActionResult =
+  | { success: true; perk: PerkDefinition; stackCount: number }
+  | { success: false; error: PerkDraftErrorCode };
+
+export type ClaimTaskActionResult =
+  | ({
+      success: true;
+      leveledUp: boolean;
+    } & TaskRewardBreakdown)
+  | { success: false; error: string };
+
+export type RequestPromotionActionResult =
+  | {
+      success: true;
+      approved: true;
+      promotedJob: Job;
+      salaryRaise: number;
+      approvalChancePercent: number;
+    }
+  | {
+      success: true;
+      approved: false;
+      cooldownWeeks: number;
+      approvalChancePercent: number;
+    }
+  | { success: false; error: string };
+
+export type ConversionActionResult =
+  | { success: true; offer: ConversionOffer }
+  | { success: false; error: string };
+
+export type ResolveRandomEventActionResult =
+  | { success: true; summary: AppliedRandomEventSummary }
+  | { success: false; error: ResolveRandomEventErrorCode };
+
+export interface GameState extends PersistedGameState {
+  // Ephemeral Run UI State (not persisted)
+  lastWeekRecap: WeekRecap | null;
+  isPerkDraftModalOpen: boolean;
 
   // Game Logic
   setIsFirstTime: (isFirstTime: boolean) => void;
   setHasReadStorageWarning: (hasRead: boolean) => void;
   changePlayerName: (name: string) => void;
   setPlayer: (player: Player) => void;
-  advanceWeek: () => void;
-  applyToJob: (job: Job) => void;
+  advanceWeek: () => WeekRecap;
+  dismissWeekRecap: () => void;
+  openPerkDraftModal: () => OpenPerkDraftActionResult;
+  closePerkDraftModal: () => void;
+  selectPerk: (perkId: string) => SelectPerkActionResult;
+  resolveRandomEvent: (
+    choiceId: RandomEventChoiceId,
+  ) => ResolveRandomEventActionResult;
+  decompress: () => DecompressActionResult;
+  applyToJob: (jobId: string) => ApplyJobActionResult;
+  acceptJobOffer: (jobId: string) => ActionResult;
+  declineJobOffer: (jobId: string) => ActionResult;
   updateJobSearchResults: (player: Player) => ActionResult;
   toggleBookmarkJob: (jobId: string) => ActionResult;
   startJob: (job: Job) => ActionResult;
   quitJob: () => ActionResult;
   generateNewJobTask: () => void;
-  addProgressToCurrentJobTask: (bonusProgress?: number) => ActionResult;
-  claimJobTaskRewards: () => ActionResult;
+  addProgressToCurrentJobTask: (bonusProgress?: number) => WorkTaskActionResult;
+  claimJobTaskRewards: () => ClaimTaskActionResult;
+  requestPromotion: () => RequestPromotionActionResult;
+  acceptConversionOffer: () => ConversionActionResult;
+  declineConversionOffer: () => ConversionActionResult;
   enrollInCourse: (course: Course) => ActionResult;
   dropCurrentCourse: () => ActionResult;
-  generateNewCourseFinalProject: () => void;
   addProgressToCurrentCourseFinalProject: (
-    bonusProgress: number,
-  ) => ActionResult;
+    bonusProgress?: number,
+  ) => WorkProjectActionResult;
   claimCompletedCourseRewards: () => ActionResult;
-  consumeItem: (shopItem: ShopItem) => ActionResult;
-  buyItem: (shopItem: ShopItem) => ActionResult;
+  consumeItem: (shopItem: ShopItem) => ConsumeItemActionResult;
+  buyItem: (shopItem: ShopItem) => BuyItemActionResult;
+  sellItem: (shopItem: ShopItem) => SellItemActionResult;
 
-  resetGame: () => void;
+  resetGame: (options?: InitialRunOptions) => void;
+  startNewCareer: (options: {
+    playerName: string;
+    careerGoalId: CareerGoalId;
+  }) => void;
+  enterCareerSetup: () => void;
+  continueEndlessMode: () => ActionResult;
+  recordCareerScorecard: (scorecard: CareerScorecard) => void;
 
-  // Settings
-  setLanguage: (language: "en" | "es") => void;
-  setSoundVolume: (volume: number) => void;
-  setMusicVolume: (volume: number) => void;
+  // Settings & Cross-run Meta
+  setLanguage: (language: SupportedLanguage) => void;
   setTheme: (themeId: ThemeId) => void;
   unlockTheme: (themeId: ThemeId) => void;
+  unlockAllThemes: () => void;
 }
-
-// TODO: Catch errors and show user-friendly messages in the UI.
-
-//TODO: Add a feature to save some job offers as bookmarked but with the chance of them expiring after each week.
 
 export const useGameStore = create<GameState>()(
   persist(
     (set, get) => ({
-      // GAME STATE
-      isFirstTime: true,
-      hasReadStorageWarning: false,
-      player: {
-        name: "Player",
-        age: 936, // In weeks, game's time unit
-        money: 1000,
-        level: 1,
-        currentXp: 40,
-        pendingUpgrades: 0,
-        currentFocus: 80,
-        focusMax: 140,
-        currentEnergy: 80,
-        energyMax: 140,
-        focusRecovery: 15,
-        energyRecovery: 15,
-        learningSkills: 30,
-        programmingSkills: 70,
-        softSkills: 50,
-        goodFitChance: 0.3,
-        maxJobSearchResults: 3,
-        maxJobSearchTries: 2,
-        jobExpirationReductionFactor: 0,
-        bookmarkedJobsLimit: 3,
-
-        experience: 40,
-        skills: {
-          languages: {
-            html: 80,
-            css: 80,
-            javaScript: 90,
-            typeScript: 90,
-          },
-          frameworks: {
-            react: 80,
-            tailwind: 80,
-            nextJS: 70,
-          },
-          specializations: {
-            frontEnd: 90,
-            backEnd: 80,
-            devOps: 80,
-            teamLead: 95,
-          },
-        },
-
-        currentJobTenure: undefined,
-        completedCoursesIds: [],
-        ownedPassiveItemsIds: [],
-        ownedConsumableItems: {},
-        acquaintancesIds: [],
-        friendsIds: [],
-        boughtCoursesIds: [],
-      },
-      currentWeek: 0,
-      currentJobSearchTries: 0,
-      currentJob: null,
-      currentJobTask: null,
-      availableJobs: [],
-      currentCourse: null,
-      currentCourseFinalProject: null,
-      currentCourseProgress: 0,
-      weeklyExpenses: 0,
-      achievementsUnlockedIds: [],
-
-      // UI/SETTINGS
-      language: "en",
-      soundVolume: 70,
-      musicVolume: 50,
-      theme: "dark",
-      unlockedThemes: ["dark", "light"],
+      ...createInitialPersistedState(),
+      lastWeekRecap: null,
+      isPerkDraftModalOpen: false,
 
       // Game Logic
       setIsFirstTime: (isFirstTime) => set({ isFirstTime }),
@@ -167,45 +290,190 @@ export const useGameStore = create<GameState>()(
       setPlayer: (player) => set({ player }),
 
       advanceWeek: () => {
-        // TODO: Finish this function
-        // TODO: Expire random jobs (later make item that makes that less likely)
-
-        set((state) => {
-          return {
-            player: {
-              ...state.player,
-              age: state.player.age + 1,
-              currentEnergy: updatedPlayerMainStat(
-                state.player.currentEnergy,
-                state.player.energyMax,
-                0,
-                state.player.energyRecovery,
-              ),
-              currentFocus: updatedPlayerMainStat(
-                state.player.currentFocus,
-                state.player.focusMax,
-                state.currentJob?.statImpact.focus || 0,
-                state.player.focusRecovery,
-              ),
-              experience: state.player.experience + (state.currentJob ? 1 : 0),
-              money:
-                state.player.money -
-                state.weeklyExpenses +
-                (state.currentJob?.salary || 0),
-              currentJobTenure: state.currentJob
-                ? (state.player.currentJobTenure || 0) + 1
-                : undefined,
-            },
-            currentWeek: state.currentWeek + 1,
-            currentJobSearchTries: 0,
-            availableJobs: expireJobOffers(state.player, state.availableJobs),
-          };
+        const { state: nextState, recap } = advanceWeekTransition(get());
+        if (recap.blockedByPendingEvent || recap.blockedByRunEnd) {
+          return recap;
+        }
+        const { state: unlockedState, newlyUnlocked } =
+          evaluateThemeUnlocks(nextState);
+        set({
+          player: unlockedState.player,
+          currentWeek: unlockedState.currentWeek,
+          currentJobSearchTries: unlockedState.currentJobSearchTries,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          currentCourse: unlockedState.currentCourse,
+          currentCourseFinalProject: unlockedState.currentCourseFinalProject,
+          weeklyExpenses: unlockedState.weeklyExpenses,
+          randomEvents: unlockedState.randomEvents,
+          runStatus: unlockedState.runStatus,
+          consecutiveZeroFocusWeeks: unlockedState.consecutiveZeroFocusWeeks,
+          consecutiveDebtWeeks: unlockedState.consecutiveDebtWeeks,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          totalTasksCompleted: unlockedState.totalTasksCompleted,
+          promotionsEarned: unlockedState.promotionsEarned,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
+          lastWeekRecap: unlockedState.activeScorecard ? null : recap,
+          isPerkDraftModalOpen: unlockedState.activeScorecard
+            ? false
+            : get().isPerkDraftModalOpen,
         });
+        notifyThemeUnlocks(newlyUnlocked);
+        return recap;
       },
-      // TODO: Add Job Application simulation with chance of rejection based on player stats, job requirements and other applicants + randomness.
-      // Apply shouldn't automatically set the job as currentJob.
-
-      applyToJob: (job) => set({ currentJob: job }),
+      dismissWeekRecap: () => set({ lastWeekRecap: null }),
+      openPerkDraftModal: (): OpenPerkDraftActionResult => {
+        const result = openPerkDraftTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          pendingPerkDraft: result.state.pendingPerkDraft,
+          isPerkDraftModalOpen: true,
+        });
+        return { success: true, draft: result.draft };
+      },
+      closePerkDraftModal: () => set({ isPerkDraftModalOpen: false }),
+      selectPerk: (perkId: string): SelectPerkActionResult => {
+        const result = selectPerkTransition(get(), perkId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          result.state,
+        );
+        set({
+          player: unlockedState.player,
+          pendingPerkDraft: unlockedState.pendingPerkDraft,
+          unlockedThemes: unlockedState.unlockedThemes,
+          isPerkDraftModalOpen: false,
+        });
+        notifyThemeUnlocks(newlyUnlocked);
+        return {
+          success: true,
+          perk: result.perk,
+          stackCount: result.stackCount,
+        };
+      },
+      resolveRandomEvent: (
+        choiceId: RandomEventChoiceId,
+      ): ResolveRandomEventActionResult => {
+        const result = resolveRandomEventChoice(get(), choiceId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
+        set({
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentCourseFinalProject: unlockedState.currentCourseFinalProject,
+          availableJobs: unlockedState.availableJobs,
+          currentJobSearchTries: unlockedState.currentJobSearchTries,
+          randomEvents: unlockedState.randomEvents,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
+        });
+        notifyThemeUnlocks(newlyUnlocked);
+        return {
+          success: true,
+          summary: result.summary,
+        };
+      },
+      decompress: (): DecompressActionResult => {
+        const result = decompressTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({ player: result.state.player });
+        return {
+          success: true,
+          energySpent: result.energySpent,
+          focusGained: result.focusGained,
+        };
+      },
+      applyToJob: (jobId: string): ApplyJobActionResult => {
+        const result = applyToJobOfferTransition(get(), jobId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          availableJobs: result.state.availableJobs,
+        });
+        if (result.accepted) {
+          return {
+            success: true,
+            accepted: true,
+            job: result.job,
+            odds: result.odds,
+          };
+        }
+        return {
+          success: true,
+          accepted: false,
+          job: result.job,
+          odds: result.odds,
+          focusPenalty: result.focusPenalty,
+          biggestGap: result.biggestGap,
+        };
+      },
+      acceptJobOffer: (jobId: string): ActionResult => {
+        const result = acceptJobOfferTransition(get(), jobId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
+        set({
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
+        });
+        notifyThemeUnlocks(newlyUnlocked);
+        return { success: true };
+      },
+      declineJobOffer: (jobId: string): ActionResult => {
+        const result = declineJobOfferTransition(get(), jobId);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          availableJobs: result.state.availableJobs,
+        });
+        return { success: true };
+      },
       updateJobSearchResults: (player: Player): ActionResult => {
         let result: ActionResult = { success: false };
         set((state) => {
@@ -218,8 +486,15 @@ export const useGameStore = create<GameState>()(
             result = { success: false, error: "maxAvailableJobsReached" };
             return {};
           } else {
-            // TODO: Make sure that the new jobs offered are unique and not already in the availableJobs list
-            const newJobs: Job[] = lookForJobs(player, state.availableJobs);
+            const newJobs: Job[] = lookForJobs(
+              player,
+              state.availableJobs,
+              state.currentJob,
+            );
+            if (newJobs.length === 0) {
+              result = { success: false, error: "maxAvailableJobsReached" };
+              return {};
+            }
             result = { success: true };
             return {
               availableJobs: [...state.availableJobs, ...newJobs],
@@ -258,10 +533,57 @@ export const useGameStore = create<GameState>()(
         return result;
       },
       startJob: (job): ActionResult => {
-        set({
-          currentJob: job,
-          currentJobTask: null,
+        let newlyUnlockedThemes: ThemeId[] = [];
+        set((state) => {
+          const cleanJob: Job = {
+            ...job,
+            isBookmarked: false,
+            applicationStatus: undefined,
+          };
+          const nextPlayer: Player = {
+            ...state.player,
+            currentJobTenure: 0,
+          };
+          const updated = updateRunPeakMetrics(
+            {
+              ...state,
+              player: nextPlayer,
+              currentJob: cleanJob,
+              currentJobTask: generateTask(nextPlayer, cleanJob),
+              currentJobMissedTasks: 0,
+              currentJobCompletedTasks: 0,
+              promotionCooldownWeeks: 0,
+              pendingConversionOffer: null,
+              availableJobs: state.availableJobs.filter(
+                (offer) => offer.id !== job.id,
+              ),
+            },
+            cleanJob,
+          );
+          const checked = checkImmediateCareerGoalVictory(updated);
+          const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+            checked.state,
+          );
+          newlyUnlockedThemes = newlyUnlocked;
+          return {
+            player: unlockedState.player,
+            currentJob: unlockedState.currentJob,
+            currentJobTask: unlockedState.currentJobTask,
+            currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+            currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+            promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+            pendingConversionOffer: unlockedState.pendingConversionOffer,
+            availableJobs: unlockedState.availableJobs,
+            peakSeniority: unlockedState.peakSeniority,
+            peakSalary: unlockedState.peakSalary,
+            runStatus: unlockedState.runStatus,
+            activeScorecard: unlockedState.activeScorecard,
+            hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+            careerHistory: unlockedState.careerHistory,
+            unlockedThemes: unlockedState.unlockedThemes,
+          };
         });
+        notifyThemeUnlocks(newlyUnlockedThemes);
         return { success: true };
       },
       quitJob: (): ActionResult => {
@@ -272,6 +594,10 @@ export const useGameStore = create<GameState>()(
         set((state) => ({
           currentJob: null,
           currentJobTask: null,
+          currentJobMissedTasks: 0,
+          currentJobCompletedTasks: 0,
+          promotionCooldownWeeks: 0,
+          pendingConversionOffer: null,
           player: {
             ...state.player,
             currentJobTenure: undefined,
@@ -288,388 +614,349 @@ export const useGameStore = create<GameState>()(
             return { currentJobTask: newTask };
           }
         }),
-      addProgressToCurrentJobTask: (bonusProgress = 0): ActionResult => {
-        // TODO: Make bonusProgress come from minigame's result, and possibly from items or perks.
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentJobTask) {
-            result = { success: false, error: "noActiveTask" };
-            return {};
-          } else if (
-            state.currentJobTask.currentProgress >=
-            state.currentJobTask.requiredProgress
-          ) {
-            result = { success: false, error: "taskAlreadyCompleted" };
-            return {};
-          } else if (
-            calculateUpdatedMainStat(
-              state.player.currentEnergy,
-              state.currentJobTask.costPerProgress,
-            ) < 0
-          ) {
-            result = { success: false, error: "notEnoughEnergy" };
-            return {};
-          } else {
-            const updatedProgress =
-              state.currentJobTask.currentProgress +
-              state.player.programmingSkills +
-              bonusProgress;
-            const updatedEnergy = updatedPlayerMainStat(
-              state.player.currentEnergy,
-              state.player.energyMax,
-              state.currentJobTask.costPerProgress,
-            );
-            const isCompleted =
-              updatedProgress >= state.currentJobTask.requiredProgress;
-            result = { success: true };
-            return {
-              player: {
-                ...state.player,
-                currentEnergy: updatedEnergy,
-              },
-              currentJobTask: {
-                ...state.currentJobTask,
-                currentProgress: isCompleted
-                  ? state.currentJobTask.requiredProgress
-                  : updatedProgress,
-              },
-            };
-          }
+      addProgressToCurrentJobTask: (
+        bonusProgress = 0,
+      ): WorkTaskActionResult => {
+        const result = workOnJobTaskTransition(get(), bonusProgress);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentJobTask: result.state.currentJobTask,
         });
-        return result;
+        return {
+          success: true,
+          progressAdded: result.progressAdded,
+          bonusProgress: result.bonusProgress,
+          wasCritical: result.wasCritical,
+          critBonus: result.critBonus,
+          energySpent: result.energySpent,
+          isCompleted: result.isCompleted,
+        };
       },
-      claimJobTaskRewards: (): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentJobTask) {
-            result = { success: false, error: "noActiveTask" };
-            return {};
-          } else if (
-            state.currentJobTask.currentProgress <
-            state.currentJobTask.requiredProgress
-          ) {
-            result = { success: false, error: "taskNotCompleted" };
-            return {};
-          } else {
-            const updatedXpPlayer = addExpToPlayer(
-              state.player,
-              state.currentJobTask.rewardExp,
-            );
-            result = { success: true };
-            return {
-              player: {
-                ...state.player,
-                ...updatedXpPlayer,
-              },
-            };
-          }
+      claimJobTaskRewards: (): ClaimTaskActionResult => {
+        const result = claimJobTaskRewardTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          result.state,
+        );
+        set({
+          player: unlockedState.player,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          totalTasksCompleted: unlockedState.totalTasksCompleted,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
-        return result;
+        notifyThemeUnlocks(newlyUnlocked);
+        return {
+          success: true,
+          baseXp: result.baseXp,
+          bonusXp: result.bonusXp,
+          totalXp: result.totalXp,
+          learningBonusPercent: result.learningBonusPercent,
+          softSkillsGained: result.softSkillsGained,
+          learningSkillsGained: result.learningSkillsGained,
+          leveledUp: result.leveledUp,
+        };
+      },
+      requestPromotion: (): RequestPromotionActionResult => {
+        const result = requestPromotionTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const checked = result.approved
+          ? checkImmediateCareerGoalVictory(result.state)
+          : { state: result.state };
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
+        set({
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionsEarned: unlockedState.promotionsEarned,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
+        });
+        notifyThemeUnlocks(newlyUnlocked);
+        if (result.approved) {
+          return {
+            success: true,
+            approved: true,
+            promotedJob: result.promotedJob,
+            salaryRaise: result.salaryRaise,
+            approvalChancePercent: result.approvalChancePercent,
+          };
+        }
+        return {
+          success: true,
+          approved: false,
+          cooldownWeeks: result.cooldownWeeks,
+          approvalChancePercent: result.approvalChancePercent,
+        };
+      },
+      acceptConversionOffer: (): ConversionActionResult => {
+        const result = acceptConversionOfferTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
+        set({
+          player: unlockedState.player,
+          currentJob: unlockedState.currentJob,
+          currentJobTask: unlockedState.currentJobTask,
+          currentJobMissedTasks: unlockedState.currentJobMissedTasks,
+          currentJobCompletedTasks: unlockedState.currentJobCompletedTasks,
+          promotionsEarned: unlockedState.promotionsEarned,
+          peakSeniority: unlockedState.peakSeniority,
+          peakSalary: unlockedState.peakSalary,
+          promotionCooldownWeeks: unlockedState.promotionCooldownWeeks,
+          pendingConversionOffer: unlockedState.pendingConversionOffer,
+          availableJobs: unlockedState.availableJobs,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
+        });
+        notifyThemeUnlocks(newlyUnlocked);
+        return { success: true, offer: result.offer };
+      },
+      declineConversionOffer: (): ConversionActionResult => {
+        const result = declineConversionOfferTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          pendingConversionOffer: result.state.pendingConversionOffer,
+        });
+        return { success: true, offer: result.offer };
       },
       enrollInCourse: (course): ActionResult => {
-        const state = get();
-        if (state.player.money < course.cost) {
-          return { success: false, error: "notEnoughMoney" };
+        const result = enrollInCourseTransition(get(), course);
+        if (!result.ok) {
+          return { success: false, error: result.error };
         }
-        set((state) => ({
-          currentCourse: course,
-          currentCourseFinalProject: null,
-          player: {
-            ...state.player,
-            money: state.player.money - course.cost,
-          },
-        }));
+        set({
+          player: result.state.player,
+          currentCourse: result.state.currentCourse,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
+        });
         return { success: true };
       },
       dropCurrentCourse: (): ActionResult => {
-        const state = get();
-        if (!state.currentCourse) {
-          return { success: false, error: "noActiveCourse" };
+        const result = dropCurrentCourseTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
         }
-        set(() => ({
-          currentCourse: null,
-          currentCourseFinalProject: null,
-        }));
-        return { success: true };
-      },
-      generateNewCourseFinalProject: () => {
-        set((state) => {
-          if (!state.currentCourse) {
-            return {};
-          } else {
-            return {
-              currentCourseFinalProject: generateFinalProject(
-                state.currentCourse,
-              ),
-            };
-          }
+        set({
+          currentCourse: result.state.currentCourse,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
         });
+        return { success: true };
       },
       addProgressToCurrentCourseFinalProject: (
         bonusProgress = 0,
-      ): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentCourseFinalProject) {
-            result = { success: false, error: "noActiveFinalProject" };
-            return {};
-          } else if (
-            state.currentCourseFinalProject.currentProgress >=
-            state.currentCourseFinalProject.requiredProgress
-          ) {
-            result = { success: false, error: "finalProjectAlreadyCompleted" };
-            return {};
-          } else if (
-            calculateUpdatedMainStat(
-              state.player.currentEnergy,
-              state.currentCourse?.statImpact.energy,
-            ) < 0
-          ) {
-            result = { success: false, error: "notEnoughEnergy" };
-            return {};
-          } else {
-            const updatedProgress =
-              state.currentCourseFinalProject.currentProgress +
-              state.player.learningSkills +
-              bonusProgress;
-            const updatedEnergy = updatedPlayerMainStat(
-              state.player.currentEnergy,
-              state.player.energyMax,
-              state.currentCourse?.statImpact.energy,
-            );
-            const isCompleted =
-              updatedProgress >=
-              state.currentCourseFinalProject.requiredProgress;
-            result = { success: true };
-            return {
-              player: {
-                ...state.player,
-                currentEnergy: updatedEnergy,
-              },
-              currentCourseFinalProject: {
-                ...state.currentCourseFinalProject,
-                currentProgress: isCompleted
-                  ? state.currentCourseFinalProject.requiredProgress
-                  : updatedProgress,
-              },
-            };
-          }
+      ): WorkProjectActionResult => {
+        const result = workOnCourseFinalProjectTransition(get(), bonusProgress);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+          currentCourseFinalProject: result.state.currentCourseFinalProject,
         });
-        return result;
+        return {
+          success: true,
+          progressAdded: result.progressAdded,
+          bonusProgressApplied: result.bonusProgressApplied,
+          wasCritical: result.wasCritical,
+          critBonus: result.critBonus,
+          energySpent: result.energySpent,
+          isCompleted: result.isCompleted,
+        };
       },
       claimCompletedCourseRewards: (): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (!state.currentCourse || !state.currentCourseFinalProject) {
-            result = { success: false, error: "noActiveCourse" };
-            return {};
-          } else if (
-            state.currentCourseFinalProject.currentProgress <
-            state.currentCourseFinalProject.requiredProgress
-          ) {
-            result = { success: false, error: "finalProjectNotCompleted" };
-            return {};
-          } else {
-            result = { success: true };
-            const updatedXpPlayer = addExpToPlayer(
-              state.player,
-              state.currentCourse.rewardExp,
-            );
-            const updatedSkillsPlayer = increasePlayerSkills(
-              state.player,
-              state.currentCourse.skillImpact,
-            );
-            return {
-              player: {
-                ...state.player,
-                ...updatedXpPlayer,
-                learningSkills: state.player.learningSkills + 1, // Each completed course increases learning skills by 1
-                skills: {
-                  ...updatedSkillsPlayer,
-                },
-                completedCoursesIds: [
-                  ...state.player.completedCoursesIds,
-                  state.currentCourse.id,
-                ],
-              },
-              currentCourse: null,
-              currentCourseFinalProject: null,
-            };
-          }
+        const result = claimCourseFinalProjectRewardsTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
+        set({
+          player: unlockedState.player,
+          currentCourse: unlockedState.currentCourse,
+          currentCourseFinalProject: unlockedState.currentCourseFinalProject,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
-        return result;
+        notifyThemeUnlocks(newlyUnlocked);
+        return { success: true };
       },
-      buyItem: (shopItem: ShopItem): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (state.player.money < shopItem.cost) {
-            result = { success: false, error: "notEnoughMoney" };
-            return {};
-          }
-
-          if (
-            shopItem.itemType === "passive" &&
-            state.player.ownedPassiveItemsIds.includes(shopItem.id)
-          ) {
-            result = { success: false, error: "itemAlreadyOwned" };
-            return {};
-          }
-
-          result = { success: true };
-
-          if (shopItem.itemType === "passive") {
-            const updatedPlayer = applyItemEffectsToPlayer(
-              state.player,
-              shopItem,
-            );
-            return {
-              player: {
-                ...updatedPlayer,
-                money: updatedPlayer.money - shopItem.cost,
-                ownedPassiveItemsIds: [
-                  ...state.player.ownedPassiveItemsIds,
-                  shopItem.id,
-                ],
-              },
-            };
-          }
-
-          const currentConsumableAmount =
-            state.player.ownedConsumableItems[shopItem.id] ?? 0;
-
-          return {
-            player: {
-              ...state.player,
-              money: state.player.money - shopItem.cost,
-              ownedConsumableItems: {
-                ...state.player.ownedConsumableItems,
-                [shopItem.id]: currentConsumableAmount + 1,
-              },
-            },
-          };
+      buyItem: (shopItem: ShopItem): BuyItemActionResult => {
+        const result = buyShopItemTransition(get(), shopItem);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          result.state,
+        );
+        set({
+          player: unlockedState.player,
+          weeklyExpenses: unlockedState.weeklyExpenses,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
-        return result;
+        notifyThemeUnlocks(newlyUnlocked);
+        return {
+          success: true,
+          costPaid: result.costPaid,
+          replacedLifestyleItem: result.replacedLifestyleItem,
+        };
       },
-      consumeItem: (shopItem: ShopItem): ActionResult => {
-        let result: ActionResult = { success: false };
-        set((state) => {
-          if (shopItem.itemType !== "consumable") {
-            result = { success: false, error: "itemIsNotConsumable" };
-            return {};
-          }
-
-          const currentConsumableAmount =
-            state.player.ownedConsumableItems[shopItem.id] ?? 0;
-
-          if (currentConsumableAmount <= 0) {
-            result = { success: false, error: "itemNotOwned" };
-            return {};
-          }
-
-          result = { success: true };
-          const updatedPlayer = applyItemEffectsToPlayer(
-            state.player,
-            shopItem,
-          );
-
-          const updatedConsumableItems = {
-            ...state.player.ownedConsumableItems,
-          };
-          if (currentConsumableAmount === 1) {
-            updatedConsumableItems[shopItem.id] = 0;
-            delete updatedConsumableItems[shopItem.id];
-          } else {
-            updatedConsumableItems[shopItem.id] = currentConsumableAmount - 1;
-          }
-
-          return {
-            player: {
-              ...updatedPlayer,
-              ownedConsumableItems: updatedConsumableItems,
-            },
-          };
+      sellItem: (shopItem: ShopItem): SellItemActionResult => {
+        const result = sellShopItemTransition(get(), shopItem);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        const checked = checkImmediateCareerGoalVictory(result.state);
+        const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(
+          checked.state,
+        );
+        set({
+          player: unlockedState.player,
+          weeklyExpenses: unlockedState.weeklyExpenses,
+          runStatus: unlockedState.runStatus,
+          activeScorecard: unlockedState.activeScorecard,
+          hasRecordedRunScorecard: unlockedState.hasRecordedRunScorecard,
+          careerHistory: unlockedState.careerHistory,
+          unlockedThemes: unlockedState.unlockedThemes,
         });
-        return result;
+        notifyThemeUnlocks(newlyUnlocked);
+        return {
+          success: true,
+          refund: result.refund,
+          focusPenaltyApplied: result.focusPenaltyApplied,
+          isLifestyleDowngrade: result.isLifestyleDowngrade,
+        };
       },
-      resetGame: () =>
-        set(() => ({
-          isFirstTime: true,
-          hasReadStorageWarning: false,
-          player: {
-            name: "Player",
-            age: 936, // In weeks, game's time unit
-            money: 100,
-            level: 1,
-            currentXp: 0,
-            pendingUpgrades: 0,
-            currentFocus: 100,
-            focusMax: 100,
-            currentEnergy: 100,
-            energyMax: 100,
-            focusRecovery: 15,
-            energyRecovery: 15,
-            learningSkills: 30,
-            programmingSkills: 70,
-            softSkills: 50,
-            goodFitChance: 0.3,
-            maxJobSearchResults: 3,
-            maxJobSearchTries: 2,
-            jobExpirationReductionFactor: 0,
-            bookmarkedJobsLimit: 3,
-            experience: 0,
-            skills: {
-              languages: {
-                html: 10,
-                css: 10,
-                javaScript: 10,
-                typeScript: 10,
-              },
-              frameworks: {
-                react: 10,
-                tailwind: 10,
-                nextJS: 10,
-              },
-              specializations: {
-                frontEnd: 10,
-                backEnd: 10,
-                devOps: 10,
-                teamLead: 10,
-              },
-            },
-            currentJobTenure: undefined,
-            boughtCoursesIds: [],
-            completedCoursesIds: [],
-            ownedPassiveItemsIds: [],
-            ownedConsumableItems: {},
-            acquaintancesIds: [],
-            friendsIds: [],
-          },
-          currentWeek: 0,
-          currentJob: null,
-          currentJobTask: null,
-          currentJobSearchTries: 0,
-          availableJobs: [],
-          currentCourse: null,
-          currentCourseFinalProject: null,
-          weeklyExpenses: 0,
+      consumeItem: (shopItem: ShopItem): ConsumeItemActionResult => {
+        const result = consumeShopItemTransition(get(), shopItem);
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          player: result.state.player,
+        });
+        return {
+          success: true,
+          energyDelta: result.energyDelta,
+          focusDelta: result.focusDelta,
+          remainingQuantity: result.remainingQuantity,
+        };
+      },
+      resetGame: (options?: InitialRunOptions) =>
+        set((state) => ({
+          ...resetCareerRunState(state, options),
+          lastWeekRecap: null,
+          isPerkDraftModalOpen: false,
         })),
-
-      // Settings
-      setLanguage: (language) => {
-        set({ language });
-        i18n.changeLanguage(language);
+      startNewCareer: (options: {
+        playerName: string;
+        careerGoalId: CareerGoalId;
+      }) =>
+        set((state) => ({
+          ...startNewCareerTransition(state, options),
+          lastWeekRecap: null,
+          isPerkDraftModalOpen: false,
+        })),
+      enterCareerSetup: () =>
+        set((state) => ({
+          ...enterCareerSetupTransition(state),
+          lastWeekRecap: null,
+          isPerkDraftModalOpen: false,
+        })),
+      continueEndlessMode: (): ActionResult => {
+        const result = continueEndlessModeTransition(get());
+        if (!result.ok) {
+          return { success: false, error: result.error };
+        }
+        set({
+          isEndlessMode: result.state.isEndlessMode,
+          runStatus: result.state.runStatus,
+          activeScorecard: result.state.activeScorecard,
+        });
+        return { success: true };
       },
-      setSoundVolume: (soundVolume: number) => set({ soundVolume }),
-      setMusicVolume: (musicVolume: number) => set({ musicVolume }),
-      setTheme: (themeId: ThemeId) => set({ theme: themeId }),
+      recordCareerScorecard: (scorecard: CareerScorecard) => {
+        let newlyUnlockedThemes: ThemeId[] = [];
+        set((state) => {
+          const nextHistory = appendScorecardToHistory(
+            state.careerHistory,
+            scorecard,
+          );
+          const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks({
+            ...state,
+            careerHistory: nextHistory,
+          });
+          newlyUnlockedThemes = newlyUnlocked;
+          return {
+            careerHistory: nextHistory,
+            unlockedThemes: unlockedState.unlockedThemes,
+          };
+        });
+        notifyThemeUnlocks(newlyUnlockedThemes);
+      },
+
+      // Settings & Cross-run Meta
+      setLanguage: (language: SupportedLanguage) => set({ language }),
+      setTheme: (themeId: ThemeId) =>
+        set((state) => {
+          if (!isValidThemeId(themeId) || !state.unlockedThemes.includes(themeId)) {
+            return state;
+          }
+          return { theme: themeId };
+        }),
       unlockTheme: (themeId: ThemeId) =>
         set((state) => {
-          if (!state.unlockedThemes.includes(themeId)) {
-            return { unlockedThemes: [...state.unlockedThemes, themeId] };
+          if (!isValidThemeId(themeId) || state.unlockedThemes.includes(themeId)) {
+            return state;
           }
-          return state;
+          return { unlockedThemes: [...state.unlockedThemes, themeId] };
         }),
+      unlockAllThemes: () =>
+        set(() => ({ unlockedThemes: [...ALL_THEME_IDS] })),
     }),
-    { name: "dev-life-game-state" },
+    {
+      name: GAME_STORAGE_KEY,
+      version: PERSISTENCE_VERSION,
+      storage: createVersionedPersistStorage<PersistedGameState>(
+        () => localStorage,
+      ),
+      partialize: (state): PersistedGameState => extractPersistedState(state),
+      migrate: migratePersistedState,
+      merge: (persistedState, currentState) =>
+        mergePersistedState(persistedState, currentState),
+    },
   ),
 );

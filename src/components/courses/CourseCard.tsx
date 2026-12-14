@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowBigUpDash, Clock, Zap } from "lucide-react";
 import type { Course } from "../../gameEngine/interfaces/Course";
 import DifficultyIndicator from "./DifficultyIndicator";
@@ -6,15 +7,12 @@ import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
 import { toast } from "../../store/useToastStore";
+import { ConfirmModal } from "../modals";
 
 const CourseCard = (course: Course) => {
-  const {
-    player,
-    currentCourse,
-    enrollInCourse,
-    generateNewCourseFinalProject,
-  } = useGameStore();
+  const { player, currentCourse, enrollInCourse } = useGameStore();
   const { t } = useTranslation();
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const available = isCourseAvailable(player, course);
   const completed = isCourseCompleted(player, course);
   const currentlyEnrolled = currentCourse?.id === course.id;
@@ -29,25 +27,9 @@ const CourseCard = (course: Course) => {
     return `${t("courses:courses.buyFor")} $${course.cost}`;
   };
 
-  const handleStartCourse = () => {
-    const shouldConfirmReplacement =
-      !!currentCourse && currentCourse.id !== course.id;
-
-    if (
-      shouldConfirmReplacement &&
-      !confirm(
-        t(
-          "Are you sure you want to replace your current course? Current progress will be lost.",
-        ),
-      )
-    ) {
-      toast.info(t("courses:courses.enrollmentCancelled"));
-      return;
-    }
-
+  const executeEnrollment = () => {
     const result = enrollInCourse(course);
     if (result.success) {
-      generateNewCourseFinalProject();
       toast.success(t("courses:courses.enrolled"));
     } else {
       toast.error(
@@ -56,32 +38,33 @@ const CourseCard = (course: Course) => {
     }
   };
 
-  let borderColor = "";
-  switch (course.difficulty) {
-    case 1:
-      borderColor = "border-green-500";
-      break;
-    case 2:
-      borderColor = "border-lime-500";
-      break;
-    case 3:
-      borderColor = "border-yellow-400";
-      break;
-    case 4:
-      borderColor = "border-orange-400";
-      break;
-    case 5:
-      borderColor = "border-red-500";
-      break;
-    default:
-      borderColor = "border-gray-400";
-  }
+  const handleStartCourse = () => {
+    const shouldConfirmReplacement =
+      !!currentCourse && currentCourse.id !== course.id;
+
+    if (shouldConfirmReplacement) {
+      setIsConfirmOpen(true);
+      return;
+    }
+
+    executeEnrollment();
+  };
+
+  const handleConfirmReplace = () => {
+    setIsConfirmOpen(false);
+    executeEnrollment();
+  };
+
+  const handleCancelReplace = () => {
+    setIsConfirmOpen(false);
+    toast.info(t("courses:courses.enrollmentCancelled"));
+  };
 
   return (
     <article
-      className={`${borderColor} text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border px-4 py-3 pt-4 font-sans text-pretty`}
+      className="ui-card relative flex min-w-60 flex-col justify-between gap-2 px-4 py-3 pt-4 font-sans text-pretty"
     >
-      <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
+      <div className="bg-surface absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
         <span className="text-text-muted">{t(`skills.${course.tech}`)}</span>
       </div>
       <div className="flex flex-col gap-1">
@@ -150,13 +133,21 @@ const CourseCard = (course: Course) => {
         </ul>
       </div>
       <button
-        className={`bg-button text-button-text rounded-sm p-2 font-semibold transition-all active:scale-95 ${isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+        className={`ui-button-primary p-2 font-semibold ${isDisabled ? "" : "cursor-pointer"}`}
         disabled={isDisabled}
         type="button"
         onClick={handleStartCourse}
       >
         {getButtonLabel()}
       </button>
+      <ConfirmModal
+        isOpen={isConfirmOpen}
+        title={t("courses:courses.replaceCourseTitle")}
+        message={t("courses:courses.replaceCourseConfirm")}
+        variant="warning"
+        onConfirm={handleConfirmReplace}
+        onCancel={handleCancelReplace}
+      />
     </article>
   );
 };

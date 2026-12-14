@@ -25,5 +25,7 @@ Each document focuses on a specific aspect of the DevLife project:
 
 ## 🔗 Related Resources
 
+- [GitHub Issues](https://github.com/valenvirzi/devLife/issues) - Active issue, spec, and task tracker (supersedes [PROJECT_ROADMAP.md](./PROJECT_ROADMAP.md))
 - [Main README.md](../README.md) - Project setup and build information
+- [AGENTS.md](../AGENTS.md) - Agent workflow, commands, and `docs/agents/` configuration
 - [.github/copilot-instructions.md](../.github/copilot-instructions.md) - AI agent development instructions

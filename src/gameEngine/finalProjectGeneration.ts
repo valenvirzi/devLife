@@ -56,7 +56,7 @@ const LANGUAGES_PROJECTS = {
         "Implement complex 3D transforms, Z-index layering, and CSS variables for a high-performance visual experience.",
     },
   ],
-  javascript: [
+  javaScript: [
     {
       name: "The Logic Calculator",
       description:
@@ -83,7 +83,7 @@ const LANGUAGES_PROJECTS = {
         "Build a client-side router and state management system from scratch to emulate a modern framework.",
     },
   ],
-  typescript: [
+  typeScript: [
     {
       name: "The Strongly-Typed Address Book",
       description:
@@ -220,7 +220,7 @@ const FRAMEWORKS_PROJECTS = {
         "Refactor a slow app using useMemo, useCallback, and React.lazy for performance optimization.",
     },
   ],
-  nextjs: [
+  nextJS: [
     {
       name: "The Static Blog",
       description:
@@ -357,7 +357,7 @@ const FRAMEWORKS_PROJECTS = {
   ],
 };
 const SPECIALIZATIONS_PROJECTS = {
-  frontend: [
+  frontEnd: [
     {
       name: "The Pixel-Perfect Portfolio",
       description:
@@ -379,7 +379,7 @@ const SPECIALIZATIONS_PROJECTS = {
         "Develop a whiteboard application using WebSockets and Canvas API allowing multiple users to draw simultaneously.",
     },
   ],
-  backend: [
+  backEnd: [
     {
       name: "The RESTful To-Do API",
       description:

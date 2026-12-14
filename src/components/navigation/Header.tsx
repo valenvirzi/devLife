@@ -1,8 +1,14 @@
 import { useGameStore } from "../../store/useGameStore";
 import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
+import { calculateWeeklyExpenses } from "../../gameEngine/advanceWeek";
+import {
+  getEffectiveJobFocusStress,
+  getEffectiveWeeklySalary,
+} from "../../gameEngine/perks";
 import ProgressBar from "../ProgressBar";
 import ToggleIndexLink from "./ToggleIndexLink";
 import {
+  ArrowBigUpDash,
   Brain,
   CalendarClock,
   ChevronRight,
@@ -10,20 +16,44 @@ import {
   TriangleAlert,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { toast } from "../../store/useToastStore";
 import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
 
 const Header = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["common", "perks", "errors"]);
   const [showAlert, setShowAlert] = useState<boolean>(false);
   const {
     player,
     currentWeek,
+    currentJob,
     hasReadStorageWarning,
     setHasReadStorageWarning,
+    openPerkDraftModal,
+    unlockAllThemes,
   } = useGameStore();
+  const settingsTapsRef = useRef({ count: 0, last: 0 });
+
+  const totalWeeklyExpenses = calculateWeeklyExpenses(player);
+  const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
+  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
+
+  // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every theme.
+  const handleSettingsTap = () => {
+    const now = Date.now();
+    const taps = settingsTapsRef.current;
+    taps.count = now - taps.last < 1500 ? taps.count + 1 : 1;
+    taps.last = now;
+    if (taps.count < 2) return false;
+    if (taps.count >= 4) {
+      taps.count = 0;
+      unlockAllThemes();
+      toast.success(t("common:themes.allUnlockedToast"));
+    }
+    return true; // keep the user on the current page during the tap streak
+  };
 
   const handleOpenAlert = () => {
     setShowAlert(true);
@@ -40,6 +70,7 @@ const Header = () => {
       current: player.currentEnergy,
       max: player.energyMax,
       recovery: player.energyRecovery,
+      stress: 0,
       border: "border-energy-stat",
       bg: "bg-energy-stat",
       text: "text-energy-stat",
@@ -50,6 +81,7 @@ const Header = () => {
       current: player.currentFocus,
       max: player.focusMax,
       recovery: player.focusRecovery,
+      stress: jobFocusStress,
       border: "border-focus-stat",
       bg: "bg-focus-stat",
       text: "text-focus-stat",
@@ -58,22 +90,40 @@ const Header = () => {
   ];
 
   return (
-    <header className="bg-background border-b-text-muted/50 sticky top-0 z-20 flex flex-col gap-2 border-b pt-4">
+    <header className="ui-header sticky top-0 z-20 flex flex-col gap-2 pt-4">
       <section className="flex items-stretch justify-between px-5">
         <div className="flex flex-col gap-0.5">
-          <div className="flex items-stretch gap-2">
-            <ToggleIndexLink pathTo="/settings" className="self-center">
+          <div className="flex items-center gap-2">
+            <ToggleIndexLink
+              pathTo="/settings"
+              className="self-center"
+              onTap={handleSettingsTap}
+            >
               <Settings2 className="h-6 w-6" />
             </ToggleIndexLink>
             <ToggleIndexLink
               pathTo="/player"
-              className={`flex items-center hover:cursor-pointer ${player.pendingUpgrades > 0 ? "animate-pulse" : ""}`}
+              className="flex items-center hover:cursor-pointer"
             >
               <h1 className="text-xl font-bold tracking-tight">
                 {player.name}
               </h1>
               <ChevronRight strokeWidth={3} className="h-5 w-5" />
             </ToggleIndexLink>
+            {player.pendingUpgrades > 0 && (
+              <button
+                type="button"
+                onClick={() => openPerkDraftModal()}
+                aria-label={t("perks:header.claimUpgradeAria", {
+                  count: player.pendingUpgrades,
+                })}
+                title={t("perks:header.claimUpgradeTooltip")}
+                className="bg-xp/15 border-xp text-xp hover:bg-xp/15 inline-flex animate-pulse cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold transition-transform active:scale-95"
+              >
+                <ArrowBigUpDash className="h-4 w-4 shrink-0" />
+                <span>{player.pendingUpgrades}</span>
+              </button>
+            )}
           </div>
 
           <div className="text-xp flex items-center justify-between gap-2 text-sm font-semibold">
@@ -82,13 +132,13 @@ const Header = () => {
             </span>
             <span>
               XP {player.currentXp}
-              <span className="text-xp/80">
+              <span className="text-xp">
                 /{getXpForNextLevel(player.level)}
               </span>
             </span>
           </div>
           <ProgressBar
-            color="bg-blue-400"
+            color="bg-xp"
             height="h-3"
             current={player.currentXp}
             max={getXpForNextLevel(player.level)}
@@ -107,8 +157,24 @@ const Header = () => {
         {showAlert && <StorageWarning handleReadAlert={handleReadAlert} />}
 
         <div className="flex flex-col items-end justify-around">
-          <div className="text-money flex items-center gap-1 text-right text-xl font-bold">
-            <span>${player.money}</span>
+          <div
+            className={`flex items-center gap-1 text-right text-xl font-bold ${
+              player.money < 0 ? "text-error" : "text-money"
+            }`}
+          >
+            <span>
+              {player.money < 0
+                ? `-$${Math.abs(player.money)}`
+                : `$${player.money}`}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-xs font-medium">
+            {weeklySalary > 0 && (
+              <span className="text-money">+${weeklySalary}</span>
+            )}
+            <span className="text-error">
+              -${totalWeeklyExpenses}/{t("common.weekShort")}
+            </span>
           </div>
           <div className="text-text-muted flex items-center gap-1 text-sm">
             <CalendarClock className="h-4 w-4" />
@@ -130,6 +196,7 @@ const Header = () => {
               current={stat.current}
               max={stat.max}
               recovery={stat.recovery}
+              stress={stat.stress}
             />
             <hr className="border-border" />
           </div>

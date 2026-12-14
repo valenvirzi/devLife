@@ -6,10 +6,12 @@ export function isCourseAvailable(player: Player, course: Course): boolean {
     return false;
   }
   if (course.difficulty > 1) {
+    const requiredPreviousDifficulty = course.difficulty - 1;
     for (const id of player.completedCoursesIds) {
+      const [completedTech, completedDifficulty] = id.split("-");
       if (
-        id.includes(course.tech) &&
-        id.includes((course.difficulty - 1).toString()) &&
+        completedTech === course.tech &&
+        Number(completedDifficulty) === requiredPreviousDifficulty &&
         id !== course.id
       ) {
         return true;

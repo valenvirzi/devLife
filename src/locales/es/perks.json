@@ -1,0 +1,127 @@
+{
+  "modal": {
+    "title": "Selección de Perk",
+    "subtitle": "Elige un Perk permanente para moldear esta Carrera.",
+    "pendingCount_one": "{{count}} mejora disponible",
+    "pendingCount_other": "{{count}} mejoras disponibles",
+    "chooseOneHint": "Elige 1 de 3",
+    "selectButton": "Elegir Perk"
+  },
+  "header": {
+    "claimUpgradeAria": "Abrir Selección de Perk ({{count}} mejoras pendientes)",
+    "claimUpgradeTooltip": "Reclamar Perk por subir de nivel"
+  },
+  "profile": {
+    "experienceHeading": "Experiencia",
+    "currentBuildTitle": "Perks Activos",
+    "totalPerks_one": "{{count}} Perk",
+    "totalPerks_other": "{{count}} Perks",
+    "emptyBuild": "Aún no has elegido Perks. Sube de nivel completando Tareas, Cursos y Eventos Aleatorios para elegir Perks permanentes en esta Carrera."
+  },
+  "rarity": {
+    "common": "Común",
+    "rare": "Raro"
+  },
+  "buckets": {
+    "vitalsGrowth": "Vitales y Crecimiento",
+    "careerMarket": "Mercado Laboral",
+    "luckEfficiency": "Suerte y Eficiencia"
+  },
+  "notifications": {
+    "perkAcquired": "Perk adquirido: {{name}} ({{effect}})",
+    "luckyBreakCrit": "¡Golpe de Suerte! ¡El impulso crítico sumó +{{bonus}} de progreso extra!",
+    "perkXpNote": "por bonus de XP de Perk"
+  },
+  "pool": {
+    "deep_reserves": {
+      "name": "Reservas Profundas",
+      "description": "Amplía tu Energía máxima semanal y recarga al instante para equilibrar tareas exigentes y estudio.",
+      "effectSummary": "+15 Energía Máxima"
+    },
+    "iron_will": {
+      "name": "Voluntad de Hierro",
+      "description": "Desarrolla mayor resistencia mental para soportar plazos estresantes y alejarte del Burnout.",
+      "effectSummary": "+15 Cognición Máxima"
+    },
+    "second_wind": {
+      "name": "Segundo Aliento",
+      "description": "Recupera más Energía al inicio de cada Semana para mantener un ritmo constante.",
+      "effectSummary": "+4 Recuperación de Energía/sem"
+    },
+    "zen_routine": {
+      "name": "Rutina Zen",
+      "description": "Hábitos semanales de descanso estructurado restauran Cognición extra cada Semana.",
+      "effectSummary": "+4 Recuperación de Cognición/sem"
+    },
+    "code_craftsman": {
+      "name": "Artesano del Código",
+      "description": "Perfecciona de forma permanente tu ejecución técnica y comunicación en equipo.",
+      "effectSummary": "+4 Programación, +2 Hab. Blandas"
+    },
+    "polymath_mind": {
+      "name": "Mente Polímata",
+      "description": "Acelera el progreso en Proyectos Finales y gana XP extra en Tareas, Cursos y Eventos Aleatorios.",
+      "effectSummary": "+4 Aprendizaje, +15% de XP"
+    },
+    "relentless_hunter": {
+      "name": "Buscador Incansable",
+      "description": "Explora el mercado laboral más a fondo con un intento adicional de búsqueda semanal.",
+      "effectSummary": "+1 Búsqueda de Empleo/sem"
+    },
+    "wide_net": {
+      "name": "Red Amplia",
+      "description": "Obtén más Ofertas de Empleo en cada búsqueda para hallar mejores empresas antes.",
+      "effectSummary": "+1 Oferta por Búsqueda"
+    },
+    "curated_feed": {
+      "name": "Feed Curado",
+      "description": "Afina tus alertas laborales para que aparezcan puestos más acordes a tus habilidades.",
+      "effectSummary": "+15% Prob. de Buen Ajuste"
+    },
+    "organized_tracker": {
+      "name": "Seguimiento Organizado",
+      "description": "Guarda más Ofertas de Empleo marcadas al mismo tiempo mientras te preparas.",
+      "effectSummary": "+3 Espacios de Marcadores"
+    },
+    "recruiter_rapport": {
+      "name": "Afinidad con Reclutadores",
+      "description": "Mantén el contacto activo para que tus Ofertas marcadas expiren con mucha menor frecuencia.",
+      "effectSummary": "+10% Retención de Marcados"
+    },
+    "headhunter_magnet": {
+      "name": "Imán de Headhunters",
+      "description": "Los reclutadores te buscan: mejora intentos, cantidad de ofertas y afinidad a la vez.",
+      "effectSummary": "+1 Búsqueda, +1 Oferta, +15% Ajuste"
+    },
+    "lucky_break": {
+      "name": "Golpe de Suerte",
+      "description": "Cada sesión en una Tarea o Proyecto Final tiene probabilidad de lograr un impulso crítico de 2× progreso.",
+      "effectSummary": "+20% Prob. de Progreso 2×"
+    },
+    "negotiator": {
+      "name": "Negociador",
+      "description": "Destaca en entrevistas y evaluaciones de desempeño con mayor persuasión y confianza.",
+      "effectSummary": "+10% Contratación y +12% Ascenso"
+    },
+    "flow_state": {
+      "name": "Estado de Flujo",
+      "description": "Entra en concentración profunda con facilidad, reduciendo la Energía que cuestan Tareas y Proyectos.",
+      "effectSummary": "-4 Energía por Sesión"
+    },
+    "stress_buffer": {
+      "name": "Amortiguador de Estrés",
+      "description": "Límites saludables atenúan el desgaste semanal de Cognición en puestos exigentes.",
+      "effectSummary": "-3 Estrés Laboral/sem"
+    },
+    "fast_learner": {
+      "name": "Aprendizaje Veloz",
+      "description": "Asimila conceptos rápido para avanzar más en Proyectos Finales y ganar más XP.",
+      "effectSummary": "+2 Aprendizaje, +10% de XP"
+    },
+    "salary_savvy": {
+      "name": "Estrategia Salarial",
+      "description": "Optimiza tus revisiones salariales para aumentar tu sueldo semanal.",
+      "effectSummary": "+8% Salario Semanal"
+    }
+  }
+}

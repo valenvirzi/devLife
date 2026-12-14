@@ -18,7 +18,7 @@ const IndexJobSection = () => {
           </p>
           <Link
             to="/job"
-            className={`bg-button text-button-text flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold transition-all hover:brightness-110 active:scale-95`}
+            className={`ui-button-primary flex h-10 w-full cursor-pointer items-center justify-center gap-2 p-2 text-sm font-bold`}
           >
             {t("jobs:jobs.browseJobs")}
           </Link>

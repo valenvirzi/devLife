@@ -19,10 +19,10 @@ function ProgressBar({
     <>
       {/* Bar Track */}
       <div
-        className={`relative overflow-hidden rounded-full border border-slate-700 bg-slate-800 shadow-inner ${height}`}
+        className={`ui-progress-track relative overflow-hidden ${height}`}
       >
         {/* Background Pattern (Optional 'Stripes' for flavor) */}
-        <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,white_25%,white_50%,transparent_50%,transparent_75%,white_75%,white)] bg-[length:20px_20px] opacity-10" />
+        <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,var(--color-text)_25%,var(--color-text)_50%,transparent_50%,transparent_75%,var(--color-text)_75%,var(--color-text))] bg-[length:20px_20px] opacity-[0.07]" />
 
         {/* Fill Bar */}
         <div

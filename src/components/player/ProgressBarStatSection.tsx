@@ -24,9 +24,9 @@ const ProgressBarStatSection = ({
   const { t } = useTranslation();
   return (
     <article
-      className={`${border} relative mt-2 w-full rounded-lg border p-4 pt-2`}
+      className={`${border} ui-card relative mt-2 w-full p-4 pt-2`}
     >
-      <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
+      <div className="bg-surface absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
         {Icon && <Icon className="h-4 w-4" />}
         <span>{t(`${title}`)}</span>
       </div>

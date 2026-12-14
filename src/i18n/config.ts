@@ -10,6 +10,8 @@ import enAchievements from "../locales/en/achievements.json";
 import enTutorial from "../locales/en/tutorial.json";
 import enErrors from "../locales/en/errors.json";
 import enShop from "../locales/en/shop.json";
+import enPerks from "../locales/en/perks.json";
+import enCareer from "../locales/en/career.json";
 
 import esCommon from "../locales/es/common.json";
 import esJobs from "../locales/es/jobs.json";
@@ -19,7 +21,13 @@ import esAchievements from "../locales/es/achievements.json";
 import esTutorial from "../locales/es/tutorial.json";
 import esErrors from "../locales/es/errors.json";
 import esShop from "../locales/es/shop.json";
-import { useGameStore } from "../store/useGameStore";
+import esPerks from "../locales/es/perks.json";
+import esCareer from "../locales/es/career.json";
+import {
+  GAME_STORAGE_KEY,
+  parseStoredEnvelope,
+} from "../gameEngine/persistence";
+import { DEFAULT_LANGUAGE, type SupportedLanguage } from "../gameEngine/initialRun";
 
 const resources = {
   en: {
@@ -31,6 +39,8 @@ const resources = {
     tutorial: enTutorial,
     errors: enErrors,
     shop: enShop,
+    perks: enPerks,
+    career: enCareer,
   },
   es: {
     common: esCommon,
@@ -41,18 +51,40 @@ const resources = {
     tutorial: esTutorial,
     errors: esErrors,
     shop: esShop,
+    perks: esPerks,
+    career: esCareer,
   },
 };
 
-const { language } = useGameStore.getState();
+function getInitialLanguage(): SupportedLanguage {
+  if (typeof window === "undefined") return DEFAULT_LANGUAGE;
+  try {
+    const raw = window.localStorage.getItem(GAME_STORAGE_KEY);
+    const envelope = parseStoredEnvelope(raw);
+    const state = envelope?.state;
+    if (
+      state &&
+      typeof state === "object" &&
+      "language" in state &&
+      (state.language === "en" || state.language === "es")
+    ) {
+      return state.language;
+    }
+  } catch {
+    // Ignore storage access errors and use fallback language
+  }
+  return DEFAULT_LANGUAGE;
+}
+
+const initialLanguage = getInitialLanguage();
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: "en",
-    lng: language,
+    fallbackLng: DEFAULT_LANGUAGE,
+    lng: initialLanguage,
     ns: [
       "common",
       "jobs",
@@ -62,6 +94,8 @@ i18n
       "tutorial",
       "errors",
       "shop",
+      "perks",
+      "career",
     ],
     defaultNS: "common",
     interpolation: {

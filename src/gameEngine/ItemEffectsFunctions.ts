@@ -1,6 +1,6 @@
-// src/gameEngine/itemEffectsFunctions.ts
+// src/gameEngine/ItemEffectsFunctions.ts
 import type { Player } from "./interfaces/Player";
-import type { ShopItem } from "./interfaces/Item";
+import type { PassiveItem, ShopItem } from "./interfaces/Item";
 import { clampStatValue } from "./playerStatsFunctions";
 
 export function applyItemEffectsToPlayer(
@@ -47,5 +47,36 @@ export function applyItemEffectsToPlayer(
       player.currentEnergy + currentEnergy,
       player.energyMax,
     ),
+  };
+}
+
+export function revertPassiveItemEffectsFromPlayer(
+  player: Player,
+  item: PassiveItem,
+): Player {
+  const {
+    focusMax = 0,
+    energyMax = 0,
+    focusRecovery = 0,
+    energyRecovery = 0,
+    programmingSkills = 0,
+    softSkills = 0,
+    learningSkills = 0,
+  } = item.statImpact;
+
+  const nextFocusMax = Math.max(1, player.focusMax - focusMax);
+  const nextEnergyMax = Math.max(1, player.energyMax - energyMax);
+
+  return {
+    ...player,
+    focusMax: nextFocusMax,
+    energyMax: nextEnergyMax,
+    currentFocus: clampStatValue(player.currentFocus, nextFocusMax),
+    currentEnergy: clampStatValue(player.currentEnergy, nextEnergyMax),
+    focusRecovery: Math.max(0, player.focusRecovery - focusRecovery),
+    energyRecovery: Math.max(0, player.energyRecovery - energyRecovery),
+    programmingSkills: Math.max(0, player.programmingSkills - programmingSkills),
+    softSkills: Math.max(0, player.softSkills - softSkills),
+    learningSkills: Math.max(0, player.learningSkills - learningSkills),
   };
 }

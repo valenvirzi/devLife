@@ -14,6 +14,7 @@
     "weeklyCost": "Costo Semanal",
     "taskCost": "Costo Tarea",
     "contract": "Contrato",
+    "contractWeeks": "{{weeks}} semanas",
     "indefinite": "Indefinido",
     "applicants": "Solicitantes",
     "minExperience": "Experiencia Mín.",
@@ -31,8 +32,73 @@
     "weeksLeft": "semanas restantes",
     "workOnTask": "Trabajar en la Tarea",
     "quitJob": "Renunciar al Empleo",
+    "quitJobTitle": "¿Renunciar al Empleo Actual?",
+    "quitJobConfirm": "¿Estás seguro de que deseas renunciar a tu empleo actual?",
+    "leaveJobTitle": "¿Dejar Empleo Actual?",
+    "leaveJobConfirm": "¿Estás seguro de que deseas dejar tu empleo actual por este nuevo puesto?",
     "quit": "Renunciaste a tu empleo",
     "quitCancelled": "Decidiste quedarte en tu empleo"
+  },
+  "application": {
+    "skillMatch": "Coincidencia",
+    "hireChance": "Prob. Contrato",
+    "statusRejected": "Rechazado",
+    "statusDeclined": "Rechazada",
+    "statusOffered": "Oferta Recibida",
+    "reviewOffer": "Revisar Oferta",
+    "offerModalTitle": "¡Oferta de Empleo Recibida!",
+    "offerModalMessage": "¡{{company}} te ofreció el puesto de {{seniority}} {{title}} por ${{salary}}/semana!",
+    "offerQuitWarning": "Aceptar esta oferta finalizará tu empleo actual ({{currentSeniority}} {{currentTitle}} en {{currentCompany}}).",
+    "acceptOffer": "Aceptar Oferta",
+    "switchJobConfirm": "Dejar Empleo Actual y Aceptar",
+    "declineOffer": "Rechazar Oferta",
+    "acceptedToast": "¡Bienvenido! Comenzaste como {{seniority}} {{title}} en {{company}}.",
+    "declinedToast": "Rechazaste la oferta de empleo de {{company}}.",
+    "rejectedToast": "{{company}} rechazó tu postulación (-{{focusLoss}} Cognición). Mayor brecha: {{gap}}.",
+    "gapExperience": "Experiencia ({{current}}/{{required}} sem)",
+    "gapProgramming": "Programación (Nv.{{current}}/{{required}})",
+    "gapSkill": "{{skill}} (Nv.{{current}}/{{required}})",
+    "gapCompetition": "Alta competencia ({{applicants}} postulantes)",
+    "gapSoftSkills": "Habilidades Blandas (Nv.{{current}})"
+  },
+  "task": {
+    "completedReadyToClaim": "¡Tarea completada! Reclama tus recompensas.",
+    "rewardsClaimed": "¡Tarea completada! Ganaste +{{xp}} XP",
+    "bonusXpNote": "+{{bonusXp}} por +{{percent}}% de bonus laboral"
+  },
+  "currentJob": {
+    "tenure": "Antigüedad: {{weeks}} sem",
+    "contractRemaining": "Contrato: {{weeks}} sem restantes",
+    "missedStrikes": "Faltas: {{strikes}}/{{max}}"
+  },
+  "promotion": {
+    "title": "Preparación para Ascenso",
+    "tenureRequirement": "Antigüedad en la empresa",
+    "tasksRequirement": "Tareas completadas",
+    "skillsRequirement": "Habilidades del siguiente nivel",
+    "approvalChance": "Aprobación est.: {{chance}}%",
+    "requestButton": "Solicitar Ascenso",
+    "cooldownButton": "Espera: {{weeks}}s",
+    "approvedToast": "¡Ascendido a {{seniority}} {{title}}! Nuevo salario: ${{salary}}/sem (+${{raise}}).",
+    "deniedToast": "Solicitud de ascenso denegada. Podrás volver a intentarlo en {{weeks}} semanas."
+  },
+  "conversion": {
+    "modalTitle": "¡Oferta de Conversión!",
+    "modalMessage": "¡Felicidades! Tu contrato de {{fromSeniority}} en {{company}} concluyó con buen desempeño. ¡Te ofrecen ascender a {{nextSeniority}} {{nextTitle}}!",
+    "acceptButton": "Aceptar Conversión",
+    "declineButton": "Rechazar y Continuar",
+    "acceptedToast": "¡Convertido a {{seniority}} {{title}} en {{company}}!",
+    "declinedToast": "Rechazaste la oferta de conversión de {{company}}. Tu experiencia se conservó."
+  },
+  "recap": {
+    "taskMissedTitle": "Fecha Límite de Tarea Vencida",
+    "taskMissedMessage": "Venció el plazo de \"{{taskName}}\" (-{{focusPenalty}} Cognición). Falta {{strikes}}/{{maxStrikes}} — se asignó una nueva tarea.",
+    "firedTitle": "Despedido de {{company}}",
+    "firedMessage": "Tras incumplir 3 plazos de tareas, {{company}} te despidió de {{jobTitle}}. Tu experiencia acumulada se conservó.",
+    "conversionOfferTitle": "Oferta de Conversión de Contrato",
+    "conversionOfferMessage": "¡{{company}} quiere convertir tu contrato a {{nextSeniority}} {{nextTitle}}!",
+    "contractEndedTitle": "Contrato a Plazo Finalizado",
+    "contractEndedMessage": "Tu contrato de {{seniority}} {{jobTitle}} en {{company}} finalizó sin oferta de conversión. Tu experiencia se conservó."
   },
   "filter": {
     "filtersAndSorting": "Filtros y Ordenamiento",

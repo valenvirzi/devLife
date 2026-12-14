@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent skill symlinks/junctions (canonical copies live in .agents/skills and skills-lock.json)
+.claude/skills/

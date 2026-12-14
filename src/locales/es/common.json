@@ -9,9 +9,11 @@
   },
   "stats": {
     "energy": "Energía",
+    "currentEnergy": "Energía",
     "energyMax": "Energía Máxima",
     "energyRecovery": "Recuperación de Energía",
     "focus": "Cognición",
+    "currentFocus": "Cognición",
     "focusMax": "Cognición Máxima",
     "focusRecovery": "Recuperación de Cognición",
     "xp": "XP",
@@ -36,10 +38,12 @@
     "nextWeek": "Próx. semana",
     "clickHere": "Clic aquí",
     "week": "Semana",
+    "weekShort": "sem",
     "weeksLeft": "semanas restantes",
     "save": "Guardar",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
+    "continue": "Continuar",
     "delete": "Eliminar",
     "close": "Cerrar",
     "complete": "Completado",
@@ -47,10 +51,18 @@
     "rewards": "Recompensas",
     "results": "resultados",
     "pendingUpgrades": "Mejoras Pendientes",
-    "resetGame": "Reiniciar Juego",
-    "resetGameConfirm": "¿Estás seguro de que deseas reiniciar el juego?\nEsta acción no se puede deshacer.\n(Las configuraciones y logros se conservarán.)",
-    "clearLocalStorage": "Borrar Almacenamiento Local",
-    "clearLocalStorageConfirm": "¿Estás seguro de que deseas borrar todo el almacenamiento local de este sitio?\nEsta acción no se puede deshacer.",
+    "resetGame": "Reiniciar Carrera",
+    "resetGameTitle": "¿Reiniciar Carrera?",
+    "resetGameConfirm": "¿Estás seguro de que deseas reiniciar tu carrera actual?\nEsta acción no se puede deshacer.\nSe conservarán la configuración, los temas desbloqueables y el historial de carrera.",
+    "resetGameSuccess": "Se inició una nueva carrera.",
+    "clearLocalStorage": "Borrar Todos los Datos Guardados",
+    "clearLocalStorageTitle": "¿Borrar Todos los Datos Guardados?",
+    "clearLocalStorageConfirm": "¿Estás seguro de que deseas borrar todos los datos guardados de este sitio?\nEsto eliminará permanentemente tu carrera, el historial de carrera, los temas desbloqueables y la configuración.",
+    "editPlayerNameTitle": "Editar Nombre del Jugador",
+    "editPlayerNameLabel": "Nombre del Jugador",
+    "editPlayerNamePlaceholder": "Ingresa tu nombre",
+    "editPlayerNameEmptyError": "Por favor, ingresa un nombre válido.",
+    "playerNameUpdated": "Nombre del jugador actualizado.",
     "storageWarning": "Advertencia de almacenamiento",
     "storageWarningMsg": "Este juego utiliza el almacenamiento local para guardar tu progreso. Borrar tu almacenamiento local o usar un navegador/dispositivo diferente resultará en la pérdida de tus datos guardados.",
     "understand": "Entiendo",
@@ -67,11 +79,123 @@
     "java": "Java",
     "react": "React",
     "nextJS": "Next.js",
-    "tailwind": "Tailwind"
+    "tailwind": "Tailwind",
+    "spring": "Spring",
+    "django": "Django",
+    "node": "Node.js",
+    "frontEnd": "Front-end",
+    "backEnd": "Back-end",
+    "teamLead": "Team Lead",
+    "devOps": "DevOps",
+    "gameDev": "Game Dev",
+    "mobileDev": "Mobile Dev"
   },
   "settings": {
     "settings": "Configuración",
     "theme": "Tema",
     "language": "Idioma"
+  },
+  "decompress": {
+    "action": "Descomprimir",
+    "description": "Convierte Energía sobrante en recuperación inmediata de Cognición.",
+    "costReward": "-{{energy}} Energía → +{{focus}} Cognición",
+    "success": "Descompresión: -{{energy}} Energía, +{{focus}} Cognición."
+  },
+  "weeklyOutlook": {
+    "title": "Resumen Semanal",
+    "cashflow": "Flujo Semanal",
+    "salary": "Salario",
+    "livingExpenses": "Gastos Básicos",
+    "weeklyUpkeep": "Mantenimiento",
+    "expenses": "Gastos",
+    "net": "Neto",
+    "vitalRates": "Vitales Próx. Semana",
+    "jobStress": "Estrés Laboral",
+    "netFocus": "Cognición Neta"
+  },
+  "weekRecap": {
+    "title": "Resumen de Semana {{week}}",
+    "alertTitle": "Semana {{week}} — Atención Requerida",
+    "salary": "Salario",
+    "expenses": "Gastos",
+    "upkeep": "Mantenimiento",
+    "netCash": "Efectivo Neto",
+    "expiredOffers_one": "{{count}} oferta de empleo expiró",
+    "expiredOffers_other": "{{count}} ofertas de empleo expiraron",
+    "dismiss": "Cerrar resumen semanal",
+    "alerts": {
+      "focusDepletedTitle": "Alerta de Burnout (1/2)",
+      "focusDepletedMessage": "¡Tu Cognición llegó a 0! Recupérala por encima de 0 (usa Descomprimir, Consumibles o reduce el estrés laboral) antes del próximo límite de Semana o perderás por Burnout.",
+      "negativeBalanceTitle": "Alerta de Deuda ({{debtWeeks}}/{{maxDebtWeeks}})",
+      "negativeBalanceMessage": "Tienes una deuda de ${{balance}} (Semana {{debtWeeks}} de {{maxDebtWeeks}} de gracia). Vuelve a $0+ pronto: 3 Semanas seguidas en deuda o caer por debajo de -$1,000 causa Bancarrota."
+    }
+  },
+  "themes": {
+    "title": "Temas",
+    "unlocked": "Desbloqueado",
+    "locked": "Bloqueado",
+    "selected": "Activo",
+    "select": "Usar tema",
+    "unlockHintLabel": "Cómo desbloquear",
+    "galleryHint": "Completa hitos para desbloquear temas de forma permanente en todas tus Carreras.",
+    "unlockedToast": "¡Tema desbloqueado: {{theme}}! Revisa Ajustes para probarlo.",
+    "categories": {
+      "default": "Predeterminado",
+      "dev-palette": "Paleta Dev",
+      "ui-style": "Estilo de UI"
+    },
+    "items": {
+      "dark": {
+        "name": "Modo oscuro",
+        "description": "Superficies azul marino profundo con acentos azules nítidos."
+      },
+      "light": {
+        "name": "Modo claro",
+        "description": "Paleta diurna limpia y de alto contraste."
+      },
+      "monokai": {
+        "name": "Monokai",
+        "description": "La clásica paleta de editor con toques lima y cian."
+      },
+      "dracula": {
+        "name": "Dracula",
+        "description": "Tema nocturno en tonos púrpura y rosa."
+      },
+      "crt-terminal": {
+        "name": "Terminal CRT",
+        "description": "Monoespaciada en verde fósforo con líneas de barrido."
+      },
+      "synthwave-84": {
+        "name": "Synthwave '84",
+        "description": "Magenta y cian neón sobre una cuadrícula retro."
+      },
+      "neo-brutalism": {
+        "name": "Neo-Brutalismo",
+        "description": "Bordes gruesos, sombras duras desplazadas y bloques contundentes."
+      },
+      "neumorphism": {
+        "name": "Neumorfismo",
+        "description": "Superficies táctiles suaves con doble sombra extruida."
+      },
+      "claymorphism": {
+        "name": "Claymorfismo",
+        "description": "Tarjetas 3D redondeadas e hinchadas con profundidad interna."
+      },
+      "liquid-glass": {
+        "name": "Cristal líquido",
+        "description": "Superficies translúcidas esmeriladas sobre un degradado de malla luminoso."
+      }
+    },
+    "unlockHints": {
+      "monokai": "Completa 3 Cursos",
+      "dracula": "Sobrevive 1 año (52 semanas)",
+      "crt-terminal": "Completa 10 Tareas de trabajo",
+      "synthwave-84": "Alcanza $25.000 en efectivo en una sola carrera",
+      "neo-brutalism": "Consigue tu primer Ascenso",
+      "neumorphism": "Posee 5 Objetos pasivos a la vez",
+      "claymorphism": "Alcanza el nivel Semi-Senior (Mid-Level)",
+      "liquid-glass": "Gana cualquier Carrera"
+    },
+    "allUnlockedToast": "Todos los temas desbloqueados (atajo de prueba)."
   }
 }

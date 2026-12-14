@@ -66,7 +66,7 @@ const JobFilters = ({
   return (
     <>
       <button
-        className={`border-button flex items-center gap-2 rounded-sm border p-2 px-3 transition-all active:scale-95 md:hidden ${showFilters ? "bg-button" : "bg-button/5"}`}
+        className={`flex items-center gap-2 p-2 px-3 md:hidden ${showFilters ? "ui-button-primary" : "ui-button-secondary"}`}
         onClick={toggleShowFilters}
         type="button"
       >
@@ -86,7 +86,7 @@ const JobFilters = ({
         inert={!showFilters ? true : undefined}
       >
         <div
-          className={`bg-background flex w-full flex-col gap-4 rounded-t-md px-5 py-4 transition-transform duration-300 ease-out ${
+          className={`ui-modal flex w-full flex-col gap-4 rounded-b-none px-5 py-4 transition-transform duration-300 ease-out ${
             showFilters ? "translate-y-0" : "translate-y-full"
           }`}
           onClick={(e) => e.stopPropagation()}
@@ -99,7 +99,7 @@ const JobFilters = ({
               </h4>
             </div>
             <button
-              className="border-button text-button-text bg-button/20 flex items-center justify-center rounded-sm border"
+              className="ui-button-secondary flex items-center justify-center"
               onClick={toggleShowFilters}
               type="button"
             >
@@ -120,7 +120,7 @@ const JobFilters = ({
                 onChange={(e) =>
                   onFilterChange({ ...filters, role: e.target.value })
                 }
-                className="border-button text-button-text bg-button/20 rounded-sm border p-2 text-sm outline-none"
+                className="ui-input p-2 text-sm"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableRoles.map((role) => (
@@ -143,7 +143,7 @@ const JobFilters = ({
                 onChange={(e) =>
                   onFilterChange({ ...filters, seniority: e.target.value })
                 }
-                className="border-button text-button-text bg-button/20 rounded-sm border p-2 text-sm outline-none"
+                className="ui-input p-2 text-sm"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableSeniorities.map((seniority) => (
@@ -159,7 +159,7 @@ const JobFilters = ({
               </legend>
               <div className="flex gap-3">
                 <label
-                  className={`border-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === null ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === null ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -174,7 +174,7 @@ const JobFilters = ({
                   <span className="text-sm">{t("jobs:filter.all")}</span>
                 </label>
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === true ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === true ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -189,7 +189,7 @@ const JobFilters = ({
                   <span className="text-sm">{t("jobs:filter.remote")}</span>
                 </label>
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === false ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === false ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -220,7 +220,7 @@ const JobFilters = ({
                 onChange={(e) =>
                   onSortChange({ ...sort, by: e.target.value as SortByOption })
                 }
-                className="border-button text-button-text bg-button/20 rounded-sm border p-2 text-sm outline-none"
+                className="ui-input p-2 text-sm"
               >
                 <option value="none">{t("jobs:filter.none")}</option>
                 <option value="salary">{t("jobs:filter.salary")}</option>
@@ -242,7 +242,7 @@ const JobFilters = ({
               </legend>
               <div className="flex gap-3">
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "desc" ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "desc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -255,7 +255,7 @@ const JobFilters = ({
                   <ArrowDownWideNarrow />
                 </label>
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "asc" ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "asc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -276,7 +276,7 @@ const JobFilters = ({
               onSortChange({ by: "none", order: "desc" });
               toggleShowFilters();
             }}
-            className="border-button text-button-text bg-button/10 mt-1 flex cursor-pointer items-center gap-1 self-start rounded-sm border p-2 text-sm transition-all hover:brightness-110 active:scale-95"
+            className="ui-button-secondary mt-1 flex cursor-pointer items-center gap-1 self-start p-2 text-sm"
           >
             <RotateCcw className="h-4 w-4" />
             <span>{t("jobs:filter.reset")}</span>
@@ -284,7 +284,7 @@ const JobFilters = ({
         </div>
       </div>
       {/* Default Filters UI */}
-      <div className="border-text-muted hidden flex-wrap justify-between gap-4 rounded-sm border p-3 md:flex">
+      <div className="ui-surface hidden flex-wrap justify-between gap-4 p-3 md:flex">
         <div className="flex flex-col gap-2">
           <h4 className="text-text-muted text-sm font-semibold uppercase">
             {t("jobs:filter.filters")}
@@ -300,7 +300,7 @@ const JobFilters = ({
                 onChange={(e) =>
                   onFilterChange({ ...filters, role: e.target.value })
                 }
-                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+                className="ui-input p-2 text-sm"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableRoles.map((role) => (
@@ -323,7 +323,7 @@ const JobFilters = ({
                 onChange={(e) =>
                   onFilterChange({ ...filters, seniority: e.target.value })
                 }
-                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+                className="ui-input p-2 text-sm"
               >
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableSeniorities.map((seniority) => (
@@ -339,7 +339,7 @@ const JobFilters = ({
               </legend>
               <div className="flex gap-2">
                 <label
-                  className={`border-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === null ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === null ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -354,7 +354,7 @@ const JobFilters = ({
                   <span className="text-sm">{t("jobs:filter.all")}</span>
                 </label>
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === true ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === true ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -369,7 +369,7 @@ const JobFilters = ({
                   <span className="text-sm">{t("jobs:filter.remote")}</span>
                 </label>
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-4 ${filters.remote === false ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === false ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -402,7 +402,7 @@ const JobFilters = ({
                 onChange={(e) =>
                   onSortChange({ ...sort, by: e.target.value as SortByOption })
                 }
-                className="border-button text-button-text bg-button rounded-sm border p-2 text-sm outline-none"
+                className="ui-input p-2 text-sm"
               >
                 <option value="none">{t("jobs:filter.none")}</option>
                 <option value="salary">{t("jobs:filter.salary")}</option>
@@ -424,7 +424,7 @@ const JobFilters = ({
               </legend>
               <div className="flex gap-2">
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "desc" ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "desc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -437,7 +437,7 @@ const JobFilters = ({
                   <ArrowDownWideNarrow />
                 </label>
                 <label
-                  className={`border-button checked:bg-button flex items-center gap-1 rounded-sm border p-2 px-3 ${sort.order === "asc" ? "bg-button" : "bg-button/20"}`}
+                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "asc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -458,7 +458,7 @@ const JobFilters = ({
             onFilterChange({ role: "", seniority: "", remote: null });
             onSortChange({ by: "none", order: "desc" });
           }}
-          className="bg-button text-button-text flex items-center gap-2 self-end rounded-sm p-2 px-4 text-sm hover:brightness-110"
+          className="ui-button-primary flex items-center gap-2 self-end p-2 px-4 text-sm"
         >
           <RotateCcw className="h-4 w-4" />
           <span>{t("jobs:filter.reset")}</span>

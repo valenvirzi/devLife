@@ -1,8 +1,11 @@
 # DevLife - Complete Project Roadmap
 
+> [!IMPORTANT]
+> **Archived / Historical Reference:** Active task, spec, and backlog tracking has moved to **GitHub Issues** (`https://github.com/valenvirzi/devLife/issues`). Do not add or track new work in this file — use GitHub Issues (via `gh` CLI; see `docs/agents/issue-tracker.md`).
+
 > **Target Timeline:** ~20 days  
 > **Last Updated:** February 19, 2026  
-> **Status:** In Active Development
+> **Status:** Archived (superseded by GitHub Issues)
 
 ---
 

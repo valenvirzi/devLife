@@ -1,0 +1,106 @@
+{
+  "setup": {
+    "eyebrow": "New Career Run",
+    "title": "Launch Your Developer Career",
+    "subtitle": "Start at age 18 with $250 and 520 Weeks to make your mark. Balance Energy, Focus, skills, and cash to achieve your Career Goal before Burnout or Bankruptcy.",
+    "nameLabel": "Developer Name",
+    "namePlaceholder": "Enter your name (e.g. Ada)",
+    "nameError": "Please enter a name to start your Career Run.",
+    "goalSectionTitle": "Choose Your Career Goal",
+    "goalSectionHint": "Complete your goal early or reach the 520-Week Career Horizon for a graded Career Scorecard.",
+    "baselineSummary": "Baseline: Age 18 · $250 cash · 100 Energy & Focus · $40/wk expenses",
+    "startButton": "Start Career Run",
+    "selectedBadge": "Selected"
+  },
+  "goals": {
+    "climb_to_lead": {
+      "title": "Climb to Lead",
+      "description": "Rise through the engineering ladder and land any Lead-level role.",
+      "target": "Hold any Lead role"
+    },
+    "financial_freedom": {
+      "title": "Financial Freedom",
+      "description": "Grow your income, manage Weekly Upkeep, and save $50,000 in cash.",
+      "target": "Reach $50,000 cash"
+    },
+    "full_stack_polyglot": {
+      "title": "Full-Stack Polyglot",
+      "description": "Master both sides of the stack by reaching 75 in Front-end and Back-end specializations.",
+      "target": "Front-end 75 & Back-end 75"
+    }
+  },
+  "goalCard": {
+    "title": "Career Goal",
+    "endlessBadge": "Endless Mode",
+    "horizonProgress": "Career Horizon: Week {{current}} / {{max}}",
+    "achievedBadge": "Goal Achieved",
+    "seniorityProgress": "Current Role: {{current}} → Lead",
+    "moneyProgress": "${{current}} / ${{target}} cash",
+    "polyglotProgress": "Front-end {{frontEnd}}/{{target}} · Back-end {{backEnd}}/{{target}}",
+    "burnoutRisk": "Burnout Warning: {{streak}}/{{limit}} wk at 0 Focus",
+    "debtWarning": "Debt Grace: {{weeks}}/{{limit}} wk in debt"
+  },
+  "scorecard": {
+    "titleVictory": "Career Goal Achieved!",
+    "titleHorizon": "520-Week Career Horizon Reached!",
+    "titleBurnout": "Career Run Ended — Burnout",
+    "titleBankruptcy": "Career Run Ended — Bankruptcy",
+    "subtitleGoalAchieved": "Congratulations, {{name}}! You achieved {{goal}} in {{weeks}} Weeks.",
+    "subtitleCareerHorizon": "A full 10-year (520-Week) developer career is in the books, {{name}}!",
+    "subtitleBurnout": "Your Focus stayed at 0 across two consecutive Week boundaries. Rest, Decompress, and lower job stress next run to prevent Burnout.",
+    "subtitleBankruptcy": "Your finances fell past the debt grace period or below the -$1,000 insolvency floor. Manage Weekly Upkeep and sell Passive Items early next run to avoid Bankruptcy.",
+    "gradeLabel": "Career Grade",
+    "grades": {
+      "S": "Legendary",
+      "A": "Distinguished",
+      "B": "Accomplished",
+      "C": "Promising",
+      "D": "Rookie Run"
+    },
+    "metrics": {
+      "weeksPlayed": "Weeks Played",
+      "peakSeniority": "Peak Seniority",
+      "peakSalary": "Peak Salary",
+      "netWorth": "Net Worth",
+      "highestLevel": "Highest Level",
+      "tasksCompleted": "Tasks Completed",
+      "coursesCompleted": "Courses Completed",
+      "careerGoal": "Career Goal",
+      "perksTitle": "Active Perks",
+      "noPerks": "No Perks acquired this run."
+    },
+    "actions": {
+      "continueEndless": "Continue Endless",
+      "startNewCareer": "Start New Career"
+    },
+    "endlessToast": "Endless Mode enabled! Keep building your career as long as you can survive Burnout and Bankruptcy."
+  },
+  "history": {
+    "title": "Career History",
+    "emptyTitle": "No completed Career Runs yet",
+    "emptyDescription": "Finish a Career Run via your Career Goal, the 520-Week Career Horizon, or defeat to record your Career Scorecard here permanently.",
+    "totalRuns": "Runs",
+    "victories": "Victories",
+    "bestGrade": "Best Grade",
+    "bestRunTitle": "Best Run Highlight",
+    "highestNetWorth": "Best Net Worth",
+    "weeksLabel": "{{weeks}} wks",
+    "tasksLabel": "{{count}} tasks",
+    "coursesLabel": "{{count}} courses",
+    "outcomes": {
+      "goal_achieved": "Goal Achieved",
+      "career_horizon": "Career Horizon",
+      "burnout": "Burnout",
+      "bankruptcy": "Bankruptcy"
+    }
+  },
+  "seniorities": {
+    "Unemployed": "Unemployed",
+    "Intern": "Intern",
+    "Trainee": "Trainee",
+    "Junior": "Junior",
+    "Mid-Level": "Mid-Level",
+    "Senior": "Senior",
+    "Lead": "Lead"
+  }
+}
