@@ -92,7 +92,7 @@ const ConsumablesInventoryStrip = ({
   return (
     <section
       aria-label={t("shop:shop.inventoryStripTitle")}
-      className="bg-surface border-border flex flex-col gap-2.5 rounded-lg border p-3.5"
+      className="ui-card flex flex-col gap-2.5 p-3.5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -148,7 +148,7 @@ const ConsumablesInventoryStrip = ({
                     count: quantity,
                     effect: effectPreview,
                   })}
-                  className="bg-background/70 border-border hover:border-accent flex cursor-pointer items-center gap-2.5 rounded-md border px-2.5 py-2 text-left transition-all hover:brightness-110 active:scale-95"
+                  className="ui-surface hover:border-accent flex cursor-pointer items-center gap-2.5 px-2.5 py-2 text-left transition-all hover:brightness-110 active:scale-95"
                 >
                   <ShopItemVisual item={item} alt={itemName} size="compact" />
                   <div className="flex flex-col">
@@ -156,7 +156,7 @@ const ConsumablesInventoryStrip = ({
                       <span className="text-xs font-bold whitespace-nowrap">
                         {itemName}
                       </span>
-                      <span className="bg-warning/20 text-warning rounded-full px-1.5 py-0.2 text-[10px] font-bold">
+                      <span className="bg-warning/15 text-warning rounded-full px-1.5 py-0.2 text-[10px] font-bold">
                         ×{quantity}
                       </span>
                     </div>

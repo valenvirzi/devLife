@@ -13,9 +13,9 @@ const CoursesCategorySelector = ({
   const { t } = useTranslation();
 
   return (
-    <div className="bg-muted border-text-muted relative flex w-full rounded-lg border p-1">
+    <div className="ui-segmented relative flex w-full p-1">
       <div
-        className={`bg-primary absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-md transition-all duration-200 ease-in-out ${
+        className={`ui-segmented-thumb absolute top-1 bottom-1 w-[calc(50%-4px)] transition-all duration-200 ease-in-out ${
           shownCategory === "paid" ? "left-[calc(50%+2px)]" : "left-1"
         }`}
       />

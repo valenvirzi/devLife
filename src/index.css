@@ -99,17 +99,17 @@
   --color-surface: #ffffff;
   --color-text: #0f172a;
   --color-text-muted: #475569;
-  --color-accent: #0284c7;
-  --color-success: #047857;
-  --color-warning: #b45309;
-  --color-error: #dc2626;
+  --color-accent: #02699f;
+  --color-success: #047353;
+  --color-warning: #a14a08;
+  --color-error: #bf1f1f;
   --color-border: #cbd5e1;
-  --color-energy-stat: #ca8a04;
+  --color-energy-stat: #895d03;
   --color-focus-stat: #6d28d9;
   --color-button: #1d4ed8;
   --color-button-text: #ffffff;
   --color-xp: #0369a1;
-  --color-money: #047857;
+  --color-money: #047353;
 
   --surface-subtle: #f8fafc;
   --surface-elevated: #ffffff;
@@ -159,11 +159,11 @@
   --color-text-muted: #a59f85;
   --color-accent: #66d9ef;
   --color-success: #a6e22e;
-  --color-warning: #fd971f;
-  --color-error: #f92672;
+  --color-warning: #fda033;
+  --color-error: #fc98bc;
   --color-border: #49483e;
   --color-energy-stat: #e6db74;
-  --color-focus-stat: #ae81ff;
+  --color-focus-stat: #c9aaff;
   --color-button: #a6e22e;
   --color-button-text: #1e1f1a;
   --color-xp: #66d9ef;
@@ -214,10 +214,10 @@
   --color-accent: #8be9fd;
   --color-success: #50fa7b;
   --color-warning: #ffb86c;
-  --color-error: #ff6e6e;
+  --color-error: #ffa6a6;
   --color-border: #4a4e69;
   --color-energy-stat: #f1fa8c;
-  --color-focus-stat: #bd93f9;
+  --color-focus-stat: #d2b5fb;
   --color-button: #bd93f9;
   --color-button-text: #1e1f29;
   --color-xp: #8be9fd;
@@ -340,7 +340,7 @@
   --color-accent: #36f9f6;
   --color-success: #72f1b8;
   --color-warning: #fede5d;
-  --color-error: #ff5e78;
+  --color-error: #ff7289;
   --color-border: #6842c2;
   --color-energy-stat: #fede5d;
   --color-focus-stat: #ff7edb;
@@ -406,17 +406,17 @@
   --color-surface: #ffffff;
   --color-text: #111111;
   --color-text-muted: #44403c;
-  --color-accent: #c026d3;
-  --color-success: #15803d;
-  --color-warning: #b45309;
-  --color-error: #dc2626;
+  --color-accent: #a421b5;
+  --color-success: #137337;
+  --color-warning: #a14a08;
+  --color-error: #bf1e1e;
   --color-border: #111111;
-  --color-energy-stat: #ca8a04;
+  --color-energy-stat: #895d03;
   --color-focus-stat: #7e22ce;
   --color-button: #ffe600;
   --color-button-text: #111111;
   --color-xp: #1d4ed8;
-  --color-money: #15803d;
+  --color-money: #137337;
 
   --surface-subtle: #fef3c7;
   --surface-elevated: #ffffff;
@@ -464,17 +464,17 @@
   --color-surface: #e2e8f0;
   --color-text: #1e293b;
   --color-text-muted: #475569;
-  --color-accent: #0284c7;
-  --color-success: #047857;
-  --color-warning: #b45309;
-  --color-error: #dc2626;
+  --color-accent: #025c8b;
+  --color-success: #036448;
+  --color-warning: #8e4107;
+  --color-error: #a51b1b;
   --color-border: #d2dce8;
-  --color-energy-stat: #b45309;
+  --color-energy-stat: #8e4107;
   --color-focus-stat: #6d28d9;
   --color-button: #2563eb;
   --color-button-text: #f8fafc;
-  --color-xp: #0369a1;
-  --color-money: #047857;
+  --color-xp: #035c8d;
+  --color-money: #036448;
 
   --surface-subtle: #e2e8f0;
   --surface-elevated: #e6ecf3;
@@ -522,17 +522,17 @@
   --color-surface: #faf7ff;
   --color-text: #231942;
   --color-text-muted: #574b7a;
-  --color-accent: #0d9488;
-  --color-success: #047857;
-  --color-warning: #c2410c;
-  --color-error: #e11d48;
+  --color-accent: #096a61;
+  --color-success: #046e50;
+  --color-warning: #aa390a;
+  --color-error: #b8183b;
   --color-border: #ddd6fe;
-  --color-energy-stat: #c2410c;
-  --color-focus-stat: #7c3aed;
+  --color-energy-stat: #aa390a;
+  --color-focus-stat: #732cec;
   --color-button: #7c3aed;
   --color-button-text: #ffffff;
-  --color-xp: #0284c7;
-  --color-money: #047857;
+  --color-xp: #02669a;
+  --color-money: #046e50;
 
   --surface-subtle: #f3eeff;
   --surface-elevated: #ffffff;
@@ -843,6 +843,112 @@ body::after {
   .ui-button-secondary:not(:disabled):active {
     transform: var(--button-active-transform);
     box-shadow: var(--shadow-button-active);
+  }
+
+  /* Disabled state keeps readable contrast (no opacity fade) */
+  .ui-button-primary:disabled,
+  .ui-button-secondary:disabled,
+  .ui-button-success:disabled,
+  .ui-button-warning:disabled,
+  .ui-button-danger:disabled {
+    background-color: var(--surface-subtle);
+    color: var(--color-text-muted);
+    border-color: var(--color-border);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Solid success action (claim rewards). Text uses the page background so it
+     always contrasts with the success color. */
+  .ui-button-success {
+    background-color: var(--color-success);
+    color: var(--color-background);
+    border-style: solid;
+    border-width: var(--border-width);
+    border-color: var(--button-border-color);
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow-button);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.15s ease,
+      filter 0.15s ease;
+  }
+
+  .ui-button-success:not(:disabled):hover {
+    transform: var(--button-hover-transform);
+    filter: brightness(1.06);
+  }
+
+  .ui-button-success:not(:disabled):active {
+    transform: var(--button-active-transform);
+    box-shadow: var(--shadow-button-active);
+  }
+
+  .ui-button-warning {
+    background-color: var(--color-warning);
+    color: var(--color-background);
+    border-style: solid;
+    border-width: var(--border-width);
+    border-color: var(--button-border-color);
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow-button);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.15s ease,
+      filter 0.15s ease;
+  }
+
+  .ui-button-warning:not(:disabled):hover {
+    transform: var(--button-hover-transform);
+    filter: brightness(1.06);
+  }
+
+  .ui-button-warning:not(:disabled):active {
+    transform: var(--button-active-transform);
+    box-shadow: var(--shadow-button-active);
+  }
+
+  /* Outlined destructive action: error text on an elevated surface */
+  .ui-button-danger {
+    background-color: var(--surface-elevated);
+    color: var(--color-error);
+    border-style: solid;
+    border-width: var(--border-width);
+    border-color: var(--color-error);
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow-button);
+    backdrop-filter: var(--surface-blur);
+    -webkit-backdrop-filter: var(--surface-blur);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.15s ease,
+      filter 0.15s ease;
+  }
+
+  .ui-button-danger:not(:disabled):hover {
+    transform: var(--button-hover-transform);
+    filter: brightness(1.08);
+  }
+
+  .ui-button-danger:not(:disabled):active {
+    transform: var(--button-active-transform);
+    box-shadow: var(--shadow-button-active);
+  }
+
+  /* Segmented control track; the sliding thumb is a .ui-button-primary-colored block */
+  .ui-segmented {
+    background-color: var(--surface-subtle);
+    border-style: solid;
+    border-width: var(--border-width);
+    border-color: var(--color-border);
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow-inset);
+  }
+
+  .ui-segmented-thumb {
+    background-color: var(--color-button);
+    border-radius: calc(var(--radius-button) - 4px);
+    box-shadow: var(--shadow-button);
   }
 
   .ui-input {

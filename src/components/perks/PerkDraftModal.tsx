@@ -95,10 +95,10 @@ const PerkDraftModal = () => {
                 type="button"
                 onClick={() => handleSelectPerk(perk)}
                 aria-label={`${t(perk.nameKey)} — ${t(perk.effectSummaryKey)}`}
-                className={`bg-background/70 group flex cursor-pointer flex-col justify-between gap-3 rounded-lg border p-3.5 text-left transition-all hover:-translate-y-0.5 active:scale-[0.98] ${
+                className={`ui-card group flex cursor-pointer flex-col justify-between gap-3 p-3.5 text-left hover:-translate-y-0.5 active:scale-[0.98] ${
                   isRare
                     ? "border-warning/70 hover:border-warning ring-warning/20 ring-1"
-                    : "border-border hover:border-xp"
+                    : "hover:border-xp"
                 }`}
               >
                 <div className="flex flex-col gap-2.5">

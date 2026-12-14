@@ -114,7 +114,7 @@ function RouteComponent() {
             icon={xp.icon}
           />
           <button
-            className={`relative flex items-center justify-center border ${xp.border} bg-xp/20 mt-2 aspect-square rounded-lg p-4 text-sm font-semibold transition-all ${player.pendingUpgrades > 0 ? "animate-pulse cursor-pointer active:scale-95" : "cursor-not-allowed opacity-70"}`}
+            className={`ui-button-secondary relative mt-2 flex aspect-square items-center justify-center p-4 text-sm font-semibold ${xp.border} ${player.pendingUpgrades > 0 ? "animate-pulse cursor-pointer" : ""}`}
             disabled={player.pendingUpgrades <= 0}
             onClick={handleOpenPerkDraft}
             aria-label={t("perks:header.claimUpgradeAria", {

@@ -33,7 +33,7 @@ const ActivePerksSection = () => {
       </div>
 
       {stackedPerks.length === 0 ? (
-        <div className="bg-surface/60 border-border text-text-muted rounded-lg border p-3.5 text-sm">
+        <div className="ui-surface text-text-muted p-3.5 text-sm">
           {t("perks:profile.emptyBuild")}
         </div>
       ) : (
@@ -43,8 +43,8 @@ const ActivePerksSection = () => {
             return (
               <li
                 key={perk.id}
-                className={`bg-surface flex flex-col gap-1.5 rounded-lg border p-3 ${
-                  isRare ? "border-warning/60" : "border-border"
+                className={`ui-card flex flex-col gap-1.5 p-3 ${
+                  isRare ? "border-warning/60" : ""
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -54,7 +54,7 @@ const ActivePerksSection = () => {
                         {t(perk.nameKey)}
                       </span>
                       {stacks > 1 && (
-                        <span className="bg-xp/20 text-xp rounded px-1.5 py-0.5 font-mono text-[11px] font-bold">
+                        <span className="bg-xp/15 text-xp rounded px-1.5 py-0.5 font-mono text-[11px] font-bold">
                           ×{stacks}
                         </span>
                       )}

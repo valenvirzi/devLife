@@ -200,7 +200,7 @@ const RandomEventModal = () => {
               key={choice.id}
               type="button"
               onClick={() => handleSelectChoice(choice.id)}
-              className="bg-background/60 border-border hover:border-accent hover:bg-background group flex w-full cursor-pointer flex-col gap-1 rounded-md border p-3.5 text-left transition-all active:scale-[0.99]"
+              className="ui-surface hover:border-accent hover:bg-background group flex w-full cursor-pointer flex-col gap-1 p-3.5 text-left transition-all active:scale-[0.99]"
             >
               <span className="text-text group-hover:text-accent text-sm font-bold transition-colors">
                 {t(choice.labelKey)}

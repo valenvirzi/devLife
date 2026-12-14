@@ -105,7 +105,7 @@ const CourseFinalProject = () => {
       </div>
       <div className="flex items-center gap-1">
         <button
-          className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded p-2 text-sm font-bold transition-all active:scale-95 ${isComplete ? "bg-success text-button-text hover:brightness-110" : "bg-button text-button-text hover:brightness-110"}`}
+          className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
           type="button"
           onClick={isComplete ? handleClaimRewards : handleWorkOnFinalProject}
         >
@@ -116,8 +116,8 @@ const CourseFinalProject = () => {
           </span>
           {isComplete ? null : (
             <div className="flex items-center gap-0.5">
-              <Zap strokeWidth={3} className="text-energy-stat h-4 w-4" />
-              <span className="text-energy-stat font-medium tracking-wide">
+              <Zap strokeWidth={3} className="h-4 w-4" aria-hidden="true" />
+              <span className="font-medium tracking-wide">
                 {effectiveEnergyCost}
               </span>
             </div>

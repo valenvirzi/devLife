@@ -106,7 +106,7 @@ const WeekRecapDisplay = () => {
             </div>
           )}
 
-          <div className="bg-background/60 border-border flex flex-col gap-2 rounded-md border p-3 text-sm">
+          <div className="ui-surface flex flex-col gap-2 p-3 text-sm">
             {salary > 0 && (
               <div className="flex items-center justify-between">
                 <span className="text-text-muted">{t("weekRecap.salary")}</span>
@@ -139,7 +139,7 @@ const WeekRecapDisplay = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="bg-background/60 border-border flex items-center justify-between rounded-md border px-3 py-2">
+            <div className="ui-surface flex items-center justify-between px-3 py-2">
               <span className="text-energy-stat flex items-center gap-1 font-semibold">
                 <Zap className="h-3.5 w-3.5" />
                 {t("stats.energy")}
@@ -148,7 +148,7 @@ const WeekRecapDisplay = () => {
                 {formatSignedNumber(energyDelta)}
               </span>
             </div>
-            <div className="bg-background/60 border-border flex items-center justify-between rounded-md border px-3 py-2">
+            <div className="ui-surface flex items-center justify-between px-3 py-2">
               <span className="text-focus-stat flex items-center gap-1 font-semibold">
                 <Brain className="h-3.5 w-3.5" />
                 {t("stats.focus")}
@@ -173,7 +173,7 @@ const WeekRecapDisplay = () => {
           <button
             type="button"
             onClick={dismissWeekRecap}
-            className="bg-button text-button-text mt-1 w-full cursor-pointer rounded-md px-4 py-2.5 text-sm font-bold transition-all hover:brightness-110 active:scale-[0.99]"
+            className="ui-button-primary mt-1 w-full cursor-pointer px-4 py-2.5 text-sm font-bold"
           >
             {t("common.continue")}
           </button>

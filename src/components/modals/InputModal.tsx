@@ -87,7 +87,7 @@ const InputModal = ({
               setValue(event.target.value);
               if (error) setError(null);
             }}
-            className="border-border bg-background text-text focus:border-primary rounded-sm border px-3 py-2 text-sm outline-none"
+            className="ui-input px-3 py-2 text-sm"
           />
           {error && (
             <p role="alert" className="text-error text-xs font-medium">
@@ -99,13 +99,13 @@ const InputModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="border-border bg-background text-text hover:bg-background/80 cursor-pointer rounded-sm border px-4 py-2 text-sm font-semibold transition-all active:scale-95"
+            className="ui-button-secondary cursor-pointer px-4 py-2 text-sm font-semibold"
           >
             {cancelLabel ?? t("common.cancel")}
           </button>
           <button
             type="submit"
-            className="bg-button text-button-text cursor-pointer rounded-sm px-4 py-2 text-sm font-semibold transition-all hover:brightness-110 active:scale-95"
+            className="ui-button-primary cursor-pointer px-4 py-2 text-sm font-semibold"
           >
             {confirmLabel ?? t("common.save")}
           </button>

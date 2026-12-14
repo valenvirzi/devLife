@@ -60,32 +60,11 @@ const CourseCard = (course: Course) => {
     toast.info(t("courses:courses.enrollmentCancelled"));
   };
 
-  let borderColor = "";
-  switch (course.difficulty) {
-    case 1:
-      borderColor = "border-green-500";
-      break;
-    case 2:
-      borderColor = "border-lime-500";
-      break;
-    case 3:
-      borderColor = "border-yellow-400";
-      break;
-    case 4:
-      borderColor = "border-orange-400";
-      break;
-    case 5:
-      borderColor = "border-red-500";
-      break;
-    default:
-      borderColor = "border-gray-400";
-  }
-
   return (
     <article
-      className={`${borderColor} text-text bg-background relative flex min-w-60 flex-col justify-between gap-2 rounded-lg border px-4 py-3 pt-4 font-sans text-pretty`}
+      className="ui-card relative flex min-w-60 flex-col justify-between gap-2 px-4 py-3 pt-4 font-sans text-pretty"
     >
-      <div className="bg-background absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
+      <div className="bg-surface absolute -top-3 left-2 flex items-center gap-2 px-2 font-semibold">
         <span className="text-text-muted">{t(`skills.${course.tech}`)}</span>
       </div>
       <div className="flex flex-col gap-1">
@@ -154,7 +133,7 @@ const CourseCard = (course: Course) => {
         </ul>
       </div>
       <button
-        className={`bg-button text-button-text rounded-sm p-2 font-semibold transition-all active:scale-95 ${isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+        className={`ui-button-primary p-2 font-semibold ${isDisabled ? "" : "cursor-pointer"}`}
         disabled={isDisabled}
         type="button"
         onClick={handleStartCourse}

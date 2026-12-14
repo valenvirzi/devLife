@@ -19,8 +19,8 @@ const LanguageSwitcher = () => {
           return (
             <button
               key={lang.code}
-              className={`flex flex-1 basis-32 cursor-pointer items-center gap-2 rounded-sm border px-4 py-3 text-sm font-medium transition-all ${
-                isSelected ? "ring" : "opacity-70 hover:opacity-90"
+              className={`flex flex-1 basis-32 cursor-pointer items-center gap-2 px-4 py-3 text-sm font-medium ${
+                isSelected ? "ui-button-primary" : "ui-button-secondary"
               }`}
               type="button"
               onClick={() => {

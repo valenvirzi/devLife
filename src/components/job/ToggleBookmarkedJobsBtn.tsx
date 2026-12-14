@@ -11,8 +11,8 @@ const ToggleBookmarkedJobsBtn = ({
   const { t } = useTranslation();
   return (
     <button
-      className={`border-button text-button-text flex cursor-pointer items-center gap-1 rounded-sm border p-1.5 font-medium transition-all hover:brightness-110 active:scale-95 ${
-        showBookmarked ? "bg-button" : "bg-button/10"
+      className={`flex cursor-pointer items-center gap-1 p-1.5 font-medium ${
+        showBookmarked ? "ui-button-primary" : "ui-button-secondary"
       }`}
       type="button"
       onClick={handleShowBookmarkedJobs}

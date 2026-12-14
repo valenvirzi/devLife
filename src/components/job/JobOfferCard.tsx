@@ -40,7 +40,7 @@ const SkillTag = ({
 
   return (
     <li
-      className={`flex items-center justify-between rounded border px-2 py-1 text-xs ${isMet ? "border-success/50 bg-success/20" : "border-border bg-background"}`}
+      className={`flex items-center justify-between rounded border px-2 py-1 text-xs ${isMet ? "border-success/50 bg-success/15" : "border-border bg-background"}`}
     >
       <span className={`mr-2 ${isMet ? "text-success" : "text-text"}`}>
         {skillLabel}
@@ -185,10 +185,10 @@ const JobOfferCard = ({ job }: { job: Job }) => {
 
   return (
     <div
-      className={`border-border text-text bg-background relative w-full max-w-md overflow-hidden rounded-lg border-2 font-sans ${isUnavailable ? "opacity-65" : ""}`}
+      className={`ui-card relative w-full max-w-md overflow-hidden font-sans ${isUnavailable ? "opacity-80" : ""}`}
     >
       {/* 1. HEADER: Role & Company */}
-      <div className="border-border bg-background border-b px-4 py-3">
+      <div className="border-border border-b px-4 py-3">
         <div className="flex flex-col gap-1">
           <div className="flex items-start justify-between text-lg">
             <div className="flex items-center gap-2">
@@ -202,7 +202,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
                 </span>
               )}
               {isDeclined && (
-                <span className="border-border bg-surface text-text-muted inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs font-semibold">
+                <span className="ui-surface text-text-muted inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-semibold">
                   {t("jobs:application.statusDeclined")}
                 </span>
               )}
@@ -356,7 +356,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             </div>
           </div>
 
-          <div className="border-border/50 bg-background/50 flex flex-col gap-2 rounded-lg border p-2">
+          <div className="ui-surface flex flex-col gap-2 p-2">
             {/* Min Experience */}
             <div className="border-border flex items-center justify-between border-b pb-2 text-sm">
               <span className="text-text-muted">
@@ -414,18 +414,18 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             type="button"
             disabled={isUnavailable}
             onClick={handleApply}
-            className={`flex w-full items-center justify-center gap-2 rounded-sm px-4 py-3 font-bold transition-all ${
+            className={`flex w-full items-center justify-center gap-2 px-4 py-3 font-bold ${
               isUnavailable
-                ? "bg-surface text-text-muted border-border cursor-not-allowed border"
+                ? "ui-button-secondary cursor-not-allowed"
                 : isOffered
-                  ? "bg-success text-button-text cursor-pointer hover:brightness-110 active:scale-95"
-                  : "bg-button text-button-text cursor-pointer hover:brightness-110 active:scale-95"
+                  ? "ui-button-success cursor-pointer"
+                  : "ui-button-primary cursor-pointer"
             }`}
           >
             {applyButtonLabel}
           </button>
           <button
-            className="text-button border-button flex aspect-square h-fit min-w-12 cursor-pointer items-center justify-center rounded-sm border p-2"
+            className="ui-button-secondary flex aspect-square h-fit min-w-12 cursor-pointer items-center justify-center p-2"
             type="button"
             onClick={handleBookmarkJob}
             aria-label={t("jobs:jobs.bookmarks")}
@@ -474,14 +474,14 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             <button
               type="button"
               onClick={handleDeclineOffer}
-              className="border-border bg-background text-text hover:bg-background/80 cursor-pointer rounded-sm border px-4 py-2 text-sm font-semibold transition-all active:scale-95"
+              className="ui-button-secondary cursor-pointer px-4 py-2 text-sm font-semibold"
             >
               {t("jobs:application.declineOffer")}
             </button>
             <button
               type="button"
               onClick={handleAcceptOffer}
-              className="bg-success text-button-text cursor-pointer rounded-sm px-4 py-2 text-sm font-semibold transition-all hover:brightness-110 active:scale-95"
+              className="ui-button-success cursor-pointer px-4 py-2 text-sm font-semibold"
             >
               {isReplacingCurrentJob
                 ? t("jobs:application.switchJobConfirm")

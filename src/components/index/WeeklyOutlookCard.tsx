@@ -21,7 +21,7 @@ const WeeklyOutlookCard = () => {
   const netFocus = player.focusRecovery - jobFocusStress;
 
   return (
-    <section className="bg-surface border-border flex flex-col gap-3 rounded-lg border p-3.5">
+    <section className="ui-card flex flex-col gap-3 p-3.5">
       <div className="flex items-center justify-between">
         <h2 className="text-text-muted text-xs font-semibold tracking-wider uppercase">
           {t("weeklyOutlook.title")}
@@ -37,7 +37,7 @@ const WeeklyOutlookCard = () => {
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 text-xs">
-        <div className="bg-background/60 border-border flex flex-col gap-1.5 rounded-md border p-2.5">
+        <div className="ui-surface flex flex-col gap-1.5 p-2.5">
           <div className="text-text-muted flex items-center gap-1 font-semibold uppercase">
             <DollarSign className="text-money h-3.5 w-3.5" />
             <span>{t("weeklyOutlook.cashflow")}</span>
@@ -66,7 +66,7 @@ const WeeklyOutlookCard = () => {
           )}
         </div>
 
-        <div className="bg-background/60 border-border flex flex-col gap-1.5 rounded-md border p-2.5">
+        <div className="ui-surface flex flex-col gap-1.5 p-2.5">
           <div className="text-text-muted font-semibold uppercase">
             {t("weeklyOutlook.vitalRates")}
           </div>

@@ -77,7 +77,7 @@ const ConversionOfferModal = () => {
           </p>
         </div>
 
-        <div className="border-border bg-background/60 flex flex-col gap-2 rounded-md border p-3 text-sm">
+        <div className="ui-surface flex flex-col gap-2 p-3 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-text-muted flex items-center gap-1.5">
               <Briefcase className="h-4 w-4" />
@@ -113,14 +113,14 @@ const ConversionOfferModal = () => {
           <button
             type="button"
             onClick={handleDecline}
-            className="border-border bg-background text-text hover:bg-background/80 cursor-pointer rounded-sm border px-4 py-2 text-sm font-semibold transition-all active:scale-95"
+            className="ui-button-secondary cursor-pointer px-4 py-2 text-sm font-semibold"
           >
             {t("jobs:conversion.declineButton")}
           </button>
           <button
             type="button"
             onClick={handleAccept}
-            className="bg-success text-button-text cursor-pointer rounded-sm px-4 py-2 text-sm font-semibold transition-all hover:brightness-110 active:scale-95"
+            className="ui-button-success cursor-pointer px-4 py-2 text-sm font-semibold"
           >
             {t("jobs:conversion.acceptButton")}
           </button>

@@ -124,7 +124,7 @@ const ShopItemVisual = ({
   }
 
   return (
-    <div className="bg-background/60 border-border relative flex h-28 w-full items-center justify-center overflow-hidden rounded-md border p-2">
+    <div className="ui-surface relative flex h-28 w-full items-center justify-center overflow-hidden p-2">
       {imgStatus !== "loaded" && (
         <div
           className={`flex h-16 w-16 items-center justify-center rounded-xl ${colorClasses}`}

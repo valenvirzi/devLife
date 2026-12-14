@@ -26,15 +26,15 @@ import { Modal } from "../modals";
 function getGradeBadgeClasses(grade: CareerGrade): string {
   switch (grade) {
     case "S":
-      return "border-warning bg-warning/20 text-warning";
+      return "border-warning bg-warning/15 text-warning";
     case "A":
-      return "border-success bg-success/20 text-success";
+      return "border-success bg-success/15 text-success";
     case "B":
-      return "border-accent bg-accent/20 text-accent";
+      return "border-accent bg-accent/15 text-accent";
     case "C":
-      return "border-xp bg-xp/20 text-xp";
+      return "border-xp bg-xp/15 text-xp";
     case "D":
-      return "border-error bg-error/20 text-error";
+      return "border-error bg-error/15 text-error";
   }
 }
 
@@ -174,7 +174,7 @@ const CareerScorecardModal = () => {
 
         {/* Career Goal Tag */}
         {goalDef && (
-          <div className="bg-background/60 border-border flex items-center justify-between rounded-md border px-3 py-2 text-xs">
+          <div className="ui-surface flex items-center justify-between px-3 py-2 text-xs">
             <span className="text-text-muted font-medium">
               {t("career:scorecard.metrics.careerGoal")}
             </span>
@@ -184,7 +184,7 @@ const CareerScorecardModal = () => {
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="bg-background/60 border-border flex flex-col gap-0.5 rounded-md border p-2.5">
+          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
             <span className="text-text-muted flex items-center gap-1">
               <CalendarClock className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.weeksPlayed")}
@@ -194,7 +194,7 @@ const CareerScorecardModal = () => {
             </span>
           </div>
 
-          <div className="bg-background/60 border-border flex flex-col gap-0.5 rounded-md border p-2.5">
+          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
             <span className="text-text-muted flex items-center gap-1">
               <Briefcase className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.peakSeniority")}
@@ -206,7 +206,7 @@ const CareerScorecardModal = () => {
             </span>
           </div>
 
-          <div className="bg-background/60 border-border flex flex-col gap-0.5 rounded-md border p-2.5">
+          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
             <span className="text-text-muted flex items-center gap-1">
               <TrendingUp className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.peakSalary")}
@@ -217,7 +217,7 @@ const CareerScorecardModal = () => {
             </span>
           </div>
 
-          <div className="bg-background/60 border-border flex flex-col gap-0.5 rounded-md border p-2.5">
+          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
             <span className="text-text-muted flex items-center gap-1">
               <DollarSign className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.netWorth")}
@@ -231,7 +231,7 @@ const CareerScorecardModal = () => {
             </span>
           </div>
 
-          <div className="bg-background/60 border-border flex flex-col gap-0.5 rounded-md border p-2.5">
+          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
             <span className="text-text-muted flex items-center gap-1">
               <Award className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.highestLevel")}
@@ -241,7 +241,7 @@ const CareerScorecardModal = () => {
             </span>
           </div>
 
-          <div className="bg-background/60 border-border flex flex-col gap-0.5 rounded-md border p-2.5">
+          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
             <span className="text-text-muted flex items-center gap-1">
               <CheckSquare className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.tasksCompleted")}
@@ -251,7 +251,7 @@ const CareerScorecardModal = () => {
             </span>
           </div>
 
-          <div className="bg-background/60 border-border col-span-2 flex items-center justify-between rounded-md border px-2.5 py-2">
+          <div className="ui-surface col-span-2 flex items-center justify-between px-2.5 py-2">
             <span className="text-text-muted flex items-center gap-1">
               <GraduationCap className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.coursesCompleted")}
@@ -263,7 +263,7 @@ const CareerScorecardModal = () => {
         </div>
 
         {/* Active Perks */}
-        <div className="bg-background/60 border-border flex flex-col gap-1.5 rounded-md border p-3 text-xs">
+        <div className="ui-surface flex flex-col gap-1.5 p-3 text-xs">
           <span className="text-text-muted flex items-center gap-1 font-semibold uppercase">
             <Sparkles className="text-xp h-3.5 w-3.5" />
             {t("career:scorecard.metrics.perksTitle")} ({perks.length})
@@ -297,7 +297,7 @@ const CareerScorecardModal = () => {
             <button
               type="button"
               onClick={handleContinueEndless}
-              className="border-accent bg-accent/15 text-accent hover:bg-accent/25 flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-sm font-bold transition-all active:scale-[0.99]"
+              className="ui-button-secondary border-accent text-accent flex flex-1 cursor-pointer items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold"
             >
               <InfinityIcon className="h-4 w-4" />
               <span>{t("career:scorecard.actions.continueEndless")}</span>
@@ -306,7 +306,7 @@ const CareerScorecardModal = () => {
           <button
             type="button"
             onClick={handleStartNewCareer}
-            className="bg-button text-button-text flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold transition-all hover:brightness-110 active:scale-[0.99]"
+            className="ui-button-primary flex flex-1 cursor-pointer items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold"
           >
             <RotateCcw className="h-4 w-4" />
             <span>{t("career:scorecard.actions.startNewCareer")}</span>

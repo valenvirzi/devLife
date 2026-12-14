@@ -118,7 +118,7 @@ const Header = () => {
                   count: player.pendingUpgrades,
                 })}
                 title={t("perks:header.claimUpgradeTooltip")}
-                className="bg-xp/20 border-xp text-xp hover:bg-xp/30 inline-flex animate-pulse cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold transition-transform active:scale-95"
+                className="bg-xp/15 border-xp text-xp hover:bg-xp/15 inline-flex animate-pulse cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold transition-transform active:scale-95"
               >
                 <ArrowBigUpDash className="h-4 w-4 shrink-0" />
                 <span>{player.pendingUpgrades}</span>
@@ -132,13 +132,13 @@ const Header = () => {
             </span>
             <span>
               XP {player.currentXp}
-              <span className="text-xp/80">
+              <span className="text-xp">
                 /{getXpForNextLevel(player.level)}
               </span>
             </span>
           </div>
           <ProgressBar
-            color="bg-blue-400"
+            color="bg-xp"
             height="h-3"
             current={player.currentXp}
             max={getXpForNextLevel(player.level)}

@@ -79,7 +79,7 @@ const CareerGoalCard = () => {
   };
 
   return (
-    <section className="bg-surface border-border flex flex-col gap-2.5 rounded-lg border p-3.5">
+    <section className="ui-card flex flex-col gap-2.5 p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Target className="text-text-muted h-3.5 w-3.5 shrink-0" />
@@ -90,7 +90,7 @@ const CareerGoalCard = () => {
 
         <div className="flex items-center gap-1.5">
           {isEndlessMode && (
-            <span className="bg-secondary/20 text-secondary border-secondary/40 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold">
+            <span className="bg-secondary/15 text-secondary border-secondary/40 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold">
               <InfinityIcon className="h-3 w-3" />
               {t("career:goalCard.endlessBadge")}
             </span>

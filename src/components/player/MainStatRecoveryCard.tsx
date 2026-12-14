@@ -14,9 +14,9 @@ export default function MainStatRecoveryCard({
 
   return (
     <article
-      className={`${border} relative mt-2 flex items-center justify-center rounded-lg border p-4`}
+      className={`${border} ui-card relative mt-2 flex items-center justify-center p-4`}
     >
-      <div className="bg-background absolute -top-3 left-2 flex items-center gap-1 px-2 font-semibold">
+      <div className="bg-surface absolute -top-3 left-2 flex items-center gap-1 px-2 font-semibold">
         <ChevronsUp className="h-4 w-4" />
       </div>
       <div className="flex items-center justify-center">

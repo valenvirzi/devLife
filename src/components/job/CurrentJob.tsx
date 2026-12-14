@@ -76,7 +76,7 @@ const CurrentJob = () => {
           <h2 className="text-text text-lg font-bold tracking-tight">
             {currentJob.title}
           </h2>
-          <span className="mt-1 min-w-[9ch] text-right text-sm font-semibold uppercase opacity-50">
+          <span className="mt-1 min-w-[9ch] text-text-muted text-right text-sm font-semibold uppercase">
             {currentJob.seniorityLevel}
           </span>
         </div>
@@ -92,7 +92,7 @@ const CurrentJob = () => {
         </div>
 
         {/* Tenure, Contract, Strikes & Active Modifiers */}
-        <div className="border-border bg-surface/40 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border px-3 py-2 text-xs">
+        <div className="ui-surface mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 text-xs">
           <span className="text-text-muted flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" />
             {t("jobs:currentJob.tenure", { weeks: tenure })}
@@ -141,7 +141,7 @@ const CurrentJob = () => {
 
       {/* Promotion Readiness & Request Promotion */}
       {promotionReadiness && (
-        <div className="border-border bg-surface/40 flex flex-col gap-2.5 rounded-lg border p-3">
+        <div className="ui-surface flex flex-col gap-2.5 p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <Award className="text-xp h-4 w-4 shrink-0" />
@@ -257,10 +257,8 @@ const CurrentJob = () => {
               type="button"
               disabled={!promotionReadiness.isEligible}
               onClick={handleRequestPromotion}
-              className={`rounded-sm px-3 py-1.5 text-xs font-bold transition-all ${
-                promotionReadiness.isEligible
-                  ? "bg-button text-button-text cursor-pointer hover:brightness-110 active:scale-95"
-                  : "bg-background text-text-muted border-border cursor-not-allowed border"
+              className={`ui-button-primary px-3 py-1.5 text-xs font-bold ${
+                promotionReadiness.isEligible ? "cursor-pointer" : ""
               }`}
             >
               {promotionReadiness.cooldownWeeks > 0

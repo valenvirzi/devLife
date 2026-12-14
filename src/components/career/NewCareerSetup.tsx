@@ -64,7 +64,7 @@ const NewCareerSetup = () => {
 
   return (
     <main className="bg-background text-text flex min-h-screen flex-col items-center justify-center px-5 py-8">
-      <div className="bg-surface border-border flex w-full max-w-lg flex-col gap-5 rounded-xl border p-6 shadow-xl">
+      <div className="ui-card flex w-full max-w-lg flex-col gap-5 p-6 shadow-xl">
         {/* Top bar: Eyebrow + Quick Language Toggle */}
         <div className="flex items-center justify-between gap-3">
           <span className="bg-accent/15 text-accent border-accent/40 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tracking-wide uppercase">
@@ -74,7 +74,7 @@ const NewCareerSetup = () => {
           <button
             type="button"
             onClick={handleToggleLanguage}
-            className="border-border bg-background/70 text-text-muted hover:text-text inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors"
+            className="ui-button-secondary text-text-muted inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-semibold"
           >
             <Globe className="h-3.5 w-3.5" />
             <span>{language.toUpperCase()}</span>
@@ -93,7 +93,7 @@ const NewCareerSetup = () => {
 
         {/* Returning player persistent highlight */}
         {historySummary.totalRuns > 0 && historySummary.bestGrade && (
-          <div className="bg-background/60 border-border flex items-center justify-between rounded-md border px-3.5 py-2 text-xs">
+          <div className="ui-surface flex items-center justify-between px-3.5 py-2 text-xs">
             <span className="text-text-muted flex items-center gap-1.5 font-medium">
               <Trophy className="text-warning h-4 w-4 shrink-0" />
               {t("career:history.title")}: {historySummary.totalRuns} ·{" "}
@@ -125,7 +125,7 @@ const NewCareerSetup = () => {
                 if (nameError) setNameError(null);
               }}
               placeholder={t("career:setup.namePlaceholder")}
-              className="border-border bg-background text-text focus:border-accent rounded-md border px-3.5 py-2.5 text-sm outline-none transition-colors"
+              className="ui-input px-3.5 py-2.5 text-sm"
             />
             {nameError && (
               <p className="text-error text-xs font-medium">{nameError}</p>
@@ -153,10 +153,10 @@ const NewCareerSetup = () => {
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => setSelectedGoal(goal.id)}
-                    className={`flex w-full cursor-pointer items-start gap-3 rounded-lg border p-3.5 text-left transition-all active:scale-[0.99] ${
+                    className={`ui-surface flex w-full cursor-pointer items-start gap-3 p-3.5 text-left ${
                       isSelected
-                        ? "border-accent bg-accent/10 ring-accent/40 ring-1"
-                        : "border-border bg-background/60 hover:border-text-muted/60"
+                        ? "border-accent ring-accent/40 ring-1"
+                        : "hover:border-text-muted/60"
                     }`}
                   >
                     <div
@@ -200,7 +200,7 @@ const NewCareerSetup = () => {
             </p>
             <button
               type="submit"
-              className="bg-button text-button-text flex w-full cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-bold transition-all hover:brightness-110 active:scale-[0.99]"
+              className="ui-button-primary flex w-full cursor-pointer items-center justify-center gap-2 px-4 py-3 text-sm font-bold"
             >
               <Rocket className="h-4 w-4" />
               <span>{t("career:setup.startButton")}</span>

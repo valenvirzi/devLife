@@ -136,14 +136,14 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
   };
 
   const cardToneClasses = isActiveLifestyle
-    ? "border-accent bg-surface ring-1 ring-accent/40"
+    ? "border-accent ring-1 ring-accent/40"
     : isOwned
-      ? "border-success/70 bg-surface"
+      ? "border-success/70"
       : isSupersededLifestyle
-        ? "border-border bg-surface/60 opacity-70"
+        ? "opacity-80"
         : canAfford
-          ? "border-border bg-surface"
-          : "border-border/70 bg-surface/75";
+          ? ""
+          : "opacity-90";
 
   const buyConfirmMessage =
     isLifestyleUpgrade && activeLifestyleInSlot
@@ -184,17 +184,17 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
 
   return (
     <article
-      className={`flex h-full w-full flex-col justify-between gap-3 rounded-lg border p-3 text-pretty transition-colors ${cardToneClasses}`}
+      className={`ui-card flex h-full w-full flex-col justify-between gap-3 p-3 text-pretty ${cardToneClasses}`}
     >
       <section className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-1">
           {isActiveLifestyle ? (
-            <span className="bg-accent/20 text-accent inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
+            <span className="bg-accent/15 text-accent inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               {t("shop:shop.activeBadge")}
             </span>
           ) : isOwned ? (
-            <span className="bg-success/20 text-success inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
+            <span className="bg-success/15 text-success inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
               <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
               {t("shop:shop.ownedBadge")}
             </span>
@@ -203,7 +203,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
               {t("shop:shop.supersededBadge")}
             </span>
           ) : consumableQty > 0 ? (
-            <span className="bg-warning/20 text-warning inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold">
+            <span className="bg-warning/15 text-warning inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold">
               {t("shop:shop.inBagCount", { count: consumableQty })}
             </span>
           ) : (
@@ -236,7 +236,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <div className="bg-background/40 border-border/60 rounded-md border p-2">
+        <div className="ui-surface p-2">
           <span className="text-text-muted mb-1 block text-[11px] font-semibold uppercase">
             {item.itemType === "consumable"
               ? t("shop:shop.instantEffect")
@@ -257,7 +257,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
           <button
             type="button"
             onClick={() => setConfirmMode("sell")}
-            className="border-warning/60 bg-warning/15 text-warning hover:bg-warning/25 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-bold transition-all active:scale-95"
+            className="ui-button-secondary flex w-full cursor-pointer items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
           >
             <Coins className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
@@ -270,7 +270,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
           <button
             type="button"
             disabled
-            className="border-border bg-background/50 text-text-muted w-full cursor-not-allowed rounded-md border px-3 py-2 text-xs font-semibold"
+            className="ui-button-secondary w-full px-3 py-2 text-xs font-semibold"
           >
             {t("shop:shop.higherTierActive")}
           </button>
@@ -279,10 +279,8 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
             type="button"
             disabled={!canAfford}
             onClick={() => setConfirmMode("buy")}
-            className={`flex w-full items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-bold transition-all ${
-              canAfford
-                ? "bg-button text-button-text cursor-pointer hover:brightness-110 active:scale-95"
-                : "border-border bg-background/50 text-text-muted cursor-not-allowed border opacity-75"
+            className={`ui-button-primary flex w-full items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold ${
+              canAfford ? "cursor-pointer" : ""
             }`}
           >
             {isLifestyleUpgrade && (

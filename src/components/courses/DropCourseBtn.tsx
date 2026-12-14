@@ -28,7 +28,7 @@ const DropCourseBtn = () => {
   return (
     <>
       <button
-        className="border-error text-error bg-error/20 flex cursor-pointer items-center justify-center gap-1 rounded-sm border p-1"
+        className="ui-button-danger flex cursor-pointer items-center justify-center gap-1 p-1"
         onClick={() => setIsConfirmOpen(true)}
         type="button"
       >

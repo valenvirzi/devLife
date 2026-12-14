@@ -17,9 +17,9 @@ const CONFIRM_BUTTON_STYLES: Record<
   NonNullable<ConfirmModalProps["variant"]>,
   string
 > = {
-  default: "bg-button text-button-text",
-  danger: "bg-error text-white",
-  warning: "bg-warning text-background",
+  default: "ui-button-primary",
+  danger: "ui-button-danger",
+  warning: "ui-button-warning",
 };
 
 const ConfirmModal = ({
@@ -51,14 +51,14 @@ const ConfirmModal = ({
         <button
           type="button"
           onClick={onCancel}
-          className="border-border bg-background text-text hover:bg-background/80 cursor-pointer rounded-sm border px-4 py-2 text-sm font-semibold transition-all active:scale-95"
+          className="ui-button-secondary cursor-pointer px-4 py-2 text-sm font-semibold"
         >
           {cancelLabel ?? t("common.cancel")}
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className={`cursor-pointer rounded-sm px-4 py-2 text-sm font-semibold transition-all hover:brightness-110 active:scale-95 ${CONFIRM_BUTTON_STYLES[variant]}`}
+          className={`cursor-pointer px-4 py-2 text-sm font-semibold ${CONFIRM_BUTTON_STYLES[variant]}`}
         >
           {confirmLabel ?? t("common.confirm")}
         </button>

@@ -50,7 +50,7 @@ function RouteComponent() {
     <main className="flex flex-col gap-5 px-5 py-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-bold">{t("shop:shop.itemShop")}</h2>
-        <div className="bg-surface border-border flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs">
+        <div className="ui-pill bg-surface border-border flex items-center gap-1.5 px-3 py-1 text-xs">
           <Repeat className="text-warning h-3.5 w-3.5" aria-hidden="true" />
           <span className="text-text-muted">
             {t("shop:shop.weeklyBurnSummary", {

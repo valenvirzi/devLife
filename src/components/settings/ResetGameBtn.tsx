@@ -21,7 +21,7 @@ const ResetGameBtn = () => {
       <button
         type="button"
         onClick={() => setIsConfirmOpen(true)}
-        className="bg-error/30 text-error hover:bg-error/20 flex cursor-pointer items-center justify-center gap-2 rounded-sm p-4 transition-all active:scale-95"
+        className="ui-button-danger flex cursor-pointer items-center justify-center gap-2 p-4"
       >
         <Power className="h-6 w-6" />
         <span>{t("common.resetGame")}</span>

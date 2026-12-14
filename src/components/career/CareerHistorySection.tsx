@@ -11,15 +11,15 @@ import { useGameStore } from "../../store/useGameStore";
 function getGradeBadgeClasses(grade: CareerGrade): string {
   switch (grade) {
     case "S":
-      return "border-warning bg-warning/20 text-warning";
+      return "border-warning bg-warning/15 text-warning";
     case "A":
-      return "border-success bg-success/20 text-success";
+      return "border-success bg-success/15 text-success";
     case "B":
-      return "border-accent bg-accent/20 text-accent";
+      return "border-accent bg-accent/15 text-accent";
     case "C":
-      return "border-xp bg-xp/20 text-xp";
+      return "border-xp bg-xp/15 text-xp";
     case "D":
-      return "border-error bg-error/20 text-error";
+      return "border-error bg-error/15 text-error";
   }
 }
 
@@ -41,7 +41,7 @@ const CareerHistorySection = () => {
       </div>
 
       {careerHistory.length === 0 ? (
-        <div className="bg-surface border-border flex flex-col gap-1 rounded-lg border p-4 text-sm">
+        <div className="ui-card flex flex-col gap-1 p-4 text-sm">
           <span className="text-text font-semibold">
             {t("career:history.emptyTitle")}
           </span>
@@ -53,7 +53,7 @@ const CareerHistorySection = () => {
         <>
           {/* Summary Highlights */}
           <div className="grid grid-cols-3 gap-2 text-xs">
-            <div className="bg-surface border-border flex flex-col items-center gap-0.5 rounded-lg border p-2.5">
+            <div className="ui-card flex flex-col items-center gap-0.5 p-2.5">
               <span className="text-text-muted">
                 {t("career:history.bestGrade")}
               </span>
@@ -67,7 +67,7 @@ const CareerHistorySection = () => {
                 {summary.bestGrade}
               </span>
             </div>
-            <div className="bg-surface border-border flex flex-col items-center justify-center gap-0.5 rounded-lg border p-2.5">
+            <div className="ui-card flex flex-col items-center justify-center gap-0.5 p-2.5">
               <span className="text-text-muted">
                 {t("career:history.totalRuns")}
               </span>
@@ -75,7 +75,7 @@ const CareerHistorySection = () => {
                 {summary.totalRuns}
               </span>
             </div>
-            <div className="bg-surface border-border flex flex-col items-center justify-center gap-0.5 rounded-lg border p-2.5">
+            <div className="ui-card flex flex-col items-center justify-center gap-0.5 p-2.5">
               <span className="text-text-muted">
                 {t("career:history.victories")}
               </span>
@@ -122,7 +122,7 @@ const CareerHistorySection = () => {
               return (
                 <li
                   key={entry.id}
-                  className="bg-surface border-border flex items-start gap-3 rounded-lg border p-3 text-xs"
+                  className="ui-card flex items-start gap-3 p-3 text-xs"
                 >
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 text-lg font-black ${getGradeBadgeClasses(entry.grade)}`}

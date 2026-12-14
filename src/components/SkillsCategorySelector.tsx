@@ -23,9 +23,9 @@ const SkillsCategorySelector = ({
   };
 
   return (
-    <div className="bg-muted border-text-muted relative flex w-full rounded-lg border p-1">
+    <div className="ui-segmented relative flex w-full p-1">
       <div
-        className={`bg-primary absolute top-1 bottom-1 w-[calc(33.333%-4px)] rounded-md transition-all duration-200 ease-in-out ${getSliderPosition()}`}
+        className={`ui-segmented-thumb absolute top-1 bottom-1 w-[calc(33.333%-4px)] transition-all duration-200 ease-in-out ${getSliderPosition()}`}
       />
       <button
         type="button"

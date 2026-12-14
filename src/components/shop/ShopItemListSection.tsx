@@ -27,7 +27,7 @@ const ShopItemListSection = ({
           )}
         </div>
         {badgeText && (
-          <span className="bg-surface border-border text-text-muted rounded-full border px-2.5 py-0.5 text-xs font-semibold">
+          <span className="ui-pill bg-surface border-border text-text-muted px-2.5 py-0.5 text-xs font-semibold">
             {badgeText}
           </span>
         )}
