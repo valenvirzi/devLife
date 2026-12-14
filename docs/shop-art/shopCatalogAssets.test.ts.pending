@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { ALL_SHOP_ITEMS } from "./itemsGeneration";
+
+// Keys look like "/public/rubberDuck.png". The loaders are never invoked;
+// we only care which files exist on disk.
+const publicPngs = new Set(
+  Object.keys(import.meta.glob("/public/*.png")).map((path) =>
+    path.replace("/public/", ""),
+  ),
+);
+
+describe("v1.0 shop catalog artwork", () => {
+  it("has a non-empty catalog", () => {
+    expect(ALL_SHOP_ITEMS.length).toBeGreaterThan(0);
+  });
+
+  it("references a bare PNG filename for every item", () => {
+    const invalid = ALL_SHOP_ITEMS.filter(
+      (item) => !/^[A-Za-z0-9_-]+\.png$/.test(item.imgSrc),
+    ).map((item) => `${item.id} -> "${item.imgSrc}"`);
+
+    expect(invalid).toEqual([]);
+  });
+
+  it("has an existing image file in public/ for every item", () => {
+    const missing = ALL_SHOP_ITEMS.filter(
+      (item) => !publicPngs.has(item.imgSrc),
+    ).map((item) => `${item.id} -> ${item.imgSrc}`);
+
+    expect(missing).toEqual([]);
+  });
+
+  it("does not reuse one image file for two different items", () => {
+    const seen = new Map<string, string>();
+    const duplicates: string[] = [];
+    for (const item of ALL_SHOP_ITEMS) {
+      const owner = seen.get(item.imgSrc);
+      if (owner) duplicates.push(`${item.imgSrc}: ${owner}, ${item.id}`);
+      else seen.set(item.imgSrc, item.id);
+    }
+
+    expect(duplicates).toEqual([]);
+  });
+});
