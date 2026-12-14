@@ -8,6 +8,8 @@ import { THEMES } from "./themes";
 const TEXT_TOKENS: (keyof ThemeColors)[] = [
   "text",
   "textMuted",
+  "primary",
+  "secondary",
   "accent",
   "success",
   "warning",
@@ -21,6 +23,8 @@ const TEXT_TOKENS: (keyof ThemeColors)[] = [
 // Status colors are also rendered as text on a translucent tint of themselves
 // (e.g. `bg-success/15 text-success` chips). Components cap tints at 15%.
 const TINTED_TOKENS: (keyof ThemeColors)[] = [
+  "primary",
+  "secondary",
   "accent",
   "success",
   "warning",
@@ -33,7 +37,6 @@ const TINTED_TOKENS: (keyof ThemeColors)[] = [
 const TINT_ALPHA = 0.15;
 
 const MIN_TEXT_RATIO = 4.5;
-const MIN_LARGE_OR_ICON_RATIO = 3;
 
 describe.each(ALL_THEME_IDS)("theme %s contrast", (id) => {
   const { colors } = THEMES[id];
@@ -50,31 +53,25 @@ describe.each(ALL_THEME_IDS)("theme %s contrast", (id) => {
     ).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
   });
 
-  it.each(TINTED_TOKENS)("%s is readable on its own 15% tint over surface", (token) => {
-    const [r, g, b] = parseColor(colors[token]);
-    const tint = `rgba(${r}, ${g}, ${b}, ${TINT_ALPHA})`;
-    const surface = compositeOver(
-      parseColor(colors.surface),
-      compositeOver(parseColor(colors.background), [255, 255, 255, 1]),
-    );
-    const surfaceCss = `rgb(${surface[0]}, ${surface[1]}, ${surface[2]})`;
-    expect(
-      contrastRatio(colors[token], tint, surfaceCss),
-    ).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
-  });
+  it.each(TINTED_TOKENS)(
+    "%s is readable on its own 15% tint over background and surface",
+    (token) => {
+      const [r, g, b] = parseColor(colors[token]);
+      const tint = `rgba(${r}, ${g}, ${b}, ${TINT_ALPHA})`;
+      const background = compositeOver(parseColor(colors.background), [255, 255, 255, 1]);
+      const surface = compositeOver(parseColor(colors.surface), background);
+      for (const base of [background, surface]) {
+        const css = `rgb(${base[0]}, ${base[1]}, ${base[2]})`;
+        expect(contrastRatio(colors[token], tint, css)).toBeGreaterThanOrEqual(
+          MIN_TEXT_RATIO,
+        );
+      }
+    },
+  );
 
   it("buttonText is readable on button", () => {
     expect(
       contrastRatio(colors.buttonText, colors.button),
     ).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
-  });
-
-  it("primary is distinguishable on background and surface", () => {
-    expect(
-      contrastRatio(colors.primary, colors.background),
-    ).toBeGreaterThanOrEqual(MIN_LARGE_OR_ICON_RATIO);
-    expect(
-      contrastRatio(colors.primary, colors.surface, colors.background),
-    ).toBeGreaterThanOrEqual(MIN_LARGE_OR_ICON_RATIO);
   });
 });

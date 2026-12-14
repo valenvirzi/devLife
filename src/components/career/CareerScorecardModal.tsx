@@ -166,7 +166,7 @@ const CareerScorecardModal = () => {
                 {t(`career:scorecard.grades.${activeScorecard.grade}`)}
               </span>
             </div>
-            <p className="text-text-muted text-xs leading-relaxed text-pretty">
+            <p className="text-text text-xs leading-relaxed text-pretty">
               {getSubtitle()}
             </p>
           </div>

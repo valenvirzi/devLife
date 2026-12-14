@@ -51,7 +51,7 @@ const DecompressButton = ({ compact = false }: DecompressButtonProps) => {
         <div className="flex flex-col">
           <span className="text-sm font-bold">{t("decompress.action")}</span>
           {!compact && (
-            <span className="text-text-muted text-xs">
+            <span className="text-text text-xs">
               {t("decompress.description")}
             </span>
           )}
