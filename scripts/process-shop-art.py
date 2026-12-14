@@ -8,10 +8,9 @@ Defaults: raw_dir=docs/shop-art/raw, out_dir=public. Every *.png in raw_dir is
 processed and written to out_dir under the same file name.
 """
 import sys
-from collections import deque
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image
 
 SIZE = 520
 FILL = 0.80  # subject fills ~80% of the frame, like the existing set
@@ -33,31 +32,10 @@ def key_out_background(img: Image.Image) -> Image.Image:
     w, h = img.size
     px = img.load()
     bg = sample_background(img)
-    seen = bytearray(w * h)
-    queue: deque[tuple[int, int]] = deque()
-    for x in range(w):
-        queue.append((x, 0))
-        queue.append((x, h - 1))
     for y in range(h):
-        queue.append((0, y))
-        queue.append((w - 1, y))
-    while queue:
-        x, y = queue.popleft()
-        i = y * w + x
-        if seen[i]:
-            continue
-        seen[i] = 1
-        if not close(px[x, y], bg):
-            continue
-        px[x, y] = (0, 0, 0, 0)
-        if x > 0:
-            queue.append((x - 1, y))
-        if x < w - 1:
-            queue.append((x + 1, y))
-        if y > 0:
-            queue.append((x, y - 1))
-        if y < h - 1:
-            queue.append((x, y + 1))
+        for x in range(w):
+            if close(px[x, y], bg):
+                px[x, y] = (0, 0, 0, 0)
     return despill_edges(img)
 
 
