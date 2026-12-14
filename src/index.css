@@ -28,7 +28,7 @@
    ============================================================================ */
 :root,
 [data-theme="dark"] {
-  --color-primary: #3b82f6;
+  --color-primary: #679ef8;
   --color-secondary: #a78bfa;
   --color-background: #0b1120;
   --color-surface: #162033;
@@ -94,22 +94,22 @@
    ============================================================================ */
 [data-theme="light"] {
   --color-primary: #1d4ed8;
-  --color-secondary: #7c3aed;
+  --color-secondary: #7027eb;
   --color-background: #f1f5f9;
   --color-surface: #ffffff;
   --color-text: #0f172a;
   --color-text-muted: #475569;
-  --color-accent: #02699f;
-  --color-success: #047353;
-  --color-warning: #a14a08;
-  --color-error: #bf1f1f;
+  --color-accent: #026295;
+  --color-success: #04694c;
+  --color-warning: #974608;
+  --color-error: #b61e1e;
   --color-border: #cbd5e1;
-  --color-energy-stat: #895d03;
+  --color-energy-stat: #7f5603;
   --color-focus-stat: #6d28d9;
   --color-button: #1d4ed8;
   --color-button-text: #ffffff;
-  --color-xp: #0369a1;
-  --color-money: #047353;
+  --color-xp: #036297;
+  --color-money: #04694c;
 
   --surface-subtle: #f8fafc;
   --surface-elevated: #ffffff;
@@ -152,7 +152,7 @@
    ============================================================================ */
 [data-theme="monokai"] {
   --color-primary: #a6e22e;
-  --color-secondary: #ae81ff;
+  --color-secondary: #c8aaff;
   --color-background: #272822;
   --color-surface: #32332c;
   --color-text: #f8f8f2;
@@ -205,8 +205,8 @@
    DEV PALETTE 2: DRACULA (Unlock: Survive 1 Year / 52 Weeks)
    ============================================================================ */
 [data-theme="dracula"] {
-  --color-primary: #bd93f9;
-  --color-secondary: #ff79c6;
+  --color-primary: #d2b5fb;
+  --color-secondary: #ffa2d7;
   --color-background: #282a36;
   --color-surface: #343746;
   --color-text: #f8f8f2;
@@ -331,7 +331,7 @@
    DEV PALETTE 4: SYNTHWAVE '84 (Unlock: Reach $25,000 cash)
    ============================================================================ */
 [data-theme="synthwave-84"] {
-  --color-primary: #ff5ca8;
+  --color-primary: #ff6bb0;
   --color-secondary: #36f9f6;
   --color-background: #19132e;
   --color-surface: #261b47;
@@ -400,23 +400,23 @@
    Thick dark ink borders, 0-2px sharp corners, hard solid offset shadows
    ============================================================================ */
 [data-theme="neo-brutalism"] {
-  --color-primary: #2563eb;
-  --color-secondary: #9333ea;
+  --color-primary: #1453dd;
+  --color-secondary: #8217e2;
   --color-background: #fff6dc;
   --color-surface: #ffffff;
   --color-text: #111111;
   --color-text-muted: #44403c;
-  --color-accent: #a421b5;
-  --color-success: #137337;
-  --color-warning: #a14a08;
-  --color-error: #bf1e1e;
+  --color-accent: #9c1fac;
+  --color-success: #126f35;
+  --color-warning: #9c4808;
+  --color-error: #b61d1d;
   --color-border: #111111;
-  --color-energy-stat: #895d03;
+  --color-energy-stat: #7f5603;
   --color-focus-stat: #7e22ce;
   --color-button: #ffe600;
   --color-button-text: #111111;
   --color-xp: #1d4ed8;
-  --color-money: #137337;
+  --color-money: #126f35;
 
   --surface-subtle: #fef3c7;
   --surface-elevated: #ffffff;
@@ -458,8 +458,8 @@
    Soft matte monochrome surfaces with dual light/dark extruded shadows
    ============================================================================ */
 [data-theme="neumorphism"] {
-  --color-primary: #2563eb;
-  --color-secondary: #7c3aed;
+  --color-primary: #134cca;
+  --color-secondary: #6315e9;
   --color-background: #e2e8f0;
   --color-surface: #e2e8f0;
   --color-text: #1e293b;
@@ -517,22 +517,22 @@
    ============================================================================ */
 [data-theme="claymorphism"] {
   --color-primary: #6d28d9;
-  --color-secondary: #db2777;
+  --color-secondary: #a41b58;
   --color-background: #ede9fe;
   --color-surface: #faf7ff;
   --color-text: #231942;
   --color-text-muted: #574b7a;
-  --color-accent: #096a61;
-  --color-success: #046e50;
-  --color-warning: #aa390a;
-  --color-error: #b8183b;
+  --color-accent: #09655d;
+  --color-success: #046449;
+  --color-warning: #9c3409;
+  --color-error: #aa1637;
   --color-border: #ddd6fe;
-  --color-energy-stat: #aa390a;
-  --color-focus-stat: #732cec;
+  --color-energy-stat: #9c3409;
+  --color-focus-stat: #6719ea;
   --color-button: #7c3aed;
   --color-button-text: #ffffff;
-  --color-xp: #02669a;
-  --color-money: #046e50;
+  --color-xp: #025f90;
+  --color-money: #046449;
 
   --surface-subtle: #f3eeff;
   --surface-elevated: #ffffff;

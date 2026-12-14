@@ -74,7 +74,7 @@ const NewCareerSetup = () => {
           <button
             type="button"
             onClick={handleToggleLanguage}
-            className="ui-button-secondary text-text-muted inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-semibold"
+            className="ui-button-secondary inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-semibold"
           >
             <Globe className="h-3.5 w-3.5" />
             <span>{language.toUpperCase()}</span>

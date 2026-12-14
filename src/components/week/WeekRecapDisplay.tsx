@@ -97,7 +97,7 @@ const WeekRecapDisplay = () => {
                     <span className="font-bold">
                       {t(alert.titleKey, alert.params)}
                     </span>
-                    <p className="text-text-muted text-xs">
+                    <p className="text-text text-xs">
                       {t(alert.messageKey, alert.params)}
                     </p>
                   </div>
