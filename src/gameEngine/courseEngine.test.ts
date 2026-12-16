@@ -152,6 +152,11 @@ describe("v1.0 course catalog, Final Project generation, and Lead career track a
 });
 
 describe("enrollInCourse and dropCurrentCourse", () => {
+  it("prices the first paid tier for an early-game savings window while keeping free courses free", () => {
+    expect(COURSES.languagesCourses.html[0].cost).toBe(600);
+    expect(FREE_COURSES.languagesCourses.html[0].cost).toBe(0);
+  });
+
   it("enrolls in a free course at $0 cost and immediately initializes its Final Project with course.duration Weeks remaining", () => {
     const initial = createInitialRunState();
     const course = FREE_COURSES.languagesCourses.javaScript[0];
@@ -207,7 +212,7 @@ describe("enrollInCourse and dropCurrentCourse", () => {
     const initial = createInitialRunState();
     initial.player.money = 100;
 
-    const paidTier1 = COURSES.languagesCourses.html[0]; // costs 400
+    const paidTier1 = COURSES.languagesCourses.html[0]; // costs 600
     expect(enrollInCourse(initial, paidTier1)).toEqual({
       ok: false,
       error: "notEnoughMoney",
@@ -244,7 +249,7 @@ describe("enrollInCourse and dropCurrentCourse", () => {
     });
 
     initial.player.money = 600;
-    const paidCourse = COURSES.frameworksCourses.nextJS[0]; // costs 400
+    const paidCourse = COURSES.frameworksCourses.nextJS[0]; // costs 600
     const enrolled = enrollInCourse(initial, paidCourse);
     expect(enrolled.ok).toBe(true);
     if (!enrolled.ok) return;
@@ -457,7 +462,7 @@ describe("advanceWeek course deadline ticking and expiry", () => {
   it("ticks down active course duration by 1 each Week and fails/drops without refund + Focus penalty + WeekRecap warning when reaching 0 incomplete", () => {
     const initial = createInitialRunState();
     initial.player.money = 1000;
-    const paidCourse = COURSES.languagesCourses.html[0]; // cost 400, duration 2
+    const paidCourse = COURSES.languagesCourses.html[0]; // cost 600, duration 2
     const originalCatalogDuration = paidCourse.duration;
 
     const enrolled = enrollInCourse(initial, paidCourse);
@@ -480,7 +485,7 @@ describe("advanceWeek course deadline ticking and expiry", () => {
     const week2 = advanceWeek(week1.state, () => 0.1);
     expect(week2.state.currentCourse).toBeNull();
     expect(week2.state.currentCourseFinalProject).toBeNull();
-    // Cash: 600 - 40 (week1) - 40 (week2) = 520 (no refund of $400 course cost)
+    // Cash: 600 - 40 (week1) - 40 (week2) = 520 (no refund of the course cost)
     expect(week2.state.player.money).toBe(520);
     expect(week2.state.player.currentFocus).toBe(
       100 - COURSE_EXPIRY_FOCUS_PENALTY,

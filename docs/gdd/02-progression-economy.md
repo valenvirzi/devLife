@@ -8,7 +8,7 @@ Fix these first; several make goals unreachable or force a single strategy.
 
 | # | Defect | Evidence | Direction |
 | --- | --- | --- | --- |
-| B1 | **Interns are paid $0** while living costs $40/Week. With $250 start, debt begins ~Week 7 and Bankruptcy hits ~Week 9 of a 13-Week internship. Trainee needs the same starting stats (≈100% skill match) and pays $150+, so Intern is a strictly dominated death trap. | `data/jobs.ts` LEVELS `intern.salaryFactor: 0` | Intern stipend (~$60–90/wk), much lower competition, highest XP/learning; make it the safe "learn" path vs Trainee's "earn" path. |
+| B1 | **Interns are paid $0** while living costs $40/Week. With $250 start, debt begins ~Week 7 and Bankruptcy hits ~Week 9 of a 13-Week internship. Trainee needs the same starting stats (≈100% skill match) and pays $150+, so Intern is a strictly dominated death trap. | `data/jobs.ts` LEVELS `intern.salaryFactor: 0` | Intern stipend ($75/$100 base for FE/BE, company-modified), 10× fewer applicants than Trainee, highest XP/learning; make it the safe "learn" path vs Trainee's "earn" path. |
 | B2 | **`programmingSkills` never grows from working or studying.** It only comes from Shop items (max +42 across six tiers), the Code Craftsman perk (max +12) and some events (+1–2). It drives task progress *and* is a hard promotion gate (Senior 80, Lead 95). From a start of 10, reaching Lead depends on event luck. | `jobEngine.evaluatePromotionReadiness`, `ItemEffectsFunctions` | Completing Job Tasks and paid courses grants programmingSkills. Items and perks become accelerators, not the only source. |
 | B3 | **Specializations cap below Lead requirements.** 4 course tiers: 10 + paid (5+10+15+20) + free (3+5+8+10) = 86 max frontEnd/backEnd, vs Lead's 95. teamLead needs 60 but only grows from courses. | `coursesGeneration.ts`, LEVELS `specializationFactor` | On-the-job growth: tenure grows the job's track specialization (and teamLead from Senior up). Re-tune requirements with the sim. |
 | B4 | **Languages/frameworks only grow from courses.** Jobs never train the stack you use daily. | `jobEngine.processWeeklyJobTick` | Completing tasks grants small gains to the job's required languages/frameworks. |
@@ -45,7 +45,7 @@ Seniority: Intern → Trainee → Junior → Mid-Level → Senior → Lead. Fami
 
 | Level | FE base $/wk | BE base $/wk | Contract | Focus stress | Promotion tenure / tasks |
 | --- | --- | --- | --- | --- | --- |
-| Intern | 0 → **stipend** | 0 → **stipend** | 13 wk | 2 | 8 / 2 |
+| Intern | 75 | 100 | 13 wk | 2 | 8 / 2 |
 | Trainee | 150 | 200 | 26 wk | 5 | 13 / 3 |
 | Junior | 300 | 400 | — | 10 | 26 / 4 |
 | Mid-Level | 600 | 800 | — | 15 | 39 / 5 |
@@ -60,7 +60,7 @@ Changes [new]: an **offer comparison** against the current job (salary Δ, stres
 
 ## Courses [live → change]
 
-Free and paid tracks per skill. Tiers: languages and frameworks 5, specializations 4. Tier N needs tier N−1. Paid: $400×tier, +5×tier skill. Free: +2.5×tier skill (rounded up). Duration 2×tier Weeks. Energy per session 3+2×tier. Claiming gives XP 50×tier, +1 learningSkills, and the skill gains.
+Free and paid tracks per skill. Tiers: languages and frameworks 5, specializations 4. Tier N needs tier N−1. Paid: $600×tier, +5×tier skill. Free: +2.5×tier skill (rounded up). Duration 2×tier Weeks. Energy per session 3+2×tier. Claiming gives XP 50×tier, +1 learningSkills, and the skill gains. The $600 first paid tier makes it a deliberate Week 10–15 purchase for an Intern saving its stipend.
 
 Changes: Work Sessions (B6). A **recommended** badge on courses that close the next promotion's or goal's biggest gap. A track view that shows tiers and locks ([`06`](06-ux-screens.md#courses)). Re-tune cost vs early cash: the first paid course should be affordable around Week 10–15.
 
@@ -68,7 +68,7 @@ Changes: Work Sessions (B6). A **recommended** badge on courses that close the n
 
 - **Passive Items:** 5 categories × 6 tiers ($120 → $5,200). Some have Weekly Upkeep. Resale at 50% reverts their stats.
 - **Lifestyle Items:** Housing and Commute, 3 tiers each, upkeep $20–$180/wk. A higher tier replaces the lower one. Downgrading costs −10 Focus (never below 1).
-- **Consumables:** Espresso Shot (+20⚡, $25), Mindful Walk (+20🧠, $30), Energy Drink (+40⚡ −10🧠, $40), Weekend Getaway (+35⚡ +35🧠, $120).
+- **Consumables:** Espresso Shot (+20⚡, $35), Mindful Walk (+20🧠, $40), Energy Drink (+40⚡ −10🧠, $55), Weekend Getaway (+35⚡ +35🧠, $150). Prices preserve consumables as useful recovery purchases without making them trivial against early-career cash.
 - Changes: a "what changes if I buy this" preview (stat before → after, weekly net cash after) ([`06`](06-ux-screens.md#shop)). Shop art #12 is nearly done (2 images remain: `espressoShot.png`, `energyDrink.png`).
 
 ## Perks [live → change]

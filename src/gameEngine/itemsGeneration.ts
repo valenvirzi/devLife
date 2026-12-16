@@ -427,7 +427,7 @@ export const CONSUMABLE_ITEMS: ConsumableItem[] = [
     itemType: "consumable",
     description: "A quick shot of caffeine for an immediate Energy boost.",
     imgSrc: "espressoShot.png",
-    cost: 25,
+    cost: 35,
     tier: 1,
     consumeEffect: {
       currentEnergy: 20,
@@ -441,7 +441,7 @@ export const CONSUMABLE_ITEMS: ConsumableItem[] = [
     description:
       "Step away from the screen to clear your head and restore Focus.",
     imgSrc: "mindfulWalk.png",
-    cost: 30,
+    cost: 40,
     tier: 2,
     consumeEffect: {
       currentFocus: 20,
@@ -455,7 +455,7 @@ export const CONSUMABLE_ITEMS: ConsumableItem[] = [
     description:
       "A massive jolt of Energy that leaves your Focus slightly jittery.",
     imgSrc: "energyDrink.png",
-    cost: 40,
+    cost: 55,
     tier: 3,
     consumeEffect: {
       currentEnergy: 40,
@@ -470,7 +470,7 @@ export const CONSUMABLE_ITEMS: ConsumableItem[] = [
     description:
       "Unplug completely for a couple days to recharge both Energy and Focus.",
     imgSrc: "weekendGetaway.png",
-    cost: 120,
+    cost: 150,
     tier: 4,
     consumeEffect: {
       currentEnergy: 35,

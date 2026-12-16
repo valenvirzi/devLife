@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { COMPANIES } from "../data/companies";
 import { JOB_TEMPLATES } from "../data/jobs";
+import { advanceWeek } from "./advanceWeek";
 import { sortJobs } from "./filterAndSortJobs";
-import { createInitialPlayer } from "./initialRun";
+import { createInitialPlayer, createInitialRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
-import { generateJobOffers } from "./jobsGeneration";
+import type { Task } from "./interfaces/Task";
+import {
+  buildJobFromTemplateAndCompany,
+  generateJobOffers,
+} from "./jobsGeneration";
+import { calculateTaskRewardBreakdown } from "./jobEngine";
 
 function makeJob(overrides: Partial<Job> = {}): Job {
   return {
@@ -27,6 +33,53 @@ function makeJob(overrides: Partial<Job> = {}): Job {
 }
 
 describe("generateJobOffers", () => {
+  it("makes the Intern a solvent, low-competition learning path", () => {
+    const internTemplate = JOB_TEMPLATES.find(
+      (template) => template.id === "front_end_dev_intern",
+    )!;
+    const traineeTemplate = JOB_TEMPLATES.find(
+      (template) => template.id === "front_end_dev_trainee",
+    )!;
+    const intern = buildJobFromTemplateAndCompany(
+      internTemplate,
+      COMPANIES.find((company) => company.id === "startup_health")!,
+      false,
+    );
+    const trainee = buildJobFromTemplateAndCompany(
+      traineeTemplate,
+      COMPANIES.find((company) => company.id === "startup_health")!,
+      false,
+    );
+
+    expect(intern.salary).toBeGreaterThanOrEqual(40);
+    expect(intern.otherApplicants).toBeLessThan(trainee.otherApplicants);
+    expect(intern.statImpact.learningSkills).toBeGreaterThan(
+      trainee.statImpact.learningSkills,
+    );
+
+    const task: Task = {
+      name: "Test task",
+      duration: 1,
+      requiredProgress: 1,
+      currentProgress: 1,
+      costPerProgress: 1,
+      rewardExp: 100,
+      difficulty: 1,
+    };
+    expect(
+      calculateTaskRewardBreakdown(intern, task).totalXp,
+    ).toBeGreaterThan(calculateTaskRewardBreakdown(trainee, task).totalXp);
+
+    let state = createInitialRunState({ startImmediately: true });
+    state.currentJob = intern;
+    state.currentJobTask = { ...task, requiredProgress: 1, currentProgress: 1 };
+    for (let week = 0; week < 13; week += 1) {
+      state = advanceWeek(state, () => 0.5, { randomEventsDeck: [] }).state;
+      expect(state.player.money).toBeGreaterThanOrEqual(0);
+    }
+    expect(state.player.money).toBeGreaterThan(250);
+  });
+
   it("selects entry-level templates cleanly for a rookie with 0 experience instead of producing NaN scores", () => {
     const rookie = createInitialPlayer("Rookie");
     rookie.experience = 0;
