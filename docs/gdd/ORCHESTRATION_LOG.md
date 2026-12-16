@@ -25,4 +25,6 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 22:38 · #28 · issue/28-notification-system · — · dispatched · Wave 5 J1 via GitHub Copilot
 2026-12-15 22:38 · #23 · issue/23-early-game-economy-rebalance · — · dispatched · Wave 5 C3 via GitHub Copilot
 2026-12-15 22:43 · #23 · issue/23-early-game-economy-rebalance · — · blocked · GitHub Copilot monthly quota exceeded; alerted owner before switching to Gemini 4 Neon (low)
+2026-12-15 22:52 · #28 · issue/28-notification-system · — · dispatched · Resumed Wave 5 J1 from b07b754 via claudeAgent/claude-haiku-5-5 (effort: high)
+2026-12-15 22:52 · #23 · issue/23-early-game-economy-rebalance · — · dispatched · Wave 5 C3 via claudeAgent/claude-sonnet-5-5 (effort: low)
 
