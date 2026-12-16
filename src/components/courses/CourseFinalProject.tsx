@@ -5,6 +5,11 @@ import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
 import { Zap } from "lucide-react";
 import { getFinalProjectSessionsLeft } from "../../gameEngine/workSessions";
+import { AnimatedNumber } from "../motion/AnimatedNumber";
+import { Pressable } from "../motion/Pressable";
+import { useSuccessPulse } from "../motion/useSuccessPulse";
+import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
+import { useFeedbackAnchor } from "../../feedback/useFeedbackAnchor";
 
 const CourseFinalProject = () => {
   const { t } = useTranslation(["common", "courses", "perks", "errors"]);
@@ -17,6 +22,10 @@ const CourseFinalProject = () => {
     crunchCurrentCourseFinalProject,
   } = useGameStore();
   const [workSummary, setWorkSummary] = useState("");
+  const progressAnchorRef = useFeedbackAnchor<HTMLDivElement>(FEEDBACK_ANCHORS.courseFinalProject);
+  // One highlight for the primary button (Work, then Claim) and one for Crunch.
+  const [primaryPulse, pulsePrimary] = useSuccessPulse();
+  const [crunchPulse, pulseCrunch] = useSuccessPulse();
   const currentProgress = currentCourseFinalProject?.currentProgress ?? 0;
   const requiredProgress = currentCourseFinalProject?.requiredProgress ?? 1;
   const effectiveEnergyCost = getEffectiveWorkEnergyCost(
@@ -44,15 +53,21 @@ const CourseFinalProject = () => {
     player.currentEnergy >= effectiveEnergyCost &&
     Boolean(currentCourseFinalProject);
 
+  // Disabled-with-reason (GDD 05): the button says why it is unavailable.
+  const energyReason = t("courses:courses.needsEnergy", { cost: effectiveEnergyCost });
+  const needsEnergy = !isComplete && !canWork;
+
   const handleWorkOnFinalProject = () => {
     if (!canWork) return;
-    addProgressToCurrentCourseFinalProject(0);
+    const result = addProgressToCurrentCourseFinalProject(0);
+    if (result.success) pulsePrimary();
   };
 
   const handleCrunchFinalProject = () => {
     if (!canWork) return;
     const result = crunchCurrentCourseFinalProject();
     if (result.success) {
+      pulseCrunch();
       setWorkSummary(
         t("courses:courses.sessionSummary", {
           sessions: result.sessionsCompleted,
@@ -64,7 +79,8 @@ const CourseFinalProject = () => {
   };
 
   const handleClaimRewards = () => {
-    claimCompletedCourseRewards();
+    const result = claimCompletedCourseRewards();
+    if (result.success) pulsePrimary();
   };
   return (
     <div className="flex flex-col gap-4">
@@ -102,12 +118,12 @@ const CourseFinalProject = () => {
               : currentCourseFinalProject?.description}
           </p>
         </div>
-        <div>
+        <div ref={progressAnchorRef}>
           <div className="flex flex-col text-right">
             <span
               className={`font-mono text-xl font-bold ${isComplete ? "text-success" : "text-text"}`}
             >
-              {Math.floor(currentCourseFinalProject?.currentProgress ?? 0)}
+              <AnimatedNumber value={Math.floor(currentCourseFinalProject?.currentProgress ?? 0)} />
               <span className="text-text-muted mx-1 text-sm">/</span>
               {currentCourseFinalProject?.requiredProgress}
             </span>
@@ -135,19 +151,22 @@ const CourseFinalProject = () => {
         </div>
       )}
       <div className="flex items-center gap-1">
-        <button
-          className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
+        <Pressable
+          className={`flex h-10 w-full items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete || canWork ? "cursor-pointer" : ""} ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
           type="button"
           onClick={isComplete ? handleClaimRewards : handleWorkOnFinalProject}
           disabled={!isComplete && !canWork}
-          title={!isComplete && !canWork ? t("courses:courses.notEnoughEnergy") : undefined}
+          title={needsEnergy ? energyReason : undefined}
+          pulseKey={primaryPulse}
         >
           <span>
             {isComplete
               ? t("common.claimRewards")
-              : t("courses:courses.workOnProject")}
+              : needsEnergy
+                ? energyReason
+                : t("courses:courses.workOnProject")}
           </span>
-          {isComplete ? null : (
+          {isComplete || needsEnergy ? null : (
             <div className="flex items-center gap-0.5">
               <Zap strokeWidth={3} className="h-4 w-4" aria-hidden="true" />
               <span className="font-medium tracking-wide">
@@ -155,17 +174,18 @@ const CourseFinalProject = () => {
               </span>
             </div>
           )}
-        </button>
+        </Pressable>
         {!isComplete && (
-          <button
-            className="ui-button-secondary flex h-10 w-full cursor-pointer items-center justify-center p-2 text-sm font-bold"
+          <Pressable
+            className={`ui-button-secondary flex h-10 w-full items-center justify-center p-2 text-sm font-bold ${canWork ? "cursor-pointer" : ""}`}
             type="button"
             onClick={handleCrunchFinalProject}
             disabled={!canWork}
-            title={!canWork ? t("courses:courses.notEnoughEnergy") : undefined}
+            title={needsEnergy ? energyReason : undefined}
+            pulseKey={crunchPulse}
           >
-            {t("courses:courses.crunch")}
-          </button>
+            {needsEnergy ? energyReason : t("courses:courses.crunch")}
+          </Pressable>
         )}
       </div>
       {workSummary && (

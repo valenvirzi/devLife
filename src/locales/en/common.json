@@ -99,7 +99,9 @@
   "decompress": {
     "action": "Decompress",
     "description": "Convert spare Energy into immediate Focus recovery.",
-    "costReward": "-{{energy}} Energy → +{{focus}} Focus"
+    "costReward": "-{{energy}} Energy → +{{focus}} Focus",
+    "needsEnergy": "Needs {{cost}} Energy",
+    "focusFull": "Focus is already full"
   },
   "weeklyOutlook": {
     "title": "Weekly Outlook",

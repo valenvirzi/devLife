@@ -27,10 +27,12 @@ import type {
 import {
   notifyThemeUnlocks,
   notifySkillGains,
+  notifyWorkSession,
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
+import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
 
 /** Career & job actions: job market, job tasks, promotions and conversion offers. */
 export interface CareerSlice {
@@ -194,8 +196,13 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       player: result.state.player,
       currentJobTask: result.state.currentJobTask,
     });
+    notifyWorkSession({
+      energySpent: result.energySpent,
+      progressAdded: result.progressAdded,
+      anchor: FEEDBACK_ANCHORS.currentJobTask,
+    });
     if (result.wasCritical) {
-      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: "current-job-task" }]);
+      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: FEEDBACK_ANCHORS.currentJobTask }]);
     }
     if (result.isCompleted) {
       emitFeedback([{ type: "taskComplete" }]);
@@ -223,8 +230,13 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       player: result.state.player,
       currentJobTask: result.state.currentJobTask,
     });
+    notifyWorkSession({
+      energySpent: result.energySpent,
+      progressAdded: result.progressAdded,
+      anchor: FEEDBACK_ANCHORS.currentJobTask,
+    });
     if (result.wasCritical) {
-      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: "current-job-task" }]);
+      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: FEEDBACK_ANCHORS.currentJobTask }]);
     }
     if (result.isCompleted) {
       emitFeedback([{ type: "taskComplete" }]);

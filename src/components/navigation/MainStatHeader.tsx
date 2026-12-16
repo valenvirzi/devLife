@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ProgressBar from "../ProgressBar";
+import { AnimatedNumber } from "../motion/AnimatedNumber";
+import { useFeedbackAnchor } from "../../feedback/useFeedbackAnchor";
 
 interface MainStatHeaderProps {
   border: string;
@@ -11,6 +13,8 @@ interface MainStatHeaderProps {
   max: number;
   recovery: number;
   stress?: number;
+  /** Floater anchor for this stat (FEEDBACK_ANCHORS.energy or .focus). */
+  anchorId: string;
 }
 
 export default function MainStatHeader({
@@ -22,8 +26,10 @@ export default function MainStatHeader({
   max,
   recovery,
   stress = 0,
+  anchorId,
 }: MainStatHeaderProps) {
   const { t } = useTranslation();
+  const barAnchorRef = useFeedbackAnchor<HTMLDivElement>(anchorId);
   const netRate = recovery - stress;
   const formattedRate = netRate >= 0 ? `+${netRate}` : `${netRate}`;
   const rateColorClass =
@@ -41,11 +47,13 @@ export default function MainStatHeader({
         <div className="bg-background flex items-center gap-2 font-semibold">
           <Icon className={`h-5 w-5 ${text}`} />
         </div>
-        <div className="relative flex w-full flex-col">
+        <div ref={barAnchorRef} className="relative flex w-full flex-col">
           <div
             className={`bg-background absolute top-1.5 z-10 flex h-5.5 items-center gap-0.5 self-end overflow-hidden rounded px-1 text-xs ${border} border`}
           >
-            <span className="text-base font-semibold">{current}</span>
+            <span className="text-base font-semibold">
+              <AnimatedNumber value={current} />
+            </span>
             <span className="text-text-muted">/{max}</span>
           </div>
           <ProgressBar color={bg} height="h-4" current={current} max={max} />

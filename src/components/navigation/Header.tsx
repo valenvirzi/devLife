@@ -21,6 +21,8 @@ import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
 import { AnimatedNumber } from "../motion/AnimatedNumber";
+import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
+import { useFeedbackAnchor } from "../../feedback/useFeedbackAnchor";
 
 const Header = () => {
   const { t } = useTranslation(["common", "perks", "errors"]);
@@ -35,6 +37,8 @@ const Header = () => {
     unlockAllThemes,
   } = useGameStore();
   const settingsTapsRef = useRef({ count: 0, last: 0 });
+  const xpAnchorRef = useFeedbackAnchor<HTMLSpanElement>(FEEDBACK_ANCHORS.xp);
+  const moneyAnchorRef = useFeedbackAnchor<HTMLDivElement>(FEEDBACK_ANCHORS.money);
 
   const totalWeeklyExpenses = calculateWeeklyExpenses(player);
   const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
@@ -70,6 +74,7 @@ const Header = () => {
       max: player.energyMax,
       recovery: player.energyRecovery,
       stress: 0,
+      anchorId: FEEDBACK_ANCHORS.energy,
       border: "border-energy-stat",
       bg: "bg-energy-stat",
       text: "text-energy-stat",
@@ -81,6 +86,7 @@ const Header = () => {
       max: player.focusMax,
       recovery: player.focusRecovery,
       stress: jobFocusStress,
+      anchorId: FEEDBACK_ANCHORS.focus,
       border: "border-focus-stat",
       bg: "bg-focus-stat",
       text: "text-focus-stat",
@@ -130,7 +136,7 @@ const Header = () => {
               {t("common.lv")}.<AnimatedNumber value={player.level} />
             </span>
             <span>
-              XP <AnimatedNumber value={player.currentXp} />
+              XP <span ref={xpAnchorRef}><AnimatedNumber value={player.currentXp} /></span>
               <span className="text-xp">/{getXpForNextLevel(player.level)}</span>
             </span>
           </div>
@@ -155,6 +161,7 @@ const Header = () => {
 
         <div className="flex flex-col items-end justify-around">
           <div
+            ref={moneyAnchorRef}
             className={`flex items-center gap-1 text-right text-xl font-bold ${
               player.money < 0 ? "text-error" : "text-money"
             }`}
@@ -198,6 +205,7 @@ const Header = () => {
               max={stat.max}
               recovery={stat.recovery}
               stress={stat.stress}
+              anchorId={stat.anchorId}
             />
             <hr className="border-border" />
           </div>

@@ -8,6 +8,9 @@ interface AnimatedNumberProps {
   className?: string;
 }
 
+/** GDD 05: numbers count to their new value in at most 600 ms. */
+const COUNT_SECONDS = 0.6;
+
 export function AnimatedNumber({
   value,
   formatter = (number) => String(Math.round(number)),
@@ -15,21 +18,25 @@ export function AnimatedNumber({
 }: AnimatedNumberProps) {
   const reduceMotion = useReducedMotion();
   const [displayValue, setDisplayValue] = useState(value);
-  const previousValue = useRef(value);
+  // The value on screen right now. A new target starts from here, so an
+  // interrupted count continues smoothly instead of jumping.
+  const shownValue = useRef(value);
 
   useEffect(() => {
-    if (reduceMotion) {
-      previousValue.current = value;
+    if (reduceMotion || shownValue.current === value) {
+      shownValue.current = value;
       setDisplayValue(value);
       return;
     }
 
-    const controls = animate(previousValue.current, value, {
-      duration: 0.6,
+    const controls = animate(shownValue.current, value, {
+      duration: COUNT_SECONDS,
       ease: [0.2, 0.8, 0.2, 1],
-      onUpdate: (latest) => setDisplayValue(latest),
+      onUpdate: (latest) => {
+        shownValue.current = latest;
+        setDisplayValue(latest);
+      },
     });
-    previousValue.current = value;
 
     return () => controls.stop();
   }, [reduceMotion, value]);

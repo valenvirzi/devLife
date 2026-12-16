@@ -15,10 +15,12 @@ import type {
 import {
   notifyThemeUnlocks,
   notifySkillGains,
+  notifyWorkSession,
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
+import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
 
 /** Learning actions: course enrollment and final-project work. */
 export interface LearningSlice {
@@ -78,8 +80,13 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
       player: result.state.player,
       currentCourseFinalProject: result.state.currentCourseFinalProject,
     });
+    notifyWorkSession({
+      energySpent: result.energySpent,
+      progressAdded: result.progressAdded,
+      anchor: FEEDBACK_ANCHORS.courseFinalProject,
+    });
     if (result.wasCritical) {
-      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: "course-final-project" }]);
+      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: FEEDBACK_ANCHORS.courseFinalProject }]);
     }
     if (result.isCompleted) {
       emitFeedback([{ type: "taskComplete" }]);
@@ -109,8 +116,13 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
       player: result.state.player,
       currentCourseFinalProject: result.state.currentCourseFinalProject,
     });
+    notifyWorkSession({
+      energySpent: result.energySpent,
+      progressAdded: result.progressAdded,
+      anchor: FEEDBACK_ANCHORS.courseFinalProject,
+    });
     if (result.wasCritical) {
-      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: "course-final-project" }]);
+      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: FEEDBACK_ANCHORS.courseFinalProject }]);
     }
     if (result.isCompleted) {
       emitFeedback([{ type: "taskComplete" }]);
@@ -139,7 +151,7 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
-    emitFeedback([{ type: "courseComplete", courseName: completedCourseName }]);
+    emitFeedback([{ type: "courseComplete", courseName: completedCourseName, xp: result.rewardExp }]);
     notifySkillGains(result.skillsGained);
     return {
       success: true,
