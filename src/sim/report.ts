@@ -3,9 +3,11 @@ import type { CareerGoalId } from "../gameEngine/interfaces/CareerGoal";
 import type { CareerGrade } from "../gameEngine/interfaces/CareerScorecard";
 import {
   DEFAULT_FOCUSED_SESSION_CHANCE,
+  DEFAULT_GRADE_DISTRIBUTION,
   DEFAULT_SAMPLE_INTERVAL_WEEKS,
   GOAL_LABELS,
   SIM_GRADES,
+  type SimGrade,
 } from "./constants";
 import { deriveRunSeed } from "./rng";
 import { runCareer } from "./runner";
@@ -305,8 +307,27 @@ export function summarizeRuns(
   };
 }
 
-function resolveGoals(selection: SimOptions["goal"]): CareerGoalId[] {
-  if (selection !== "all") return [selection];
+/** Normalizes grade weights to sum to 1; a zero total is a caller bug. */
+function resolveGradeDistribution(
+  input?: Record<SimGrade, number>,
+): Record<SimGrade, number> {
+  const source = input ?? DEFAULT_GRADE_DISTRIBUTION;
+  const total = SIM_GRADES.reduce(
+    (sum, grade) => sum + Math.max(0, source[grade]),
+    0,
+  );
+  if (total <= 0) {
+    throw new Error("Grade distribution needs at least one positive weight.");
+  }
+  return Object.fromEntries(
+    SIM_GRADES.map((grade) => [
+      grade,
+      round(Math.max(0, source[grade]) / total),
+    ]),
+  ) as Record<SimGrade, number>;
+}
+
+function resolveGoals(selection: SimOptions["goal"]): CareerGoalId[] {  if (selection !== "all") return [selection];
   return CAREER_GOALS.map((goal) => goal.id);
 }
 
@@ -330,6 +351,7 @@ export function runSimulation(options: SimOptions): SimReport {
 
   const focusedSessionChance =
     options.focusedSessionChance ?? DEFAULT_FOCUSED_SESSION_CHANCE;
+  const gradeDistribution = resolveGradeDistribution(options.gradeDistribution);
   const sampleIntervalWeeks =
     options.sampleIntervalWeeks ?? DEFAULT_SAMPLE_INTERVAL_WEEKS;
 
@@ -349,6 +371,7 @@ export function runSimulation(options: SimOptions): SimReport {
             strategy,
             seed,
             focusedSessionChance,
+            gradeDistribution,
             sampleIntervalWeeks,
           }),
         );
@@ -366,6 +389,7 @@ export function runSimulation(options: SimOptions): SimReport {
       strategies,
       goals,
       focusedSessionChance,
+      gradeDistribution,
       sampleIntervalWeeks,
     },
     groups,
@@ -402,8 +426,12 @@ export function renderReportMarkdown(report: SimReport): string {
     `Seed \`${meta.seed}\` · ${meta.totalRuns} runs (${meta.runsPerGroup} per strategy × goal group) · strategies: ${meta.strategies.join(", ")} · goals: ${meta.goals.join(", ")}`,
   );
   lines.push("");
+  const gradeWeights = SIM_GRADES.map(
+    (grade) =>
+      `${grade} ${(meta.gradeDistribution[grade] * 100).toFixed(0)}%`,
+  ).join(" / ");
   lines.push(
-    `Focused Sessions: ${(meta.focusedSessionChance * 100).toFixed(0)}% of Work Sessions · curve sample every ${meta.sampleIntervalWeeks} Weeks`,
+    `Focused Sessions: ${(meta.focusedSessionChance * 100).toFixed(0)}% of Work Sessions (grades ${gradeWeights}) · curve sample every ${meta.sampleIntervalWeeks} Weeks`,
   );
   lines.push("");
 
@@ -658,7 +686,10 @@ export function reportFileBaseName(report: SimReport): string {
   ].join("-");
 }
 
-/** JSON payload without per-run detail noise: group summaries stay readable. */
+/**
+ * JSON payload with the meta, the group summaries and every run record, so a
+ * report can be diffed or re-aggregated without replaying the runs.
+ */
 export function renderReportJson(report: SimReport): string {
   return `${JSON.stringify(report, null, 2)}\n`;
 }

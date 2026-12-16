@@ -64,6 +64,7 @@ export interface RunConfig {
   strategy: SimStrategyId;
   seed: number;
   focusedSessionChance?: number;
+  gradeDistribution?: Record<SimGrade, number>;
   sampleIntervalWeeks?: number;
 }
 
@@ -133,11 +134,14 @@ function mean(values: readonly number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-function pickGrade(rng: Rng): SimGrade {
+function pickGrade(
+  rng: Rng,
+  distribution: Record<SimGrade, number>,
+): SimGrade {
   const roll = rng();
   let cumulative = 0;
   for (const grade of SIM_GRADES) {
-    cumulative += DEFAULT_GRADE_DISTRIBUTION[grade];
+    cumulative += distribution[grade];
     if (roll < cumulative) return grade;
   }
   return "F";
@@ -147,11 +151,12 @@ function rollFocusedSession(
   ctx: StrategyContext,
   baseProgress: number,
   tracker: Tracker,
+  gradeDistribution: Record<SimGrade, number>,
 ): number {
   if (ctx.focusedSessionChance <= 0) return 0;
   if (ctx.rng() >= ctx.focusedSessionChance) return 0;
 
-  const grade = pickGrade(ctx.rng);
+  const grade = pickGrade(ctx.rng, gradeDistribution);
   tracker.gradeCounts[grade] += 1;
   return Math.round(baseProgress * GRADE_PAYOFF_MULTIPLIER[grade]);
 }
@@ -167,6 +172,7 @@ function executeAction(
   action: SimAction,
   ctx: StrategyContext,
   tracker: Tracker,
+  gradeDistribution: Record<SimGrade, number>,
 ): PersistedGameState {
   switch (action.type) {
     case "resolveEvent": {
@@ -248,6 +254,7 @@ function executeAction(
         ctx,
         state.player.programmingSkills,
         tracker,
+        gradeDistribution,
       );
       const result = workOnJobTask(state, bonusProgress, ctx.rng);
       if (!result.ok) return state;
@@ -269,6 +276,7 @@ function executeAction(
         ctx,
         state.player.learningSkills,
         tracker,
+        gradeDistribution,
       );
       const result = workOnCourseFinalProject(state, bonusProgress, ctx.rng);
       if (!result.ok) return state;
@@ -311,6 +319,8 @@ export function runCareer(config: RunConfig): RunRecord {
   const strategy: SimStrategy = getStrategy(config.strategy);
   const focusedSessionChance =
     config.focusedSessionChance ?? DEFAULT_FOCUSED_SESSION_CHANCE;
+  const gradeDistribution =
+    config.gradeDistribution ?? DEFAULT_GRADE_DISTRIBUTION;
   const sampleIntervalWeeks =
     config.sampleIntervalWeeks ?? DEFAULT_SAMPLE_INTERVAL_WEEKS;
   const ctx: StrategyContext = {
@@ -359,7 +369,13 @@ export function runCareer(config: RunConfig): RunRecord {
 
       if (!action) break;
 
-      const nextState = executeAction(state, action, ctx, tracker);
+      const nextState = executeAction(
+        state,
+        action,
+        ctx,
+        tracker,
+        gradeDistribution,
+      );
       if (nextState === state) break;
 
       state = checkImmediateCareerGoalVictory(nextState).state;

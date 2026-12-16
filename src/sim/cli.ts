@@ -2,10 +2,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { CAREER_GOALS } from "../gameEngine/careerLifecycle";
 import {
+  DEFAULT_GRADE_DISTRIBUTION,
   DEFAULT_SAMPLE_INTERVAL_WEEKS,
   DEFAULT_SIM_RUNS,
   DEFAULT_SIM_SEED,
+  SIM_GRADES,
   SIM_REPORT_DIR,
+  type SimGrade,
 } from "./constants";
 import {
   renderReportJson,
@@ -34,6 +37,9 @@ Options:
   --goal <id|all>         ${GOAL_CHOICES.join(" | ")} (default all)
   --seed <n>              Base seed; the same seed always produces the same report (default ${DEFAULT_SIM_SEED})
   --focused-sessions <p>  Chance in [0,1] that a Work Session is a Focused Session (default 0)
+  --grades <S,A,B,C,F>   Grade weights for Focused Sessions, normalized (default ${SIM_GRADES.map(
+    (grade) => `${grade}:${DEFAULT_GRADE_DISTRIBUTION[grade]}`,
+  ).join(",")})
   --sample-every <weeks>  Weeks between curve samples (default ${DEFAULT_SAMPLE_INTERVAL_WEEKS})
   --out <dir>             Report directory (default ${SIM_REPORT_DIR}/)
   --help                  Show this help
@@ -134,6 +140,28 @@ function parseArgs(argv: string[]): CliOptions {
           readValue(argv, index, flag),
           flag,
         );
+        index += 1;
+        break;
+      }
+      case "--grades": {
+        const raw = readValue(argv, index, flag);
+        const parts = raw.split(",").map((part) => Number(part.trim()));
+        if (
+          parts.length !== SIM_GRADES.length ||
+          parts.some((value) => !Number.isFinite(value) || value < 0)
+        ) {
+          throw new UsageError(
+            `--grades needs ${SIM_GRADES.length} non-negative numbers: ${SIM_GRADES.join(",")}.`,
+          );
+        }
+        if (parts.every((value) => value === 0)) {
+          throw new UsageError(
+            "--grades needs at least one positive weight.",
+          );
+        }
+        options.gradeDistribution = Object.fromEntries(
+          SIM_GRADES.map((grade, gradeIndex) => [grade, parts[gradeIndex]]),
+        ) as Record<SimGrade, number>;
         index += 1;
         break;
       }
