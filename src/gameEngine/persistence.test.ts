@@ -50,7 +50,7 @@ describe("migratePersistedState", () => {
     };
 
     expect(GAME_STORAGE_KEY).toBe("dev-life-game-state");
-    expect(PERSISTENCE_VERSION).toBe(1);
+    expect(PERSISTENCE_VERSION).toBe(2);
 
     const migrated = migratePersistedState(legacyPreV1Payload, 0);
 
@@ -106,6 +106,117 @@ describe("migratePersistedState", () => {
     expect(result.language).toBe("en");
     expect(result.unlockedThemes).toEqual(["dark", "light"]);
     expect(result.theme).toBe("dark");
+  });
+
+  it("migrates v1 saves to v2 without losing valid run or meta state", () => {
+    const saved = createInitialPersistedState({ playerName: "Ada" });
+    saved.isFirstTime = false;
+    saved.currentWeek = 37;
+    saved.player.money = 6400;
+    saved.language = "es";
+    saved.settings = {
+      sfxVolume: 64,
+      musicVolume: 32,
+      masterMuted: true,
+      haptics: false,
+      reduceMotion: true,
+      minigamesEnabled: false,
+      minigameExtendedTime: true,
+      minigameTapAssist: true,
+    };
+
+    const migrated = migratePersistedState(saved, 1);
+
+    expect(migrated.currentWeek).toBe(37);
+    expect(migrated.player.name).toBe("Ada");
+    expect(migrated.player.money).toBe(6400);
+    expect(migrated.language).toBe("es");
+    expect(migrated.settings).toEqual(saved.settings);
+    expect(migrated.backgroundId).toBe("");
+    expect(migrated.activeModifiers).toEqual([]);
+    expect(migrated.focusStreak).toBe(0);
+    expect(migrated.runLog).toEqual([]);
+  });
+
+  it("sanitizes garbage v2 meta and run fields to safe defaults", () => {
+    const migrated = migratePersistedState(
+      {
+        settings: {
+          sfxVolume: -20,
+          musicVolume: 900,
+          masterMuted: "yes",
+          haptics: null,
+        },
+        onboarding: {
+          completedSteps: ["intro", 42, null],
+          dismissedHints: "bad",
+          skipped: "yes",
+        },
+        achievements: {
+          unlocked: { first_job: "2026-01-01", broken: 42 },
+          counters: { bugsSquashed: 12, garbage: "many" },
+        },
+        unlockedBackgrounds: ["dev", 3, null],
+        minigameBests: { bug_squash: 420, broken: "high" },
+        backgroundId: 12,
+        activeModifiers: ["hard", null, 3],
+        focusStreak: -4,
+        minigameStats: {
+          rounds: "lots",
+          grades: { S: 3, A: -1, B: "bad", C: 2, F: 1 },
+          bestStreak: 8,
+        },
+        runLog: [null, "bad", { week: 4, type: "job" }, { garbage: true }],
+        scheduledEvents: [
+          { eventId: "chain", dueWeek: 12 },
+          { eventId: 3, dueWeek: "soon" },
+        ],
+        timedUpkeeps: [
+          { id: "loan", amount: 25, weeksLeft: 3 },
+          { id: "bad", amount: "free", weeksLeft: 4 },
+        ],
+        stats: {
+          decompressCount: -2,
+          consumablesUsed: 4,
+          companiesWorked: ["A", null, 5],
+        },
+      },
+      2,
+    );
+
+    expect(migrated.settings.sfxVolume).toBe(0);
+    expect(migrated.settings.musicVolume).toBe(100);
+    expect(migrated.settings.masterMuted).toBe(false);
+    expect(migrated.settings.haptics).toBe(true);
+    expect(migrated.onboarding.completedSteps).toEqual(["intro"]);
+    expect(migrated.onboarding.dismissedHints).toEqual([]);
+    expect(migrated.onboarding.skipped).toBe(false);
+    expect(migrated.achievements.unlocked).toEqual({
+      first_job: "2026-01-01",
+    });
+    expect(migrated.achievements.counters).toEqual({ bugsSquashed: 12 });
+    expect(migrated.unlockedBackgrounds).toEqual(["dev"]);
+    expect(migrated.minigameBests).toEqual({ bug_squash: 420 });
+    expect(migrated.backgroundId).toBe("");
+    expect(migrated.activeModifiers).toEqual(["hard"]);
+    expect(migrated.focusStreak).toBe(0);
+    expect(migrated.minigameStats).toEqual({
+      rounds: 0,
+      grades: { S: 3, A: 0, B: 0, C: 2, F: 1 },
+      bestStreak: 8,
+    });
+    expect(migrated.runLog).toEqual([{ week: 4, type: "job" }]);
+    expect(migrated.scheduledEvents).toEqual([
+      { eventId: "chain", dueWeek: 12 },
+    ]);
+    expect(migrated.timedUpkeeps).toEqual([
+      { id: "loan", amount: 25, weeksLeft: 3 },
+    ]);
+    expect(migrated.stats).toEqual({
+      decompressCount: 0,
+      consumablesUsed: 4,
+      companiesWorked: ["A"],
+    });
   });
 });
 
