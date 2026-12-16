@@ -12,4 +12,7 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 21:56 · #17 · issue/17-persistence-schema-v2 · — · dispatched · OpenCode free limit reached; re-dispatched Wave 2 F2 via GitHub Copilot
 2026-12-15 21:56 · #49 · issue/49-i18n-completeness · — · dispatched · OpenCode free limit reached; re-dispatched Wave 2 U9 via GitHub Copilot
 2026-12-15 22:07 · #17 · issue/17-persistence-schema-v2 · #65 · merged · Wave 2 F2 merged; main tests (488+7 todo)+build green
+2026-12-15 22:10 · #49 · issue/49-i18n-completeness · #64 · merged · Wave 2 U9 merged; main tests (489+7 todo)+build green
+2026-12-15 22:10 · #20 · issue/20-feedback-event-layer · — · dispatched · Wave 3 F5 via GitHub Copilot
+2026-12-15 22:10 · #21 · issue/21-skill-growth-from-doing · — · dispatched · Wave 3 C1 via GitHub Copilot
 
