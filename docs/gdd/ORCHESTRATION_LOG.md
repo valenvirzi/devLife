@@ -4,4 +4,8 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 
 2026-12-15 21:33 · #16 · issue/16-store-slice-refactor · — · dispatched · Wave 1 F1 via opencode/deepseek-v4.1-flash-free
 2026-12-15 21:33 · #18 · issue/18-balance-simulator · — · dispatched · Wave 1 F3 via opencode/deepseek-v4.1-flash-free
+2026-12-15 21:54 · #16 · issue/16-store-slice-refactor · #61 · merged · Wave 1 F1 merged; main tests+build green
+2026-12-15 21:54 · #18 · issue/18-balance-simulator · #62 · merged · Wave 1 F3 merged; main tests (486+7 todo)+build green
+2026-12-15 21:54 · #17 · issue/17-persistence-schema-v2 · — · dispatched · Wave 2 F2 via opencode/deepseek-v4.1-flash-free
+2026-12-15 21:54 · #49 · issue/49-i18n-completeness · — · dispatched · Wave 2 U9 via opencode/deepseek-v4.1-flash-free
 
