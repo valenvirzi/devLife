@@ -81,13 +81,13 @@ function collectSkillGaps(state: RecommendCoursesState): SkillGap[] {
     const promoted = buildPromotedJob(state.currentJob, state.player);
     if (promoted) {
       const reqs = promoted.job.requirements;
-      for (const [tech, required] of Object.entries(reqs.specializations)) {
+      for (const [tech, required] of Object.entries(reqs.specializations ?? {})) {
         recordGap("specializations", tech, required, "promotion");
       }
-      for (const [tech, required] of Object.entries(reqs.languages)) {
+      for (const [tech, required] of Object.entries(reqs.languages ?? {})) {
         recordGap("languages", tech, required, "promotion");
       }
-      for (const [tech, required] of Object.entries(reqs.frameworks)) {
+      for (const [tech, required] of Object.entries(reqs.frameworks ?? {})) {
         recordGap("frameworks", tech, required, "promotion");
       }
     }
