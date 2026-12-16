@@ -171,7 +171,7 @@ function NotificationPill({
             notification.action?.onClick();
             dismiss();
           }}
-          className="text-accent hover:text-text cursor-pointer self-center rounded-button px-2 py-1 text-sm font-semibold transition-colors"
+          className="text-accent hover:text-text min-h-11 cursor-pointer self-center rounded-button px-2 py-1 text-sm font-semibold transition-colors"
         >
           {notification.action.label}
         </button>
@@ -181,7 +181,7 @@ function NotificationPill({
         type="button"
         onClick={dismiss}
         aria-label={t("common:notifications.dismiss")}
-        className="text-text-muted hover:text-text cursor-pointer self-start transition-colors"
+        className="text-text-muted hover:text-text -m-2 flex min-h-11 min-w-11 cursor-pointer items-center justify-center self-start transition-colors"
       >
         <X className="h-4 w-4" aria-hidden />
       </button>

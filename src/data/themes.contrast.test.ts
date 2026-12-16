@@ -75,3 +75,81 @@ describe.each(ALL_THEME_IDS)("theme %s contrast", (id) => {
     ).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
   });
 });
+
+// Notification pills (`notif-solid`: surface tint over background). The variant
+// icon colour is a graphic (3:1); its title and chips are text (4.5:1).
+const NOTIFICATION_VARIANT_TOKENS: Record<string, keyof ThemeColors> = {
+  success: "success",
+  info: "accent",
+  warning: "warning",
+  danger: "error",
+  reward: "xp",
+};
+const CHIP_TOKENS: (keyof ThemeColors)[] = [
+  "money",
+  "xp",
+  "energyStat",
+  "focusStat",
+  "primary",
+];
+const MIN_GRAPHIC_RATIO = 3;
+
+function solidSurface(colors: ThemeColors): string {
+  const background = compositeOver(parseColor(colors.background), [255, 255, 255, 1]);
+  const surface = compositeOver(parseColor(colors.surface), background);
+  return `rgb(${surface[0]}, ${surface[1]}, ${surface[2]})`;
+}
+
+describe.each(ALL_THEME_IDS)("theme %s notification and reveal contrast", (id) => {
+  const { colors } = THEMES[id];
+
+  it("notification title and secondary text are readable on the pill", () => {
+    const pill = solidSurface(colors);
+    for (const token of ["text", "textMuted"] as const) {
+      expect(contrastRatio(colors[token], pill)).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
+    }
+  });
+
+  it.each(Object.entries(NOTIFICATION_VARIANT_TOKENS))(
+    "%s variant icon is visible on the pill",
+    (_variant, token) => {
+      expect(
+        contrastRatio(colors[token], solidSurface(colors)),
+      ).toBeGreaterThanOrEqual(MIN_GRAPHIC_RATIO);
+    },
+  );
+
+  it.each(CHIP_TOKENS)("%s chip text is readable on the chip background", (token) => {
+    // Chips sit on `bg-background` inside the pill.
+    expect(
+      contrastRatio(colors[token], colors.background),
+    ).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
+  });
+
+  it("notification action link (accent) is readable on the pill", () => {
+    expect(
+      contrastRatio(colors.accent, solidSurface(colors)),
+    ).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
+  });
+
+  it("reveal overlay title, details and actions are readable on the modal surface", () => {
+    const modal = solidSurface(colors);
+    for (const token of ["text", "textMuted", "accent"] as const) {
+      expect(contrastRatio(colors[token], modal)).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
+    }
+  });
+
+  it("reveal icon colours are visible on the modal surface", () => {
+    for (const token of ["primary", "accent", "success", "xp"] as const) {
+      expect(
+        contrastRatio(colors[token], solidSurface(colors)),
+      ).toBeGreaterThanOrEqual(MIN_GRAPHIC_RATIO);
+    }
+  });
+
+  it("reveal primary and secondary action buttons are readable", () => {
+    expect(
+      contrastRatio(colors.buttonText, colors.button),
+    ).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
+  });
+});
