@@ -1,5 +1,6 @@
-import { getVocabulary } from "../../../data/codeVocabulary";
+import { getAllKeywords, getVocabulary } from "../../../data/codeVocabulary";
 import { clampPerformance } from "../../../gameEngine/minigames/focusedSession";
+import type { MinigameParams } from "../../../gameEngine/minigames/pool";
 
 /**
  * Pure engine and scoring for Word Rain (GDD 03).
@@ -154,6 +155,65 @@ export function getWordRainTierParams(difficulty: number): WordRainTierParams {
   return TIER_TABLE[clampTier(difficulty) - 1];
 }
 
+export interface ResolvedWordRainParams extends WordRainTierParams {
+  /** True for Polyglot Pack: draws keywords from every tech. */
+  polyglot: boolean;
+}
+
+const MIN_SPAWN_INTERVAL_MS = 250;
+const MIN_FALL_DURATION_MS = 1200;
+
+/**
+ * Resolves effective Word Rain params by applying variant modifiers
+ * (e.g. Downpour's faster/denser rain, Polyglot Pack's all-tech pool)
+ * on top of the base tier table.
+ */
+export function resolveWordRainParams(
+  params: MinigameParams,
+): ResolvedWordRainParams {
+  const tier = typeof params.tier === "number" ? params.tier : 1;
+  const base = getWordRainTierParams(tier);
+
+  const speedMultiplier =
+    typeof params.speedMultiplier === "number" && params.speedMultiplier > 0
+      ? params.speedMultiplier
+      : 1;
+  const spawnIntervalMultiplier =
+    typeof params.spawnIntervalMultiplier === "number" &&
+    params.spawnIntervalMultiplier > 0
+      ? params.spawnIntervalMultiplier
+      : 1;
+  const maxConcurrentBonus =
+    typeof params.maxConcurrentBonus === "number" &&
+    Number.isFinite(params.maxConcurrentBonus)
+      ? Math.max(0, Math.round(params.maxConcurrentBonus))
+      : 0;
+  const polyglot = params.polyglot === true;
+
+  return {
+    ...base,
+    typeMaxConcurrent: base.typeMaxConcurrent + maxConcurrentBonus,
+    tapMaxConcurrent: base.tapMaxConcurrent + maxConcurrentBonus,
+    typeSpawnIntervalMs: Math.max(
+      MIN_SPAWN_INTERVAL_MS,
+      Math.round(base.typeSpawnIntervalMs * spawnIntervalMultiplier),
+    ),
+    tapSpawnIntervalMs: Math.max(
+      MIN_SPAWN_INTERVAL_MS,
+      Math.round(base.tapSpawnIntervalMs * spawnIntervalMultiplier),
+    ),
+    typeFallDurationMs: Math.max(
+      MIN_FALL_DURATION_MS,
+      Math.round(base.typeFallDurationMs / speedMultiplier),
+    ),
+    tapFallDurationMs: Math.max(
+      MIN_FALL_DURATION_MS,
+      Math.round(base.tapFallDurationMs / speedMultiplier),
+    ),
+    polyglot,
+  };
+}
+
 /**
  * Type mode score (GDD 03):
  * `performance = 0.75 * (cleared / spawned) + 0.25 * accuracy`
@@ -296,14 +356,15 @@ export function applyTypeKeystroke(
   };
 }
 
-/** Picks a valid keyword for the round's tech, respecting tier length preference. */
+/** Picks a valid keyword for the round's tech (or all techs in Polyglot Pack), respecting tier length preference. */
 export function pickWordForTier(
   tech: string | undefined,
   tier: number,
   rng: () => number,
   activeTexts: ReadonlySet<string>,
+  polyglot = false,
 ): string {
-  const { keywords } = getVocabulary(tech);
+  const keywords = polyglot ? getAllKeywords() : getVocabulary(tech).keywords;
   const { typeMaxWordLength } = getWordRainTierParams(tier);
 
   const lengthFiltered = keywords.filter((w) => w.length <= typeMaxWordLength);

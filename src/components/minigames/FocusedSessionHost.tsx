@@ -36,6 +36,8 @@ const BAR_ANIMATION_DELAY_MS = 350;
 interface RoundPlan {
   definition: MinigameDefinition;
   variantId: string | null;
+  variantTitleKey: string | null;
+  variantPayoffBonusPercent: number;
   seed: number;
   params: MinigameParams;
   durationMs: number;
@@ -85,9 +87,15 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
       extendedTime,
       tapAssist: usesTapAssist,
     };
+    const variantPayoffBonusPercent =
+      variant?.payoffMultiplier && variant.payoffMultiplier > 1
+        ? Math.round((variant.payoffMultiplier - 1) * 100)
+        : 0;
     return {
       definition,
       variantId: draw.variantId,
+      variantTitleKey: variant?.titleKey ?? null,
+      variantPayoffBonusPercent,
       seed,
       params: { ...definition.difficultyParams(difficulty, techKey), ...variant?.params },
       durationMs: scaleDuration(definition.durationFor(difficulty), assist),
@@ -228,7 +236,14 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
               <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
                 {t("focusSession")}
               </span>
-              <h2 className="text-xl font-bold">{t(plan.definition.titleKey)}</h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-xl font-bold">{t(plan.definition.titleKey)}</h2>
+                {plan.variantTitleKey && (
+                  <span className="bg-primary/15 text-primary border-primary/40 rounded-[var(--radius-pill)] border px-2.5 py-0.5 text-xs font-bold tracking-wide uppercase">
+                    {t(plan.variantTitleKey)}
+                  </span>
+                )}
+              </div>
             </header>
 
             {phase === "rules" && (
@@ -238,6 +253,13 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
                     {t("host.rules")}
                   </h3>
                   <p className="text-pretty">{t(plan.definition.rulesKey)}</p>
+                  {plan.variantPayoffBonusPercent > 0 && (
+                    <p className="text-primary text-sm font-semibold">
+                      {t("host.variantPayoff", {
+                        percent: plan.variantPayoffBonusPercent,
+                      })}
+                    </p>
+                  )}
                   {plan.assist.extendedTime && (
                     <p className="text-text-muted text-sm">{t("host.extendedTime")}</p>
                   )}

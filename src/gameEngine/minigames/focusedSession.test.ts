@@ -310,6 +310,45 @@ describe("resolveFocusedSession", () => {
     expect(result.ok && result.summary.isNewBest).toBe(false);
   });
 
+  it("tracks best scores separately per minigame, variant, and modeKey", () => {
+    let state = makeState();
+    const r1 = resolveFocusedSession(
+      state,
+      {
+        context: "jobTask",
+        minigameId: "bugSquash",
+        variantId: "bugSquash:prodOutage",
+        performance: 0.88,
+        payoffMultiplier: 1.25,
+      },
+      rng,
+    );
+    expect(r1.ok).toBe(true);
+    if (!r1.ok) return;
+    state = r1.state;
+    expect(state.minigameBests["bugSquash:prodOutage"]).toBe(88);
+    expect(state.minigameBests["bugSquash"]).toBeUndefined();
+
+    const r2 = resolveFocusedSession(
+      state,
+      {
+        context: "jobTask",
+        minigameId: "wordRain",
+        variantId: "wordRain:downpour",
+        modeKey: "type",
+        performance: 0.92,
+        payoffMultiplier: 1.25,
+      },
+      rng,
+    );
+    expect(r2.ok).toBe(true);
+    if (!r2.ok) return;
+    state = r2.state;
+    expect(state.minigameBests["wordRain:downpour:type"]).toBe(92);
+    expect(state.minigameBests["wordRain:downpour:tap"]).toBeUndefined();
+    expect(state.minigameBests["wordRain:type"]).toBeUndefined();
+  });
+
   it("fails without Energy, Focus or a task", () => {
     const state = makeState();
     state.player.currentFocus = 2;
