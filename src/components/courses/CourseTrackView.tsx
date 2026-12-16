@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowBigUpDash,
   Check,
@@ -28,6 +28,7 @@ import { getEffectiveCourseCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import { ConfirmModal } from "../modals";
 import { Pressable } from "../motion/Pressable";
+import { useReducedMotion } from "../motion/useReducedMotion";
 import DifficultyIndicator from "./DifficultyIndicator";
 
 type FamilyFilter = "all" | CourseSkillCategory;
@@ -71,8 +72,17 @@ interface SelectedNode {
   tierIndex: number;
 }
 
-const CourseTrackView = () => {
+interface CourseTrackViewProps {
+  initialFamily?: FamilyFilter;
+  initialTech?: string;
+}
+
+const CourseTrackView = ({
+  initialFamily,
+  initialTech,
+}: CourseTrackViewProps = {}) => {
   const { t } = useTranslation(["common", "courses"]);
+  const reducedMotion = useReducedMotion();
   const {
     player,
     currentJob,
@@ -81,13 +91,53 @@ const CourseTrackView = () => {
     enrollInCourse,
   } = useGameStore();
 
-  const [familyFilter, setFamilyFilter] = useState<FamilyFilter>("all");
-  const [selectedNode, setSelectedNode] = useState<SelectedNode | null>(null);
+  const [familyFilter, setFamilyFilter] = useState<FamilyFilter>(
+    initialFamily ?? "all",
+  );
+  const [selectedNode, setSelectedNode] = useState<SelectedNode | null>(
+    initialTech ? { tech: initialTech, tierIndex: 0 } : null,
+  );
   const [variantByNodeKey, setVariantByNodeKey] = useState<
     Record<string, NodeVariant>
   >({});
   const [pendingReplaceCourse, setPendingReplaceCourse] =
     useState<Course | null>(null);
+
+  useEffect(() => {
+    if (initialFamily) {
+      setFamilyFilter(initialFamily);
+    }
+    if (initialTech) {
+      const targetFamily = FAMILIES.find((f) => f.techs.includes(initialTech));
+      let bestTier = 0;
+      if (targetFamily) {
+        const freeCourses = targetFamily.freeByTech[initialTech] ?? [];
+        const paidCourses = targetFamily.paidByTech[initialTech] ?? [];
+        const availIdx = freeCourses.findIndex((freeCourse, idx) => {
+          const paidCourse = paidCourses[idx];
+          const freeAvail =
+            !isCourseCompleted(player, freeCourse) &&
+            isCourseAvailable(player, freeCourse);
+          const paidAvail =
+            paidCourse != null &&
+            !isCourseCompleted(player, paidCourse) &&
+            isCourseAvailable(player, paidCourse);
+          return freeAvail || paidAvail;
+        });
+        if (availIdx >= 0) bestTier = availIdx;
+      }
+      setSelectedNode({ tech: initialTech, tierIndex: bestTier });
+      const el = document.getElementById(`course-track-${initialTech}`);
+      if (el) {
+        el.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      }
+    }
+    // Only re-run when deep-link params change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialFamily, initialTech]);
 
   const recommendations = useMemo(
     () =>
@@ -271,8 +321,13 @@ const CourseTrackView = () => {
                 return (
                   <article
                     key={tech}
+                    id={`course-track-${tech}`}
                     className={`ui-card flex flex-col gap-3 p-3.5 ${
-                      rec ? "border-accent/60" : ""
+                      initialTech === tech
+                        ? "border-primary ring-primary/30 ring-2"
+                        : rec
+                          ? "border-accent/60"
+                          : ""
                     }`}
                   >
                     {/* Track row header */}

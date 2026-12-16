@@ -30,7 +30,7 @@ Redesign: **"This Week" agenda first.**
 3. **Weekly outlook** (cash flow + Focus net) with the forecast.
 4. Consumables strip + Decompress.
 
-## Jobs
+## Jobs [live]
 
 - Current job card: tenure, strikes as 3 pips, promotion readiness as a checklist with progress rings, contract countdown for Intern/Trainee.
 - Offer cards: compact by default (title, company, salary, Hire Chance ring, remote tag), expandable for requirements. **Comparison chips** against the current job (`+$120/wk` `+6🧠 stress`).
