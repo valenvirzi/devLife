@@ -29,7 +29,6 @@
   },
   "notifications": {
     "perkAcquired": "Perk adquirido: {{name}} ({{effect}})",
-    "luckyBreakCrit": "¡Golpe de Suerte! ¡El impulso crítico sumó +{{bonus}} de progreso extra!",
     "perkXpNote": "por bonus de XP de Perk"
   },
   "pool": {

@@ -3,7 +3,9 @@ import {
   buyShopItem as buyShopItemTransition,
   consumeShopItem as consumeShopItemTransition,
   sellShopItem as sellShopItemTransition,
+  undoSellShopItem as undoSellShopItemTransition,
 } from "../../gameEngine/shopEngine";
+import { ALL_ITEMS } from "../../gameEngine/itemsGeneration";
 import { checkImmediateCareerGoalVictory } from "../../gameEngine/careerLifecycle";
 import type {
   BuyItemActionResult,
@@ -22,6 +24,14 @@ export interface ShopSlice {
   buyItem: (shopItem: ShopItem) => BuyItemActionResult;
   sellItem: (shopItem: ShopItem) => SellItemActionResult;
   consumeItem: (shopItem: ShopItem) => ConsumeItemActionResult;
+  undoSale: (sale: UndoSaleInput) => BuyItemActionResult;
+}
+
+/** What a sale notification needs to reverse the sale within its Undo window. */
+export interface UndoSaleInput {
+  shopItemId: string;
+  refund: number;
+  focusPenaltyApplied: number;
 }
 
 export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
@@ -52,12 +62,48 @@ export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
-    emitFeedback([{ type: "sale", itemName: shopItem.name, refund: result.refund }]);
+    emitFeedback([
+      {
+        type: "sale",
+        shopItemId: shopItem.id,
+        itemName: shopItem.name,
+        refund: result.refund,
+        focusPenaltyApplied: result.focusPenaltyApplied,
+        isLifestyleDowngrade: result.isLifestyleDowngrade,
+      },
+    ]);
     return {
       success: true,
       refund: result.refund,
       focusPenaltyApplied: result.focusPenaltyApplied,
       isLifestyleDowngrade: result.isLifestyleDowngrade,
+    };
+  },
+
+  undoSale: (sale: UndoSaleInput): BuyItemActionResult => {
+    const item = ALL_ITEMS.find((entry) => entry.id === sale.shopItemId);
+    if (!item) {
+      emitFeedback([{ type: "error", code: "itemNotFound" }]);
+      return { success: false, error: "itemNotFound" };
+    }
+    const result = undoSellShopItemTransition(
+      get(),
+      item,
+      sale.refund,
+      sale.focusPenaltyApplied,
+    );
+    if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
+      return { success: false, error: result.error };
+    }
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    set(patch);
+    notifyThemeUnlocks(newlyUnlocked);
+    emitFeedback([{ type: "saleUndone", itemName: item.name }]);
+    return {
+      success: true,
+      costPaid: result.costPaid,
+      replacedLifestyleItem: result.replacedLifestyleItem,
     };
   },
 

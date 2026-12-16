@@ -99,8 +99,7 @@
   "decompress": {
     "action": "Descomprimir",
     "description": "Convierte Energía sobrante en recuperación inmediata de Cognición.",
-    "costReward": "-{{energy}} Energía → +{{focus}} Cognición",
-    "success": "Descompresión: -{{energy}} Energía, +{{focus}} Cognición."
+    "costReward": "-{{energy}} Energía → +{{focus}} Cognición"
   },
   "weeklyOutlook": {
     "title": "Resumen Semanal",
@@ -198,5 +197,17 @@
       "liquid-glass": "Gana cualquier Carrera"
     },
     "allUnlockedToast": "Todos los temas desbloqueados (atajo de prueba)."
+  },
+  "notifications": {
+    "region": "Notificaciones",
+    "dismiss": "Descartar",
+    "undo": "Deshacer",
+    "showAll": "Ver todas ({{count}})",
+    "showLess": "Ver menos",
+    "rewardsClaimed": "Recompensas reclamadas",
+    "luckyBreak": "¡Golpe de suerte!",
+    "decompressed": "Descomprimido",
+    "skillUp": "Habilidad subida",
+    "progress": "Progreso"
   }
 }

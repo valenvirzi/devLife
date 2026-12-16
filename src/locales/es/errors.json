@@ -37,5 +37,6 @@
   "perkNotInDraft": "Ese Perk no forma parte de la selección actual.",
   "perkMaxStacksReached": "Ya alcanzaste el máximo de acumulaciones para este Perk.",
   "cannotContinueEndless": "Solo las carreras ganadas o completadas pueden continuar en Modo Sin Fin.",
-  "unknown": "Algo salió mal."
+  "unknown": "Algo salió mal.",
+  "itemNotFound": "Ese artículo ya no está disponible."
 }

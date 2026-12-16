@@ -12,7 +12,8 @@ export type NotificationChip =
   | { type: "money"; amount: number }
   | { type: "energy"; amount: number }
   | { type: "focus"; amount: number }
-  | { type: "skill"; skill: string; amount: number };
+  | { type: "skill"; skill: string; amount: number }
+  | { type: "progress"; amount: number };
 
 export interface NotificationAction {
   label: string;
@@ -25,6 +26,8 @@ export interface NotificationInput {
   chips?: NotificationChip[];
   action?: NotificationAction;
   dedupeKey?: string;
+  /** Overrides the variant duration (used for the 5 s sale Undo window). */
+  durationMs?: number;
 }
 
 export interface Notification extends NotificationInput {
@@ -44,6 +47,24 @@ interface NotificationState {
   pauseNotification: (id: string) => void;
   resumeNotification: (id: string) => void;
   toggleExpanded: () => void;
+  pruneExpired: (now?: number) => void;
+}
+
+/** Newest notifications shown in the collapsed deck (front card plus two behind). */
+export const MAX_VISIBLE_NOTIFICATIONS = 3;
+
+/**
+ * Collapsed: the newest {@link MAX_VISIBLE_NOTIFICATIONS}, newest first.
+ * Expanded: every notification, newest first.
+ */
+export function selectVisibleNotifications(
+  notifications: readonly Notification[],
+  expanded: boolean,
+): Notification[] {
+  const newestFirst = [...notifications].reverse();
+  return expanded
+    ? newestFirst
+    : newestFirst.slice(0, MAX_VISIBLE_NOTIFICATIONS);
 }
 
 export const NOTIFICATION_DURATIONS: Record<NotificationVariant, number> = {
@@ -80,7 +101,8 @@ export const useNotificationStore = create<NotificationState>()((set) => ({
         );
 
       if (duplicate) {
-        const durationMs = NOTIFICATION_DURATIONS[input.variant];
+        const durationMs =
+          input.durationMs ?? NOTIFICATION_DURATIONS[input.variant];
         return {
           notifications: state.notifications.map((notification) =>
             notification.id === duplicate.id
@@ -97,7 +119,8 @@ export const useNotificationStore = create<NotificationState>()((set) => ({
         };
       }
 
-      const durationMs = NOTIFICATION_DURATIONS[input.variant];
+      const durationMs =
+        input.durationMs ?? NOTIFICATION_DURATIONS[input.variant];
       return {
         notifications: [
           ...state.notifications,
@@ -143,6 +166,17 @@ export const useNotificationStore = create<NotificationState>()((set) => ({
     })),
   toggleExpanded: () =>
     set((state) => ({ expanded: !state.expanded })),
+  pruneExpired: (now = Date.now()) =>
+    set((state) => {
+      const remaining = state.notifications.filter(
+        (notification) =>
+          notification.pausedAt !== undefined ||
+          notification.expiresAt > now,
+      );
+      return remaining.length === state.notifications.length
+        ? state
+        : { notifications: remaining };
+    }),
 }));
 
 export function notify(input: NotificationInput): void {

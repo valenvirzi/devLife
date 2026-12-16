@@ -17,7 +17,15 @@ export type FeedbackEvent =
   | { type: "courseEnrolled"; courseName: string }
   | { type: "courseDropped"; courseName?: string }
   | { type: "purchase"; itemName: string; cost: number; isLifestyleUpgrade?: boolean }
-  | { type: "sale"; itemName: string; refund: number; isLifestyleDowngrade?: boolean; focusPenalty?: number }
+  | {
+      type: "sale";
+      shopItemId: string;
+      itemName: string;
+      refund: number;
+      isLifestyleDowngrade?: boolean;
+      focusPenaltyApplied?: number;
+    }
+  | { type: "saleUndone"; itemName: string }
   | { type: "consume"; itemName: string; energyDelta: number; focusDelta: number }
   | { type: "jobOffer"; company: string }
   | { type: "jobRejected"; company: string; focusLoss: number; gap: string }

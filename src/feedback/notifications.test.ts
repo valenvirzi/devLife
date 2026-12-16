@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  MAX_VISIBLE_NOTIFICATIONS,
   NOTIFICATION_DURATIONS,
   notify,
+  selectVisibleNotifications,
   useNotificationStore,
+  type Notification,
 } from "./notifications";
 
 describe("notifications", () => {
@@ -60,5 +63,43 @@ describe("notifications", () => {
       expiresAt: 1000 + NOTIFICATION_DURATIONS.success + 1000,
       pausedAt: undefined,
     });
+  });
+
+  it("uses an explicit duration override instead of the variant default", () => {
+    notify({ variant: "success", title: "Sold", durationMs: 5000 });
+
+    expect(useNotificationStore.getState().notifications[0]).toMatchObject({
+      durationMs: 5000,
+      expiresAt: 1000 + 5000,
+    });
+  });
+
+  it("prunes only notifications whose countdown has finished and are not paused", () => {
+    notify({ variant: "info", title: "Short" });
+    notify({ variant: "danger", title: "Stays" });
+    const [short] = useNotificationStore.getState().notifications;
+    useNotificationStore.getState().pauseNotification(short.id);
+    vi.spyOn(Date, "now").mockReturnValue(1000 + NOTIFICATION_DURATIONS.info + 1);
+
+    useNotificationStore.getState().pruneExpired();
+
+    const titles = useNotificationStore.getState().notifications.map((n) => n.title);
+    expect(titles).toEqual(["Short", "Stays"]);
+
+    useNotificationStore.getState().resumeNotification(short.id);
+    useNotificationStore.getState().pruneExpired(Date.now() + 10_000);
+    expect(useNotificationStore.getState().notifications.map((n) => n.title)).toEqual(["Stays"]);
+  });
+
+  it("shows the newest three as a deck, and everything when expanded", () => {
+    const list = ["a", "b", "c", "d"].map(
+      (title) => ({ id: title, title } as Notification),
+    );
+
+    const collapsed = selectVisibleNotifications(list, false);
+    expect(collapsed.map((n) => n.title)).toEqual(["d", "c", "b"]);
+    expect(collapsed).toHaveLength(MAX_VISIBLE_NOTIFICATIONS);
+
+    expect(selectVisibleNotifications(list, true).map((n) => n.title)).toEqual(["d", "c", "b", "a"]);
   });
 });
