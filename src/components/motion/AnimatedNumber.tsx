@@ -6,6 +6,8 @@ interface AnimatedNumberProps {
   value: number;
   formatter?: (value: number) => string;
   className?: string;
+  /** Jump straight to the value (fast advance). */
+  instant?: boolean;
 }
 
 /** GDD 05: numbers count to their new value in at most 600 ms. */
@@ -15,8 +17,9 @@ export function AnimatedNumber({
   value,
   formatter = (number) => String(Math.round(number)),
   className,
+  instant = false,
 }: AnimatedNumberProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() || instant;
   const [displayValue, setDisplayValue] = useState(value);
   // The value on screen right now. A new target starts from here, so an
   // interrupted count continues smoothly instead of jumping.

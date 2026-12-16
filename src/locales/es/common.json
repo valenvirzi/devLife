@@ -4,6 +4,7 @@
     "job": "Empleo",
     "courses": "Cursos",
     "advanceWeek": "Avanzar Semana",
+    "fastAdvanceHint": "Mantén pulsado 0,6 s o pulsa Mayús+Intro para avanzar rápido",
     "shop": "Tienda",
     "profile": "Perfil"
   },
@@ -125,6 +126,12 @@
     "expiredOffers_one": "{{count}} oferta de empleo expiró",
     "expiredOffers_other": "{{count}} ofertas de empleo expiraron",
     "dismiss": "Cerrar resumen semanal",
+    "showReport": "Mostrar el informe de la semana {{week}}",
+    "waterfallTitle": "Cascada de caja",
+    "recoveryTitle": "Opciones de recuperación",
+    "recoverySellDowngrade": "Vende o cambia una compra para liberar efectivo",
+    "recoveryGoShop": "Ir a la Tienda",
+    "chipSummary": "Semana {{week}}: neto {{net}}, Energía {{energy}}, Cognición {{focus}}",
     "alerts": {
       "focusDepletedTitle": "Alerta de Burnout (1/2)",
       "focusDepletedMessage": "¡Tu Cognición llegó a 0! Recupérala por encima de 0 (usa Descomprimir, Consumibles o reduce el estrés laboral) antes del próximo límite de Semana o perderás por Burnout.",

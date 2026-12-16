@@ -4,6 +4,7 @@
     "job": "Job",
     "courses": "Courses",
     "advanceWeek": "Advance Week",
+    "fastAdvanceHint": "Hold for 0.6 s or press Shift+Enter to fast advance",
     "shop": "Shop",
     "profile": "Profile"
   },
@@ -125,6 +126,12 @@
     "expiredOffers_one": "{{count}} job offer expired",
     "expiredOffers_other": "{{count}} job offers expired",
     "dismiss": "Dismiss week recap",
+    "showReport": "Show week {{week}} report",
+    "waterfallTitle": "Cash waterfall",
+    "recoveryTitle": "Recovery options",
+    "recoverySellDowngrade": "Sell or downgrade a purchase to free up cash",
+    "recoveryGoShop": "Go to Shop",
+    "chipSummary": "Week {{week}}: net {{net}}, Energy {{energy}}, Focus {{focus}}",
     "alerts": {
       "focusDepletedTitle": "Burnout Warning (1/2)",
       "focusDepletedMessage": "Your Focus reached 0! Recover Focus above 0 (use Decompress, Consumables, or lower job stress) before the next Week boundary or you will lose to Burnout.",
