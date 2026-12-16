@@ -33,4 +33,6 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 23:12 · #29 · issue/29-micro-feedback · — · dispatched · Wave 6 J2 via claudeAgent/claude-haiku-5-5 (effort: high)
 2026-12-15 23:19 · #25 · issue/25-random-events-expansion · #72 · merged · Wave 6 C5 merged; main tests (525+7 todo)+build green
 2026-12-15 23:19 · #24 · issue/24-ladder-goals-grading · — · dispatched · Wave 7 C4 via claudeAgent/claude-sonnet-5-5 (effort: low)
+2026-12-15 23:30 · #29 · issue/29-micro-feedback · #73 · merged · Wave 6 J2 merged; main tests (538+7 todo)+build green
+2026-12-15 23:30 · #31 · issue/31-reward-reveals · — · dispatched · Wave 7 J4 via claudeAgent/claude-haiku-5-5 (effort: high)
 
