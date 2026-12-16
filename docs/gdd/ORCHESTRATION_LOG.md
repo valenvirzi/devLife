@@ -48,4 +48,8 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 00:20 · #55 · issue/55-spot-the-bug · — · dispatched · Wave 9b M4 via antigravity/gemini-4-neon (thought_level: low) mini-orchestrator
 2026-12-16 00:24 · #36 · issue/36-word-rain · #78 · merged · Wave 9 M3 merged (unified MinigameFinishMeta); tests (676+4 todo)+lint+build green
 2026-12-16 00:24 · #56 · issue/56-commit-match · — · dispatched · Wave 9b M5 via antigravity/gemini-4-neon (thought_level: low) mini-orchestrator
+2026-12-16 00:31 · #55 · issue/55-spot-the-bug · #81 · merged · Wave 9b M4 merged; tests (686+4 todo)+lint+build green
+2026-12-16 00:34 · #56 · issue/56-commit-match · #80 · merged · Wave 9b M5 merged; tests (694+4 todo)+lint+build green
+2026-12-16 00:34 · #57 · issue/57-keyword-guess · — · dispatched · Wave 9c M6 via antigravity/gemini-4-neon (thought_level: low) mini-orchestrator
+2026-12-16 00:34 · #58 · issue/58-deploy-mash · — · dispatched · Wave 9c M7 via antigravity/gemini-4-neon (thought_level: low) mini-orchestrator
 
