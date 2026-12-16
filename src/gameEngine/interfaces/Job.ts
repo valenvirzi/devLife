@@ -4,6 +4,9 @@ export interface Job {
   id: string;
   title: string;
   description: string;
+  titleKey?: string;
+  descriptionKey?: string;
+  titleParams?: Record<string, string>;
   seniorityLevel: string;
   company: string;
   salary: number;

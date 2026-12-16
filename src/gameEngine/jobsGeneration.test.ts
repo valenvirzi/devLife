@@ -52,7 +52,7 @@ describe("generateJobOffers", () => {
     );
 
     expect(offers).toHaveLength(1);
-    expect(offers[0].seniorityLevel).toBe("Intern");
+    expect(offers[0].seniorityLevel).toBe("intern");
   });
 
   it("guarantees unique job offers that never duplicate already-available offers or the player's current job", () => {

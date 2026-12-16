@@ -52,6 +52,354 @@
     "locked": "Locked",
     "workOnProject": "Work on Project",
     "finalProject": "Final Project",
-    "currentlyNotEnrolled": "You are not currently enrolled in any course."
+    "currentlyNotEnrolled": "You are not currently enrolled in any course.",
+    "finalProjects": {
+      "languages": {
+        "html": {
+          "0": {
+            "title": "The Digital Business Card",
+            "description": "Create a static profile page using basic headings, paragraphs, and links to establish a web presence."
+          },
+          "1": {
+            "title": "The Gourmet Recipe Book",
+            "description": "Build a multi-recipe page utilizing ordered lists, tables for nutrition data, and images."
+          },
+          "2": {
+            "title": "The Semantic Blog Layout",
+            "description": "Construct a multi-page website using semantic tags like header, nav, article, and footer to optimize structure."
+          },
+          "3": {
+            "title": "The Accessible Survey Form",
+            "description": "Design a complex data-entry form with validation attributes and full ARIA accessibility support."
+          },
+          "4": {
+            "title": "The Multimedia Dashboard",
+            "description": "Embed video, audio, and interactive SVGs into a dashboard structure optimized for SEO and performance."
+          }
+        },
+        "css": {
+          "0": {
+            "title": "The Stylized Letter",
+            "description": "Apply colors, fonts, and text formatting to a plain text document to master basic selectors."
+          },
+          "1": {
+            "title": "The Flexbox Photo Gallery",
+            "description": "Create an image grid that aligns perfectly using the Flexible Box Module for modern layouts."
+          },
+          "2": {
+            "title": "The Responsive Landing Page",
+            "description": "Build a product page that adapts seamlessly to mobile, tablet, and desktop screens using Media Queries."
+          },
+          "3": {
+            "title": "The Solar System Animation",
+            "description": "Use keyframes, transitions, and transforms to create a moving planetary system without using JavaScript."
+          },
+          "4": {
+            "title": "The Parallax Art Portfolio",
+            "description": "Implement complex 3D transforms, Z-index layering, and CSS variables for a high-performance visual experience."
+          }
+        },
+        "javaScript": {
+          "0": {
+            "title": "The Logic Calculator",
+            "description": "Build a functional calculator using basic variables, functions, and arithmetic operators."
+          },
+          "1": {
+            "title": "The Interactive Drum Kit",
+            "description": "Play sounds based on keyboard events and handle basic DOM manipulation to trigger visual effects."
+          },
+          "2": {
+            "title": "The 'Local' To-Do List",
+            "description": "Create a task manager that persists data between sessions using the Browser LocalStorage API."
+          },
+          "3": {
+            "title": "The Weather Forecaster",
+            "description": "Fetch live data from an external REST API using Async/Await and handle JSON responses to display weather."
+          },
+          "4": {
+            "title": "The Single Page Application (SPA)",
+            "description": "Build a client-side router and state management system from scratch to emulate a modern framework."
+          }
+        },
+        "typeScript": {
+          "0": {
+            "title": "The Strongly-Typed Address Book",
+            "description": "Refactor a basic JS script to use primitive types and function return types to prevent basic errors."
+          },
+          "1": {
+            "title": "The RPG Inventory System",
+            "description": "Use Interfaces and Enums to define weapon types, armor, and inventory slots with strict structure."
+          },
+          "2": {
+            "title": "The Generic Data Mapper",
+            "description": "Create a utility library capable of handling various data models using Generics to maintain type safety."
+          },
+          "3": {
+            "title": "The Decorator Validator",
+            "description": "Implement experimental decorators to validate class properties at runtime for robust data handling."
+          },
+          "4": {
+            "title": "The Ultimate E-Commerce Engine",
+            "description": "Utilize advanced mapped types, utility types, and type narrowing to ensure a crash-proof cart system."
+          }
+        },
+        "sql": {
+          "0": {
+            "title": "The Library Catalog",
+            "description": "Create a database with basic SELECT, INSERT, and DELETE commands to track book inventory."
+          },
+          "1": {
+            "title": "The Sales Report Generator",
+            "description": "Use Aggregate functions like SUM and AVG combined with GROUP BY to analyze sales data."
+          },
+          "2": {
+            "title": "The Social Network Schema",
+            "description": "Design a normalized database (3NF) handling complex JOINS between users, posts, and comments."
+          },
+          "3": {
+            "title": "The Bank Ledger System",
+            "description": "Write ACID-compliant transactions and Stored Procedures to handle money transfers safely."
+          },
+          "4": {
+            "title": "The Big Data Optimizer",
+            "description": "Optimize slow queries on a massive dataset using specific Indexing strategies, Views, and Triggers."
+          }
+        },
+        "java": {
+          "0": {
+            "title": "The Console Number Guesser",
+            "description": "Handle user input, loops, and conditionals in the command line to create a logic game."
+          },
+          "1": {
+            "title": "The University Management System",
+            "description": "Implement Classes, Inheritance, and Polymorphism to manage hierarchical data like Students and Professors."
+          },
+          "2": {
+            "title": "The ATM Simulator",
+            "description": "Handle Exceptions, File I/O for printing receipts, and the Collections Framework for secure account storage."
+          },
+          "3": {
+            "title": "The Multithreaded Chat Server",
+            "description": "Use Sockets and Threads to allow multiple clients to talk to a server simultaneously."
+          },
+          "4": {
+            "title": "The Enterprise Booking Engine",
+            "description": "Design a comprehensive system using Design Patterns (Singleton, Factory) and dependency injection."
+          }
+        },
+        "python": {
+          "0": {
+            "title": "The Unit Converter",
+            "description": "Write a script using functions and input/output to convert temperature and distance metrics."
+          },
+          "1": {
+            "title": "The Hangman Game",
+            "description": "Manipulate Strings, Lists, and control flow to build a robust text-based interactive game."
+          },
+          "2": {
+            "title": "The Automated File Organizer",
+            "description": "Interact with the OS file system to sort a messy downloads folder into subfolders by file extension."
+          },
+          "3": {
+            "title": "The Price Tracker Bot",
+            "description": "Use scraping libraries to monitor a website and automatically email the user when a price drops."
+          },
+          "4": {
+            "title": "The Predictive Data Model",
+            "description": "Use Pandas and NumPy to clean a dataset and generate a visualization or prediction based on the data."
+          }
+        }
+      },
+      "frameworks": {
+        "react": {
+          "0": {
+            "title": "The Static Component Library",
+            "description": "Create a set of reusable, stateless UI components (Buttons, Cards, Inputs) passing data via Props."
+          },
+          "1": {
+            "title": "The Interactive Counter",
+            "description": "Build a counter with increment/decrement logic using the useState hook to understand basic State management."
+          },
+          "2": {
+            "title": "The Infinite Image Scroll",
+            "description": "Implement the useEffect hook to fetch images from an API and handle side effects and cleanups."
+          },
+          "3": {
+            "title": "The Context Theme Switcher",
+            "description": "Manage global state by building a light/dark mode toggle that persists across components using React Context."
+          },
+          "4": {
+            "title": "The Optimized Dashboard",
+            "description": "Refactor a slow app using useMemo, useCallback, and React.lazy for performance optimization."
+          }
+        },
+        "nextJS": {
+          "0": {
+            "title": "The Static Blog",
+            "description": "Build a blog using Static Site Generation (SSG) to render markdown files into HTML at build time."
+          },
+          "1": {
+            "title": "The Dynamic News Feed",
+            "description": "Create a news listing that uses Server-Side Rendering (SSR) to fetch fresh data on every request."
+          },
+          "2": {
+            "title": "The API Route Handler",
+            "description": "Develop a backend functionality within the frontend app using Next.js API Routes to handle form submissions."
+          },
+          "3": {
+            "title": "The Image Optimization Gallery",
+            "description": "Utilize the Next.js Image component and Font optimization to achieve a perfect Core Web Vitals score."
+          },
+          "4": {
+            "title": "The Hybrid E-Commerce Store",
+            "description": "Combine SSG, SSR, and ISR (Incremental Static Regeneration) to handle product catalogs and cart data efficiently."
+          }
+        },
+        "tailwind": {
+          "0": {
+            "title": "The Utility Card",
+            "description": "Style a simple profile card using only utility classes without writing a single line of custom CSS."
+          },
+          "1": {
+            "title": "The Responsive Grid",
+            "description": "Create a complex grid layout that changes column counts based on breakpoints (sm, md, lg, xl)."
+          },
+          "2": {
+            "title": "The Dark Mode Form",
+            "description": "Implement a login form that automatically adapts colors using the 'dark:' variant modifier."
+          },
+          "3": {
+            "title": "The Custom Config System",
+            "description": "Extend the tailwind.config.js file to add custom brand colors, fonts, and animation presets."
+          },
+          "4": {
+            "title": "The Component Plugin",
+            "description": "Write a custom Tailwind plugin to inject complex component classes and utilities into the build process."
+          }
+        },
+        "spring": {
+          "0": {
+            "title": "The Hello World Controller",
+            "description": "Set up a Spring Boot application and create a basic REST Controller that returns a string."
+          },
+          "1": {
+            "title": "The Dependency Injection Demo",
+            "description": "Use @Autowired, @Component, and @Service to manage bean lifecycles and decouple business logic."
+          },
+          "2": {
+            "title": "The JPA CRUD API",
+            "description": "Connect to a database using Spring Data JPA and Hibernate to perform full CRUD operations on entities."
+          },
+          "3": {
+            "title": "The Secured User Portal",
+            "description": "Implement Spring Security to handle JWT authentication and role-based access control (RBAC)."
+          },
+          "4": {
+            "title": "The Microservice Ecosystem",
+            "description": "Build two communicating services using Spring Cloud, Eureka (Discovery), and OpenFeign."
+          }
+        },
+        "django": {
+          "0": {
+            "title": "The Polls App",
+            "description": "Create a basic survey application using Django's built-in views, templates, and URL routing."
+          },
+          "1": {
+            "title": "The Admin Dashboard",
+            "description": "Customize the Django Admin panel to manage database models with filters, search, and custom actions."
+          },
+          "2": {
+            "title": "The ORM Data Analyzer",
+            "description": "Write complex database queries using the Django ORM (Q objects, F objects, and aggregation)."
+          },
+          "3": {
+            "title": "The RESTful API Service",
+            "description": "Convert a standard Django app into an API using the Django Rest Framework (DRF) and serializers."
+          },
+          "4": {
+            "title": "The Real-Time Chat Room",
+            "description": "Implement WebSockets using Django Channels to allow asynchronous, real-time communication."
+          }
+        },
+        "node": {
+          "0": {
+            "title": "The File System Script",
+            "description": "Use the native 'fs' module to read, write, and manipulate files on the server asynchronously."
+          },
+          "1": {
+            "title": "The Express Web Server",
+            "description": "Set up an Express.js server with middleware to handle routing, logging, and error management."
+          },
+          "2": {
+            "title": "The MongoDB Connector",
+            "description": "Integrate Mongoose to define schemas and connect your Node application to a NoSQL database."
+          },
+          "3": {
+            "title": "The Authentication Middleware",
+            "description": "Write custom middleware to verify JSON Web Tokens (JWT) and protect private API routes."
+          },
+          "4": {
+            "title": "The Real-Time Streamer",
+            "description": "Build a video streaming server using Node Streams and Buffers to handle large data chunks efficiently."
+          }
+        }
+      },
+      "specializations": {
+        "frontEnd": {
+          "0": {
+            "title": "The Pixel-Perfect Portfolio",
+            "description": "Convert a provided Figma design into a responsive, accessible website using HTML, CSS, and vanilla JavaScript."
+          },
+          "1": {
+            "title": "The Movie Database Search",
+            "description": "Build an application that consumes a public API to search, filter, and display media with pagination."
+          },
+          "2": {
+            "title": "The PWA E-Commerce Store",
+            "description": "Create a Progressive Web App with offline capabilities, a service worker cache, and a functional shopping cart."
+          },
+          "3": {
+            "title": "The Real-Time Collaboration Board",
+            "description": "Develop a whiteboard application using WebSockets and Canvas API allowing multiple users to draw simultaneously."
+          }
+        },
+        "backEnd": {
+          "0": {
+            "title": "The RESTful To-Do API",
+            "description": "Build a simple server handling CRUD operations with in-memory storage or a simple JSON file."
+          },
+          "1": {
+            "title": "The Auth-Secured Blog",
+            "description": "Implement a database-backed API with hashed passwords, JWT authentication, and role-based route protection."
+          },
+          "2": {
+            "title": "The Caching Proxy Server",
+            "description": "Create a middleware service that caches external API responses using Redis to reduce latency and rate limits."
+          },
+          "3": {
+            "title": "The Event-Driven Microservice",
+            "description": "Architect a system where order processing and email notifications run as separate services communicating via a message queue (e.g., RabbitMQ)."
+          }
+        },
+        "teamLead": {
+          "0": {
+            "title": "The Code Standard Enforcer",
+            "description": "Write a comprehensive ESLint and Prettier configuration script that automatically fixes style violations in a codebase."
+          },
+          "1": {
+            "title": "The Git Hook Governor",
+            "description": "Create a system of Git Hooks (Husky) to block commits that fail tests or lack proper message formatting."
+          },
+          "2": {
+            "title": "The Onboarding Documentation",
+            "description": "Structure a Wiki-style internal tool that generates standardized documentation from code comments and architecture files."
+          },
+          "3": {
+            "title": "The Technical Debt Analyzer",
+            "description": "Build a CLI tool that scans a repo for 'TODO' comments, unused dependencies, and complexity hotspots to generate a health report."
+          }
+        }
+      }
+    }
   }
 }

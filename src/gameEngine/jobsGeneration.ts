@@ -92,6 +92,9 @@ export function buildJobFromTemplateAndCompany(
     id: getOfferedJobKey(template.id, company.id),
     title: template.title,
     description: template.description,
+    titleKey: template.titleKey,
+    descriptionKey: template.descriptionKey,
+    titleParams: template.titleParams,
     seniorityLevel: template.seniorityLevel,
     company: company.name,
     salary: roundUpToNearestMultiple(

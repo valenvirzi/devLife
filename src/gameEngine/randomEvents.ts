@@ -579,6 +579,9 @@ function generateEventJobOffers(
         id: jobId,
         title: template.title,
         description: template.description,
+        titleKey: template.titleKey,
+        descriptionKey: template.descriptionKey,
+        titleParams: template.titleParams,
         seniorityLevel: template.seniorityLevel,
         company: company.name,
         salary: roundUpToNearestMultiple(
@@ -609,6 +612,9 @@ function generateEventJobOffers(
             id: jobId,
             title: template.title,
             description: template.description,
+            titleKey: template.titleKey,
+            descriptionKey: template.descriptionKey,
+            titleParams: template.titleParams,
             seniorityLevel: template.seniorityLevel,
             company: company.name,
             salary: roundUpToNearestMultiple(

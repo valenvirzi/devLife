@@ -41,8 +41,15 @@ const ConversionOfferModal = () => {
     if (result.success) {
       toast.success(
         t("jobs:conversion.acceptedToast", {
-          seniority: offeredJob.seniorityLevel,
-          title: offeredJob.title,
+          seniority: t(`jobs:templates.levels.${offeredJob.seniorityLevel}`, {
+            defaultValue: offeredJob.seniorityLevel,
+          }),
+          title: offeredJob.titleKey
+            ? t(offeredJob.titleKey, {
+                ...offeredJob.titleParams,
+                defaultValue: offeredJob.title,
+              })
+            : offeredJob.title,
           company,
         }),
       );
@@ -70,9 +77,19 @@ const ConversionOfferModal = () => {
           <p className="text-text text-sm">
             {t("jobs:conversion.modalMessage", {
               company,
-              fromSeniority: fromSeniorityLevel,
-              nextSeniority: offeredJob.seniorityLevel,
-              nextTitle: offeredJob.title,
+              fromSeniority: t(`jobs:templates.levels.${fromSeniorityLevel}`, {
+                defaultValue: fromSeniorityLevel,
+              }),
+              nextSeniority: t(
+                `jobs:templates.levels.${offeredJob.seniorityLevel}`,
+                { defaultValue: offeredJob.seniorityLevel },
+              ),
+              nextTitle: offeredJob.titleKey
+                ? t(offeredJob.titleKey, {
+                    ...offeredJob.titleParams,
+                    defaultValue: offeredJob.title,
+                  })
+                : offeredJob.title,
             })}
           </p>
         </div>
@@ -81,9 +98,18 @@ const ConversionOfferModal = () => {
           <div className="flex items-center justify-between">
             <span className="text-text-muted flex items-center gap-1.5">
               <Briefcase className="h-4 w-4" />
-              {offeredJob.seniorityLevel}
+              {t(`jobs:templates.levels.${offeredJob.seniorityLevel}`, {
+                defaultValue: offeredJob.seniorityLevel,
+              })}
             </span>
-            <span className="text-text font-bold">{offeredJob.title}</span>
+            <span className="text-text font-bold">
+              {offeredJob.titleKey
+                ? t(offeredJob.titleKey, {
+                    ...offeredJob.titleParams,
+                    defaultValue: offeredJob.title,
+                  })
+                : offeredJob.title}
+            </span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-text-muted">{t("jobs:jobs.salary")}</span>

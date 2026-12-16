@@ -48,8 +48,15 @@ const CurrentJob = () => {
     if (result.approved) {
       toast.success(
         t("jobs:promotion.approvedToast", {
-          seniority: result.promotedJob.seniorityLevel,
-          title: result.promotedJob.title,
+          seniority: t(`jobs:templates.levels.${result.promotedJob.seniorityLevel}`, {
+            defaultValue: result.promotedJob.seniorityLevel,
+          }),
+          title: result.promotedJob.titleKey
+            ? t(result.promotedJob.titleKey, {
+                ...result.promotedJob.titleParams,
+                defaultValue: result.promotedJob.title,
+              })
+            : result.promotedJob.title,
           salary: result.promotedJob.salary,
           raise: result.salaryRaise,
         }),
@@ -74,10 +81,17 @@ const CurrentJob = () => {
         </div>
         <div className="flex justify-between gap-1">
           <h2 className="text-text text-lg font-bold tracking-tight">
-            {currentJob.title}
+            {currentJob.titleKey
+              ? t(currentJob.titleKey, {
+                  ...currentJob.titleParams,
+                  defaultValue: currentJob.title,
+                })
+              : currentJob.title}
           </h2>
           <span className="mt-1 min-w-[9ch] text-text-muted text-right text-sm font-semibold uppercase">
-            {currentJob.seniorityLevel}
+            {t(`jobs:templates.levels.${currentJob.seniorityLevel}`, {
+              defaultValue: currentJob.seniorityLevel,
+            })}
           </span>
         </div>
         <div className="text-text-muted flex items-center justify-between gap-2 text-sm">
@@ -150,7 +164,11 @@ const CurrentJob = () => {
               </h4>
             </div>
             <span className="text-text-muted text-xs font-semibold">
-              → {promotionReadiness.nextJob.seniorityLevel}
+              →{" "}
+              {t(
+                `jobs:templates.levels.${promotionReadiness.nextJob.seniorityLevel}`,
+                { defaultValue: promotionReadiness.nextJob.seniorityLevel },
+              )}
               {promotionReadiness.salaryRaise > 0 && (
                 <span className="text-money ml-1">
                   (+${promotionReadiness.salaryRaise}/{t("common.weekShort")})

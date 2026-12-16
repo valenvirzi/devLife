@@ -76,9 +76,19 @@ const CourseFinalProject = () => {
         </div>
 
         <div>
-          <h3 className="font-semibold">{currentCourseFinalProject?.title}</h3>
+          <h3 className="font-semibold">
+            {currentCourseFinalProject?.titleKey
+              ? t(currentCourseFinalProject.titleKey, {
+                  defaultValue: currentCourseFinalProject.title,
+                })
+              : currentCourseFinalProject?.title}
+          </h3>
           <p className="text-text-muted text-xs">
-            {currentCourseFinalProject?.description}
+            {currentCourseFinalProject?.descriptionKey
+              ? t(currentCourseFinalProject.descriptionKey, {
+                  defaultValue: currentCourseFinalProject.description,
+                })
+              : currentCourseFinalProject?.description}
           </p>
         </div>
         <div>
