@@ -58,7 +58,7 @@ const DecompressButton = ({ compact = false }: DecompressButtonProps) => {
           )}
         </div>
       </div>
-      <span className="ui-surface shrink-0 px-2 py-1 text-xs font-semibold whitespace-nowrap">
+      <span className="ui-surface min-w-0 px-2 py-1 text-right text-xs font-semibold">
         {compact && blockedReason
           ? blockedReason
           : t("decompress.costReward", {
