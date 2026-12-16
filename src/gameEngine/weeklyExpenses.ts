@@ -1,4 +1,6 @@
 import { BASE_WEEKLY_LIVING_EXPENSES } from "./initialRun";
+import type { CareerRunState } from "./initialRun";
+import { runModifiers, sumTimedUpkeeps } from "./runSetup";
 import type { PassiveItem } from "./interfaces/Item";
 import type { Player } from "./interfaces/Player";
 import { ALL_ITEMS } from "./itemsGeneration";
@@ -47,13 +49,35 @@ export function calculateWeeklyUpkeep(
   );
 }
 
+export interface WeeklyExpenseExtras {
+  /** Extra living expenses (Inflation). */
+  livingExpensesSurcharge?: number;
+  /** Sum of active timed upkeeps (student loans). */
+  timedUpkeepTotal?: number;
+}
+
+/** Run-scoped expense extras for the Week about to be charged. */
+export function getWeeklyExpenseExtras(
+  state: Pick<CareerRunState, "activeModifiers" | "timedUpkeeps">,
+  week: number,
+): WeeklyExpenseExtras {
+  return {
+    livingExpensesSurcharge:
+      runModifiers(state).livingExpensesSurcharge(week),
+    timedUpkeepTotal: sumTimedUpkeeps(state.timedUpkeeps),
+  };
+}
+
 export function calculateWeeklyExpenseBreakdown(
   player: Pick<Player, "ownedPassiveItemsIds"> &
     Partial<Pick<Player, "acquiredPerks">>,
   catalog: readonly PassiveItem[] = ALL_ITEMS,
+  extras?: WeeklyExpenseExtras,
 ): WeeklyExpenseBreakdown {
-  const baseExpenses = BASE_WEEKLY_LIVING_EXPENSES;
-  const weeklyUpkeep = calculateWeeklyUpkeep(player, catalog);
+  const baseExpenses =
+    BASE_WEEKLY_LIVING_EXPENSES + (extras?.livingExpensesSurcharge ?? 0);
+  const weeklyUpkeep =
+    calculateWeeklyUpkeep(player, catalog) + (extras?.timedUpkeepTotal ?? 0);
   return {
     baseExpenses,
     weeklyUpkeep,
@@ -65,6 +89,7 @@ export function calculateWeeklyExpenses(
   player: Pick<Player, "ownedPassiveItemsIds"> &
     Partial<Pick<Player, "acquiredPerks">>,
   catalog: readonly PassiveItem[] = ALL_ITEMS,
+  extras?: WeeklyExpenseExtras,
 ): number {
-  return calculateWeeklyExpenseBreakdown(player, catalog).totalExpenses;
+  return calculateWeeklyExpenseBreakdown(player, catalog, extras).totalExpenses;
 }

@@ -25,6 +25,7 @@ import {
 } from "../../gameEngine/careerLifecycle";
 import type { CareerGrade } from "../../gameEngine/interfaces/CareerScorecard";
 import { getPerkById } from "../../gameEngine/perks";
+import { runModifiers } from "../../gameEngine/runSetup";
 import { useGameStore } from "../../store/useGameStore";
 import { Modal } from "../modals";
 import { AnimatedNumber } from "../motion/AnimatedNumber";
@@ -312,6 +313,11 @@ const CareerScorecardModal = () => {
                   <span className="text-text-muted inline-flex items-center gap-1 font-medium">
                     <Flame className="text-warning h-3.5 w-3.5" />
                     {t("career:scorecard.metrics.modifiers")}
+                    {" · "}
+                    {t("career:scorecard.metrics.modifierScore", {
+                      score: runModifiers(activeScorecard.activeModifiers)
+                        .scoreBonus,
+                    })}
                   </span>
                   <div className="flex flex-wrap gap-1">
                     {activeScorecard.activeModifiers.map((modId) => (

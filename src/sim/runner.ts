@@ -76,6 +76,8 @@ export interface RunConfig {
   focusedSessionChance?: number;
   gradeDistribution?: Record<SimGrade, number>;
   sampleIntervalWeeks?: number;
+  backgroundId?: string;
+  activeModifiers?: string[];
 }
 
 interface Tracker {
@@ -267,6 +269,7 @@ function executeAction(
         state.availableJobs,
         state.currentJob,
         ctx.rng,
+        state.activeModifiers,
       );
       for (const job of newJobs) {
         tracker.offersBySeniority[job.seniorityLevel] =
@@ -401,6 +404,8 @@ export function runCareer(config: RunConfig): RunRecord {
   let state: PersistedGameState = createInitialPersistedState({
     playerName: "Sim",
     careerGoalId: config.goal,
+    backgroundId: config.backgroundId,
+    activeModifiers: config.activeModifiers,
     startImmediately: true,
   });
   const tracker = createTracker(state.player.currentFocus);
@@ -463,6 +468,7 @@ export function runCareer(config: RunConfig): RunRecord {
       const stress = getEffectiveJobFocusStress(
         state.player,
         state.currentJob,
+        state.activeModifiers,
       );
       tracker.maxJobStress = Math.max(tracker.maxJobStress, stress);
       tracker.jobStressWeeks += 1;

@@ -12,7 +12,24 @@
     "startButton": "Iniciar Carrera",
     "selectedBadge": "Seleccionada",
     "goalPersonalBestWin": "Récord: Nota {{grade}} · Victoria más rápida: Semana {{weeks}}",
-    "goalPersonalBestGrade": "Récord: Nota {{grade}}"
+    "goalPersonalBestGrade": "Récord: Nota {{grade}}",
+    "stepLabel": "Paso {{current}} de {{total}}",
+    "steps": {
+      "name": "Nombre",
+      "goal": "Objetivo de carrera",
+      "background": "Trasfondo",
+      "modifiers": "Modificadores de Desafío"
+    },
+    "goalNoBest": "Aún sin mejor marca",
+    "lockedHint": "Bloqueado. Se desbloquea con el logro \"{{name}}\": {{description}}",
+    "backgroundSectionTitle": "Elige tu Trasfondo",
+    "backgroundSectionHint": "Los trasfondos cambian cómo empieza tu partida. Nunca dan poder permanente.",
+    "modifiersSectionTitle": "Modificadores de Desafío (opcional)",
+    "modifiersSectionHint": "Haz la partida más difícil para ganar puntaje extra. Combina los que te animes.",
+    "modifierScore": "+{{score}} puntaje",
+    "modifierScoreTotal": "Bonus total: +{{score}} de Puntaje de Carrera",
+    "backButton": "Atrás",
+    "nextButton": "Siguiente"
   },
   "goals": {
     "climb_to_lead": {
@@ -80,7 +97,8 @@
       "minigames": "Sesiones Enfocadas",
       "minigamesSummary": "{{rounds}} rondas · Mejor racha {{bestStreak}}",
       "perksTitle": "Perks Activos",
-      "noPerks": "No se adquirieron Perks en esta carrera."
+      "noPerks": "No se adquirieron Perks en esta carrera.",
+      "modifierScore": "Bonus de puntaje por modificadores: +{{score}}"
     },
     "actions": {
       "continueEndless": "Continuar Sin Fin",
@@ -137,5 +155,59 @@
     "Mid-Level": "Semi-Senior",
     "Senior": "Senior",
     "Lead": "Lead"
+  },
+  "backgrounds": {
+    "self-taught": "Autodidacta",
+    "student-hustler": "Estudiante Ingenioso",
+    "bootcamp-grad": "Graduado de Bootcamp",
+    "cs-graduate": "Graduado en Informática",
+    "career-switcher": "Cambio de Carrera",
+    "prodigy": "Prodigio"
+  },
+  "backgroundDetails": {
+    "self-taught": {
+      "flavour": "La base de referencia.",
+      "effects": "Stats por defecto, $250"
+    },
+    "student-hustler": {
+      "flavour": "Los cursos primero.",
+      "effects": "$150, Aprendizaje 16, nivel 2 de cursos desbloqueado desde el inicio"
+    },
+    "bootcamp-grad": {
+      "flavour": "Arranque rápido en front-end, presión de dinero.",
+      "effects": "Front-End 25, HTML/CSS/JS 20, $100, préstamo estudiantil $25/sem por 52 Semanas"
+    },
+    "cs-graduate": {
+      "flavour": "Mucha habilidad, sin un peso.",
+      "effects": "Programación 20, Back-End 20, SQL/Java/Python 18, $0, préstamo estudiantil $40/sem por 78 Semanas"
+    },
+    "career-switcher": {
+      "flavour": "Dinero y habilidades sociales, menos resistencia.",
+      "effects": "Habilidades Blandas 30, $2.000, 28 años, recuperación de Energía -3"
+    },
+    "prodigy": {
+      "flavour": "Fuerte pero frágil.",
+      "effects": "Todas las habilidades en 15, 1 Selección de Perk gratis en la Semana 0, Foco máx. -20"
+    }
+  },
+  "modifiers": {
+    "recession": "Recesión",
+    "crunch-culture": "Cultura del Crunch",
+    "inflation": "Inflación",
+    "no-safety-net": "Sin Red de Seguridad"
+  },
+  "modifierDetails": {
+    "recession": {
+      "effect": "-15 puntos porcentuales de probabilidad de contratación, -1 resultado de búsqueda."
+    },
+    "crunch-culture": {
+      "effect": "Estrés de Foco del trabajo x1,3."
+    },
+    "inflation": {
+      "effect": "Gastos de vida +$2 cada 13 Semanas."
+    },
+    "no-safety-net": {
+      "effect": "Gracia de bancarrota de 1 Semana y piso de insolvencia de -$300."
+    }
   }
 }

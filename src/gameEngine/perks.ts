@@ -9,6 +9,7 @@ import type {
   PerkStatModifiers,
 } from "./interfaces/Perk";
 import type { Player } from "./interfaces/Player";
+import { runModifiers } from "./runSetup";
 import { appendRunLogEntry, createPerkTakenLog } from "./runLog";
 import { clampStatValue } from "./playerStatsFunctions";
 
@@ -473,12 +474,16 @@ export function getEffectiveWeeklySalary(
 export function getEffectiveJobFocusStress(
   player: Pick<Player, "acquiredPerks">,
   currentJob: Pick<Job, "statImpact"> | null,
+  activeModifiers: readonly string[] = [],
 ): number {
   const baseStress = Math.max(0, currentJob?.statImpact.focus ?? 0);
   if (baseStress === 0) return 0;
 
   const { jobStressReduction } = getAggregatedPerkEffects(player);
-  return Math.max(0, baseStress - jobStressReduction);
+  const reduced = Math.max(0, baseStress - jobStressReduction);
+  return Math.round(
+    reduced * runModifiers(activeModifiers).jobFocusStressMultiplier,
+  );
 }
 
 export function applyPerkXpBonus(

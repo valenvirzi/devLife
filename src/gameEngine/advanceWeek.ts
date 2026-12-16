@@ -1,7 +1,7 @@
 import {
+  BURNOUT_ZERO_FOCUS_LIMIT,
   BANKRUPTCY_DEBT_WEEKS_LIMIT,
   BANKRUPTCY_INSOLVENCY_FLOOR,
-  BURNOUT_ZERO_FOCUS_LIMIT,
   CAREER_HORIZON_WEEKS,
   finalizeCareerRunOutcome,
   isCareerGoalAchieved,
@@ -21,12 +21,14 @@ import {
 } from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
 import { bumpRunStat } from "./runStats";
+import { runModifiers, tickTimedUpkeeps } from "./runSetup";
 import { rollRandomEventForWeek } from "./randomEvents";
 import { appendRunLogEntries, createWarningLog } from "./runLog";
 import {
   calculateWeeklyExpenseBreakdown,
   calculateWeeklyExpenses,
   calculateWeeklyUpkeep,
+  getWeeklyExpenseExtras,
   type WeeklyExpenseBreakdown,
 } from "./weeklyExpenses";
 
@@ -131,8 +133,13 @@ export function advanceWeek<T extends CareerRunState>(
   const { player, currentJob } = state;
   const nextWeek = state.currentWeek + 1;
 
+  const modifiers = runModifiers(state);
   const { baseExpenses, weeklyUpkeep, totalExpenses } =
-    calculateWeeklyExpenseBreakdown(player, options?.itemsCatalog);
+    calculateWeeklyExpenseBreakdown(
+      player,
+      options?.itemsCatalog,
+      getWeeklyExpenseExtras(state, nextWeek),
+    );
   const salary = getEffectiveWeeklySalary(player, currentJob);
   const sideHustleIncome = getEffectiveSideHustleIncome(player);
   const netCashChange = salary + sideHustleIncome - totalExpenses;
@@ -149,7 +156,11 @@ export function advanceWeek<T extends CareerRunState>(
     state.currentCourseFinalProject,
   );
 
-  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
+  const jobFocusStress = getEffectiveJobFocusStress(
+    player,
+    currentJob,
+    state.activeModifiers,
+  );
   const recoveredFocus = clampStatValue(
     player.currentFocus + player.focusRecovery - jobFocusStress,
     player.focusMax,
@@ -181,6 +192,7 @@ export function advanceWeek<T extends CareerRunState>(
     currentCourse: courseDeadlineTick.currentCourse,
     currentCourseFinalProject: courseDeadlineTick.currentCourseFinalProject,
     weeklyExpenses: totalExpenses,
+    timedUpkeeps: tickTimedUpkeeps(state.timedUpkeeps),
   };
 
   const jobTick = processWeeklyJobTick(preJobTickState, rng);
@@ -216,9 +228,12 @@ export function advanceWeek<T extends CareerRunState>(
 
   const nextConsecutiveDebtWeeks =
     nextMoney < 0 ? state.consecutiveDebtWeeks + 1 : 0;
-  const isInsolvencyDefeat = nextMoney < BANKRUPTCY_INSOLVENCY_FLOOR;
-  const isDebtGraceDefeat =
-    nextConsecutiveDebtWeeks >= BANKRUPTCY_DEBT_WEEKS_LIMIT;
+  const debtWeeksLimit =
+    modifiers.bankruptcyGraceWeeks ?? BANKRUPTCY_DEBT_WEEKS_LIMIT;
+  const insolvencyFloor =
+    modifiers.insolvencyFloor ?? BANKRUPTCY_INSOLVENCY_FLOOR;
+  const isInsolvencyDefeat = nextMoney < insolvencyFloor;
+  const isDebtGraceDefeat = nextConsecutiveDebtWeeks >= debtWeeksLimit;
   const isBankruptcyDefeat = isInsolvencyDefeat || isDebtGraceDefeat;
 
   if (nextMoney < 0 && !isBankruptcyDefeat) {
@@ -233,7 +248,7 @@ export function advanceWeek<T extends CareerRunState>(
       params: {
         balance: Math.abs(nextMoney),
         debtWeeks: nextConsecutiveDebtWeeks,
-        maxDebtWeeks: BANKRUPTCY_DEBT_WEEKS_LIMIT,
+        maxDebtWeeks: debtWeeksLimit,
       },
     });
   }

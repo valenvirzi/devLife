@@ -34,6 +34,7 @@ const Header = () => {
     player,
     currentWeek,
     currentJob,
+    activeModifiers,
     openPerkDraftModal,
     unlockAllThemes,
     weekPresentation,
@@ -63,7 +64,11 @@ const Header = () => {
 
   const totalWeeklyExpenses = calculateWeeklyExpenses(player);
   const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
-  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
+  const jobFocusStress = getEffectiveJobFocusStress(
+    player,
+    currentJob,
+    activeModifiers,
+  );
   const xpForNextLevel = getXpForNextLevel(player.level);
 
   // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every

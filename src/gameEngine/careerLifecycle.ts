@@ -17,6 +17,12 @@ import type {
 import type { PassiveItem } from "./interfaces/Item";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
+import {
+  DEFAULT_BACKGROUND_ID,
+  isBackgroundUnlocked,
+  isModifierUnlocked,
+  runModifiers,
+} from "./runSetup";
 import { ALL_ITEMS } from "./itemsGeneration";
 import { appendRunLogEntries } from "./runLog";
 import { getItemResaleValue } from "./shopEngine";
@@ -136,11 +142,27 @@ export function updateRunPeakMetrics<T extends CareerRunState>(
 
 export function startNewCareer<T extends PersistedGameState>(
   state: T,
-  options: { playerName: string; careerGoalId: CareerGoalId },
+  options: {
+    playerName: string;
+    careerGoalId: CareerGoalId;
+    backgroundId?: string;
+    activeModifiers?: string[];
+  },
 ): T {
+  // Locked or unknown options fall back instead of leaking into the run.
+  const backgroundId =
+    options.backgroundId &&
+    isBackgroundUnlocked(options.backgroundId, state.unlockedBackgrounds)
+      ? options.backgroundId
+      : DEFAULT_BACKGROUND_ID;
+  const activeModifiers = Array.from(new Set(options.activeModifiers ?? [])).filter(
+    (id) => isModifierUnlocked(id, state.unlockedModifiers),
+  );
   const fresh = resetCareerRunState(state, {
     playerName: options.playerName,
     careerGoalId: options.careerGoalId,
+    backgroundId,
+    activeModifiers,
     startImmediately: true,
   });
 
@@ -409,7 +431,8 @@ export function calculateCareerGrade(
     skillMasteryPoints +
     taskPoints +
     coursePoints +
-    outcomeBonus;
+    outcomeBonus +
+    runModifiers(state).scoreBonus;
 
   let grade = gradeForScore(score);
 

@@ -1,6 +1,7 @@
 import { updateRunPeakMetrics } from "./careerLifecycle";
 import { appendRunLogEntry, createJobStartedLog } from "./runLog";
 import type { CareerRunState } from "./initialRun";
+import { runModifiers } from "./runSetup";
 import type { Job } from "./interfaces/Job";
 import type { RunStats } from "./interfaces/Persistence";
 import type { Player } from "./interfaces/Player";
@@ -99,6 +100,7 @@ export const EXPERIENCE_HARD_GATE_RATIO = 0.95;
 export function calculateJobApplicationOdds(
   player: Player,
   job: Job,
+  activeModifiers: readonly string[] = [],
 ): JobApplicationOdds {
   const { requirements } = job;
   const skillRatios: number[] = [];
@@ -187,7 +189,8 @@ export function calculateJobApplicationOdds(
       : 1;
   const rawHireChancePercent =
     Math.round(unscaledChance * experienceGateFactor * 100) +
-    perkInterviewBonus;
+    perkInterviewBonus -
+    runModifiers(activeModifiers).hireChancePenaltyPoints;
   const hireChancePercent =
     minExperience > 0 && experienceRatio < EXPERIENCE_HARD_GATE_RATIO
       ? 0
@@ -249,7 +252,11 @@ export function applyToJobOffer<T extends CareerRunState>(
     return { ok: false, error: "alreadyApplied" };
   }
 
-  const odds = calculateJobApplicationOdds(state.player, job);
+  const odds = calculateJobApplicationOdds(
+    state.player,
+    job,
+    state.activeModifiers,
+  );
   const roll = rng() * 100;
   const accepted = roll < odds.hireChancePercent;
 

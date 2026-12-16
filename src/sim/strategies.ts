@@ -16,6 +16,7 @@ import type {
   RandomEventEffect,
 } from "../gameEngine/interfaces/RandomEvent";
 import { isCourseAvailable } from "../gameEngine/isCourseAvailable";
+import { getFreeCourseTier } from "../gameEngine/runSetup";
 import { ALL_ITEMS } from "../gameEngine/itemsGeneration";
 import { calculateJobApplicationOdds } from "../gameEngine/jobApplications";
 import { evaluatePromotionReadiness } from "../gameEngine/jobEngine";
@@ -199,7 +200,11 @@ function getBestHireCandidate(
     if (job.applicationStatus) continue;
     if (requireUpgrade && !isJobUpgrade(state.currentJob, job)) continue;
     if (requireSalary && job.salary <= 0) continue;
-    const odds = calculateJobApplicationOdds(state.player, job);
+    const odds = calculateJobApplicationOdds(
+      state.player,
+      job,
+      state.activeModifiers,
+    );
     if (odds.hireChancePercent > bestChance) {
       bestChance = odds.hireChancePercent;
       best = job;
@@ -237,7 +242,11 @@ function affordableCoursePool(
 ): Course[] {
   return ALL_COURSES.filter(
     (course) =>
-      isCourseAvailable(state.player, course) &&
+      isCourseAvailable(
+        state.player,
+        course,
+        getFreeCourseTier(state.backgroundId),
+      ) &&
       state.player.money >= course.cost + reserve,
   );
 }

@@ -18,6 +18,12 @@ import type {
   TimedUpkeep,
 } from "./interfaces/Persistence";
 
+import {
+  applyBackgroundToPlayer,
+  getBackgroundTimedUpkeeps,
+  sumTimedUpkeeps,
+} from "./runSetup";
+
 export type SupportedLanguage = "en" | "es";
 
 export const BASE_WEEKLY_LIVING_EXPENSES = 40;
@@ -88,6 +94,8 @@ export interface CrossRunMetaState {
 export type PersistedGameState = CareerRunState & CrossRunMetaState;
 
 export interface InitialRunOptions {
+  backgroundId?: string;
+  activeModifiers?: string[];
   playerName?: string;
   careerGoalId?: CareerGoalId;
   startImmediately?: boolean;
@@ -155,6 +163,8 @@ export function createInitialRunState(
   options?: InitialRunOptions,
 ): CareerRunState {
   const startImmediately = options?.startImmediately ?? false;
+  const backgroundId = options?.backgroundId ?? "";
+  const timedUpkeeps = getBackgroundTimedUpkeeps(backgroundId);
 
   return {
     isFirstTime: !startImmediately,
@@ -169,7 +179,10 @@ export function createInitialRunState(
     promotionsEarned: 0,
     activeScorecard: null,
     hasRecordedRunScorecard: false,
-    player: createInitialPlayer(options?.playerName),
+    player: applyBackgroundToPlayer(
+      createInitialPlayer(options?.playerName),
+      backgroundId,
+    ),
     currentWeek: 0,
     currentJobSearchTries: 0,
     currentJob: null,
@@ -181,15 +194,15 @@ export function createInitialRunState(
     availableJobs: [],
     currentCourse: null,
     currentCourseFinalProject: null,
-    weeklyExpenses: BASE_WEEKLY_LIVING_EXPENSES,
+    weeklyExpenses: BASE_WEEKLY_LIVING_EXPENSES + sumTimedUpkeeps(timedUpkeeps),
     randomEvents: {
       weeksSinceLastEvent: 0,
       recentEventIds: [],
       pendingEvent: null,
     },
     pendingPerkDraft: null,
-    backgroundId: "",
-    activeModifiers: [],
+    backgroundId,
+    activeModifiers: [...(options?.activeModifiers ?? [])],
     focusStreak: 0,
     minigameStats: {
       rounds: 0,
@@ -198,7 +211,7 @@ export function createInitialRunState(
     },
     runLog: [],
     scheduledEvents: [],
-    timedUpkeeps: [],
+    timedUpkeeps,
     stats: {
       decompressCount: 0,
       consumablesUsed: 0,
