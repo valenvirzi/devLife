@@ -1,103 +1,42 @@
-# DevLife - Developer Career Simulation Game
+# DevLife
 
-DevLife is a text-based RPG/simulation game built with React, TypeScript, and Vite that simulates a software developer's career journey.
+DevLife is a developer career roguelite simulation game built with React, TypeScript, and Vite. You start at age 18 with $250, manage weekly **Energy**, **Focus**, skills, and finances, take on jobs and courses, draft **Perks**, play optional **Focused Session** minigames, and work toward a **Career Goal** before the 520-**Week** **Career Horizon**.
 
-## 📖 Documentation
+## Documentation
 
-For comprehensive project information, see the [docs/](./docs/) directory:
+- **[Game Design Document](./docs/gdd/README.md)** — Design source of truth for systems, balance targets, UX, and roadmap
+- **[Documentation Index](./docs/README.md)** — Full map of GDD, ADRs, glossary, agent docs, and archived docs
+- **[Domain Glossary](./GLOSSARY.md)** — Canonical terminology used across code and UI
+- **[Development Guide](./docs/DEVELOPMENT_GUIDE.md)** — Setup, scripts, and coding conventions
 
-- **[Project Overview](./docs/PROJECT_OVERVIEW.md)** - Complete project analysis and features
-- **[Gameplay Mechanics](./docs/GAMEPLAY_MECHANICS.md)** - Detailed game systems and mechanics
-- **[Technical Architecture](./docs/TECHNICAL_ARCHITECTURE.md)** - Technology stack and implementation
-- **[Development Guide](./docs/DEVELOPMENT_GUIDE.md)** - Setup instructions and conventions
-
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open your browser to the local development server to start playing.
+Open the local development server URL shown in your terminal to start playing.
 
-## 🛠️ Technical Stack
+## Scripts
 
-This project uses modern web technologies:
-
-- **React 19** + **TypeScript** - Frontend framework with type safety
-- **Vite** - Fast build tool and development server
-- **Tailwind CSS** - Utility-first styling framework
-- **Zustand** - Lightweight state management
-- **TanStack Router** - Type-safe routing
-
----
-
-## React + TypeScript + Vite
-
-This project is built with the React + TypeScript + Vite template.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm run dev          # Start Vite dev server with HMR
+npm test             # Run unit tests once (Vitest)
+npm run test:watch   # Run Vitest in watch mode
+npm run lint         # Run ESLint checks
+npm run build        # TypeScript strict check (tsc -b) + Vite production build
+npm run preview      # Preview production build locally
+npm run sim          # Run the headless balance simulator (see docs/gdd/07-tech-and-quality.md)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Tech Stack
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default tseslint.config([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+- **React 19** + **TypeScript 5.8** (strict mode)
+- **Vite 7** + **vite-plugin-pwa**
+- **TanStack Router** (file-based routes)
+- **Zustand 5** (sliced store with versioned persistence)
+- **Tailwind CSS 4** (design-system theme tokens)
+- **i18next** / **react-i18next** (English & Spanish)
+- **Motion**, **lucide-react**, **recharts**
+- **Vitest 5** (unit tests & simulator contract tests)

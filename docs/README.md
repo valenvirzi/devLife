@@ -1,33 +1,29 @@
 # DevLife Documentation
 
-## 📖 Project Documentation
+## Source of Truth
 
-- **[gdd/README.md](./gdd/README.md)** - **Game Design Document: design source of truth** (pillars, systems, balance targets, roadmap). The docs below predate it; where they disagree, the GDD wins.
+- **[Game Design Document (`docs/gdd/`)](./gdd/README.md)** — Design source of truth (pillars, core loop, progression & economy, minigames, meta-progression, feedback, UX, tech rules, and launch roadmap).
+- **[Architecture Decision Records (`docs/adr/`)](./adr/)** — Key architectural decisions (pure engine & versioned persistence, design-system token themes, optional focused-session minigames, feedback event layer, and more).
+- **[Domain Glossary (`GLOSSARY.md`)](../GLOSSARY.md)** — Canonical domain vocabulary used in code, issues, and copy.
+- **[Agent Docs (`docs/agents/`)](./agents/)** — Issue tracker workflow, triage labels, and domain documentation conventions for contributors and AI agents.
+- **[Development Guide (`docs/DEVELOPMENT_GUIDE.md`)](./DEVELOPMENT_GUIDE.md)** — Local setup, scripts, and coding conventions.
 
-- **[PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)** - Comprehensive project analysis and overview
-- **[GAMEPLAY_MECHANICS.md](./GAMEPLAY_MECHANICS.md)** - Detailed gameplay mechanics and systems
-- **[TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md)** - Technical stack and architecture
-- **[DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md)** - Development setup and conventions
+## Quick Start
 
-## 🚀 Quick Start
+```bash
+npm install
+npm run dev
+```
 
-1. Clone the repository
-2. Run `npm install`
-3. Run `npm run dev`
-4. Open your browser to the local development server
+Open the local Vite dev server URL shown in your terminal.
 
-## 📁 Documentation Structure
+## Archived Documentation
 
-Each document focuses on a specific aspect of the DevLife project:
+- **[`docs/archive/`](./archive/)** — Historical documents (`PROJECT_OVERVIEW.md`, `GAMEPLAY_MECHANICS.md`, `TECHNICAL_ARCHITECTURE.md`, `PROJECT_ROADMAP.md`, and the legacy theme docs) preserved for reference. They predate the GDD and may disagree with the current codebase.
 
-- **Overview**: High-level project information and features
-- **Gameplay**: Game mechanics, player systems, and progression
-- **Technical**: Architecture, state management, and implementation details
-- **Development**: Setup, conventions, and contribution guidelines
+## Related Resources
 
-## 🔗 Related Resources
-
-- [GitHub Issues](https://github.com/valenvirzi/devLife/issues) - Active issue, spec, and task tracker (supersedes [PROJECT_ROADMAP.md](./PROJECT_ROADMAP.md))
-- [Main README.md](../README.md) - Project setup and build information
-- [AGENTS.md](../AGENTS.md) - Agent workflow, commands, and `docs/agents/` configuration
-- [.github/copilot-instructions.md](../.github/copilot-instructions.md) - AI agent development instructions
+- [GitHub Issues](https://github.com/valenvirzi/devLife/issues) — Active issue, spec, and task tracker
+- [Root README](../README.md) — Project overview, stack, and scripts
+- [AGENTS.md](../AGENTS.md) — Agent workflow and command reference
+- [.github/copilot-instructions.md](../.github/copilot-instructions.md) — AI assistant codebase instructions
