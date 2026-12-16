@@ -14,7 +14,8 @@ export const LIFESTYLE_DOWNGRADE_FOCUS_PENALTY = 10;
 export type BuyShopItemErrorCode =
   | "notEnoughMoney"
   | "itemAlreadyOwned"
-  | "higherLifestyleTierActive";
+  | "higherLifestyleTierActive"
+  | "itemNotFound";
 
 export type SellShopItemErrorCode = "itemNotSellable" | "itemNotOwned";
 
@@ -262,5 +263,39 @@ export function consumeShopItem<T extends CareerRunState>(
     energyDelta,
     focusDelta,
     remainingQuantity,
+  };
+}
+
+/**
+ * Undoes a resale within the Undo window: re-buys the item at its refund price,
+ * so the money nets to zero, and restores the one-time Focus penalty.
+ */
+export function undoSellShopItem<T extends CareerRunState>(
+  state: T,
+  item: PassiveItem,
+  refund: number,
+  focusPenaltyApplied: number,
+  catalog?: readonly PassiveItem[],
+): BuyShopItemResult<T> {
+  if (state.player.ownedPassiveItemsIds.includes(item.id)) {
+    return { ok: false, error: "itemAlreadyOwned" };
+  }
+
+  const result = buyShopItem(state, { ...item, cost: refund }, catalog);
+  if (!result.ok) {
+    return result;
+  }
+
+  const restoredFocus = Math.min(
+    result.state.player.focusMax,
+    result.state.player.currentFocus + focusPenaltyApplied,
+  );
+
+  return {
+    ...result,
+    state: {
+      ...result.state,
+      player: { ...result.state.player, currentFocus: restoredFocus },
+    },
   };
 }

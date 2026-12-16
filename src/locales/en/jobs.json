@@ -59,7 +59,7 @@
     "declineOffer": "Decline Offer",
     "acceptedToast": "Welcome aboard! Started as {{seniority}} {{title}} at {{company}}.",
     "declinedToast": "You declined the job offer from {{company}}.",
-    "rejectedToast": "{{company}} rejected your application (-{{focusLoss}} Focus). Biggest gap: {{gap}}.",
+    "rejectedToast": "{{company}} rejected your application. Biggest gap: {{gap}}.",
     "gapExperience": "Experience ({{current}}/{{required}} wks)",
     "gapProgramming": "Programming Skills (Lv.{{current}}/{{required}})",
     "gapSkill": "{{skill}} (Lv.{{current}}/{{required}})",
@@ -68,7 +68,6 @@
   },
   "task": {
     "completedReadyToClaim": "Job Task completed! Claim your rewards.",
-    "rewardsClaimed": "Task completed! Earned +{{xp}} XP",
     "bonusXpNote": "+{{bonusXp}} from +{{percent}}% job bonus"
   },
   "currentJob": {
@@ -84,7 +83,6 @@
     "approvalChance": "Est. approval: {{chance}}%",
     "requestButton": "Request Promotion",
     "cooldownButton": "Cooldown: {{weeks}}w",
-    "approvedToast": "Promoted to {{seniority}} {{title}}! New salary: ${{salary}}/wk (+${{raise}}).",
     "deniedToast": "Promotion request denied. You can request again in {{weeks}} weeks."
   },
   "conversion": {

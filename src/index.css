@@ -1112,3 +1112,53 @@ select option {
   background-color: var(--modal-bg);
   color: var(--color-text);
 }
+
+/* Notification pills (GDD 05). Enter/exit run in Motion; the reward shimmer is
+   only applied when motion is allowed, and the countdown line is a timer readout. */
+/* Opaque surface: a translucent --color-surface (Liquid Glass) would otherwise let
+   the page show through the pill. The background colour sits under the surface tint. */
+.notif-solid {
+  background-color: var(--color-background);
+  background-image: linear-gradient(var(--color-surface), var(--color-surface));
+}
+
+.notif-countdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left center;
+  animation-name: notif-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  opacity: 0.7;
+}
+
+.notif-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    color-mix(in srgb, var(--color-xp) 22%, transparent) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  animation: notif-shimmer 900ms var(--ease-out) 1 forwards;
+}
+
+@keyframes notif-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes notif-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notif-shimmer::after { animation: none; transform: translateX(100%); }
+}

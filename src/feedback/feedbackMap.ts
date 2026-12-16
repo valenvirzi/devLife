@@ -1,199 +1,163 @@
 import i18n from "../i18n/config";
 import type { FeedbackEvent } from "./feedbackEvents";
-import type { ToastType } from "../store/useToastStore";
+import type {
+  NotificationChip,
+  NotificationInput,
+  NotificationVariant,
+} from "./notifications";
 
-export interface FeedbackToast {
-  type: ToastType;
-  message: string;
+/** The sale Undo window from the GDD (within 5 s). */
+export const UNDO_WINDOW_MS = 5000;
+
+export interface NotificationActions {
+  undoSale: (event: Extract<FeedbackEvent, { type: "sale" }>) => void;
 }
 
-export function feedbackToToast(event: FeedbackEvent): FeedbackToast | null {
+/** Translated label for a skill key used by chips and the skill-gain notification. */
+export function skillLabel(skill: string): string {
+  if (skill === "programmingSkills") return i18n.t("common:stats.programmingSkills");
+  if (skill === "softSkills") return i18n.t("common:stats.softSkills");
+  if (skill === "learningSkills") return i18n.t("common:stats.learningSkills");
+  return i18n.t(`common:skills.${skill}`, { defaultValue: skill });
+}
+
+function notification(
+  variant: NotificationVariant,
+  title: string,
+  extra: Partial<NotificationInput> = {},
+): NotificationInput {
+  return { variant, title, ...extra };
+}
+
+/**
+ * The one table that turns a FeedbackEvent into a notification pill.
+ * Rewards are structured chips (never concatenated into the title).
+ * Events with no pill (floaters, banners, reveals) return null.
+ */
+export function feedbackToNotification(
+  event: FeedbackEvent,
+  actions: NotificationActions,
+): NotificationInput | null {
   switch (event.type) {
     case "statDelta":
-      return null;
     case "moneyDelta":
-      return null;
     case "xpGain":
-      return null;
     case "levelUp":
-      return null;
-    case "crit":
-      return {
-        type: "success",
-        message: i18n.t("perks:notifications.luckyBreakCrit", {
-          bonus: event.amount,
-        }),
-      };
-    case "taskComplete":
-      return {
-        type: "info",
-        message: i18n.t("jobs:task.completedReadyToClaim"),
-      };
-    case "taskClaimed":
-      return {
-        type: "success",
-        message: i18n.t("jobs:task.rewardsClaimed", { xp: event.xp }),
-      };
-    case "courseComplete":
-      return {
-        type: "success",
-        message: i18n.t("courses:courses.rewardsClaimed"),
-      };
-    case "courseEnrolled":
-      return {
-        type: "success",
-        message: i18n.t("courses:courses.enrolled"),
-      };
-    case "courseDropped":
-      return {
-        type: "success",
-        message: i18n.t("courses:courses.dropped"),
-      };
-    case "purchase":
-      return {
-        type: "success",
-        message: i18n.t("shop:shop.itemPurchasedNamed", {
-          name: event.itemName,
-        }),
-      };
-    case "sale":
-      return {
-        type: "success",
-        message: i18n.t("shop:shop.itemSold", {
-          name: event.itemName,
-          refund: event.refund,
-        }),
-      };
     case "consume":
-      return null;
     case "jobOffer":
-      return null;
-    case "jobRejected":
-      return {
-        type: "warning",
-        message: i18n.t("jobs:application.rejectedToast", {
-          company: event.company,
-        }),
-      };
-    case "hired":
-      return {
-        type: "success",
-        message: i18n.t("jobs:application.acceptedToast", {
-          company: event.company,
-        }),
-      };
-    case "promoted":
-      return {
-        type: "success",
-        message: i18n.t("jobs:conversion.acceptedToast", {
-          company: event.company,
-        }),
-      };
     case "fired":
-      return null;
-    case "jobDeclined":
-      return {
-        type: "info",
-        message: i18n.t("jobs:application.declinedToast", {
-          company: event.company,
-        }),
-      };
-    case "jobQuit":
-      return {
-        type: "success",
-        message: i18n.t("jobs:jobs.quit"),
-      };
-    case "decompress":
-      return {
-        type: "success",
-        message: i18n.t("decompress.success", {
-          energy: event.energySpent,
-          focus: event.focusGained,
-        }),
-      };
-    case "promotionDenied":
-      return {
-        type: "warning",
-        message: i18n.t("jobs:promotion.deniedToast", {
-          weeks: event.cooldownWeeks,
-        }),
-      };
-    case "playerNameUpdated":
-      return {
-        type: "success",
-        message: i18n.t("common.playerNameUpdated"),
-      };
-    case "resetGame":
-      return {
-        type: "success",
-        message: i18n.t("common.resetGameSuccess"),
-      };
-    case "endlessMode":
-      return {
-        type: "success",
-        message: i18n.t("career:scorecard.endlessToast"),
-      };
-    case "themesAllUnlocked":
-      return {
-        type: "success",
-        message: i18n.t("common:themes.allUnlockedToast"),
-      };
-    case "perkChosen":
-      return {
-        type: "success",
-        message: i18n.t("perks:notifications.perkAcquired", {
-          name: i18n.t(event.perkName),
-        }),
-      };
-    case "themeUnlocked":
-      return {
-        type: "success",
-        message: i18n.t("themes.unlockedToast", {
-          theme: event.themeName,
-          defaultValue: `Theme unlocked: ${event.themeName}! Check Settings to try it out.`,
-        }),
-      };
     case "achievementUnlocked":
-      return null;
     case "minigameResult":
-      return null;
     case "weekAdvanced":
-      return null;
-    case "skillGained": {
-      const skillName =
-        event.skill === "programmingSkills"
-          ? i18n.t("common:stats.programmingSkills")
-          : event.skill === "softSkills"
-            ? i18n.t("common:stats.softSkills")
-            : event.skill === "learningSkills"
-              ? i18n.t("common:stats.learningSkills")
-              : i18n.t(`common:skills.${event.skill}`, {
-                  defaultValue: event.skill,
-                });
-      return {
-        type: "success",
-        message: i18n.t("common:skillGain", {
-          amount: event.amount,
-          skill: skillName,
-          defaultValue: `+${event.amount} ${skillName}`,
-        }),
-      };
-    }
-    case "warning":
-      return {
-        type: "warning",
-        message: i18n.t(`errors:${event.code}`, {
-          defaultValue: i18n.t("errors:unknown"),
-        }),
-      };
     case "runEnded":
       return null;
+    case "crit":
+      return notification("reward", i18n.t("common:notifications.luckyBreak"), {
+        chips: [{ type: "progress", amount: event.amount }],
+      });
+    case "taskComplete":
+      return notification("info", i18n.t("jobs:task.completedReadyToClaim"));
+    case "taskClaimed": {
+      const chips: NotificationChip[] = [{ type: "xp", amount: event.xp }];
+      if (event.softSkills > 0) {
+        chips.push({ type: "skill", skill: "softSkills", amount: event.softSkills });
+      }
+      if (event.learningSkills > 0) {
+        chips.push({ type: "skill", skill: "learningSkills", amount: event.learningSkills });
+      }
+      return notification("reward", i18n.t("common:notifications.rewardsClaimed"), {
+        chips,
+      });
+    }
+    case "courseComplete":
+      return notification("reward", i18n.t("courses:courses.rewardsClaimed"));
+    case "courseEnrolled":
+      return notification("success", i18n.t("courses:courses.enrolled"));
+    case "courseDropped":
+      return notification("success", i18n.t("courses:courses.dropped"));
+    case "purchase":
+      return notification("success", i18n.t("shop:shop.itemPurchasedNamed", { name: event.itemName }), {
+        chips: [{ type: "money", amount: -event.cost }],
+      });
+    case "sale": {
+      const chips: NotificationChip[] = [{ type: "money", amount: event.refund }];
+      if (event.focusPenaltyApplied && event.focusPenaltyApplied > 0) {
+        chips.push({ type: "focus", amount: -event.focusPenaltyApplied });
+      }
+      return notification("success", i18n.t("shop:shop.itemSold", { name: event.itemName }), {
+        chips,
+        action: {
+          label: i18n.t("common:notifications.undo"),
+          onClick: () => actions.undoSale(event),
+        },
+        durationMs: UNDO_WINDOW_MS,
+      });
+    }
+    case "saleUndone":
+      return notification("success", i18n.t("shop:shop.saleUndone", { name: event.itemName }));
+    case "jobRejected":
+      return notification("warning", i18n.t("jobs:application.rejectedToast", {
+        company: event.company,
+        focusLoss: event.focusLoss,
+        gap: event.gap,
+      }), {
+        chips: [{ type: "focus", amount: -event.focusLoss }],
+      });
+    case "hired":
+      return notification("success", i18n.t("jobs:application.acceptedToast", {
+        company: event.company,
+        seniority: event.seniority,
+        title: event.title,
+      }));
+    case "promoted":
+      return notification("success", i18n.t("jobs:conversion.acceptedToast", {
+        company: event.company,
+      }));
+    case "jobDeclined":
+      return notification("info", i18n.t("jobs:application.declinedToast", {
+        company: event.company,
+      }));
+    case "jobQuit":
+      return notification("success", i18n.t("jobs:jobs.quit"));
+    case "decompress":
+      return notification("success", i18n.t("common:notifications.decompressed"), {
+        chips: [
+          { type: "energy", amount: -event.energySpent },
+          { type: "focus", amount: event.focusGained },
+        ],
+      });
+    case "promotionDenied":
+      return notification("warning", i18n.t("jobs:promotion.deniedToast", {
+        weeks: event.cooldownWeeks,
+      }));
+    case "playerNameUpdated":
+      return notification("success", i18n.t("common:common.playerNameUpdated"));
+    case "resetGame":
+      return notification("success", i18n.t("common:common.resetGameSuccess"));
+    case "endlessMode":
+      return notification("success", i18n.t("career:scorecard.endlessToast"));
+    case "themesAllUnlocked":
+      return notification("success", i18n.t("common:themes.allUnlockedToast"));
+    case "perkChosen":
+      return notification("reward", i18n.t("perks:notifications.perkAcquired", {
+        name: i18n.t(event.perkName),
+      }));
+    case "themeUnlocked":
+      return notification("reward", i18n.t("common:themes.unlockedToast", {
+        theme: event.themeName,
+      }));
+    case "skillGained":
+      return notification("success", i18n.t("common:notifications.skillUp"), {
+        chips: [{ type: "skill", skill: event.skill, amount: event.amount }],
+        dedupeKey: `skill:${event.skill}`,
+      });
+    case "warning":
+      return notification("warning", i18n.t(`errors:${event.code}`, {
+        defaultValue: i18n.t("errors:unknown"),
+      }));
     case "error":
-      return {
-        type: "error",
-        message: i18n.t(`errors:${event.code}`, {
-          defaultValue: i18n.t("errors:unknown"),
-        }),
-      };
+      return notification("danger", i18n.t(`errors:${event.code}`, {
+        defaultValue: i18n.t("errors:unknown"),
+      }));
   }
 }

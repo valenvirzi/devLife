@@ -37,5 +37,6 @@
   "perkNotInDraft": "That Perk is not part of the current Perk Draft.",
   "perkMaxStacksReached": "You have already reached the maximum stacks for this Perk.",
   "cannotContinueEndless": "Only victorious or completed runs can continue in Endless Mode.",
-  "unknown": "Something went wrong."
+  "unknown": "Something went wrong.",
+  "itemNotFound": "That item is no longer available."
 }

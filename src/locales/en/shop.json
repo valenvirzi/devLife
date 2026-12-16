@@ -51,7 +51,7 @@
     "itemPurchased": "Item purchased!",
     "itemPurchasedNamed": "Purchased {{name}}!",
     "lifestyleUpgraded": "Upgraded lifestyle to {{name}}!",
-    "itemSold": "Sold {{name}} for +${{refund}}.",
+    "itemSold": "Sold {{name}}",
     "lifestyleDowngraded": "Downgraded {{name}} (+${{refund}}, -{{focusPenalty}} Focus).",
     "inventoryStripTitle": "Consumables Bag",
     "inventoryCount": "{{count}} ready",
@@ -61,7 +61,8 @@
     "use": "Use",
     "useConsumableAria": "Use {{name}} ({{count}} owned): {{effect}}",
     "consumableUsedWithDelta": "Used {{name}}: {{deltas}}.",
-    "consumableUsedNoChange": "Used {{name}} (vitals already at limit)."
+    "consumableUsedNoChange": "Used {{name}} (vitals already at limit).",
+    "saleUndone": "Sale undone: {{name}} is back in your inventory."
   },
   "items": {
     "lifestyle-housing-1-shared-room": {

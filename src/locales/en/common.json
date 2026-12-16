@@ -99,8 +99,7 @@
   "decompress": {
     "action": "Decompress",
     "description": "Convert spare Energy into immediate Focus recovery.",
-    "costReward": "-{{energy}} Energy → +{{focus}} Focus",
-    "success": "Decompressed: -{{energy}} Energy, +{{focus}} Focus."
+    "costReward": "-{{energy}} Energy → +{{focus}} Focus"
   },
   "weeklyOutlook": {
     "title": "Weekly Outlook",
@@ -198,5 +197,17 @@
       "liquid-glass": "Win any Career Run"
     },
     "allUnlockedToast": "All themes unlocked (tester shortcut)."
+  },
+  "notifications": {
+    "region": "Notifications",
+    "dismiss": "Dismiss",
+    "undo": "Undo",
+    "showAll": "Show all ({{count}})",
+    "showLess": "Show less",
+    "rewardsClaimed": "Rewards claimed",
+    "luckyBreak": "Lucky Break!",
+    "decompressed": "Decompressed",
+    "skillUp": "Skill up",
+    "progress": "Progress"
   }
 }

@@ -59,7 +59,7 @@
     "declineOffer": "Rechazar Oferta",
     "acceptedToast": "¡Bienvenido! Comenzaste como {{seniority}} {{title}} en {{company}}.",
     "declinedToast": "Rechazaste la oferta de empleo de {{company}}.",
-    "rejectedToast": "{{company}} rechazó tu postulación (-{{focusLoss}} Cognición). Mayor brecha: {{gap}}.",
+    "rejectedToast": "{{company}} rechazó tu postulación. Mayor brecha: {{gap}}.",
     "gapExperience": "Experiencia ({{current}}/{{required}} sem)",
     "gapProgramming": "Programación (Nv.{{current}}/{{required}})",
     "gapSkill": "{{skill}} (Nv.{{current}}/{{required}})",
@@ -68,7 +68,6 @@
   },
   "task": {
     "completedReadyToClaim": "¡Tarea completada! Reclama tus recompensas.",
-    "rewardsClaimed": "¡Tarea completada! Ganaste +{{xp}} XP",
     "bonusXpNote": "+{{bonusXp}} por +{{percent}}% de bonus laboral"
   },
   "currentJob": {
@@ -84,7 +83,6 @@
     "approvalChance": "Aprobación est.: {{chance}}%",
     "requestButton": "Solicitar Ascenso",
     "cooldownButton": "Espera: {{weeks}}s",
-    "approvedToast": "¡Ascendido a {{seniority}} {{title}}! Nuevo salario: ${{salary}}/sem (+${{raise}}).",
     "deniedToast": "Solicitud de ascenso denegada. Podrás volver a intentarlo en {{weeks}} semanas."
   },
   "conversion": {

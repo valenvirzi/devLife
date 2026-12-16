@@ -6,7 +6,7 @@ import i18n from "../i18n/config";
 import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
-import ToastContainer from "../components/ToastContainer";
+import NotificationStack from "../components/notifications/NotificationStack";
 import CareerScorecardModal from "../components/career/CareerScorecardModal";
 import NewCareerSetup from "../components/career/NewCareerSetup";
 import ConversionOfferModal from "../components/job/ConversionOfferModal";
@@ -47,7 +47,7 @@ function RootComponent() {
               <NavBar />
             </>
           )}
-          <ToastContainer />
+          <NotificationStack />
           {/* <TanStackRouterDevtools position="bottom-right" /> */}
         </div>
       </ThemeProvider>

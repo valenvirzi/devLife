@@ -8,11 +8,11 @@ import "./i18n/config";
 
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen";
-import { startFeedbackBridge } from "./feedback/feedbackBridge";
+import { startNotificationFeed } from "./feedback/notificationFeed";
 
 // Create a new router instance
 const router = createRouter({ routeTree });
-startFeedbackBridge();
+startNotificationFeed();
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {

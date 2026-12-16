@@ -29,7 +29,6 @@
   },
   "notifications": {
     "perkAcquired": "Perk acquired: {{name}} ({{effect}})",
-    "luckyBreakCrit": "Lucky Break! Critical burst added +{{bonus}} bonus progress!",
     "perkXpNote": "from Perk XP bonus"
   },
   "pool": {

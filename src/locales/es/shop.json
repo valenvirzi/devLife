@@ -51,7 +51,7 @@
     "itemPurchased": "¡Objeto comprado!",
     "itemPurchasedNamed": "¡Compraste {{name}}!",
     "lifestyleUpgraded": "¡Estilo de vida mejorado a {{name}}!",
-    "itemSold": "Vendiste {{name}} por +${{refund}}.",
+    "itemSold": "Vendiste {{name}}",
     "lifestyleDowngraded": "Bajaste {{name}} (+${{refund}}, -{{focusPenalty}} Cognición).",
     "inventoryStripTitle": "Mochila de Consumibles",
     "inventoryCount": "{{count}} listos",
@@ -61,7 +61,8 @@
     "use": "Usar",
     "useConsumableAria": "Usar {{name}} ({{count}} disponibles): {{effect}}",
     "consumableUsedWithDelta": "Usaste {{name}}: {{deltas}}.",
-    "consumableUsedNoChange": "Usaste {{name}} (vitales ya al límite)."
+    "consumableUsedNoChange": "Usaste {{name}} (vitales ya al límite).",
+    "saleUndone": "Venta deshecha: {{name}} volvió a tu inventario."
   },
   "items": {
     "lifestyle-housing-1-shared-room": {
