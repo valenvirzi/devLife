@@ -7,6 +7,7 @@ import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
 import { ConfirmModal } from "../modals";
+import { Pressable } from "../motion/Pressable";
 
 const CourseCard = (course: Course) => {
   const { player, currentCourse, enrollInCourse } = useGameStore();
@@ -16,12 +17,18 @@ const CourseCard = (course: Course) => {
   const completed = isCourseCompleted(player, course);
   const currentlyEnrolled = currentCourse?.id === course.id;
 
-  const isDisabled = !available || currentlyEnrolled || completed;
+  // Disabled-with-reason (GDD 05): an unaffordable or locked course says why.
+  const notEnoughMoney =
+    available && !completed && !currentlyEnrolled && course.cost > 0 && player.money < course.cost;
+  const isDisabled = !available || currentlyEnrolled || completed || notEnoughMoney;
 
   const getButtonLabel = () => {
     if (completed) return t("courses:courses.completed");
     if (currentlyEnrolled) return t("courses:courses.inProgress");
-    if (!available) return t("courses:courses.locked");
+    if (!available) return t("courses:courses.lockedReason");
+    if (notEnoughMoney) {
+      return t("courses:courses.shortBy", { short: course.cost - player.money });
+    }
     if (course.cost === 0) return t("courses:courses.startCourse");
     return `${t("courses:courses.buyFor")} $${course.cost}`;
   };
@@ -123,14 +130,14 @@ const CourseCard = (course: Course) => {
           </li>
         </ul>
       </div>
-      <button
+      <Pressable
         className={`ui-button-primary p-2 font-semibold ${isDisabled ? "" : "cursor-pointer"}`}
         disabled={isDisabled}
         type="button"
         onClick={handleStartCourse}
       >
         {getButtonLabel()}
-      </button>
+      </Pressable>
       <ConfirmModal
         isOpen={isConfirmOpen}
         title={t("courses:courses.replaceCourseTitle")}

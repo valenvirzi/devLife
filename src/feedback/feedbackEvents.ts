@@ -4,6 +4,7 @@ export type FeedbackEvent =
   | { type: "xpGain"; amount: number }
   | { type: "levelUp"; level: number }
   | { type: "crit"; amount: number; anchor?: string }
+  | { type: "progressGained"; amount: number; anchor: string }
   | { type: "taskComplete"; taskName?: string }
   | {
       type: "taskClaimed";
@@ -13,7 +14,7 @@ export type FeedbackEvent =
       softSkills: number;
       learningSkills: number;
     }
-  | { type: "courseComplete"; courseName?: string }
+  | { type: "courseComplete"; courseName?: string; xp?: number }
   | { type: "courseEnrolled"; courseName: string }
   | { type: "courseDropped"; courseName?: string }
   | { type: "purchase"; itemName: string; cost: number; isLifestyleUpgrade?: boolean }

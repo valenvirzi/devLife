@@ -99,7 +99,9 @@
   "decompress": {
     "action": "Descomprimir",
     "description": "Convierte Energía sobrante en recuperación inmediata de Cognición.",
-    "costReward": "-{{energy}} Energía → +{{focus}} Cognición"
+    "costReward": "-{{energy}} Energía → +{{focus}} Cognición",
+    "needsEnergy": "Necesitas {{cost}} de Energía",
+    "focusFull": "El Foco ya está al máximo"
   },
   "weeklyOutlook": {
     "title": "Resumen Semanal",
@@ -209,5 +211,9 @@
     "decompressed": "Descomprimido",
     "skillUp": "Habilidad subida",
     "progress": "Progreso"
+  },
+  "feedback": {
+    "crit": "CRÍTICO ×2",
+    "level": "Nv. {{level}}"
   }
 }

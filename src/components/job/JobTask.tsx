@@ -12,6 +12,11 @@ import { getEffectiveWorkEnergyCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
 import { getTaskSessionsLeft } from "../../gameEngine/workSessions";
+import { AnimatedNumber } from "../motion/AnimatedNumber";
+import { Pressable } from "../motion/Pressable";
+import { useSuccessPulse } from "../motion/useSuccessPulse";
+import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
+import { useFeedbackAnchor } from "../../feedback/useFeedbackAnchor";
 
 interface JobTaskProps {
   task: Task;
@@ -27,6 +32,10 @@ const JobTask = ({ task }: JobTaskProps) => {
     crunchCurrentJobTask,
   } = useGameStore();
   const [workSummary, setWorkSummary] = useState("");
+  const progressAnchorRef = useFeedbackAnchor<HTMLDivElement>(FEEDBACK_ANCHORS.currentJobTask);
+  // One highlight for the primary button (Work, then Claim) and one for Crunch.
+  const [primaryPulse, pulsePrimary] = useSuccessPulse();
+  const [crunchPulse, pulseCrunch] = useSuccessPulse();
 
   const percentage = Math.min(
     100,
@@ -45,16 +54,21 @@ const JobTask = ({ task }: JobTaskProps) => {
     ? getTaskSessionsLeft(player, currentJob, task)
     : 0;
   const canWork = !isComplete && player.currentEnergy >= effectiveEnergyCost;
+  // Disabled-with-reason (GDD 05): the button says why it is unavailable.
+  const energyReason = t("jobs:jobs.needsEnergy", { cost: effectiveEnergyCost });
+  const needsEnergy = !isComplete && !canWork;
 
   const handleWorkOnTask = () => {
     if (!canWork) return;
-    addProgressToCurrentJobTask();
+    const result = addProgressToCurrentJobTask();
+    if (result.success) pulsePrimary();
   };
 
   const handleCrunchTask = () => {
     if (!canWork) return;
     const result = crunchCurrentJobTask();
     if (result.success) {
+      pulseCrunch();
       setWorkSummary(
         t("jobs:jobs.sessionSummary", {
           sessions: result.sessionsCompleted,
@@ -66,7 +80,8 @@ const JobTask = ({ task }: JobTaskProps) => {
   };
 
   const handleClaimRewards = () => {
-    claimJobTaskRewards();
+    const result = claimJobTaskRewards();
+    if (result.success) pulsePrimary();
   };
 
   return (
@@ -89,12 +104,12 @@ const JobTask = ({ task }: JobTaskProps) => {
             : task.name}
         </h3>
       </div>
-      <div>
+      <div ref={progressAnchorRef}>
         <div className="flex flex-col text-right">
           <span
             className={`font-mono text-xl font-bold ${isComplete ? "text-success" : "text-text"}`}
           >
-            {Math.floor(task.currentProgress)}
+            <AnimatedNumber value={Math.floor(task.currentProgress)} />
             <span className="text-text-muted mx-1 text-sm">/</span>
             {task.requiredProgress}
           </span>
@@ -122,19 +137,22 @@ const JobTask = ({ task }: JobTaskProps) => {
           </div>
         )}
         <div className="flex items-center gap-1">
-          <button
-            className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
+          <Pressable
+            className={`flex h-10 w-full items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete || canWork ? "cursor-pointer" : ""} ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
             type="button"
             onClick={isComplete ? handleClaimRewards : handleWorkOnTask}
             disabled={!isComplete && !canWork}
-            title={!isComplete && !canWork ? t("jobs:jobs.notEnoughEnergy") : undefined}
+            title={needsEnergy ? energyReason : undefined}
+            pulseKey={primaryPulse}
           >
             <span>
               {isComplete
                 ? t("common.claimRewards")
-                : t("jobs:jobs.workOnTask")}
+                : needsEnergy
+                  ? energyReason
+                  : t("jobs:jobs.workOnTask")}
             </span>
-            {isComplete ? null : (
+            {isComplete || needsEnergy ? null : (
               <div className="flex items-center gap-0.5">
                 <Zap strokeWidth={3} className="h-4 w-4" aria-hidden="true" />
                 <span className="font-medium tracking-wide">
@@ -142,17 +160,18 @@ const JobTask = ({ task }: JobTaskProps) => {
                 </span>
               </div>
             )}
-          </button>
+          </Pressable>
           {!isComplete && (
-            <button
-              className="ui-button-secondary flex h-10 w-full cursor-pointer items-center justify-center p-2 text-sm font-bold"
+            <Pressable
+              className={`ui-button-secondary flex h-10 w-full items-center justify-center p-2 text-sm font-bold ${canWork ? "cursor-pointer" : ""}`}
               type="button"
               onClick={handleCrunchTask}
               disabled={!canWork}
-              title={!canWork ? t("jobs:jobs.notEnoughEnergy") : undefined}
+              title={needsEnergy ? energyReason : undefined}
+              pulseKey={crunchPulse}
             >
-              {t("jobs:jobs.crunch")}
-            </button>
+              {needsEnergy ? energyReason : t("jobs:jobs.crunch")}
+            </Pressable>
           )}
         </div>
         {workSummary && (

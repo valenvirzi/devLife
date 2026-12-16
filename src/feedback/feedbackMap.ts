@@ -1,5 +1,6 @@
 import i18n from "../i18n/config";
 import type { FeedbackEvent } from "./feedbackEvents";
+import { isPreventableError } from "./preventableErrors";
 import type {
   NotificationChip,
   NotificationInput,
@@ -50,6 +51,7 @@ export function feedbackToNotification(
     case "minigameResult":
     case "weekAdvanced":
     case "runEnded":
+    case "progressGained":
       return null;
     case "crit":
       return notification("reward", i18n.t("common:notifications.luckyBreak"), {
@@ -156,6 +158,8 @@ export function feedbackToNotification(
         defaultValue: i18n.t("errors:unknown"),
       }));
     case "error":
+      // Preventable errors render as disabled buttons with a reason instead.
+      if (isPreventableError(event.code)) return null;
       return notification("danger", i18n.t(`errors:${event.code}`, {
         defaultValue: i18n.t("errors:unknown"),
       }));

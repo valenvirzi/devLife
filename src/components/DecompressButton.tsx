@@ -5,6 +5,8 @@ import {
   DECOMPRESS_FOCUS_GAIN,
 } from "../gameEngine/decompress";
 import { useGameStore } from "../store/useGameStore";
+import { Pressable } from "./motion/Pressable";
+import { useSuccessPulse } from "./motion/useSuccessPulse";
 
 interface DecompressButtonProps {
   compact?: boolean;
@@ -15,21 +17,30 @@ const DecompressButton = ({ compact = false }: DecompressButtonProps) => {
   const player = useGameStore((state) => state.player);
   const decompress = useGameStore((state) => state.decompress);
 
-  const canDecompress =
-    player.currentEnergy >= DECOMPRESS_ENERGY_COST &&
-    player.currentFocus < player.focusMax;
+  const [pulse, pulseDecompress] = useSuccessPulse();
+
+  // Disabled-with-reason (GDD 05): the button says why it is unavailable.
+  const focusFull = player.currentFocus >= player.focusMax;
+  const energyShort = player.currentEnergy < DECOMPRESS_ENERGY_COST;
+  const blockedReason = focusFull
+    ? t("decompress.focusFull")
+    : energyShort
+      ? t("decompress.needsEnergy", { cost: DECOMPRESS_ENERGY_COST })
+      : null;
 
   const handleDecompress = () => {
-    decompress();
+    const result = decompress();
+    if (result.success) pulseDecompress();
   };
 
   return (
-    <button
+    <Pressable
       type="button"
       onClick={handleDecompress}
-      aria-disabled={!canDecompress}
-      className={`ui-button-secondary border-focus-stat flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left ${
-        canDecompress ? "" : "opacity-80"
+      disabled={blockedReason !== null}
+      pulseKey={pulse}
+      className={`ui-button-secondary border-focus-stat flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left ${
+        blockedReason ? "" : "cursor-pointer"
       }`}
     >
       <div className="flex items-center gap-2.5">
@@ -39,19 +50,23 @@ const DecompressButton = ({ compact = false }: DecompressButtonProps) => {
         <div className="flex flex-col">
           <span className="text-sm font-bold">{t("decompress.action")}</span>
           {!compact && (
-            <span className="text-text text-xs">
-              {t("decompress.description")}
+            <span
+              className={blockedReason ? "text-warning text-xs font-semibold" : "text-text text-xs"}
+            >
+              {blockedReason ?? t("decompress.description")}
             </span>
           )}
         </div>
       </div>
-      <span className="ui-surface shrink-0 px-2 py-1 text-xs font-semibold whitespace-nowrap">
-        {t("decompress.costReward", {
-          energy: DECOMPRESS_ENERGY_COST,
-          focus: DECOMPRESS_FOCUS_GAIN,
-        })}
+      <span className="ui-surface min-w-0 px-2 py-1 text-right text-xs font-semibold">
+        {compact && blockedReason
+          ? blockedReason
+          : t("decompress.costReward", {
+              energy: DECOMPRESS_ENERGY_COST,
+              focus: DECOMPRESS_FOCUS_GAIN,
+            })}
       </span>
-    </button>
+    </Pressable>
   );
 };
 

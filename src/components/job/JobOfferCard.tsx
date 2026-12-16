@@ -21,6 +21,7 @@ import { calculateJobApplicationOdds } from "../../gameEngine/jobApplications";
 import { useGameStore } from "../../store/useGameStore";
 import { Modal } from "../modals";
 import RemoteTag from "../RemoteTag";
+import { Pressable } from "../motion/Pressable";
 
 const SkillTag = ({
   name,
@@ -348,7 +349,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
 
         {/* 4. ACTION BUTTONS */}
         <div className="flex items-stretch gap-2">
-          <button
+          <Pressable
             type="button"
             disabled={isUnavailable}
             onClick={handleApply}
@@ -361,7 +362,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             }`}
           >
             {applyButtonLabel}
-          </button>
+          </Pressable>
           <button
             className="ui-button-secondary flex aspect-square h-fit min-w-12 cursor-pointer items-center justify-center p-2"
             type="button"

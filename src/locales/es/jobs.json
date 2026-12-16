@@ -35,6 +35,7 @@
     "sessionsLeft": "{{count}} sesiones restantes",
     "sessionCost": "{{cost}} Energía / sesión",
     "notEnoughEnergy": "Energía insuficiente",
+    "needsEnergy": "Necesitas {{cost}} de Energía",
     "sessionSummary": "{{sessions}} sesiones · +{{progress}} progreso · −{{energy}}⚡",
     "quitJob": "Renunciar al Empleo",
     "quitJobTitle": "¿Renunciar al Empleo Actual?",

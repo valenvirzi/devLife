@@ -7,6 +7,7 @@ import { ThemeProvider } from "../components/settings/ThemeProvider";
 import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 import NotificationStack from "../components/notifications/NotificationStack";
+import FloaterLayer from "../components/feedback/FloaterLayer";
 import CareerScorecardModal from "../components/career/CareerScorecardModal";
 import NewCareerSetup from "../components/career/NewCareerSetup";
 import ConversionOfferModal from "../components/job/ConversionOfferModal";
@@ -47,6 +48,7 @@ function RootComponent() {
               <NavBar />
             </>
           )}
+          <FloaterLayer />
           <NotificationStack />
           {/* <TanStackRouterDevtools position="bottom-right" /> */}
         </div>

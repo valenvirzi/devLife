@@ -15,6 +15,7 @@ import {
 } from "../../gameEngine/shopEngine";
 import { useGameStore } from "../../store/useGameStore";
 import { ConfirmModal } from "../modals";
+import { Pressable } from "../motion/Pressable";
 import ShopItemVisual from "./ShopItemVisual";
 import StatImpactItem from "./StatImpactItem";
 
@@ -233,7 +234,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
             {t("shop:shop.higherTierActive")}
           </button>
         ) : (
-          <button
+          <Pressable
             type="button"
             disabled={!canAfford}
             onClick={() => setConfirmMode("buy")}
@@ -246,12 +247,14 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
             )}
             <span>
               {!canAfford
-                ? t("shop:shop.unaffordablePrice", { cost: item.cost })
+                ? t(isLifestyleUpgrade ? "shop:shop.upgradeShort" : "shop:shop.buyShort", {
+                    short: item.cost - player.money,
+                  })
                 : isLifestyleUpgrade
                   ? t("shop:shop.upgradeFor", { cost: item.cost })
                   : t("shop:shop.buyFor", { cost: item.cost })}
             </span>
-          </button>
+          </Pressable>
         )}
       </section>
 

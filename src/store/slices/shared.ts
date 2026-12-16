@@ -75,3 +75,18 @@ export function notifySkillGains(
     emitFeedback(events);
   }
 }
+
+/**
+ * Floats the Energy spent and the progress gained by one Work Session or Crunch
+ * (GDD 05 micro-feedback): Energy over the header bar, progress over the work card.
+ */
+export function notifyWorkSession(input: {
+  energySpent: number;
+  progressAdded: number;
+  anchor: string;
+}): void {
+  emitFeedback([
+    { type: "statDelta", stat: "energy", amount: -input.energySpent },
+    { type: "progressGained", amount: input.progressAdded, anchor: input.anchor },
+  ]);
+}
