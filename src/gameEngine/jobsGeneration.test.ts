@@ -52,9 +52,11 @@ describe("generateJobOffers", () => {
     );
 
     expect(intern.salary).toBeGreaterThanOrEqual(40);
-    expect(intern.otherApplicants).toBeLessThan(trainee.otherApplicants);
-    expect(intern.statImpact.learningSkills).toBeGreaterThan(
-      trainee.statImpact.learningSkills,
+    expect(intern.otherApplicants ?? 0).toBeLessThan(
+      trainee.otherApplicants ?? 0,
+    );
+    expect(intern.statImpact.learningSkills ?? 0).toBeGreaterThan(
+      trainee.statImpact.learningSkills ?? 0,
     );
 
     const task: Task = {
@@ -66,9 +68,9 @@ describe("generateJobOffers", () => {
       rewardExp: 100,
       difficulty: 1,
     };
-    expect(
-      calculateTaskRewardBreakdown(intern, task).totalXp,
-    ).toBeGreaterThan(calculateTaskRewardBreakdown(trainee, task).totalXp);
+    expect(calculateTaskRewardBreakdown(intern, task).totalXp).toBeGreaterThan(
+      calculateTaskRewardBreakdown(trainee, task).totalXp,
+    );
 
     let state = createInitialRunState({ startImmediately: true });
     state.currentJob = intern;

@@ -63,7 +63,7 @@ function generateCourses(
 
   const FREE_COURSE_SKILL_MODIFIER = isFree ? 0.5 : 1;
 
-  const COURSE_BASE_COST = 600;
+  const COURSE_BASE_COST = 500;
   const COURSE_BASE_DURATION = 2;
   const COURSE_BASE_ENERGY_IMPACT = 3;
   const COURSE_ENERGY_MODIFIER = 2;

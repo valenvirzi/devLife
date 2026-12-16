@@ -60,7 +60,7 @@ Changes [new]: an **offer comparison** against the current job (salary Δ, stres
 
 ## Courses [live → change]
 
-Free and paid tracks per skill. Tiers: languages and frameworks 5, specializations 4. Tier N needs tier N−1. Paid: $600×tier, +5×tier skill. Free: +2.5×tier skill (rounded up). Duration 2×tier Weeks. Energy per session 3+2×tier. Claiming gives XP 50×tier, +1 learningSkills, and the skill gains. The $600 first paid tier makes it a deliberate Week 10–15 purchase for an Intern saving its stipend.
+Free and paid tracks per skill. Tiers: languages and frameworks 5, specializations 4. Tier N needs tier N−1. Paid: $500×tier, +5×tier skill. Free: +2.5×tier skill (rounded up). Duration 2×tier Weeks. Energy per session 3+2×tier. Claiming gives XP 50×tier, +1 learningSkills, and the skill gains. The $500 first paid tier makes it a deliberate Week 10–15 purchase for an Intern saving its stipend.
 
 Changes: Work Sessions (B6). A **recommended** badge on courses that close the next promotion's or goal's biggest gap. A track view that shows tiers and locks ([`06`](06-ux-screens.md#courses)). Re-tune cost vs early cash: the first paid course should be affordable around Week 10–15.
 
