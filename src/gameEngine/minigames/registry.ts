@@ -9,6 +9,10 @@ import {
   COMMIT_MATCH_DURATION_MS,
   getCommitMatchParams,
 } from "../../components/minigames/commitMatch/score";
+import {
+  KEYWORD_GUESS_DURATION_MS,
+  KEYWORD_GUESS_PAYOFF_MULTIPLIER,
+} from "../../components/minigames/keywordGuess/score";
 
 /**
  * The minigame registry. Adding a minigame is one definition here plus one
@@ -112,10 +116,22 @@ export const COMMIT_MATCH: MinigameDefinition = {
   },
 };
 
+/** Keyword Guess (Final Project pool): guess a 4-6 letter course-tech keyword in 5 tries. */
+export const KEYWORD_GUESS: MinigameDefinition = {
+  id: "keywordGuess",
+  titleKey: "minigames:keywordGuess.title",
+  rulesKey: "minigames:keywordGuess.rules",
+  pools: ["finalProject"],
+  durationFor: () => KEYWORD_GUESS_DURATION_MS,
+  difficultyParams: () => ({}),
+  payoffMultiplier: KEYWORD_GUESS_PAYOFF_MULTIPLIER,
+};
+
 export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   DEBUG_TAP,
   BUG_SQUASH,
   WORD_RAIN,
   SPOT_THE_BUG,
   COMMIT_MATCH,
+  KEYWORD_GUESS,
 ];

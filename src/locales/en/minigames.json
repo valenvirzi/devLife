@@ -123,5 +123,22 @@
     "different": "Different",
     "memoriseHint": "Memorise this commit...",
     "compareHint": "Same as previous?"
+  },
+  "keywordGuess": {
+    "title": "Keyword Guess",
+    "rules": "Guess the hidden 4–6 letter course-tech keyword in 5 tries. Marks show right place, wrong place, or absent. Invalid words don't cost a try.",
+    "boardLabel": "Keyword Guess board",
+    "keyboardLabel": "On-screen keyboard",
+    "tries": "Try {{used}} / {{max}}",
+    "markCorrect": "Right place",
+    "markPresent": "Wrong place",
+    "markAbsent": "Not in word",
+    "emptyTile": "Empty",
+    "tooShort": "Enter {{count}} letters",
+    "invalidWord": "Not in this tech's keyword list",
+    "solved": "Solved: {{word}}!",
+    "reveal": "Keyword was {{word}}",
+    "enter": "Submit guess",
+    "backspace": "Delete letter"
   }
 }

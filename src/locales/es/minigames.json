@@ -123,5 +123,22 @@
     "different": "Distinta",
     "memoriseHint": "Memoriza este commit...",
     "compareHint": "¿Igual a la anterior?"
+  },
+  "keywordGuess": {
+    "title": "Adivina la Palabra",
+    "rules": "Adivina la palabra clave de 4–6 letras de esta tecnología en 5 intentos. Las marcas indican lugar correcto, lugar incorrecto o ausente. Las palabras inválidas no gastan intentos.",
+    "boardLabel": "Tablero de Adivina la Palabra",
+    "keyboardLabel": "Teclado en pantalla",
+    "tries": "Intento {{used}} / {{max}}",
+    "markCorrect": "Lugar correcto",
+    "markPresent": "Lugar incorrecto",
+    "markAbsent": "No está",
+    "emptyTile": "Vacío",
+    "tooShort": "Escribe {{count}} letras",
+    "invalidWord": "No está en la lista de esta tecnología",
+    "solved": "¡Resuelto: {{word}}!",
+    "reveal": "La palabra era {{word}}",
+    "enter": "Enviar intento",
+    "backspace": "Borrar letra"
   }
 }
