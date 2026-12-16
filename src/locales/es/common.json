@@ -209,5 +209,9 @@
     "decompressed": "Descomprimido",
     "skillUp": "Habilidad subida",
     "progress": "Progreso"
+  },
+  "feedback": {
+    "crit": "CRÍTICO ×2",
+    "level": "Nv. {{level}}"
   }
 }

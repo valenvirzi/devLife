@@ -209,5 +209,9 @@
     "decompressed": "Decompressed",
     "skillUp": "Skill up",
     "progress": "Progress"
+  },
+  "feedback": {
+    "crit": "CRIT ×2",
+    "level": "Lv. {{level}}"
   }
 }

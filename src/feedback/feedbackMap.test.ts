@@ -30,7 +30,7 @@ describe("feedbackToNotification", () => {
       { type: "themeUnlocked", themeId: "crt", themeName: "CRT" },
       { type: "skillGained", skill: "programmingSkills", amount: 1 },
       { type: "warning", code: "maxSearchTriesReached" },
-      { type: "error", code: "notEnoughMoney" },
+      { type: "error", code: "unexpectedFailure" },
     ];
 
     for (const event of formerToastEvents) {
@@ -51,6 +51,10 @@ describe("feedbackToNotification", () => {
       { type: "minigameResult", grade: "A", progressAdded: 4 },
       { type: "weekAdvanced", week: 3 },
       { type: "runEnded", outcome: "victory" },
+      { type: "progressGained", amount: 4, anchor: "current-job-task" },
+      { type: "error", code: "notEnoughMoney" },
+      { type: "error", code: "insufficient_energy" },
+      { type: "error", code: "courseLocked" },
     ];
 
     for (const event of silent) {
@@ -84,8 +88,8 @@ describe("feedbackToNotification", () => {
     expect(decompressed?.title).not.toMatch(/\d/);
   });
 
-  it("maps errors to danger and warnings to warning", () => {
-    expect(feedbackToNotification({ type: "error", code: "notEnoughMoney" }, actions())?.variant).toBe("danger");
+  it("maps unexpected errors to danger and warnings to warning", () => {
+    expect(feedbackToNotification({ type: "error", code: "unexpectedFailure" }, actions())?.variant).toBe("danger");
     expect(feedbackToNotification({ type: "warning", code: "maxSearchTriesReached" }, actions())?.variant).toBe("warning");
   });
 
