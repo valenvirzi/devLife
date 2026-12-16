@@ -208,11 +208,11 @@ describe("workOnJobTask and claimJobTaskReward", () => {
     expect(claimed.ok).toBe(true);
     if (!claimed.ok) return;
 
-    expect(claimed.programmingSkillsGained).toBe(3);
-    expect(claimed.state.player.programmingSkills).toBe(13);
+    expect(claimed.programmingSkillsGained).toBe(1);
+    expect(claimed.state.player.programmingSkills).toBe(11);
     expect(claimed.state.player.skills.languages.javaScript).toBe(11);
     expect(claimed.skillsGained).toMatchObject({
-      programmingSkills: 3,
+      programmingSkills: 1,
       javaScript: 1,
     });
   });

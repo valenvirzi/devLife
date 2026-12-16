@@ -35,11 +35,14 @@ const PROMOTION_THRESHOLDS_BY_SENIORITY: Record<
   string,
   { minTenure: number; minCompletedTasks: number }
 > = {
-  Intern: { minTenure: 8, minCompletedTasks: 2 },
-  Trainee: { minTenure: 13, minCompletedTasks: 3 },
-  Junior: { minTenure: 26, minCompletedTasks: 4 },
-  "Mid-Level": { minTenure: 39, minCompletedTasks: 5 },
-  Senior: { minTenure: 52, minCompletedTasks: 6 },
+  // Keyed by `Job.seniorityLevel` (lowercase level keys from data/jobs.ts).
+  // Display-name keys used to sit here and never matched, so every level fell
+  // back to 26 Weeks / 4 tasks (C4 fix).
+  intern: { minTenure: 8, minCompletedTasks: 2 },
+  trainee: { minTenure: 13, minCompletedTasks: 3 },
+  jr: { minTenure: 26, minCompletedTasks: 4 },
+  mid: { minTenure: 39, minCompletedTasks: 5 },
+  senior: { minTenure: 52, minCompletedTasks: 6 },
 };
 
 export type JobTaskErrorCode =
@@ -471,7 +474,7 @@ export function calculateTaskRewardBreakdown(
     jobSoftSkills > 0 ? Math.max(1, Math.round(jobSoftSkills / 2)) : 0;
 
   const learningSkillsGained = learningBonusPercent >= 3 ? 1 : 0;
-  const programmingSkillsGained = Math.max(0, task.difficulty);
+  const programmingSkillsGained = task.difficulty > 0 ? 1 : 0;
 
   return {
     baseXp,

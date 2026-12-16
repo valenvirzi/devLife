@@ -24,8 +24,8 @@ export const CAREER_HORIZON_WEEKS = 520;
 export const BURNOUT_ZERO_FOCUS_LIMIT = 2;
 export const BANKRUPTCY_DEBT_WEEKS_LIMIT = 3;
 export const BANKRUPTCY_INSOLVENCY_FLOOR = -1000;
-export const FINANCIAL_FREEDOM_TARGET_MONEY = 50000;
-export const POLYGLOT_TARGET_SKILL = 75;
+export const FINANCIAL_FREEDOM_TARGET_MONEY = 95000;
+export const POLYGLOT_TARGET_SKILL = 95;
 
 export const SENIORITY_RANK_ORDER: readonly string[] = [
   "Unemployed",
@@ -241,6 +241,7 @@ const SENIORITY_GRADE_POINTS: Readonly<Record<string, number>> = {
   Lead: 30,
 };
 
+
 const GRADE_RANK: Readonly<Record<CareerGrade, number>> = {
   D: 1,
   C: 2,
@@ -248,6 +249,65 @@ const GRADE_RANK: Readonly<Record<CareerGrade, number>> = {
   A: 4,
   S: 5,
 };
+
+export const GRADE_S_MIN = 114;
+export const GRADE_A_MIN = 94;
+export const GRADE_B_MIN = 62;
+export const GRADE_C_MIN = 35;
+
+/** Tempo bonus (GDD 01): full points up to this Week, fading linearly to 0. */
+export const TEMPO_BONUS_MAX_POINTS = 10;
+export const TEMPO_BONUS_FULL_UNTIL_WEEK = 150;
+export const TEMPO_BONUS_ZERO_AT_WEEK = 300;
+
+/** Minigame mastery (GDD 01): needs enough rounds and an average grade of A+. */
+export const MINIGAME_MASTERY_MAX_POINTS = 5;
+export const MINIGAME_MASTERY_MIN_ROUNDS = 10;
+
+/** Score needed for each grade, best first. Tuned with the simulator (C4). */
+export const GRADE_THRESHOLDS: readonly { grade: CareerGrade; min: number }[] = [
+  { grade: "S", min: GRADE_S_MIN },
+  { grade: "A", min: GRADE_A_MIN },
+  { grade: "B", min: GRADE_B_MIN },
+  { grade: "C", min: GRADE_C_MIN },
+];
+
+/** Summary of Focused Session play; absent until minigames ship (#34+). */
+export interface MinigameMasteryInput {
+  rounds: number;
+  /** Average grade as a 0–1 value: S = 1, A = 0.75, B = 0.5, C = 0.25, F = 0. */
+  averageGradeValue: number;
+}
+
+export const MINIGAME_MASTERY_MIN_AVERAGE_VALUE = 0.75;
+
+/** Linear fade from 10 at Week 150 to 0 at Week 300; goal victories only. */
+export function calculateTempoBonus(
+  outcome: CareerOutcome,
+  weeksPlayed: number,
+): number {
+  if (outcome !== "goal_achieved") return 0;
+  if (weeksPlayed <= TEMPO_BONUS_FULL_UNTIL_WEEK) return TEMPO_BONUS_MAX_POINTS;
+  if (weeksPlayed >= TEMPO_BONUS_ZERO_AT_WEEK) return 0;
+  const span = TEMPO_BONUS_ZERO_AT_WEEK - TEMPO_BONUS_FULL_UNTIL_WEEK;
+  return Math.round(
+    TEMPO_BONUS_MAX_POINTS * ((TEMPO_BONUS_ZERO_AT_WEEK - weeksPlayed) / span),
+  );
+}
+
+/** Skipping minigames never costs score: no input or too few rounds is 0. */
+export function calculateMinigameMasteryBonus(
+  mastery?: MinigameMasteryInput | null,
+): number {
+  if (!mastery || mastery.rounds < MINIGAME_MASTERY_MIN_ROUNDS) return 0;
+  return mastery.averageGradeValue >= MINIGAME_MASTERY_MIN_AVERAGE_VALUE
+    ? MINIGAME_MASTERY_MAX_POINTS
+    : 0;
+}
+
+export function gradeForScore(score: number): CareerGrade {
+  return GRADE_THRESHOLDS.find((entry) => score >= entry.min)?.grade ?? "D";
+}
 
 export interface CareerGradeBreakdown {
   grade: CareerGrade;
@@ -300,6 +360,7 @@ export function calculateCareerGrade(
   state: CareerRunState,
   outcome: CareerOutcome,
   itemsCatalog: readonly PassiveItem[] = ALL_ITEMS,
+  mastery?: MinigameMasteryInput | null,
 ): CareerGradeBreakdown {
   const peakSeniority = getHigherSeniority(
     state.peakSeniority,
@@ -335,7 +396,12 @@ export function calculateCareerGrade(
   const outcomeBonus =
     outcome === "goal_achieved" ? 15 : outcome === "career_horizon" ? 5 : 0;
 
+  const tempoPoints = calculateTempoBonus(outcome, state.currentWeek);
+  const masteryPoints = calculateMinigameMasteryBonus(mastery);
+
   const score =
+    tempoPoints +
+    masteryPoints +
     seniorityPoints +
     netWorthPoints +
     levelPoints +
@@ -344,18 +410,7 @@ export function calculateCareerGrade(
     coursePoints +
     outcomeBonus;
 
-  let grade: CareerGrade;
-  if (score >= 80) {
-    grade = "S";
-  } else if (score >= 62) {
-    grade = "A";
-  } else if (score >= 42) {
-    grade = "B";
-  } else if (score >= 22) {
-    grade = "C";
-  } else {
-    grade = "D";
-  }
+  let grade = gradeForScore(score);
 
   // Defeated runs (Burnout or Bankruptcy) cap out at Grade B
   const isDefeat = outcome === "burnout" || outcome === "bankruptcy";

@@ -71,7 +71,7 @@ const LEVELS = [
   {
     key: "jr",
     salaryFactor: 2,
-    experienceWeeks: 26,
+    experienceWeeks: 20,
     progSkill: 25,
     specializationFactor: 0.3,
     applicantsFactor: 2,
@@ -82,7 +82,7 @@ const LEVELS = [
   {
     key: "mid",
     salaryFactor: 4,
-    experienceWeeks: 156,
+    experienceWeeks: 70,
     progSkill: 50,
     specializationFactor: 0.6,
     applicantsFactor: 1,
@@ -93,7 +93,7 @@ const LEVELS = [
   {
     key: "senior",
     salaryFactor: 6,
-    experienceWeeks: 261,
+    experienceWeeks: 130,
     progSkill: 80,
     specializationFactor: 0.9,
     applicantsFactor: 0.3,
@@ -104,10 +104,10 @@ const LEVELS = [
   {
     key: "lead",
     salaryFactor: 7.5,
-    experienceWeeks: 365,
+    experienceWeeks: 190,
     progSkill: 95,
     specializationFactor: 0.95,
-    teamLeadRequired: 60,
+    teamLeadRequired: 72,
     applicantsFactor: 0.15,
     duration: undefined,
     statImpact: { focus: 35, energy: 30, learningSkills: 0, softSkills: 7 },

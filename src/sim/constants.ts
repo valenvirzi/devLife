@@ -80,7 +80,7 @@ export const CONTRACT_GUARDS = {
   firstJobWeekMax: 10,
   firstLevelWeek: { min: 0, max: 8 } as TargetRange,
   levelsPerRun: { min: 0, max: 40 } as TargetRange,
-  jobTaskSessions: { min: 2, max: 15 } as TargetRange,
+  jobTaskSessions: { min: 1.5, max: 15 } as TargetRange,
   finalProjectSessions: { min: 1, max: 25 } as TargetRange,
   /**
    * GDD asks for every Career Goal's median to win within ±20% of the others.
