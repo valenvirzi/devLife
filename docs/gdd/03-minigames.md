@@ -9,7 +9,7 @@ Decision record: [ADR-0005](../adr/0005-minigames-as-optional-focused-sessions.m
 | Minigame | Inspired by (owner's idea) | Mechanic | Pools | Round | Launch |
 | --- | --- | --- | --- | --- | --- |
 | [Bug Squash](#bug-squash) | — | Tap bugs crawling along code lines, avoid friendly decoys | Job Task | 12–18 s | **v1** |
-| [Word Rain](#word-rain) | Word Rain | Code words fall; type any visible word to clear it | Final Project | 15–20 s | **v1** (replaces the earlier "Typing Sprint") |
+| [Word Rain](#word-rain) | Word Rain | Code words fall; type any visible word to clear it | Final Project | 15–20 s | **v1** `[live]` (replaces the earlier "Typing Sprint") |
 | [Spot the Bug](#spot-the-bug) | "Find Luigi" | Find the one bug in a crowd of moving lookalike icons | Job Task, Final Project | 15 s | **v1** |
 | [Commit Match](#commit-match) | Lumosity-style swipe | Swipe right if the card matches the previous one, left if not | Job Task, Final Project | 20 s | **v1** |
 | [Keyword Guess](#keyword-guess) | Wordle | Guess the course-tech keyword with letter hints | Final Project | ≤ 60 s | **v1** |

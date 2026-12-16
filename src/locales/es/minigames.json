@@ -56,12 +56,30 @@
     "extendedTime": "Tiempo extendido",
     "extendedTimeHint": "+50% de tiempo por ronda. La mejor nota posible es A.",
     "tapAssist": "Asistencia de toques",
-    "tapAssistHint": "Mantén pulsado para tocar solo en juegos de pulsar rápido. La mejor nota posible es B."
+    "tapAssistHint": "Mantén pulsado para tocar solo en juegos de pulsar rápido. La mejor nota posible es B.",
+    "wordRainMode": "Entrada de Lluvia de Código",
+    "wordRainModeHint": "Auto usa teclado en escritorio y toques de Atrapa Palabras en pantallas táctiles.",
+    "wordRainModeAuto": "Automático",
+    "wordRainModeType": "Modo escritura",
+    "wordRainModeTap": "Atrapa Palabras (Tocar)"
   },
   "debugTap": {
     "title": "Toque de depuración",
     "rules": "Ronda de prueba para desarrollo. Toca el botón hasta llenar la barra.",
     "tap": "Tocar",
     "taps": "{{count}} / {{target}}"
+  },
+  "wordRain": {
+    "title": "Lluvia de Código",
+    "rules": "Caen palabras clave de código. Escribe cualquier palabra visible para despejarla, o en Atrapa Palabras toca solo las palabras reales de esta tecnología e ignora los señuelos.",
+    "modeType": "Modo escritura",
+    "modeTap": "Atrapa Palabras",
+    "cleared": "Despejadas: {{count}}",
+    "playfieldLabel": "Tablero de Lluvia de Código",
+    "floorClean": "Compilación limpia",
+    "floorCracks": "Errores de compilación: {{count}}",
+    "locked": "¡Bloqueado!",
+    "typePlaceholder": "Escribe una palabra que cae...",
+    "tapHint": "Toca solo palabras reales de esta tecnología. Evita errores y señuelos (o pulsa una tecla para escribir)."
   }
 }

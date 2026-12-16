@@ -82,6 +82,7 @@ describe("createInitialRunState", () => {
       minigamesEnabled: true,
       minigameExtendedTime: false,
       minigameTapAssist: false,
+      wordRainInputMode: "auto",
     });
     expect(meta.onboarding).toEqual({
       completedSteps: [],
@@ -148,6 +149,7 @@ describe("resetCareerRunState", () => {
       minigamesEnabled: false,
       minigameExtendedTime: true,
       minigameTapAssist: true,
+      wordRainInputMode: "tap",
     };
     activeState.onboarding = {
       completedSteps: ["intro", "first-job"],

@@ -154,6 +154,12 @@ function sanitizeSettings(value: unknown): GameSettings {
       typeof value.minigameTapAssist === "boolean"
         ? value.minigameTapAssist
         : fallback.minigameTapAssist,
+    wordRainInputMode:
+      value.wordRainInputMode === "auto" ||
+      value.wordRainInputMode === "type" ||
+      value.wordRainInputMode === "tap"
+        ? value.wordRainInputMode
+        : fallback.wordRainInputMode,
   };
 }
 

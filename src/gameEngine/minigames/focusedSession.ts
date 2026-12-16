@@ -1,4 +1,5 @@
 import type {
+  AchievementsState,
   MinigameGrade,
   MinigameStats,
 } from "../interfaces/Persistence";
@@ -352,6 +353,10 @@ export interface FocusedSessionInput {
   /** Variant id when a variant was drawn; bests are kept per variant. */
   minigameId: string;
   variantId?: string | null;
+  /** Optional mode suffix for per-mode best scores (e.g. "type" or "tap"). */
+  modeKey?: string | null;
+  /** Optional cross-run achievement counter increments to record in meta state. */
+  counters?: Readonly<Record<string, number>>;
   performance: number;
   assist?: FocusedSessionAssist;
   payoffMultiplier?: number;
@@ -359,6 +364,7 @@ export interface FocusedSessionInput {
 
 export type FocusedSessionState = CareerRunState & {
   minigameBests: Record<string, number>;
+  achievements?: AchievementsState;
 };
 
 export type FocusedSessionError =
@@ -474,8 +480,27 @@ export function resolveFocusedSession<T extends FocusedSessionState>(
     player = { ...player, ...addExpToPlayer(player, xpBurst) };
   }
 
-  const bestKey = input.variantId ?? input.minigameId;
+  const baseBestKey = input.variantId ?? input.minigameId;
+  const bestKey = input.modeKey ? `${baseBestKey}:${input.modeKey}` : baseBestKey;
   const bests = recordMinigameBest(state.minigameBests, bestKey, performance);
+
+  let nextAchievements = state.achievements;
+  if (input.counters && state.achievements) {
+    const mergedCounters = { ...state.achievements.counters };
+    let changed = false;
+    for (const [key, delta] of Object.entries(input.counters)) {
+      if (Number.isFinite(delta) && delta > 0) {
+        mergedCounters[key] = (mergedCounters[key] ?? 0) + Math.floor(delta);
+        changed = true;
+      }
+    }
+    if (changed) {
+      nextAchievements = {
+        ...state.achievements,
+        counters: mergedCounters,
+      };
+    }
+  }
 
   const nextState: T = {
     ...work.state,
@@ -487,6 +512,9 @@ export function resolveFocusedSession<T extends FocusedSessionState>(
       streak.bestStreak,
     ),
     minigameBests: bests,
+    ...(nextAchievements !== state.achievements
+      ? { achievements: nextAchievements }
+      : {}),
   };
 
   return {

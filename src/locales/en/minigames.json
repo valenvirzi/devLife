@@ -56,12 +56,30 @@
     "extendedTime": "Extended time",
     "extendedTimeHint": "+50% round time. The best grade you can earn is A.",
     "tapAssist": "Tap assist",
-    "tapAssistHint": "Hold to auto-tap in mashing games. The best grade you can earn is B."
+    "tapAssistHint": "Hold to auto-tap in mashing games. The best grade you can earn is B.",
+    "wordRainMode": "Word Rain input",
+    "wordRainModeHint": "Auto uses typing on keyboards and Word Catch taps on touch screens.",
+    "wordRainModeAuto": "Auto",
+    "wordRainModeType": "Type mode",
+    "wordRainModeTap": "Word Catch (Tap)"
   },
   "debugTap": {
     "title": "Debug Tap",
     "rules": "Developer test round. Tap the button until the bar fills.",
     "tap": "Tap",
     "taps": "{{count}} / {{target}}"
+  },
+  "wordRain": {
+    "title": "Word Rain",
+    "rules": "Code keywords fall from above. Type any visible word to clear it, or in Word Catch mode tap only real keywords for this tech and ignore decoys.",
+    "modeType": "Type mode",
+    "modeTap": "Word Catch",
+    "cleared": "Cleared: {{count}}",
+    "playfieldLabel": "Word Rain playfield",
+    "floorClean": "Build green",
+    "floorCracks": "Build errors: {{count}}",
+    "locked": "Locked!",
+    "typePlaceholder": "Type any falling keyword...",
+    "tapHint": "Tap real keywords for this tech. Avoid typos and decoys (or press any key to type)."
   }
 }

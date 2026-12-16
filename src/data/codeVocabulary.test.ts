@@ -76,7 +76,7 @@ describe("Word Rain decoy generator", () => {
   it.each(VOCABULARY_TECHS)(
     "never produces a valid keyword for %s across tiers and seeds",
     (tech) => {
-      const valid = new Set(CODE_VOCABULARY[tech].keywords);
+      const valid = new Set<string>(CODE_VOCABULARY[tech].keywords);
       const rng = createSeededRng(42);
       const kinds = new Set<string>();
 
@@ -99,7 +99,7 @@ describe("Word Rain decoy generator", () => {
 
   it("individual decoy helpers produce non-valid typos, cross-tech words, and symbol/case traps", () => {
     const rng = createSeededRng(1337);
-    const reactValid = new Set(CODE_VOCABULARY.react.keywords);
+    const reactValid = new Set<string>(CODE_VOCABULARY.react.keywords);
 
     const typo = createTypoDecoy("useEffect", 5, rng, reactValid);
     expect(typo).not.toBeNull();
@@ -110,6 +110,6 @@ describe("Word Rain decoy generator", () => {
     expect(reactValid.has(cross)).toBe(false);
 
     const trap = createSymbolOrCaseTrap("python", rng);
-    expect(new Set(CODE_VOCABULARY.python.keywords).has(trap)).toBe(false);
+    expect(new Set<string>(CODE_VOCABULARY.python.keywords).has(trap)).toBe(false);
   });
 });

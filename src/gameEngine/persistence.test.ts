@@ -123,6 +123,7 @@ describe("migratePersistedState", () => {
       minigamesEnabled: false,
       minigameExtendedTime: true,
       minigameTapAssist: true,
+      wordRainInputMode: "auto",
     };
 
     const migrated = migratePersistedState(saved, 1);

@@ -25,6 +25,7 @@ import { AnimatedNumber } from "../motion/AnimatedNumber";
 import { Pressable } from "../motion/Pressable";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { MINIGAME_COMPONENTS } from "./components";
+import type { MinigameFinishMeta } from "./types";
 
 const COUNTDOWN_STEP_MS = 800;
 const COUNTDOWN_FROM = 3;
@@ -103,13 +104,15 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
   const continueRef = useRef<HTMLButtonElement>(null);
 
   const finish = useCallback(
-    (performance: number, early = false) => {
+    (performance: number, early = false, meta?: MinigameFinishMeta) => {
       if (finishedRef.current || !plan) return;
       finishedRef.current = true;
       const result = completeFocusedSession({
         context,
         minigameId: plan.definition.id,
         variantId: plan.variantId,
+        modeKey: meta?.modeKey ?? null,
+        counters: meta?.counters,
         performance,
         assist: plan.assist,
         payoffMultiplier: plan.payoffMultiplier,
@@ -131,7 +134,8 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
     finishRef.current = finish;
   }, [finish]);
   const handleComponentFinish = useCallback(
-    (performance: number) => finishRef.current(performance),
+    (performance: number, meta?: MinigameFinishMeta) =>
+      finishRef.current(performance, false, meta),
     [],
   );
 

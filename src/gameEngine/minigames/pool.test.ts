@@ -72,7 +72,10 @@ describe("pool eligibility", () => {
         unlockedVariants: [],
         includeDevOnly: true,
       }),
-    ).toEqual([{ minigameId: "debugTap", variantId: null }]);
+    ).toEqual([
+      { minigameId: "debugTap", variantId: null },
+      { minigameId: "wordRain", variantId: null },
+    ]);
   });
 });
 

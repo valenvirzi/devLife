@@ -1,4 +1,8 @@
 import type { MinigameDefinition } from "./pool";
+import {
+  clampTier,
+  wordRainDurationFor,
+} from "../../components/minigames/wordRain/score";
 
 /**
  * The minigame registry. Adding a minigame is one definition here plus one
@@ -18,4 +22,18 @@ export const DEBUG_TAP: MinigameDefinition = {
   devOnly: true,
 };
 
-export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [DEBUG_TAP];
+export const WORD_RAIN: MinigameDefinition = {
+  id: "wordRain",
+  titleKey: "minigames:wordRain.title",
+  rulesKey: "minigames:wordRain.rules",
+  pools: ["finalProject"],
+  durationFor: wordRainDurationFor,
+  difficultyParams: (difficulty) => ({
+    tier: clampTier(difficulty),
+  }),
+};
+
+export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
+  DEBUG_TAP,
+  WORD_RAIN,
+];
