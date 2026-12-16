@@ -12,8 +12,8 @@ export interface MinigameComponentProps {
   assist: FocusedSessionAssist;
   /** Course tech key for Final Project rounds. */
   techKey?: string;
-  /** Report a normalized performance in [0, 1]. Call once, at the end of the round. */
-  onFinish: (performance: number) => void;
+  /** Report a normalized performance in [0, 1] and optional lifetime counter deltas. Call once, at the end of the round. */
+  onFinish: (performance: number, counters?: Record<string, number>) => void;
 }
 
 export interface MinigameRegistration {

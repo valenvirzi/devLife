@@ -103,7 +103,7 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
   const continueRef = useRef<HTMLButtonElement>(null);
 
   const finish = useCallback(
-    (performance: number, early = false) => {
+    (performance: number, early = false, counters?: Record<string, number>) => {
       if (finishedRef.current || !plan) return;
       finishedRef.current = true;
       const result = completeFocusedSession({
@@ -113,6 +113,7 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
         performance,
         assist: plan.assist,
         payoffMultiplier: plan.payoffMultiplier,
+        counters,
       });
       setLeftEarly(early);
       if (result.success) {
@@ -131,7 +132,8 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
     finishRef.current = finish;
   }, [finish]);
   const handleComponentFinish = useCallback(
-    (performance: number) => finishRef.current(performance),
+    (performance: number, counters?: Record<string, number>) =>
+      finishRef.current(performance, false, counters),
     [],
   );
 

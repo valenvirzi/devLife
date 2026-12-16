@@ -1,4 +1,5 @@
 import type {
+  AchievementsState,
   MinigameGrade,
   MinigameStats,
 } from "../interfaces/Persistence";
@@ -355,10 +356,13 @@ export interface FocusedSessionInput {
   performance: number;
   assist?: FocusedSessionAssist;
   payoffMultiplier?: number;
+  /** Optional lifetime achievement counter deltas (e.g. `{ bugsSquashed: 8 }`). */
+  counters?: Record<string, number>;
 }
 
 export type FocusedSessionState = CareerRunState & {
   minigameBests: Record<string, number>;
+  achievements?: AchievementsState;
 };
 
 export type FocusedSessionError =
@@ -477,6 +481,21 @@ export function resolveFocusedSession<T extends FocusedSessionState>(
   const bestKey = input.variantId ?? input.minigameId;
   const bests = recordMinigameBest(state.minigameBests, bestKey, performance);
 
+  let achievements = state.achievements;
+  if (achievements && input.counters) {
+    const nextCounters = { ...achievements.counters };
+    let changed = false;
+    for (const [key, delta] of Object.entries(input.counters)) {
+      if (Number.isFinite(delta) && delta > 0) {
+        nextCounters[key] = (nextCounters[key] ?? 0) + Math.floor(delta);
+        changed = true;
+      }
+    }
+    if (changed) {
+      achievements = { ...achievements, counters: nextCounters };
+    }
+  }
+
   const nextState: T = {
     ...work.state,
     player,
@@ -487,6 +506,7 @@ export function resolveFocusedSession<T extends FocusedSessionState>(
       streak.bestStreak,
     ),
     minigameBests: bests,
+    ...(achievements ? { achievements } : {}),
   };
 
   return {

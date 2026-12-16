@@ -45,6 +45,11 @@ export type FeedbackEvent =
   | { type: "themeUnlocked"; themeId: string; themeName: string }
   | { type: "achievementUnlocked"; achievementId: string }
   | { type: "minigameResult"; grade: string; progressAdded: number }
+  | {
+      type: "minigameAction";
+      minigameId: string;
+      action: "squash" | "decoyTap" | "escape";
+    }
   | { type: "weekAdvanced"; week: number }
   | { type: "skillGained"; skill: string; amount: number }
   | { type: "warning"; code: string }

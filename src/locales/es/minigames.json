@@ -63,5 +63,24 @@
     "rules": "Ronda de prueba para desarrollo. Toca el botón hasta llenar la barra.",
     "tap": "Tocar",
     "taps": "{{count}} / {{target}}"
+  },
+  "bugSquash": {
+    "title": "Aplasta Bugs",
+    "rules": "Toca los bugs que cruzan el código antes de que escapen. ¡No toques las mejoras!",
+    "boardLabel": "Editor de código de Aplasta Bugs",
+    "editorHint": "Toca solo bugs",
+    "squashed": "Aplastados: {{count}}",
+    "escaped": "Escapados: {{count}}",
+    "wrongTaps": "Errores: {{count}}",
+    "bugLabel": "Aplastar bug",
+    "featureLabel": "Mejora amigable (no tocar)",
+    "featureChip": "PR aprobado",
+    "demoTap": "Bug",
+    "demoTapHint": "Toca para aplastar",
+    "demoAvoidHint": "Déjalo pasar",
+    "variants": {
+      "prodOutage": "Caída en Prod",
+      "nightShift": "Turno Noche"
+    }
   }
 }

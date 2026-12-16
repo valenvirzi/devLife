@@ -62,9 +62,13 @@ describe("pool eligibility", () => {
 
   it("ships debugTap as the only dev-only minigame, off in production pools", () => {
     expect(DEBUG_TAP.devOnly).toBe(true);
-    expect(
-      getEligibleDraws({ pool: "jobTask", definitions: MINIGAME_DEFINITIONS, unlockedVariants: [] }),
-    ).toEqual([]);
+    const prodJobTaskDraws = getEligibleDraws({
+      pool: "jobTask",
+      definitions: MINIGAME_DEFINITIONS,
+      unlockedVariants: [],
+    });
+    expect(prodJobTaskDraws.some((draw) => draw.minigameId === "debugTap")).toBe(false);
+    expect(prodJobTaskDraws).toContainEqual({ minigameId: "bugSquash", variantId: null });
     expect(
       getEligibleDraws({
         pool: "finalProject",
@@ -72,7 +76,7 @@ describe("pool eligibility", () => {
         unlockedVariants: [],
         includeDevOnly: true,
       }),
-    ).toEqual([{ minigameId: "debugTap", variantId: null }]);
+    ).toContainEqual({ minigameId: "debugTap", variantId: null });
   });
 });
 
