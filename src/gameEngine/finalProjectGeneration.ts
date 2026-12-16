@@ -37,7 +37,7 @@ export function generateFinalProject(currentCourse: Course): FinalProject {
     description: descriptionKey,
     titleKey,
     descriptionKey,
-    requiredProgress: 100 * currentCourse.difficulty,
+    requiredProgress: 175 * currentCourse.difficulty,
     currentProgress: 0,
     difficulty: currentCourse.difficulty,
   };

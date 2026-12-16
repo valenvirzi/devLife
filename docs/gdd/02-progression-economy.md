@@ -37,7 +37,7 @@ Skill values have **no hard cap**, but the UI scales bars to 100 and shows "Mast
 
 ## XP & levels [live]
 
-`xpForNextLevel(L) = roundUp10(100 × L^1.3)`: L1→2 = 100, L5→6 = 810, L10→11 = 2000. Sources: task claims, course claims, weekly job XP (`learningBonus × 5`), events. Each level gives one Pending Upgrade, which opens a Perk Draft. Target: 15–25 levels per winning run, first level-up in Weeks 2–4.
+`xpForNextLevel(L) = roundUp10(100 × L^1.3)`: L1→2 = 180 (first level special-cased in #53), L2→3 = 250, L5→6 = 810, L10→11 = 2000. Sources: task claims, course claims, weekly job XP (`learningBonus × 5`), events. Each level gives one Pending Upgrade, which opens a Perk Draft. Target: 15–25 levels per winning run, first level-up in Weeks 2–4.
 
 ## Career ladder [live → change]
 

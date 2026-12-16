@@ -45,12 +45,12 @@ import {
   DEFAULT_FOCUSED_SESSION_CHANCE,
   DEFAULT_GRADE_DISTRIBUTION,
   DEFAULT_SAMPLE_INTERVAL_WEEKS,
+  FOCUSED_SESSION_MIN_FOCUS,
   MAX_ACTIONS_PER_WEEK,
   SIM_GRADES,
   type SimGrade,
 } from "./constants";
 import {
-  FOCUS_COST,
   calculateBonusProgress,
   getContextBaseProgress,
   getFocusCost,
@@ -177,7 +177,8 @@ function rollFocusedSession(
   gradeDistribution: Record<SimGrade, number>,
 ): FocusedRoll | null {
   if (ctx.focusedSessionChance <= 0) return null;
-  if (state.player.currentFocus < FOCUS_COST) return null;
+  // A player watches the Focus bar: no minigame rounds while Focus is low.
+  if (state.player.currentFocus < FOCUSED_SESSION_MIN_FOCUS) return null;
   if (ctx.rng() >= ctx.focusedSessionChance) return null;
 
   const grade = pickGrade(ctx.rng, gradeDistribution);

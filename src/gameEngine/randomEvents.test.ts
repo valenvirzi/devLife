@@ -545,9 +545,9 @@ describe("resolveRandomEventChoice", () => {
     expect(result.state.player.currentEnergy).toBe(0); // clamped from -10
     expect(result.state.player.currentFocus).toBe(85);
     expect(result.state.player.programmingSkills).toBe(12);
-    // Lv1 -> Lv2 takes 100 XP; remaining 80 XP (< 250 for Lv3)
+    // Lv1 -> Lv2 takes 180 XP; remaining 0 XP (< 250 for Lv3)
     expect(result.state.player.level).toBe(2);
-    expect(result.state.player.currentXp).toBe(80);
+    expect(result.state.player.currentXp).toBe(0);
     expect(result.state.player.pendingUpgrades).toBe(1);
     expect(result.state.randomEvents.pendingEvent).toBeNull();
 

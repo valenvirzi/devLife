@@ -6,8 +6,7 @@ import type { SimGroupSummary, SimReport } from "./types";
 /**
  * Balance contract: a small, seeded sample of whole runs through the pure
  * engine, asserted loosely. Tight GDD targets that the current engine cannot
- * meet yet are `it.todo` so the gap is visible and the enabling issue is named;
- * they must be promoted to real assertions when that issue lands.
+ * meet yet must be `it.todo`; none remain (#53 signed off every target).
  *
  * Tolerances live only in `constants.ts` (`CONTRACT_GUARDS`).
  */
@@ -271,14 +270,50 @@ describe("balance simulator contract", () => {
         );
       }
     });
-  });
 
-  it.todo("first level-up lands in Week 2–4 (GDD target) — blocked by #21");
-  it.todo("15–25 level-ups per winning run (GDD target) — blocked by #21");
-  it.todo(
-    "Job Task completion costs 3–6 Work Sessions for competent play (GDD target) — blocked by #21",
-  );
-  it.todo(
-    "Course Final Project completion costs 3–8 Work Sessions for competent play (GDD target) — blocked by #23",
-  );
+    it("first level-up lands in Week 2–4 (median across all goals)", () => {
+      const weeks = targetReport.runs
+        .map((run) => run.firstLevelWeek)
+        .filter((week): week is number => week !== null)
+        .sort((x, y) => x - y);
+      const median = weeks[Math.floor(weeks.length / 2)];
+      expect(median).toBeGreaterThanOrEqual(GDD_TARGETS.firstLevelWeek.min);
+      expect(median).toBeLessThanOrEqual(GDD_TARGETS.firstLevelWeek.max);
+    });
+
+    it("15–25 level-ups per run (median per goal)", () => {
+      for (const goal of targetReport.meta.goals) {
+        const p50 = groupOf(targetReport, goal).levelsPerRun.p50;
+        expect(p50).not.toBeNull();
+        expect(p50!).toBeGreaterThanOrEqual(GDD_TARGETS.levelsPerRun.min);
+        expect(p50!).toBeLessThanOrEqual(GDD_TARGETS.levelsPerRun.max);
+      }
+    });
+
+    it("Job Task completion costs 3–6 Work Sessions (mean across goals)", () => {
+      const values = targetReport.groups.map(
+        (group) => group.tasks.sessionsPerTaskMean!,
+      );
+      const mean = values.reduce((sum, v) => sum + v, 0) / values.length;
+      expect(mean).toBeGreaterThanOrEqual(GDD_TARGETS.jobTaskSessions.min);
+      expect(mean).toBeLessThanOrEqual(GDD_TARGETS.jobTaskSessions.max);
+    });
+
+    it("Course Final Project completion costs 3–8 Work Sessions (mean across goals)", () => {
+      const values = targetReport.groups.map(
+        (group) => group.projects.sessionsPerProjectMean!,
+      );
+      const mean = values.reduce((sum, v) => sum + v, 0) / values.length;
+      expect(mean).toBeGreaterThanOrEqual(GDD_TARGETS.finalProjectSessions.min);
+      expect(mean).toBeLessThanOrEqual(GDD_TARGETS.finalProjectSessions.max);
+    });
+
+    it("first job offer is accepted by Week 6", () => {
+      for (const goal of targetReport.meta.goals) {
+        const median = groupOf(targetReport, goal).firstJobWeek.median;
+        expect(median).not.toBeNull();
+        expect(median!).toBeLessThanOrEqual(GDD_TARGETS.firstJobWeekMax);
+      }
+    });
+  });
 });

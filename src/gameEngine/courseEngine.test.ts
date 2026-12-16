@@ -129,7 +129,7 @@ describe("v1.0 course catalog, Final Project generation, and Lead career track a
         `courses:finalProjects.${course.category}.${course.tech}.${projectIndex}.description`,
       );
       expect(project.currentProgress).toBe(0);
-      expect(project.requiredProgress).toBe(100 * course.difficulty);
+      expect(project.requiredProgress).toBe(175 * course.difficulty);
       expect(project.difficulty).toBe(course.difficulty);
     }
   });
@@ -177,7 +177,7 @@ describe("enrollInCourse and dropCurrentCourse", () => {
     );
     expect(result.state.currentCourseFinalProject?.currentProgress).toBe(0);
     expect(result.state.currentCourseFinalProject?.requiredProgress).toBe(
-      100 * course.difficulty,
+      175 * course.difficulty,
     );
 
     // Input state is not mutated
@@ -285,7 +285,7 @@ describe("workOnCourseFinalProject and claimCourseFinalProjectRewards", () => {
     if (!result.ok) return;
     expect(result.sessionsCompleted).toBeGreaterThan(0);
     expect(result.isCompleted).toBe(true);
-    expect(result.progressAdded).toBe(100);
+    expect(result.progressAdded).toBe(175);
   });
 
   it("Crunch never exceeds available Energy or project completion", () => {
@@ -338,14 +338,14 @@ describe("workOnCourseFinalProject and claimCourseFinalProjectRewards", () => {
       100 - course.statImpact.energy * 2,
     );
 
-    // Session 3: clamps cleanly at requiredProgress (100)
-    const session3 = workOnCourseFinalProject(session2.state, 80);
+    // Session 3: clamps cleanly at requiredProgress (175)
+    const session3 = workOnCourseFinalProject(session2.state, 200);
     expect(session3.ok).toBe(true);
     if (!session3.ok) return;
 
     expect(session3.isCompleted).toBe(true);
-    expect(session3.progressAdded).toBe(52); // 100 - 48
-    expect(session3.state.currentCourseFinalProject?.currentProgress).toBe(100);
+    expect(session3.progressAdded).toBe(127); // 175 - 48
+    expect(session3.state.currentCourseFinalProject?.currentProgress).toBe(175);
 
     // Working again after completion returns finalProjectAlreadyCompleted
     expect(workOnCourseFinalProject(session3.state)).toEqual({
@@ -401,7 +401,7 @@ describe("workOnCourseFinalProject and claimCourseFinalProjectRewards", () => {
     });
 
     // Complete project using bonusProgress
-    const finished = workOnCourseFinalProject(enrolled.state, 90);
+    const finished = workOnCourseFinalProject(enrolled.state, 190);
     expect(finished.ok).toBe(true);
     if (!finished.ok) return;
     expect(finished.isCompleted).toBe(true);
@@ -414,8 +414,8 @@ describe("workOnCourseFinalProject and claimCourseFinalProjectRewards", () => {
     expect(claimed.rewardExp).toBe(50);
     expect(claimed.learningSkillGain).toBe(1);
     expect(claimed.state.player.skills.specializations.teamLead).toBe(15); // 10 + 5
-    expect(claimed.state.player.level).toBe(2);
-    expect(claimed.state.player.currentXp).toBe(10);
+    expect(claimed.state.player.level).toBe(1);
+    expect(claimed.state.player.currentXp).toBe(110);
     expect(claimed.state.player.learningSkills).toBe(11); // 10 + 1
     expect(claimed.state.player.completedCoursesIds).toContain(paidTier1.id);
     expect(claimed.state.currentCourse).toBeNull();
@@ -437,7 +437,7 @@ describe("workOnCourseFinalProject and claimCourseFinalProjectRewards", () => {
     expect(enrolled.ok).toBe(true);
     if (!enrolled.ok) return;
 
-    const finished = workOnCourseFinalProject(enrolled.state, 300);
+    const finished = workOnCourseFinalProject(enrolled.state, 600);
     expect(finished.ok).toBe(true);
     if (!finished.ok) return;
 
@@ -537,7 +537,7 @@ describe("advanceWeek course deadline ticking and expiry", () => {
     expect(enrolled.ok).toBe(true);
     if (!enrolled.ok) return;
 
-    const completed = workOnCourseFinalProject(enrolled.state, 90);
+    const completed = workOnCourseFinalProject(enrolled.state, 190);
     expect(completed.ok).toBe(true);
     if (!completed.ok) return;
     expect(completed.isCompleted).toBe(true);
