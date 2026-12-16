@@ -29,7 +29,6 @@ interface CompactHeaderRowProps {
   debtRisk?: boolean;
   pendingUpgrades: number;
   instant: boolean;
-  onSettingsTap: () => boolean;
   onOpenPerks: () => void;
 }
 
@@ -49,7 +48,6 @@ export default function CompactHeaderRow({
   debtRisk = false,
   pendingUpgrades,
   instant,
-  onSettingsTap,
   onOpenPerks,
 }: CompactHeaderRowProps) {
   const { t } = useTranslation();
@@ -63,7 +61,6 @@ export default function CompactHeaderRow({
         pathTo="/settings"
         className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center"
         ariaLabel={t("settings.settings")}
-        onTap={onSettingsTap}
       >
         <Settings2 className="h-5 w-5" />
       </ToggleIndexLink>

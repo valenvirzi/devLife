@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { motion } from "motion/react";
 import { useGameStore } from "../../store/useGameStore";
 import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
@@ -19,7 +19,7 @@ import MainStatHeader from "./MainStatHeader";
 import CompactHeaderRow from "./CompactHeaderRow";
 import PendingUpgradeBadge from "./PendingUpgradeBadge";
 import { useCompactHeader } from "./useCompactHeader";
-import { formatCash, nextTesterTap, type TesterTapState } from "./headerBehavior";
+import { formatCash } from "./headerBehavior";
 import { AnimatedNumber } from "../motion/AnimatedNumber";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
@@ -40,7 +40,6 @@ const Header = () => {
     activeModifiers,
     timedUpkeeps,
     openPerkDraftModal,
-    unlockAllThemes,
     weekPresentation,
     setWeekPresentation,
   } = useGameStore();
@@ -62,7 +61,6 @@ const Header = () => {
   useEffect(() => {
     if (instant) setWeekPresentation({ instant: false });
   }, [instant, setWeekPresentation]);
-  const testerTapRef = useRef<TesterTapState>({ count: 0, last: 0 });
   const xpAnchorRef = useFeedbackAnchorRef<HTMLSpanElement>(FEEDBACK_ANCHORS.xp);
   const moneyAnchorRef = useFeedbackAnchorRef<HTMLDivElement>(FEEDBACK_ANCHORS.money);
 
@@ -157,15 +155,6 @@ const Header = () => {
     srAnnouncements.push(t("header.forecast.srCourseExpiring"));
   }
 
-  // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every
-  // theme. The rule lives in headerBehavior.ts; both header modes use this handler.
-  const handleSettingsTap = () => {
-    const result = nextTesterTap(testerTapRef.current, Date.now());
-    testerTapRef.current = result.next;
-    if (result.unlock) unlockAllThemes();
-    return result.suppressNavigation;
-  };
-
   const handleOpenPerks = () => openPerkDraftModal();
 
   const mainStats = [
@@ -248,7 +237,6 @@ const Header = () => {
             debtRisk={debtThreat}
             pendingUpgrades={player.pendingUpgrades}
             instant={instant}
-            onSettingsTap={handleSettingsTap}
             onOpenPerks={handleOpenPerks}
           />
         ) : (
@@ -260,7 +248,6 @@ const Header = () => {
                     pathTo="/settings"
                     className="inline-flex min-h-11 min-w-11 items-center justify-center self-center"
                     ariaLabel={t("settings.settings")}
-                    onTap={handleSettingsTap}
                   >
                     <Settings2 className="h-6 w-6" />
                   </ToggleIndexLink>

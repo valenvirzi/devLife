@@ -5,9 +5,6 @@ import {
   formatCash,
   levelRingPercent,
   nextCompactHeader,
-  nextTesterTap,
-  TESTER_TAP_WINDOW_MS,
-  type TesterTapState,
 } from "./headerBehavior";
 
 describe("nextCompactHeader", () => {
@@ -26,47 +23,6 @@ describe("nextCompactHeader", () => {
 
   it("is full at the top of the page", () => {
     expect(nextCompactHeader(true, 0)).toBe(false);
-  });
-});
-
-describe("nextTesterTap", () => {
-  const start: TesterTapState = { count: 0, last: 0 };
-
-  function runTaps(times: number[]) {
-    let state = start;
-    return times.map((now) => {
-      const result = nextTesterTap(state, now);
-      state = result.next;
-      return result;
-    });
-  }
-
-  it("unlocks on the fourth rapid tap, and the earlier taps do not", () => {
-    const results = runTaps([1000, 1100, 1200, 1300]);
-    expect(results.map((r) => r.unlock)).toEqual([false, false, false, true]);
-  });
-
-  it("keeps the first tap as a normal navigation and the next taps on the page", () => {
-    const results = runTaps([1000, 1100, 1200, 1300]);
-    expect(results.map((r) => r.suppressNavigation)).toEqual([
-      false,
-      true,
-      true,
-      true,
-    ]);
-  });
-
-  it("starts a new streak after a pause longer than the window", () => {
-    const results = runTaps([1000, 1100, 1100 + TESTER_TAP_WINDOW_MS + 1]);
-    expect(results[2].next.count).toBe(1);
-    expect(results[2].unlock).toBe(false);
-  });
-
-  it("resets after an unlock, so a fifth tap starts again", () => {
-    const results = runTaps([1000, 1100, 1200, 1300, 1400]);
-    expect(results[3].next.count).toBe(0);
-    expect(results[4].unlock).toBe(false);
-    expect(results[4].suppressNavigation).toBe(false);
   });
 });
 
