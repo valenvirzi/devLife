@@ -3,7 +3,6 @@ import { getEffectiveWorkEnergyCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
 import { Zap } from "lucide-react";
-import { toast } from "../../store/useToastStore";
 
 const CourseFinalProject = () => {
   const { t } = useTranslation(["common", "courses", "perks", "errors"]);
@@ -30,30 +29,11 @@ const CourseFinalProject = () => {
     : false;
 
   const handleWorkOnFinalProject = () => {
-    const result = addProgressToCurrentCourseFinalProject(0);
-    if (!result.success) {
-      toast.error(
-        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
-      );
-      return;
-    }
-
-    if (result.wasCritical) {
-      toast.success(
-        t("perks:notifications.luckyBreakCrit", { bonus: result.critBonus }),
-      );
-    }
+    addProgressToCurrentCourseFinalProject(0);
   };
 
   const handleClaimRewards = () => {
-    const result = claimCompletedCourseRewards();
-    if (result.success) {
-      toast.success(t("courses:courses.rewardsClaimed"));
-    } else {
-      toast.error(
-        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
-      );
-    }
+    claimCompletedCourseRewards();
   };
   return (
     <div className="flex flex-col gap-4">

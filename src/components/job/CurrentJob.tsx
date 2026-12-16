@@ -14,7 +14,6 @@ import {
   evaluatePromotionReadiness,
 } from "../../gameEngine/jobEngine";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import RemoteTag from "../RemoteTag";
 import JobTask from "./JobTask";
 
@@ -39,35 +38,7 @@ const CurrentJob = () => {
   const promotionReadiness = evaluatePromotionReadiness(state);
 
   const handleRequestPromotion = () => {
-    const result = requestPromotion();
-    if (!result.success) {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-      return;
-    }
-
-    if (result.approved) {
-      toast.success(
-        t("jobs:promotion.approvedToast", {
-          seniority: t(`jobs:templates.levels.${result.promotedJob.seniorityLevel}`, {
-            defaultValue: result.promotedJob.seniorityLevel,
-          }),
-          title: result.promotedJob.titleKey
-            ? t(result.promotedJob.titleKey, {
-                ...result.promotedJob.titleParams,
-                defaultValue: result.promotedJob.title,
-              })
-            : result.promotedJob.title,
-          salary: result.promotedJob.salary,
-          raise: result.salaryRaise,
-        }),
-      );
-    } else {
-      toast.warning(
-        t("jobs:promotion.deniedToast", {
-          weeks: result.cooldownWeeks,
-        }),
-      );
-    }
+    requestPromotion();
   };
 
   return (

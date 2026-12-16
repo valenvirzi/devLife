@@ -6,6 +6,7 @@ import {
 } from "../../gameEngine/initialRun";
 import { isValidThemeId } from "../../gameEngine/themeUnlocks";
 import type { GameSliceCreator } from "./shared";
+import { emitFeedback } from "../../feedback/feedbackBus";
 
 /** Settings & cross-run meta actions: language, themes and the storage warning. */
 export interface MetaSlice {
@@ -45,7 +46,11 @@ export const createMetaSlice: GameSliceCreator<
       return { theme: themeId };
     }),
 
-  unlockAllThemes: () => set({ unlockedThemes: [...ALL_THEME_IDS] }),
+  unlockAllThemes: () =>
+    set(() => {
+      emitFeedback([{ type: "themesAllUnlocked" }]);
+      return { unlockedThemes: [...ALL_THEME_IDS] };
+    }),
   setSfxVolume: (value) =>
     set((state) => ({
       settings: { ...state.settings, sfxVolume: sanitizeVolume(value) },

@@ -5,8 +5,8 @@ import { extractPersistedState } from "../../gameEngine/persistence";
 import { evaluateThemeUnlocks } from "../../gameEngine/themeUnlocks";
 import { THEMES } from "../../data/themes";
 import i18n from "../../i18n/config";
-import { toast } from "../useToastStore";
 import type { GameState } from "../gameState";
+import { emitFeedback } from "../../feedback/feedbackBus";
 
 /**
  * A slice creator bound to the composed store, so each slice gets `set`/`get`
@@ -51,11 +51,12 @@ export function notifyThemeUnlocks(newlyUnlocked: readonly ThemeId[]): void {
     const themeName = i18n.t(themeDef.nameKey, {
       defaultValue: themeDef.name,
     });
-    toast.success(
-      i18n.t("themes.unlockedToast", {
-        theme: themeName,
-        defaultValue: `Theme unlocked: ${themeName}! Check Settings to try it out.`,
-      }),
-    );
+    emitFeedback([
+      {
+        type: "themeUnlocked",
+        themeId,
+        themeName,
+      },
+    ]);
   }
 }

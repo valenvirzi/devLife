@@ -14,7 +14,6 @@ import {
   getItemResaleValue,
 } from "../../gameEngine/shopEngine";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { ConfirmModal } from "../modals";
 import ShopItemVisual from "./ShopItemVisual";
 import StatImpactItem from "./StatImpactItem";
@@ -82,53 +81,12 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
 
   const handleConfirmBuy = () => {
     setConfirmMode(null);
-    const result = buyItem(item);
-    if (result.success) {
-      if (result.replacedLifestyleItem) {
-        toast.success(
-          t("shop:shop.lifestyleUpgraded", {
-            name: itemName,
-          }),
-        );
-      } else {
-        toast.success(
-          t("shop:shop.itemPurchasedNamed", {
-            name: itemName,
-          }),
-        );
-      }
-    } else {
-      toast.error(
-        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
-      );
-    }
+    buyItem(item);
   };
 
   const handleConfirmSell = () => {
     setConfirmMode(null);
-    const result = sellItem(item);
-    if (result.success) {
-      if (result.isLifestyleDowngrade) {
-        toast.warning(
-          t("shop:shop.lifestyleDowngraded", {
-            name: itemName,
-            refund: result.refund,
-            focusPenalty: result.focusPenaltyApplied,
-          }),
-        );
-      } else {
-        toast.success(
-          t("shop:shop.itemSold", {
-            name: itemName,
-            refund: result.refund,
-          }),
-        );
-      }
-    } else {
-      toast.error(
-        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
-      );
-    }
+    sellItem(item);
   };
 
   const handleCancelModal = () => {

@@ -6,7 +6,6 @@ import type {
 } from "../../gameEngine/interfaces/Perk";
 import { getPerkById, getPerkStackCount } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { Modal } from "../modals";
 
 function getBucketIcon(bucket: PerkBucket) {
@@ -51,18 +50,7 @@ const PerkDraftModal = () => {
   }
 
   const handleSelectPerk = (perk: PerkDefinition) => {
-    const result = selectPerk(perk.id);
-    if (!result.success) {
-      toast.error(t(`errors:${result.error}`, { defaultValue: t("errors:unknown") }));
-      return;
-    }
-
-    toast.success(
-      t("perks:notifications.perkAcquired", {
-        name: t(perk.nameKey),
-        effect: t(perk.effectSummaryKey),
-      }),
-    );
+    selectPerk(perk.id);
   };
 
   return (

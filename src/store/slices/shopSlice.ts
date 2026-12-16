@@ -15,6 +15,7 @@ import {
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
+import { emitFeedback } from "../../feedback/feedbackBus";
 
 /** Shop actions: buying, reselling and consuming items. */
 export interface ShopSlice {
@@ -27,11 +28,13 @@ export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
   buyItem: (shopItem: ShopItem): BuyItemActionResult => {
     const result = buyShopItemTransition(get(), shopItem);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
+    emitFeedback([{ type: "purchase", itemName: shopItem.name, cost: result.costPaid }]);
     return {
       success: true,
       costPaid: result.costPaid,
@@ -42,12 +45,14 @@ export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
   sellItem: (shopItem: ShopItem): SellItemActionResult => {
     const result = sellShopItemTransition(get(), shopItem);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
+    emitFeedback([{ type: "sale", itemName: shopItem.name, refund: result.refund }]);
     return {
       success: true,
       refund: result.refund,
@@ -59,9 +64,15 @@ export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
   consumeItem: (shopItem: ShopItem): ConsumeItemActionResult => {
     const result = consumeShopItemTransition(get(), shopItem);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     set({ player: result.state.player });
+    emitFeedback([
+      { type: "consume", itemName: shopItem.name, energyDelta: result.energyDelta, focusDelta: result.focusDelta },
+      { type: "statDelta", stat: "energy", amount: result.energyDelta },
+      { type: "statDelta", stat: "focus", amount: result.focusDelta },
+    ]);
     return {
       success: true,
       energyDelta: result.energyDelta,

@@ -17,12 +17,8 @@ import {
 import { useTranslation } from "react-i18next";
 import { getSortedJobRequirements } from "../../gameEngine/getSortedJobRequirements";
 import type { Job } from "../../gameEngine/interfaces/Job";
-import {
-  calculateJobApplicationOdds,
-  type ApplicationGap,
-} from "../../gameEngine/jobApplications";
+import { calculateJobApplicationOdds } from "../../gameEngine/jobApplications";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { Modal } from "../modals";
 import RemoteTag from "../RemoteTag";
 
@@ -77,40 +73,6 @@ const JobOfferCard = ({ job }: { job: Job }) => {
   const requirementsList = getSortedJobRequirements(player, job.requirements);
   const odds = calculateJobApplicationOdds(player, job);
 
-  const formatGapMessage = (gap: ApplicationGap): string => {
-    switch (gap.kind) {
-      case "experience":
-        return t("jobs:application.gapExperience", {
-          current: gap.current,
-          required: gap.required,
-        });
-      case "programmingSkills":
-        return t("jobs:application.gapProgramming", {
-          current: gap.current,
-          required: gap.required,
-        });
-      case "skill": {
-        const skillName = gap.skillKey
-          ? t(`skills.${gap.skillKey}`, { defaultValue: gap.skillKey })
-          : "";
-        return t("jobs:application.gapSkill", {
-          skill: skillName,
-          current: gap.current,
-          required: gap.required,
-        });
-      }
-      case "competition":
-        return t("jobs:application.gapCompetition", {
-          applicants: gap.current,
-        });
-      case "softSkills":
-      default:
-        return t("jobs:application.gapSoftSkills", {
-          current: gap.current,
-        });
-    }
-  };
-
   const handleApply = () => {
     if (job.applicationStatus === "offered") {
       setIsOfferModalOpen(true);
@@ -118,61 +80,23 @@ const JobOfferCard = ({ job }: { job: Job }) => {
     }
 
     const result = applyToJob(job.id);
-    if (!result.success) {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-      return;
-    }
-
-    if (result.accepted) {
+    if (result.success && result.accepted) {
       setIsOfferModalOpen(true);
-    } else {
-      const gapText = formatGapMessage(result.biggestGap);
-      toast.warning(
-        t("jobs:application.rejectedToast", {
-          company: job.company,
-          focusLoss: result.focusPenalty,
-          gap: gapText,
-        }),
-      );
     }
   };
 
   const handleAcceptOffer = () => {
     setIsOfferModalOpen(false);
-    const result = acceptJobOffer(job.id);
-    if (result.success) {
-      toast.success(
-        t("jobs:application.acceptedToast", {
-          seniority: t(`jobs:templates.levels.${job.seniorityLevel}`, {
-            defaultValue: job.seniorityLevel,
-          }),
-          title: job.titleKey
-            ? t(job.titleKey, {
-                ...job.titleParams,
-                defaultValue: job.title,
-              })
-            : job.title,
-          company: job.company,
-        }),
-      );
-    } else {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-    }
+    acceptJobOffer(job.id);
   };
 
   const handleDeclineOffer = () => {
     setIsOfferModalOpen(false);
-    const result = declineJobOffer(job.id);
-    if (result.success) {
-      toast.info(t("jobs:application.declinedToast", { company: job.company }));
-    }
+    declineJobOffer(job.id);
   };
 
   const handleBookmarkJob = () => {
-    const result = toggleBookmarkJob(job.id);
-    if (!result.success) {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-    }
+    toggleBookmarkJob(job.id);
   };
 
   const isContract = !!job.duration;
