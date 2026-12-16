@@ -1,0 +1,67 @@
+{
+  "focusButton": "Enfoque",
+  "focusSession": "Sesión de Enfoque",
+  "focusCost": "{{energy}} de Energía + {{focus}} de Enfoque",
+  "focusHint": "Juega una ronda corta para ganar progreso extra. Cuesta más Enfoque, y más si fallas.",
+  "streak": "Racha de Enfoque {{count}}",
+  "streakTitle": "{{count}} rondas seguidas con B o mejor: +{{bonus}}% de progreso extra",
+  "reason": {
+    "notEnoughEnergy": "Necesitas {{cost}} de Energía",
+    "notEnoughFocus": "Necesitas {{cost}} de Enfoque"
+  },
+  "host": {
+    "dialogLabel": "Sesión de Enfoque",
+    "rules": "Cómo se juega",
+    "start": "Empezar",
+    "cancel": "Cancelar",
+    "leave": "Salir (cuenta como F)",
+    "countdown": "Empieza en {{count}}",
+    "go": "¡Ya!",
+    "timeLeft": "Tiempo restante",
+    "extendedTime": "Tiempo extendido activado: +50% de tiempo, mejor nota A.",
+    "tapAssist": "Asistencia de toques activada: mantén pulsado para tocar solo, mejor nota B.",
+    "noMinigames": "Todavía no hay minijuegos disponibles.",
+    "close": "Cerrar",
+    "error": "No se pudo completar esta sesión.",
+    "continue": "Continuar"
+  },
+  "results": {
+    "title": "Resultado de la ronda",
+    "grade": "Nota {{grade}}",
+    "score": "Puntaje {{score}}%",
+    "base": "Progreso base",
+    "bonus": "Progreso extra",
+    "streakBonus": "Incluye +{{percent}}% por racha",
+    "streakUp": "Racha de Enfoque {{count}}",
+    "streakReset": "Racha de Enfoque perdida",
+    "streakNone": "Aún sin racha",
+    "focusSpent": "-{{count}} de Enfoque",
+    "xpBurst": "Ráfaga de racha: +{{count}} XP",
+    "streakMilestone": "¡Hito de racha alcanzado!",
+    "newBest": "Nuevo récord personal",
+    "progress": "Progreso",
+    "left": "Saliste antes de tiempo: nota F.",
+    "grades": {
+      "S": "Impecable",
+      "A": "Genial",
+      "B": "Bien",
+      "C": "Flojo",
+      "F": "Fallido"
+    }
+  },
+  "settings": {
+    "title": "Minijuegos",
+    "enabled": "Minijuegos",
+    "enabledHint": "Muestra el botón de Enfoque en Tareas y Proyectos Finales. Trabajar normal siempre está disponible.",
+    "extendedTime": "Tiempo extendido",
+    "extendedTimeHint": "+50% de tiempo por ronda. La mejor nota posible es A.",
+    "tapAssist": "Asistencia de toques",
+    "tapAssistHint": "Mantén pulsado para tocar solo en juegos de pulsar rápido. La mejor nota posible es B."
+  },
+  "debugTap": {
+    "title": "Toque de depuración",
+    "rules": "Ronda de prueba para desarrollo. Toca el botón hasta llenar la barra.",
+    "tap": "Tocar",
+    "taps": "{{count}} / {{target}}"
+  }
+}

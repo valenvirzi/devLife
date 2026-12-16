@@ -59,15 +59,23 @@ Minigames return a normalized `performance` in [0, 1]. The pure engine maps it t
 
 ```
 src/gameEngine/minigames/
-  focusedSession.ts      // pure: grade from performance, bonus calc, streak update, focus cost, pool draw
-  focusedSession.test.ts
-  registry.ts            // MinigameDefinition[]
+  focusedSession.ts      // pure: grade from performance, bonus calc, streak update, focus cost, resolveFocusedSession
+  pool.ts                // pure: MinigameDefinition, pool draw, seeded rng, payoff multiplier
+  registry.ts            // MinigameDefinition[] (one definition per minigame)
 src/components/minigames/
-  FocusedSessionHost.tsx // draw, rules, countdown, timer, results; wires engine
+  FocusedSessionHost.tsx // draw, rules, countdown, timer, results; wires engine through the store
+  FocusButton.tsx        // Focus button + streak chip on the work cards
+  components.ts          // id -> { Component, Demo? } (one line per minigame)
   <minigameId>/          // Component.tsx + score.ts (+ score.test.ts) per minigame
+src/data/codeVocabulary.ts // keywords, answers, valid guesses and symbols per course tech
 ```
 
-- `MinigameDefinition`: `id`, `titleKey`, `rulesKey`, `pools: ("jobTask" | "finalProject" | …)[]`, `durationFor(difficulty)`, `difficultyParams(difficulty, techKey?)`, `payoffMultiplier?`, `variants?`, `assist?`, and a component taking `{ params, seed, onFinish(performance) }`.
+**Adding a minigame:** add its `MinigameDefinition` to `registry.ts`, add its folder under `components/minigames/`, and add one line to `components.ts`. The host, pool draw, grading, streak and results need no changes. `debugTap` (dev flag only, never drawn in production builds) is the pipeline test.
+
+- `MinigameDefinition`: `id`, `titleKey`, `rulesKey`, `pools: ("jobTask" | "finalProject" | …)[]`, `durationFor(difficulty)`, `difficultyParams(difficulty, techKey?)`, `payoffMultiplier?`, `variants?`, `assist?: "tapAssist"`, `devOnly?`, and a component (registered in `components.ts`) taking `{ params, seed, durationMs, assist, techKey, onFinish(performance) }`.
+- **Cost timing:** Energy and Focus are charged when the round ends, together with the result, so a reload mid-round never loses resources. The Focus button needs Energy for one session and 5 Focus up front. Leaving during play reports F (−10 Focus total); cancelling at the rules or countdown screen is free.
+- **Streak bonus** uses the streak entering the round: `bonus = base × grade multiplier × (1 + streak bonus) × payoff multiplier`, rounded to whole progress points. The XP burst (+50 × tier, tier = task or Final Project difficulty) fires once when the streak reaches 5.
+- **Assists** stack to the lowest cap: Extended time caps at A, Tap assist (only for definitions with `assist: "tapAssist"`; also switched on by Extended time for them) caps at B.
 - **Deterministic:** a round receives a seed, so tests and replays are reproducible.
 - **Pool draw** (pure, tested): eligible = minigames in the pool + unlocked variants; uniform random; never repeat the last `minigameId`.
 - Components own only input and rendering. Scoring normalisation lives in each minigame's pure `score.ts`.

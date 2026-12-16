@@ -2,6 +2,7 @@ import type { PersistedGameState } from "../gameEngine/initialRun";
 import type { CareerSlice } from "./slices/careerSlice";
 import type { LearningSlice } from "./slices/learningSlice";
 import type { MetaSlice } from "./slices/metaSlice";
+import type { MinigameSlice } from "./slices/minigameSlice";
 import type { RunSlice } from "./slices/runSlice";
 import type { ShopSlice } from "./slices/shopSlice";
 import type { UiSlice } from "./slices/uiSlice";
@@ -17,4 +18,5 @@ export interface GameState
     LearningSlice,
     ShopSlice,
     MetaSlice,
+    MinigameSlice,
     UiSlice {}

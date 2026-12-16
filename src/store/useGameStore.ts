@@ -12,6 +12,7 @@ import type { PersistedGameState } from "../gameEngine/initialRun";
 import { createCareerSlice } from "./slices/careerSlice";
 import { createLearningSlice } from "./slices/learningSlice";
 import { createMetaSlice } from "./slices/metaSlice";
+import { createMinigameSlice } from "./slices/minigameSlice";
 import { createRunSlice } from "./slices/runSlice";
 import { createShopSlice } from "./slices/shopSlice";
 import { createUiSlice } from "./slices/uiSlice";
@@ -43,6 +44,7 @@ export const useGameStore = create<GameState>()(
       ...createLearningSlice(...args),
       ...createShopSlice(...args),
       ...createMetaSlice(...args),
+      ...createMinigameSlice(...args),
       ...createUiSlice(...args),
     }),
     {

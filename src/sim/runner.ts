@@ -45,11 +45,20 @@ import {
   DEFAULT_FOCUSED_SESSION_CHANCE,
   DEFAULT_GRADE_DISTRIBUTION,
   DEFAULT_SAMPLE_INTERVAL_WEEKS,
-  GRADE_PAYOFF_MULTIPLIER,
   MAX_ACTIONS_PER_WEEK,
   SIM_GRADES,
   type SimGrade,
 } from "./constants";
+import {
+  FOCUS_COST,
+  calculateBonusProgress,
+  getContextBaseProgress,
+  getFocusCost,
+  recordMinigameStats,
+  updateStreak,
+  type MinigameContext,
+} from "../gameEngine/minigames/focusedSession";
+import { clampStatValue } from "../gameEngine/playerStatsFunctions";
 import { createSeededRng, type Rng } from "./rng";
 import {
   getCourseById,
@@ -148,18 +157,70 @@ function pickGrade(
   return "F";
 }
 
+interface FocusedRoll {
+  grade: SimGrade;
+  bonusProgress: number;
+}
+
+/**
+ * Rolls a simulated Focused Session with the engine's own payoff rules (grade
+ * multiplier, streak bonus). It only happens when the player can pay the Focus
+ * cost, like the Focus button's disabled-with-reason in the app.
+ */
 function rollFocusedSession(
   ctx: StrategyContext,
-  baseProgress: number,
+  state: PersistedGameState,
+  context: MinigameContext,
   tracker: Tracker,
   gradeDistribution: Record<SimGrade, number>,
-): number {
-  if (ctx.focusedSessionChance <= 0) return 0;
-  if (ctx.rng() >= ctx.focusedSessionChance) return 0;
+): FocusedRoll | null {
+  if (ctx.focusedSessionChance <= 0) return null;
+  if (state.player.currentFocus < FOCUS_COST) return null;
+  if (ctx.rng() >= ctx.focusedSessionChance) return null;
 
   const grade = pickGrade(ctx.rng, gradeDistribution);
   tracker.gradeCounts[grade] += 1;
-  return Math.round(baseProgress * GRADE_PAYOFF_MULTIPLIER[grade]);
+  return {
+    grade,
+    bonusProgress: calculateBonusProgress({
+      baseProgress: getContextBaseProgress(state, context),
+      grade,
+      streak: state.focusStreak,
+    }),
+  };
+}
+
+/** Charges the Focus cost and updates the streak and run stats after the round. */
+function settleFocusedSession(
+  state: PersistedGameState,
+  roll: FocusedRoll | null,
+): PersistedGameState {
+  if (!roll) return state;
+  const streak = updateStreak(
+    state.focusStreak,
+    state.minigameStats.bestStreak,
+    roll.grade,
+  );
+  const focusSpent = Math.min(
+    state.player.currentFocus,
+    getFocusCost(roll.grade),
+  );
+  return {
+    ...state,
+    player: {
+      ...state.player,
+      currentFocus: clampStatValue(
+        state.player.currentFocus - focusSpent,
+        state.player.focusMax,
+      ),
+    },
+    focusStreak: streak.streak,
+    minigameStats: recordMinigameStats(
+      state.minigameStats,
+      roll.grade,
+      streak.bestStreak,
+    ),
+  };
 }
 
 function trackLevel(state: PersistedGameState, tracker: Tracker): void {
@@ -251,16 +312,17 @@ function executeAction(
       return result.state;
     }
     case "workJobTask": {
-      const bonusProgress = rollFocusedSession(
+      const roll = rollFocusedSession(
         ctx,
-        state.player.programmingSkills,
+        state,
+        "jobTask",
         tracker,
         gradeDistribution,
       );
-      const result = workOnJobTask(state, bonusProgress, ctx.rng);
+      const result = workOnJobTask(state, roll?.bonusProgress ?? 0, ctx.rng);
       if (!result.ok) return state;
       tracker.jobTaskSessions += 1;
-      return result.state;
+      return settleFocusedSession(result.state, roll);
     }
     case "claimJobTask": {
       const result = claimJobTaskReward(state, ctx.rng);
@@ -273,16 +335,21 @@ function executeAction(
       return result.ok ? result.state : state;
     }
     case "workFinalProject": {
-      const bonusProgress = rollFocusedSession(
+      const roll = rollFocusedSession(
         ctx,
-        state.player.learningSkills,
+        state,
+        "finalProject",
         tracker,
         gradeDistribution,
       );
-      const result = workOnCourseFinalProject(state, bonusProgress, ctx.rng);
+      const result = workOnCourseFinalProject(
+        state,
+        roll?.bonusProgress ?? 0,
+        ctx.rng,
+      );
       if (!result.ok) return state;
       tracker.finalProjectSessions += 1;
-      return result.state;
+      return settleFocusedSession(result.state, roll);
     }
     case "claimCourse": {
       const result = claimCourseFinalProjectRewards(state);
