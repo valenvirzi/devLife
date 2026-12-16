@@ -95,7 +95,10 @@ const CommitMatch = ({
       finishedRef.current = true;
       const current = stateRef.current;
       onFinish(commitMatchPerformance(current.score, targetScore), {
-        counters: { commitsMatched: current.correctCount },
+        counters: {
+          commitsMatched: current.correctCount,
+          ...(current.bestCombo >= 20 ? { commitCombo20: 1 } : {}),
+        },
       });
     }, durationMs);
 

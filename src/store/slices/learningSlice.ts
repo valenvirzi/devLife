@@ -13,10 +13,10 @@ import type {
   WorkProjectActionResult,
 } from "../actionResults";
 import {
-  notifyThemeUnlocks,
+  notifyAchievementUnlocks,
   notifySkillGains,
   notifyWorkSession,
-  toThemeUnlockPatch,
+  toAchievementPatch,
   type GameSliceCreator,
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
@@ -149,9 +149,9 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(checked.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([{ type: "courseComplete", courseName: completedCourseName, xp: result.rewardExp }]);
     if (checked.state.player.level > levelBefore) {
       emitFeedback([{ type: "levelUp", level: checked.state.player.level }]);

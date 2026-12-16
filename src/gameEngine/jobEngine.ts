@@ -6,7 +6,9 @@ import { updateRunPeakMetrics } from "./careerLifecycle";
 import { getSortedJobRequirements } from "./getSortedJobRequirements";
 import type { CareerRunState } from "./initialRun";
 import type { ConversionOffer, Job } from "./interfaces/Job";
+import type { RunStats } from "./interfaces/Persistence";
 import type { Player } from "./interfaces/Player";
+import { bumpRunStat } from "./runStats";
 import type { Task } from "./interfaces/Task";
 import { calculateJobApplicationOdds } from "./jobApplications";
 import { buildJobFromTemplateAndCompany } from "./jobsGeneration";
@@ -422,6 +424,7 @@ export function acceptConversionOffer<T extends CareerRunState>(
       promotionsEarned: state.promotionsEarned + 1,
       promotionCooldownWeeks: 0,
       pendingConversionOffer: null,
+      stats: bumpRunStat(state.stats, "conversions"),
       availableJobs: state.availableJobs.filter(
         (job) => job.id !== offer.offeredJob.id,
       ),
@@ -633,6 +636,16 @@ export function crunchJobTask<T extends CareerRunState>(
   );
 }
 
+/** Run stats after a claimed task: final-Week finishes and Rubber Duck tasks. */
+function trackClaimedTask(state: CareerRunState, task: Task): RunStats {
+  let stats = state.stats;
+  if (task.duration <= 1) stats = bumpRunStat(stats, "finalWeekTasks");
+  if (state.player.ownedPassiveItemsIds.some((id) => id.includes("Rubber Duck"))) {
+    stats = bumpRunStat(stats, "duckTasks");
+  }
+  return stats;
+}
+
 export function claimJobTaskReward<T extends CareerRunState>(
   state: T,
   rng: () => number = Math.random,
@@ -716,6 +729,7 @@ export function claimJobTaskReward<T extends CareerRunState>(
       currentJobTask: newTask,
       currentJobCompletedTasks: state.currentJobCompletedTasks + 1,
       totalTasksCompleted: state.totalTasksCompleted + 1,
+      stats: trackClaimedTask(state, task),
     },
   };
 }

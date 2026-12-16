@@ -25,10 +25,10 @@ import type {
   WorkTaskActionResult,
 } from "../actionResults";
 import {
-  notifyThemeUnlocks,
+  notifyAchievementUnlocks,
   notifySkillGains,
   notifyWorkSession,
-  toThemeUnlockPatch,
+  toAchievementPatch,
   type GameSliceCreator,
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
@@ -95,9 +95,9 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(checked.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     const acceptedJob = get().availableJobs.find((job) => job.id === jobId);
     emitFeedback([{
       type: "hired",
@@ -260,9 +260,9 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(result.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([{
       type: "taskClaimed",
       xp: result.totalXp,
@@ -298,9 +298,9 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
     const checked = result.approved
       ? checkImmediateCareerGoalVictory(result.state)
       : { state: result.state };
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(checked.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     if (result.approved) {
       emitFeedback([{
         type: "promoted",
@@ -331,9 +331,9 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(checked.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([{
       type: "promoted",
       company: result.offer.company,

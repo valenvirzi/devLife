@@ -13,8 +13,8 @@ import type {
   SellItemActionResult,
 } from "../actionResults";
 import {
-  notifyThemeUnlocks,
-  toThemeUnlockPatch,
+  notifyAchievementUnlocks,
+  toAchievementPatch,
   type GameSliceCreator,
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
@@ -41,9 +41,9 @@ export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
       emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(result.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([{ type: "purchase", itemName: shopItem.name, cost: result.costPaid }]);
     return {
       success: true,
@@ -59,9 +59,9 @@ export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(checked.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([
       {
         type: "sale",
@@ -96,9 +96,9 @@ export const createShopSlice: GameSliceCreator<ShopSlice> = (set, get) => ({
       emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(result.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([{ type: "saleUndone", itemName: item.name }]);
     return {
       success: true,

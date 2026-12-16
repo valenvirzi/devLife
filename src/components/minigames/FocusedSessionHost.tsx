@@ -41,6 +41,8 @@ interface RoundPlan {
   durationMs: number;
   assist: FocusedSessionAssist;
   payoffMultiplier: number;
+  /** Difficulty or tier the round was drawn at (counted for S-grade achievements). */
+  difficulty: number;
   techKey?: string;
 }
 
@@ -91,6 +93,7 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
       durationMs: scaleDuration(definition.durationFor(difficulty), assist),
       assist,
       payoffMultiplier: getPayoffMultiplier(definition, draw.variantId),
+      difficulty,
       techKey,
     };
   });
@@ -113,6 +116,7 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
         variantId: plan.variantId,
         modeKey: meta?.modeKey ?? null,
         counters: meta?.counters,
+        difficulty: plan.difficulty,
         performance,
         assist: plan.assist,
         payoffMultiplier: plan.payoffMultiplier,

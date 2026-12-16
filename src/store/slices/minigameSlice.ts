@@ -7,9 +7,9 @@ import {
 import { emitFeedback } from "../../feedback/feedbackBus";
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
 import {
-  notifyThemeUnlocks,
+  notifyAchievementUnlocks,
   notifyWorkSession,
-  toThemeUnlockPatch,
+  toAchievementPatch,
   type GameSliceCreator,
 } from "./shared";
 
@@ -40,9 +40,9 @@ export const createMinigameSlice: GameSliceCreator<MinigameSlice> = (
       return { success: false, error: result.error };
     }
     const { summary } = result;
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(result.state);
     set({ ...patch, lastMinigameId: input.minigameId });
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
 
     const anchor =
       input.context === "jobTask"

@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Briefcase, Palette, TrendingUp, type LucideIcon } from "lucide-react";
+import { Briefcase, Palette, Trophy, TrendingUp, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { RevealIcon } from "../../feedback/celebrationMap";
@@ -16,6 +16,7 @@ const ICON: Record<RevealIcon, LucideIcon> = {
   hired: Briefcase,
   promoted: TrendingUp,
   theme: Palette,
+  achievement: Trophy,
 };
 
 /** Stage 1 (icon pop) lands after the title has settled. */

@@ -12,6 +12,7 @@ import {
   type PersistedGameState,
   type SupportedLanguage,
 } from "./initialRun";
+import { TRACKED_RUN_STAT_KEYS } from "./runStats";
 import type { CareerGoalId, CareerRunStatus } from "./interfaces/CareerGoal";
 import type { CareerScorecard } from "./interfaces/CareerScorecard";
 import type { Course } from "./interfaces/Course";
@@ -34,7 +35,7 @@ import type {
   ScheduledEvent,
   TimedUpkeep,
 } from "./interfaces/Persistence";
-import { isValidThemeId } from "./themeUnlocks";
+import { isValidThemeId } from "./achievements";
 
 export const GAME_STORAGE_KEY = "dev-life-game-state";
 export const PERSISTENCE_VERSION = 2;
@@ -539,6 +540,11 @@ function sanitizeRunStats(value: unknown): RunStats {
     decompressCount: sanitizeNonNegativeInteger(value.decompressCount),
     consumablesUsed: sanitizeNonNegativeInteger(value.consumablesUsed),
     companiesWorked: sanitizeStringArray(value.companiesWorked),
+    ...Object.fromEntries(
+      TRACKED_RUN_STAT_KEYS.filter((key) => value[key] !== undefined).map(
+        (key) => [key, sanitizeNonNegativeInteger(value[key])],
+      ),
+    ),
   };
 }
 

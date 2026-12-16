@@ -52,6 +52,29 @@ describe("feedbackToReveal", () => {
     expect(deps.equipTheme).not.toHaveBeenCalled();
   });
 
+  it("reveals an achievement and offers Equip now when its reward is a theme", () => {
+    const deps = actions();
+    const reveal = feedbackToReveal(
+      { type: "achievementUnlocked", achievementId: "ticketMachine" },
+      deps,
+    );
+    expect(reveal).toMatchObject({ icon: "achievement" });
+    expect(reveal?.actions).toHaveLength(2);
+    reveal?.actions[0].onClick();
+    expect(deps.equipTheme).toHaveBeenCalledWith("crt-terminal");
+  });
+
+  it("reveals a reward-less achievement with a single Continue action", () => {
+    const reveal = feedbackToReveal(
+      { type: "achievementUnlocked", achievementId: "closeCall" },
+      actions(),
+    );
+    expect(reveal?.actions).toHaveLength(1);
+    expect(
+      feedbackToReveal({ type: "achievementUnlocked", achievementId: "nope" }, actions()),
+    ).toBeNull();
+  });
+
   it("returns no reveal for events outside Tier 3", () => {
     const others: FeedbackEvent[] = [
       { type: "taskClaimed", xp: 10, bonusXp: 0, learningBonusPercent: 0, softSkills: 0, learningSkills: 0 },

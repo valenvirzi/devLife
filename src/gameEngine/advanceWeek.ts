@@ -20,6 +20,7 @@ import {
   getEffectiveWeeklySalary,
 } from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
+import { bumpRunStat } from "./runStats";
 import { rollRandomEventForWeek } from "./randomEvents";
 import {
   calculateWeeklyExpenseBreakdown,
@@ -231,8 +232,28 @@ export function advanceWeek<T extends CareerRunState>(
     });
   }
 
+  let nextStats = postTickState.stats;
+  if (state.currentJob && !postTickState.currentJob) {
+    nextStats = { ...nextStats, hasBeenFired: 1, firedWeek: state.currentWeek };
+  }
+  if (postTickState.currentJob?.seniorityLevel === "Intern") {
+    nextStats = bumpRunStat(nextStats, "internWeeks");
+  }
+  if (nextConsecutiveZeroFocusWeeks > state.consecutiveZeroFocusWeeks) {
+    nextStats = bumpRunStat(nextStats, "burnoutWarnings");
+  } else if (
+    nextConsecutiveZeroFocusWeeks === 0 &&
+    state.consecutiveZeroFocusWeeks > 0
+  ) {
+    nextStats = bumpRunStat(nextStats, "closeCalls");
+  }
+  if (nextConsecutiveDebtWeeks === 0 && state.consecutiveDebtWeeks >= 2) {
+    nextStats = bumpRunStat(nextStats, "debtRecoveries");
+  }
+
   const trackedState: T = {
     ...postTickState,
+    stats: nextStats,
     consecutiveZeroFocusWeeks: nextConsecutiveZeroFocusWeeks,
     consecutiveDebtWeeks: nextConsecutiveDebtWeeks,
   };

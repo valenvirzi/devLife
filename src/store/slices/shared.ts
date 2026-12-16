@@ -1,10 +1,7 @@
 import type { StateCreator } from "zustand";
-import type { ThemeId } from "../../gameEngine/interfaces/Theme";
 import type { PersistedGameState } from "../../gameEngine/initialRun";
 import { extractPersistedState } from "../../gameEngine/persistence";
-import { evaluateThemeUnlocks } from "../../gameEngine/themeUnlocks";
-import { THEMES } from "../../data/themes";
-import i18n from "../../i18n/config";
+import { evaluateAchievements } from "../../gameEngine/achievements";
 import type { GameState } from "../gameState";
 import { emitFeedback } from "../../feedback/feedbackBus";
 
@@ -16,7 +13,8 @@ export type GameSliceCreator<Slice> = StateCreator<GameState, [], [], Slice>;
 
 export interface PersistedPatch {
   patch: PersistedGameState;
-  newlyUnlocked: ThemeId[];
+  /** Achievement ids unlocked by this transition (rewards are already in `patch`). */
+  newlyUnlocked: string[];
 }
 
 /**
@@ -30,35 +28,31 @@ export function toPersistedPatch(
 }
 
 /**
- * Evaluates theme unlocks on a transition result and returns the persisted patch
- * plus the theme ids unlocked by it. Actions then do `set(patch)` and
- * `notifyThemeUnlocks(newlyUnlocked)`, so the theme-unlock wiring lives in one place.
+ * Evaluates achievements on a transition result and returns the persisted patch
+ * plus the achievement ids unlocked by it. Actions then do `set(patch)` and
+ * `notifyAchievementUnlocks(newlyUnlocked)`, so the unlock wiring lives in one place.
  */
-export function toThemeUnlockPatch<T extends PersistedGameState>(
+export function toAchievementPatch<T extends PersistedGameState>(
   state: T,
 ): PersistedPatch {
-  const { state: unlockedState, newlyUnlocked } = evaluateThemeUnlocks(state);
+  const { state: evaluated, newlyUnlocked } = evaluateAchievements(state);
   return {
-    patch: toPersistedPatch(unlockedState),
+    patch: toPersistedPatch(evaluated),
     newlyUnlocked,
   };
 }
 
-export function notifyThemeUnlocks(newlyUnlocked: readonly ThemeId[]): void {
-  for (const themeId of newlyUnlocked) {
-    const themeDef = THEMES[themeId];
-    if (!themeDef) continue;
-    const themeName = i18n.t(themeDef.nameKey, {
-      defaultValue: themeDef.name,
-    });
-    emitFeedback([
-      {
-        type: "themeUnlocked",
-        themeId,
-        themeName,
-      },
-    ]);
-  }
+/** Fires one `achievementUnlocked` feedback event per unlock (the reveal shows its reward). */
+export function notifyAchievementUnlocks(
+  newlyUnlocked: readonly string[],
+): void {
+  if (newlyUnlocked.length === 0) return;
+  emitFeedback(
+    newlyUnlocked.map((achievementId) => ({
+      type: "achievementUnlocked" as const,
+      achievementId,
+    })),
+  );
 }
 
 export function notifySkillGains(

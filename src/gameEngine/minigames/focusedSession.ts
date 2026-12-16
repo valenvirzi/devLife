@@ -357,6 +357,8 @@ export interface FocusedSessionInput {
   modeKey?: string | null;
   /** Optional cross-run achievement counter increments to record in meta state. */
   counters?: Readonly<Record<string, number>>;
+  /** Round difficulty or tier; S grades are counted per difficulty for achievements. */
+  difficulty?: number;
   performance: number;
   assist?: FocusedSessionAssist;
   payoffMultiplier?: number;
@@ -485,10 +487,18 @@ export function resolveFocusedSession<T extends FocusedSessionState>(
   const bests = recordMinigameBest(state.minigameBests, bestKey, performance);
 
   let nextAchievements = state.achievements;
-  if (input.counters && state.achievements) {
+  const roundCounters: Record<string, number> = { ...input.counters };
+  if (grade === "S") {
+    const gradeKey = `gradeS:${input.minigameId}`;
+    roundCounters[gradeKey] = 1;
+    if (input.difficulty !== undefined) {
+      roundCounters[`${gradeKey}:d${input.difficulty}`] = 1;
+    }
+  }
+  if (state.achievements) {
     const mergedCounters = { ...state.achievements.counters };
     let changed = false;
-    for (const [key, delta] of Object.entries(input.counters)) {
+    for (const [key, delta] of Object.entries(roundCounters)) {
       if (Number.isFinite(delta) && delta > 0) {
         mergedCounters[key] = (mergedCounters[key] ?? 0) + Math.floor(delta);
         changed = true;

@@ -1,7 +1,9 @@
 import { updateRunPeakMetrics } from "./careerLifecycle";
 import type { CareerRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
+import type { RunStats } from "./interfaces/Persistence";
 import type { Player } from "./interfaces/Player";
+import { bumpRunStat, getRunStat, recordCompanyWorked } from "./runStats";
 import { getAggregatedPerkEffects } from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
 import { generateTask } from "./taskGeneration";
@@ -293,6 +295,22 @@ export function applyToJobOffer<T extends CareerRunState>(
   };
 }
 
+export const QUICK_RECOVERY_WEEKS = 4;
+
+/** Records the company and a quick recovery (a job found soon after being fired). */
+function trackAcceptedJob(state: CareerRunState, job: Job): RunStats {
+  let stats = recordCompanyWorked(state.stats, job.company);
+  const firedWeek = getRunStat(stats, "firedWeek");
+  if (
+    getRunStat(stats, "hasBeenFired") > 0 &&
+    state.currentWeek - firedWeek <= QUICK_RECOVERY_WEEKS
+  ) {
+    stats = bumpRunStat(stats, "quickRecoveries");
+    stats = { ...stats, hasBeenFired: 0 };
+  }
+  return stats;
+}
+
 export function acceptJobOffer<T extends CareerRunState>(
   state: T,
   jobId: string,
@@ -330,6 +348,7 @@ export function acceptJobOffer<T extends CareerRunState>(
       currentJobCompletedTasks: 0,
       promotionCooldownWeeks: 0,
       pendingConversionOffer: null,
+      stats: trackAcceptedJob(state, cleanJob),
       availableJobs: state.availableJobs.filter((offer) => offer.id !== jobId),
     },
     cleanJob,

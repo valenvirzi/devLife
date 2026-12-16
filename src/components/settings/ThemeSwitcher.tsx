@@ -1,6 +1,7 @@
 import { Check, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { THEMES } from "../../data/themes";
+import { getAchievementForTheme } from "../../gameEngine/achievements";
 import { ALL_THEME_IDS } from "../../gameEngine/interfaces/Theme";
 import { useGameStore } from "../../store/useGameStore";
 
@@ -22,6 +23,7 @@ export function ThemeSwitcher() {
           const isUnlocked = unlockedThemes.includes(themeId);
           const isSelected = theme === themeId;
           const { colors, preview } = themeData;
+          const unlockingAchievement = getAchievementForTheme(themeId);
 
           return (
             <li key={themeId}>
@@ -108,10 +110,12 @@ export function ThemeSwitcher() {
                   <p className="text-text-muted text-xs">
                     {t(themeData.descriptionKey)}
                   </p>
-                  {!isUnlocked && themeData.unlockRequirementKey && (
+                  {!isUnlocked && unlockingAchievement && (
                     <p className="text-warning text-xs font-medium">
                       {t("themes.unlockHintLabel")}:{" "}
-                      {t(themeData.unlockRequirementKey)}
+                      {t(`achievements:achievements.items.${unlockingAchievement.id}.name`)}
+                      {" — "}
+                      {t(`achievements:achievements.items.${unlockingAchievement.id}.description`)}
                     </p>
                   )}
                 </div>
