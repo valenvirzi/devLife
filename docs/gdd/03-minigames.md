@@ -118,12 +118,13 @@ src/data/codeVocabulary.ts // keywords, answers, valid guesses and symbols per c
   - Decoy generation is a pure, tested helper in `codeVocabulary.ts` (typo rules + cross-tech pool, never accidentally producing a valid keyword of the current tech).
 - Unlockable variants: **Polyglot Pack** (words from all techs), **Downpour** (faster, denser, +25% payoff).
 
-## Spot the Bug
+## Spot the Bug `[live]`
 
-*Job Task + Final Project pools.* A screen full of identical, gently drifting code icons (green ✓ checkmarks, `{}` braces, file icons). Exactly **one** is the bug: a near-lookalike (a red ✗ hidden among ✓, a `{]` among `{}`, a slightly different file icon). Tap it. Each found bug starts a new, harder round within the session timer (15 s): bigger crowd, faster drift, subtler differences, and from round 4 the icons scatter or overlap. A wrong tap costs 1 s.
+*Job Task + Final Project pools.* A screen full of identical, gently drifting code icons (green ✓ checkmarks, `{}` braces, file icons, parens, git branches, terminal prompts, operators, tags, punctuation). Exactly **one** is the bug: a near-lookalike that differs clearly in shape (not just colour). Tap it. Each found bug starts a new, harder round within the session timer (15 s): bigger crowd, faster drift, subtler differences, and from round 4 the icons scatter or overlap. A wrong tap costs 1 s.
 
-- `performance = clamp(bugsFound / targetForDifficulty, 0, 1)`; target is about 5–7 rounds by difficulty.
-- Icon sets are original SVGs that use theme tokens.
+- `performance = clamp(bugsFound / targetForDifficulty, 0, 1)`; target scales from 5 (difficulty 1) to 8 (difficulty 5), with base crowd 9–20 and drift speed 0.07–0.15 board/s.
+- Icon sets are original SVGs that use theme tokens and are readable without relying on colour alone.
+- Lifetime counter `bugsSpotted` is written to `achievements.counters.bugsSpotted`.
 
 ## Commit Match
 

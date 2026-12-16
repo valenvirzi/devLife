@@ -4,6 +4,7 @@ import {
   clampTier,
   wordRainDurationFor,
 } from "../../components/minigames/wordRain/score";
+import { getSpotTheBugParams } from "../../components/minigames/spotTheBug/score";
 
 /**
  * The minigame registry. Adding a minigame is one definition here plus one
@@ -72,8 +73,27 @@ export const WORD_RAIN: MinigameDefinition = {
   }),
 };
 
+/** Spot the Bug (Job Task + Final Project pools): find the one lookalike bug in a drifting crowd. */
+export const SPOT_THE_BUG: MinigameDefinition = {
+  id: "spotTheBug",
+  titleKey: "minigames:spotTheBug.title",
+  rulesKey: "minigames:spotTheBug.rules",
+  pools: ["jobTask", "finalProject"],
+  durationFor: (difficulty) => getSpotTheBugParams(difficulty).durationMs,
+  difficultyParams: (difficulty) => {
+    const p = getSpotTheBugParams(difficulty);
+    return {
+      targetBugs: p.targetBugs,
+      baseCrowdSize: p.baseCrowdSize,
+      baseDriftSpeed: p.baseDriftSpeed,
+      wrongTapPenaltyMs: p.wrongTapPenaltyMs,
+    };
+  },
+};
+
 export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   DEBUG_TAP,
   BUG_SQUASH,
   WORD_RAIN,
+  SPOT_THE_BUG,
 ];

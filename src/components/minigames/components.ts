@@ -4,6 +4,8 @@ import BugSquash from "./bugSquash/Component";
 import BugSquashDemo from "./bugSquash/Demo";
 import WordRain from "./wordRain/Component";
 import WordRainDemo from "./wordRain/Demo";
+import SpotTheBug from "./spotTheBug/Component";
+import SpotTheBugDemo from "./spotTheBug/Demo";
 
 /**
  * Component half of the registry. To add a minigame: add its definition to
@@ -13,4 +15,5 @@ export const MINIGAME_COMPONENTS: Readonly<Record<string, MinigameRegistration>>
   debugTap: { Component: DebugTap },
   bugSquash: { Component: BugSquash, Demo: BugSquashDemo },
   wordRain: { Component: WordRain, Demo: WordRainDemo },
+  spotTheBug: { Component: SpotTheBug, Demo: SpotTheBugDemo },
 };
