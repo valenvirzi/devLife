@@ -1,3 +1,7 @@
+## Communication
+
+Answer concisely.
+
 ## Commands
 
 - `npm test` — Run unit tests once (Vitest)
