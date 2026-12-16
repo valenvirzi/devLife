@@ -28,6 +28,14 @@
    ============================================================================ */
 :root,
 [data-theme="dark"] {
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --dur-celebrate: 900ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --ease-snap: steps(3, end);
+
   --color-primary: #679ef8;
   --color-secondary: #a78bfa;
   --color-background: #0b1120;
@@ -93,6 +101,14 @@
    LIGHT MODE
    ============================================================================ */
 [data-theme="light"] {
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --dur-celebrate: 900ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --ease-snap: steps(3, end);
+
   --color-primary: #1d4ed8;
   --color-secondary: #7027eb;
   --color-background: #f1f5f9;
@@ -264,6 +280,13 @@
    DEV PALETTE 3: CRT TERMINAL (Unlock: Complete 10 Job Tasks)
    ============================================================================ */
 [data-theme="crt-terminal"] {
+  --dur-fast: 90ms;
+  --dur-base: 160ms;
+  --dur-slow: 300ms;
+  --dur-celebrate: 720ms;
+  --ease-out: linear;
+  --ease-spring: steps(3, end);
+  --ease-snap: steps(2, end);
   --color-primary: #33ff88;
   --color-secondary: #ffb000;
   --color-background: #050b07;
@@ -400,6 +423,14 @@
    Thick dark ink borders, 0-2px sharp corners, hard solid offset shadows
    ============================================================================ */
 [data-theme="neo-brutalism"] {
+  --dur-fast: 80ms;
+  --dur-base: 140ms;
+  --dur-slow: 240ms;
+  --dur-celebrate: 600ms;
+  --ease-out: steps(2, end);
+  --ease-spring: steps(3, end);
+  --ease-snap: steps(2, end);
+
   --color-primary: #1453dd;
   --color-secondary: #8217e2;
   --color-background: #fff6dc;
@@ -458,6 +489,14 @@
    Soft matte monochrome surfaces with dual light/dark extruded shadows
    ============================================================================ */
 [data-theme="neumorphism"] {
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --dur-celebrate: 960ms;
+  --ease-out: cubic-bezier(.22,.75,.25,1);
+  --ease-spring: cubic-bezier(.34,1.36,.64,1);
+  --ease-snap: steps(3, end);
+
   --color-primary: #134cca;
   --color-secondary: #6315e9;
   --color-background: #e2e8f0;
@@ -516,6 +555,14 @@
    Puffy 3D rounded cards with soft colored outer shadows + inner specular depth
    ============================================================================ */
 [data-theme="claymorphism"] {
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --dur-celebrate: 960ms;
+  --ease-out: cubic-bezier(.22,.75,.25,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --ease-snap: steps(3, end);
+
   --color-primary: #6d28d9;
   --color-secondary: #a41b58;
   --color-background: #ede9fe;
@@ -597,6 +644,14 @@
    Frosted translucent surfaces, specular borders, refraction blur over aurora
    ============================================================================ */
 [data-theme="liquid-glass"] {
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 520ms;
+  --dur-celebrate: 1100ms;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --ease-snap: steps(4, end);
+
   --color-primary: #60a5fa;
   --color-secondary: #c084fc;
   --color-background: #0b1224;
