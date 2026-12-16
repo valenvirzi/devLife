@@ -36,6 +36,8 @@ export const DEFAULT_GRADE_DISTRIBUTION: Readonly<Record<SimGrade, number>> = {
 };
 
 export const DEFAULT_FOCUSED_SESSION_CHANCE = 0;
+/** Simulated players skip Focused Sessions below this Focus (Burnout guard, #53). */
+export const FOCUSED_SESSION_MIN_FOCUS = 65;
 
 export interface TargetRange {
   min: number;

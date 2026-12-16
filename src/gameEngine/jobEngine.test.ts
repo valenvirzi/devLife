@@ -165,19 +165,19 @@ describe("workOnJobTask and claimJobTaskReward", () => {
     run.currentJobTask = makeTask({
       currentProgress: 75,
       requiredProgress: 75,
-      rewardExp: 100,
+      rewardExp: 200,
     });
 
     const claimed = claimJobTaskReward(run, () => 0.1);
     expect(claimed.ok).toBe(true);
     if (!claimed.ok) return;
 
-    // +10% XP bonus on 100 XP -> 110 XP (Lv1 needs 100 XP -> Lv2 with 10 XP!)
-    expect(claimed.baseXp).toBe(100);
-    expect(claimed.bonusXp).toBe(10);
-    expect(claimed.totalXp).toBe(110);
+    // +10% XP bonus on 200 XP -> 220 XP (Lv1 needs 180 XP -> Lv2 with 40 XP)
+    expect(claimed.baseXp).toBe(200);
+    expect(claimed.bonusXp).toBe(20);
+    expect(claimed.totalXp).toBe(220);
     expect(claimed.state.player.level).toBe(2);
-    expect(claimed.state.player.currentXp).toBe(10);
+    expect(claimed.state.player.currentXp).toBe(40);
     // Soft skills grow from job.statImpact.softSkills (4 -> +2)
     expect(claimed.softSkillsGained).toBeGreaterThan(0);
     expect(claimed.state.player.softSkills).toBe(10 + claimed.softSkillsGained);

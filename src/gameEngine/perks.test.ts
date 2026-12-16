@@ -121,7 +121,7 @@ describe("XP level-up pendingUpgrades", () => {
       costPerProgress: 10,
       requiredProgress: 10,
       currentProgress: 10,
-      rewardExp: 360, // Lv1 (100) + Lv2 (250) = 350 -> Lv3 (+2 upgrades)
+      rewardExp: 440, // Lv1 (180) + Lv2 (250) = 430 -> Lv3 (+2 upgrades)
       difficulty: 1,
     };
     const taskClaim = claimJobTaskReward(taskRun, () => 0.5);
@@ -134,6 +134,7 @@ describe("XP level-up pendingUpgrades", () => {
 
     // 2. Course Final Project claim
     const courseRun = createInitialRunState();
+    courseRun.player.currentXp = 170; // close enough that the course reward levels up
     const enrolled = enrollInCourse(courseRun, SAMPLE_COURSE);
     expect(enrolled.ok).toBe(true);
     if (enrolled.ok && enrolled.state.currentCourseFinalProject) {
@@ -359,6 +360,7 @@ describe("Perk mechanical effects across game systems", () => {
 
     // Course Final Project with Lucky Break
     const courseRun = createInitialRunState();
+    courseRun.player.currentXp = 170; // close enough that the course reward levels up
     courseRun.player.learningSkills = 12;
     courseRun.player.acquiredPerks = ["lucky_break"];
     const enrolled = enrollInCourse(courseRun, SAMPLE_COURSE);
@@ -413,6 +415,7 @@ describe("Perk mechanical effects across game systems", () => {
 
     // Course Final Project energy cost reduction (base 15 -> 11)
     const courseRun = createInitialRunState();
+    courseRun.player.currentXp = 170; // close enough that the course reward levels up
     courseRun.player.acquiredPerks = ["flow_state"];
     const enrolled = enrollInCourse(courseRun, SAMPLE_COURSE);
     expect(enrolled.ok).toBe(true);

@@ -38,6 +38,27 @@ The balance simulator ([`07-tech-and-quality.md`](07-tech-and-quality.md#balance
 | Job Task completion | 3–6 Work Sessions |
 | Course Final Project completion | 3–8 Work Sessions |
 
+### Final balance sign-off (#53)
+
+Measured with `npm run sim -- --runs 500 --seed 1` (competent strategy, 166 runs per goal, Self-Taught, no Modifiers). The contract test `src/sim/sim.contract.test.ts` asserts every row; no `it.todo` remains.
+
+| Metric | Target | Climb to Lead | Financial Freedom | Full-Stack Polyglot |
+| --- | --- | --- | --- | --- |
+| Median weeks to win (p50) | 150–250 | **192** | **200** | **201** |
+| Win rate | n/a (informational) | 77.7% | 75.3% | 59.6% |
+| Run failure rate, competent | 10–25% | 22.3% | 24.7% | 24.1% |
+| Run failure rate, random | > 60% | 100% | 100% | 100% |
+| Median spread between goals | within ±20% | within ±2% of the mean | | |
+| First job offer accepted | by Week 6 | Week 0 | Week 0 | Week 0 |
+| First level-up (median, all goals pooled) | Week 2–4 | Week 4 (per goal 4 / 1 / 4) | | |
+| Level-ups per run, p50 | 15–25 | 16 | 18 | 19 |
+| Work Sessions per Job Task (mean) | 3–6 | 4.1 | 4.0 | 2.9 (mean 3.7 across goals) |
+| Work Sessions per Final Project (mean) | 3–8 | 4.8 | 4.4 | 3.8 |
+
+Other sweeps (300 runs per row): every Background keeps competent failure at 15–31% and wins within the ±15-point band (Bootcamp Grad's Polyglot lead over Self-Taught is +10 points, down from +32). Challenge Modifiers lower win rate as intended (Crunch Culture 21–37% wins, all four combined 33–58%). With 50% of Work Sessions played as Focused Sessions (default grade distribution, rounds skipped below 65 Focus), failure is 24–33%.
+
+Tuning applied in #53: Job Task required progress 100/200/300 → **100/320/800** (Normal and Hard tasks were finishing in under two Work Sessions once skills grew); Final Project required progress `100 × difficulty` → **`175 × difficulty`**; the first level-up costs **180 XP** (was 100) so it lands in Weeks 2–4 instead of Week 0–1; the competent simulator Decompresses below 60 Focus, a Polyglot prefers jobs on its weaker specialization, and simulated Focused Sessions stop below 65 Focus. Persisted in-progress Tasks and Projects keep their stored values (no schema change).
+
 ## Sections
 
 Read the section your issue names; the rest is optional context.
