@@ -159,6 +159,26 @@ export function feedbackToToast(event: FeedbackEvent): FeedbackToast | null {
       return null;
     case "weekAdvanced":
       return null;
+    case "skillGained": {
+      const skillName =
+        event.skill === "programmingSkills"
+          ? i18n.t("common:stats.programmingSkills")
+          : event.skill === "softSkills"
+            ? i18n.t("common:stats.softSkills")
+            : event.skill === "learningSkills"
+              ? i18n.t("common:stats.learningSkills")
+              : i18n.t(`common:skills.${event.skill}`, {
+                  defaultValue: event.skill,
+                });
+      return {
+        type: "success",
+        message: i18n.t("common:skillGain", {
+          amount: event.amount,
+          skill: skillName,
+          defaultValue: `+${event.amount} ${skillName}`,
+        }),
+      };
+    }
     case "warning":
       return {
         type: "warning",

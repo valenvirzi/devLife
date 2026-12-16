@@ -31,6 +31,7 @@ import type {
 } from "../actionResults";
 import {
   notifyThemeUnlocks,
+  notifySkillGains,
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
@@ -81,6 +82,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     });
     notifyThemeUnlocks(newlyUnlocked);
     emitFeedback([{ type: "weekAdvanced", week: recap.week }]);
+    notifySkillGains(recap.skillsGained);
     return recap;
   },
 

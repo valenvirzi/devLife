@@ -97,7 +97,17 @@ export type ClaimTaskActionResult =
   | ({
       success: true;
       leveledUp: boolean;
+      skillsGained: Record<string, number>;
     } & TaskRewardBreakdown)
+  | { success: false; error: string };
+
+export type ClaimCourseActionResult =
+  | {
+      success: true;
+      skillsGained: Record<string, number>;
+      rewardExp: number;
+      learningSkillGain: number;
+    }
   | { success: false; error: string };
 
 export type RequestPromotionActionResult =

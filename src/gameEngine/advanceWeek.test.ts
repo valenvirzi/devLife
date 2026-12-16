@@ -64,6 +64,7 @@ describe("advanceWeek", () => {
       expiredOffersCount: 0,
       alerts: [],
       requiresModal: false,
+      skillsGained: {},
     });
 
     // Does not mutate input state

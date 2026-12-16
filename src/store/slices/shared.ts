@@ -60,3 +60,18 @@ export function notifyThemeUnlocks(newlyUnlocked: readonly ThemeId[]): void {
     ]);
   }
 }
+
+export function notifySkillGains(
+  skillsGained: Record<string, number>,
+): void {
+  const events = Object.entries(skillsGained)
+    .filter(([, amount]) => amount > 0)
+    .map(([skill, amount]) => ({
+      type: "skillGained" as const,
+      skill,
+      amount,
+    }));
+  if (events.length > 0) {
+    emitFeedback(events);
+  }
+}

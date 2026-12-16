@@ -63,6 +63,8 @@ export interface TaskRewardBreakdown {
   learningBonusPercent: number;
   softSkillsGained: number;
   learningSkillsGained: number;
+  programmingSkillsGained: number;
+  skillsGained: Record<string, number>;
 }
 
 export type WorkOnJobTaskResult<T extends CareerRunState = CareerRunState> =
@@ -161,6 +163,7 @@ export interface WeeklyJobTickResult<
   state: T;
   alerts: WeekRecapAlert[];
   requiresModal: boolean;
+  skillsGained: Record<string, number>;
 }
 
 function resolveCompanyForJob(job: Job): Company {
@@ -465,6 +468,7 @@ export function calculateTaskRewardBreakdown(
     jobSoftSkills > 0 ? Math.max(1, Math.round(jobSoftSkills / 2)) : 0;
 
   const learningSkillsGained = learningBonusPercent >= 3 ? 1 : 0;
+  const programmingSkillsGained = Math.max(0, task.difficulty);
 
   return {
     baseXp,
@@ -473,6 +477,16 @@ export function calculateTaskRewardBreakdown(
     learningBonusPercent,
     softSkillsGained,
     learningSkillsGained,
+    programmingSkillsGained,
+    skillsGained: {
+      ...(programmingSkillsGained > 0
+        ? { programmingSkills: programmingSkillsGained }
+        : {}),
+      ...(softSkillsGained > 0 ? { softSkills: softSkillsGained } : {}),
+      ...(learningSkillsGained > 0
+        ? { learningSkills: learningSkillsGained }
+        : {}),
+    },
   };
 }
 
@@ -564,12 +578,49 @@ export function claimJobTaskReward<T extends CareerRunState>(
   );
   const xpUpdate = addExpToPlayer(state.player, breakdown.totalXp);
   const leveledUp = (xpUpdate.level ?? state.player.level) > state.player.level;
+  const requiredStack: Array<{ category: "languages" | "frameworks"; skill: string }> = [
+    ...Object.entries(state.currentJob.requirements.languages ?? {})
+      .filter(([, level]) => level > 0)
+      .map(([skill]) => ({ category: "languages" as const, skill })),
+    ...Object.entries(state.currentJob.requirements.frameworks ?? {})
+      .filter(([, level]) => level > 0)
+      .map(([skill]) => ({ category: "frameworks" as const, skill })),
+  ];
+  const selectedStack =
+    requiredStack.length > 0
+      ? requiredStack[
+          Math.min(
+            requiredStack.length - 1,
+            Math.max(0, Math.floor(rng() * requiredStack.length)),
+          )
+        ]
+      : null;
+
+  const skillsGained: Record<string, number> = {
+    ...breakdown.skillsGained,
+  };
+  if (selectedStack) {
+    skillsGained[selectedStack.skill] = 1;
+  }
 
   const nextPlayer: Player = {
     ...state.player,
     ...xpUpdate,
     softSkills: state.player.softSkills + breakdown.softSkillsGained,
     learningSkills: state.player.learningSkills + breakdown.learningSkillsGained,
+    programmingSkills:
+      state.player.programmingSkills + breakdown.programmingSkillsGained,
+    skills: selectedStack
+      ? {
+          ...state.player.skills,
+          [selectedStack.category]: {
+            ...state.player.skills[selectedStack.category],
+            [selectedStack.skill]:
+              (state.player.skills[selectedStack.category][selectedStack.skill] ??
+                10) + 1,
+          },
+        }
+      : state.player.skills,
   };
 
   const newTask = generateTask(nextPlayer, state.currentJob, rng);
@@ -577,6 +628,7 @@ export function claimJobTaskReward<T extends CareerRunState>(
   return {
     ok: true,
     ...breakdown,
+    skillsGained,
     leveledUp,
     newTask,
     state: {
@@ -595,10 +647,11 @@ export function processWeeklyJobTick<T extends CareerRunState>(
 ): WeeklyJobTickResult<T> {
   const { currentJob } = state;
   if (!currentJob) {
-    return { state, alerts: [], requiresModal: false };
+    return { state, alerts: [], requiresModal: false, skillsGained: {} };
   }
 
   const alerts: WeekRecapAlert[] = [];
+  const skillsGained: Record<string, number> = {};
   let requiresModal = false;
   let nextPlayer: Player = { ...state.player };
   let nextJob: Job | null = currentJob;
@@ -699,6 +752,41 @@ export function processWeeklyJobTick<T extends CareerRunState>(
       };
     }
 
+    if (tenure > 0 && tenure % WEEKLY_GROWTH_INTERVAL_WEEKS === 0) {
+      const nextSpecializations = { ...nextPlayer.skills.specializations };
+      const frontEndRequirement =
+        nextJob.requirements.specializations?.frontEnd ?? 0;
+      const backEndRequirement =
+        nextJob.requirements.specializations?.backEnd ?? 0;
+      const trackSpecialization =
+        frontEndRequirement > 0 || backEndRequirement > 0
+          ? backEndRequirement > frontEndRequirement
+            ? "backEnd"
+            : "frontEnd"
+          : null;
+
+      if (trackSpecialization) {
+        nextSpecializations[trackSpecialization] =
+          (nextSpecializations[trackSpecialization] ?? 10) + 1;
+        skillsGained[trackSpecialization] = 1;
+      }
+
+      const seniority = nextJob.seniorityLevel.toLowerCase();
+      if (seniority === "senior" || seniority === "lead") {
+        nextSpecializations.teamLead =
+          (nextSpecializations.teamLead ?? 10) + 1;
+        skillsGained.teamLead = 1;
+      }
+
+      nextPlayer = {
+        ...nextPlayer,
+        skills: {
+          ...nextPlayer.skills,
+          specializations: nextSpecializations,
+        },
+      };
+    }
+
     // 3. Fixed-term contract countdown & Conversion Offer evaluation
     if (nextJob.duration !== undefined && tenure >= nextJob.duration) {
       const minTasksForConversion = nextJob.duration <= 13 ? 2 : 3;
@@ -774,5 +862,6 @@ export function processWeeklyJobTick<T extends CareerRunState>(
     },
     alerts,
     requiresModal,
+    skillsGained,
   };
 }

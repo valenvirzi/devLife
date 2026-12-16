@@ -6,9 +6,14 @@ import {
   workOnCourseFinalProject as workOnCourseFinalProjectTransition,
 } from "../../gameEngine/courseEngine";
 import { checkImmediateCareerGoalVictory } from "../../gameEngine/careerLifecycle";
-import type { ActionResult, WorkProjectActionResult } from "../actionResults";
+import type {
+  ActionResult,
+  ClaimCourseActionResult,
+  WorkProjectActionResult,
+} from "../actionResults";
 import {
   notifyThemeUnlocks,
+  notifySkillGains,
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
@@ -21,7 +26,7 @@ export interface LearningSlice {
   addProgressToCurrentCourseFinalProject: (
     bonusProgress?: number,
   ) => WorkProjectActionResult;
-  claimCompletedCourseRewards: () => ActionResult;
+  claimCompletedCourseRewards: () => ClaimCourseActionResult;
 }
 
 export const createLearningSlice: GameSliceCreator<LearningSlice> = (
@@ -86,7 +91,8 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
     };
   },
 
-  claimCompletedCourseRewards: (): ActionResult => {
+  claimCompletedCourseRewards: (): ClaimCourseActionResult => {
+    const completedCourseName = get().currentCourse?.titlePrefix;
     const result = claimCourseFinalProjectRewardsTransition(get());
     if (!result.ok) {
       emitFeedback([{ type: "error", code: result.error }]);
@@ -96,7 +102,13 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
-    emitFeedback([{ type: "courseComplete", courseName: get().currentCourse?.titlePrefix }]);
-    return { success: true };
+    emitFeedback([{ type: "courseComplete", courseName: completedCourseName }]);
+    notifySkillGains(result.skillsGained);
+    return {
+      success: true,
+      skillsGained: result.skillsGained,
+      rewardExp: result.rewardExp,
+      learningSkillGain: result.learningSkillGain,
+    };
   },
 });

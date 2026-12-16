@@ -61,6 +61,7 @@ export interface WeekRecap {
   blockedByPendingEvent?: boolean;
   blockedByRunEnd?: boolean;
   careerOutcome?: CareerOutcome;
+  skillsGained: Record<string, number>;
 }
 
 export interface AdvanceWeekOptions {
@@ -95,6 +96,7 @@ export function advanceWeek<T extends CareerRunState>(
         alerts: [],
         requiresModal: false,
         blockedByRunEnd: true,
+        skillsGained: {},
       },
     };
   }
@@ -117,6 +119,7 @@ export function advanceWeek<T extends CareerRunState>(
         requiresModal: false,
         triggeredEventId: state.randomEvents.pendingEvent.eventId,
         blockedByPendingEvent: true,
+        skillsGained: {},
       },
     };
   }
@@ -262,6 +265,7 @@ export function advanceWeek<T extends CareerRunState>(
       alerts,
       requiresModal: false,
       careerOutcome: triggeredOutcome,
+      skillsGained: jobTick.skillsGained,
     };
 
     return { state: finalized.state, recap };
@@ -298,6 +302,7 @@ export function advanceWeek<T extends CareerRunState>(
     ...(eventRoll.triggeredEvent
       ? { triggeredEventId: eventRoll.triggeredEvent.id }
       : {}),
+    skillsGained: jobTick.skillsGained,
   };
 
   return { state: nextState, recap };

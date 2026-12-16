@@ -37,6 +37,7 @@ export type FeedbackEvent =
   | { type: "achievementUnlocked"; achievementId: string }
   | { type: "minigameResult"; grade: string; progressAdded: number }
   | { type: "weekAdvanced"; week: number }
+  | { type: "skillGained"; skill: string; amount: number }
   | { type: "warning"; code: string }
   | { type: "runEnded"; outcome: "victory" | "burnout" | "bankruptcy" | "horizon" }
   | { type: "error"; code: string };

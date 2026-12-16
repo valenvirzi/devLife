@@ -127,9 +127,63 @@ describe("workOnJobTask and claimJobTaskReward", () => {
     expect(claimed.state.currentJobTask).not.toBeNull();
     expect(claimed.state.currentJobTask?.currentProgress).toBe(0);
   });
+
+  it("grows programmingSkills and a required stack skill when a Job Task is claimed", () => {
+    const run = createInitialRunState();
+    run.currentJob = makeJob({
+      requirements: {
+        minExperience: 0,
+        minProgrammingSkills: 10,
+        languages: { javaScript: 20 },
+        frameworks: { react: 20 },
+        specializations: { frontEnd: 20 },
+      },
+    });
+    run.currentJobTask = makeTask({
+      difficulty: 3,
+      currentProgress: 75,
+      requiredProgress: 75,
+    });
+
+    const claimed = claimJobTaskReward(run, () => 0);
+    expect(claimed.ok).toBe(true);
+    if (!claimed.ok) return;
+
+    expect(claimed.programmingSkillsGained).toBe(3);
+    expect(claimed.state.player.programmingSkills).toBe(13);
+    expect(claimed.state.player.skills.languages.javaScript).toBe(11);
+    expect(claimed.skillsGained).toMatchObject({
+      programmingSkills: 3,
+      javaScript: 1,
+    });
+  });
 });
 
 describe("weekly job task deadlines, 3-strike firing, and weekly job stat bonuses", () => {
+  it("grows the job track every 4 tenure Weeks and adds teamLead for Senior jobs", () => {
+    const run = createInitialRunState();
+    run.player.currentJobTenure = 3;
+    run.currentJob = makeJob({
+      seniorityLevel: "Senior",
+      requirements: {
+        minExperience: 130,
+        minProgrammingSkills: 80,
+        specializations: { frontEnd: 60, teamLead: 40 },
+      },
+    });
+    run.currentJobTask = makeTask({ duration: 10 });
+
+    const tick = advanceWeek(run, () => 0.1);
+
+    expect(tick.state.player.currentJobTenure).toBe(4);
+    expect(tick.state.player.skills.specializations.frontEnd).toBe(11);
+    expect(tick.state.player.skills.specializations.teamLead).toBe(11);
+    expect(tick.recap.skillsGained).toMatchObject({
+      frontEnd: 1,
+      teamLead: 1,
+    });
+  });
+
   it("ticks down active task deadline, penalizes Focus and replaces task on miss, and fires at 3 strikes while preserving experience", () => {
     let run = createInitialRunState();
     run.player.experience = 20;
