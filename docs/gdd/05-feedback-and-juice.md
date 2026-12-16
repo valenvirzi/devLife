@@ -123,13 +123,30 @@ Defined in `index.css` next to the theme tokens (ADR-0004), consumed by Motion a
 
 **Theme motion personality:** themes may override motion tokens. Neo-Brutalism uses snappy, hard offsets (`--ease-snap`, no fades). CRT Terminal adds a scanline flicker on reveals. Liquid Glass uses slow springs and blur-in. Neumorphism and Claymorphism use soft squash-and-stretch on press. Default and Light use the base set.
 
-## Sound
+## Sound [live]
 
-- **Procedural SFX** with the Web Audio API (sfxr-style synthesis in `src/audio/sfx.ts`): no asset files, no licensing. Around 18 sounds: tap, work tick, crit, task complete, coin in, coin out, purchase, level up, perk flip, perk pick, promotion fanfare, achievement chime, warning, danger, week whoosh, minigame squash, minigame key, defeat sting.
-- Mapped from FeedbackEvents in one table. Global volume, SFX volume and mute in Settings (`soundLevel` exists in the old interface; it moves to the schema v2 settings).
+- **Procedural SFX** with the Web Audio API (synthesis recipes in `src/audio/sounds.ts`, played by `src/audio/synth.ts`): no asset files, no licensing. Around 18 sounds: tap, work tick, crit, task complete, coin in, coin out, purchase, level up, perk flip, perk pick, promotion fanfare, achievement chime, warning, danger, week whoosh, minigame squash, minigame key, defeat sting.
+- Mapped from FeedbackEvents in one table (`src/audio/audioMap.ts`). Mute and SFX volume in Settings, stored in the schema v2 settings (`masterMuted`, `sfxVolume`).
 - The audio context starts on the first user gesture. Volume defaults to 70%.
 - **No background music in v1** (owner decision, 2026-12-15). Keep `musicVolume` reserved in settings for a post-launch track.
 
-## Haptics
+**Implementation decisions (#32, the design as built):**
 
-`navigator.vibrate` where supported (Android Chrome; iOS Safari ignores it, which is fine). Patterns: tick 8 ms (work, squash), success [12, 40, 12], warning [30, 60, 30], celebration [20, 30, 20, 30, 60]. Setting: on by default on touch devices, off on desktop.
+- **Master volume is mute.** Schema v2 has no master-volume slot, and adding one needs a `PERSISTENCE_VERSION` bump. So "master" is the `masterMuted` switch, and the SFX slider (0–100) is the only volume control.
+- **Gating.** Nothing plays before the first pointer, key or touch. Mute or zero volume silences everything. Settings changes apply to the next event, and previews respect the same gate.
+- **Cooldown.** The same sound never plays twice within 40 ms, so a batch of minigame hits doesn't stack.
+- **Routine events stay silent**: XP, stat deltas, skill gains, name changes and reset. A preventable error (a disabled button) is silent, and any other error plays the danger sound.
+- **Minigames.** Squash and spot-the-bug hits play the minigame squash. Deploy taps and matches play the minigame key. Deploy ship plays task complete. Wrong taps, mismatches, decoys and escapes play the warning. A round graded S or A plays task complete, B or C plays the work tick, and F plays the warning.
+- **Perk flip** plays once per perk draft deal or reroll (`perkDraftDealt`), not once per card flip.
+- **Defeat** (burnout, bankruptcy) plays the quiet defeat sting. Victory and the 520-Week horizon play the promotion fanfare.
+- **Previews.** Settings has a "Test sound" button. A dev-only list (`import.meta.env.DEV`) plays each of the 18 sounds.
+
+## Haptics [live]
+
+`navigator.vibrate` where supported (Android Chrome; iOS Safari ignores it, which is fine). Patterns: tick 8 ms (work, squash), success [12, 40, 12], warning [30, 60, 30], celebration [20, 30, 20, 30, 60]. Mapping in `src/haptics/patterns.ts`. The setting is on by default.
+
+**Implementation decisions (#32, the design as built):**
+
+- **"Off on desktop" is a capability gate, not a default.** The `haptics` flag stays `true` in every save. Where `navigator.vibrate` is missing (desktop, iOS Safari), nothing fires and the Settings toggle is disabled with a hint. The Settings "Test vibration" button appears only where vibration is supported.
+- **Defeat** uses the warning pattern, not celebration. The GDD names the defeat sting but gives no vibration for it.
+- **No console errors** on unsupported browsers: `vibrate()` returns `false` instead of throwing.

@@ -100,6 +100,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       perkDraftRerolled: result.state.perkDraftRerolled,
       isPerkDraftModalOpen: true,
     });
+    emitFeedback([{ type: "perkDraftDealt" }]);
     return { success: true, draft: result.draft };
   },
 
@@ -114,6 +115,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       pendingPerkDraft: result.state.pendingPerkDraft,
       perkDraftRerolled: result.state.perkDraftRerolled,
     });
+    emitFeedback([{ type: "perkDraftDealt" }]);
     return {
       success: true,
       draft: result.draft,

@@ -137,6 +137,8 @@ export function feedbackToNotification(
       return notification("success", i18n.t("career:scorecard.endlessToast"));
     case "themesAllUnlocked":
       return notification("success", i18n.t("common:themes.allUnlockedToast"));
+    case "perkDraftDealt":
+      return null;
     case "perkChosen":
       return notification("reward", i18n.t("perks:notifications.perkAcquired", {
         name: i18n.t(event.perkName),
