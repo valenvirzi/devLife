@@ -141,6 +141,7 @@ const JobTask = ({ task }: JobTaskProps) => {
           <Pressable
             className={`flex h-10 w-full items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete || canWork ? "cursor-pointer" : ""} ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
             type="button"
+            data-tour="work-task"
             onClick={isComplete ? handleClaimRewards : handleWorkOnTask}
             disabled={!isComplete && !canWork}
             title={needsEnergy ? energyReason : undefined}

@@ -36,6 +36,7 @@ const DecompressButton = ({ compact = false }: DecompressButtonProps) => {
   return (
     <Pressable
       type="button"
+      data-tour="decompress"
       onClick={handleDecompress}
       disabled={blockedReason !== null}
       pulseKey={pulse}

@@ -64,6 +64,7 @@ const NavItem = ({
     <li className={wrapperClass}>
       <Link
         to={to}
+        data-tour={`nav-${label}`}
         className="relative isolate flex min-w-[7ch] flex-col items-center rounded-2xl px-2 py-1"
       >
         {({ isActive }) => (
@@ -213,6 +214,7 @@ const NavBar = () => {
           }`}
           type="button"
           disabled={isDisabled}
+          data-tour="advance-week"
           aria-busy={fab.kind === "advancing"}
           aria-label={ariaLabel}
           aria-describedby={reasonText ? reasonId : undefined}

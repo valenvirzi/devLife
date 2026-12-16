@@ -15,6 +15,7 @@ const SearchJobsBtn = () => {
     <button
       className={`ui-button-primary flex w-full items-center justify-center gap-2 px-4 py-2 font-semibold ${currentJobSearchTries >= player.maxJobSearchTries ? "cursor-not-allowed" : "cursor-pointer"}`}
       type="button"
+      data-tour="search-jobs"
       onClick={handleUpdateJobs}
     >
       <Search className="h-4 w-4" />
