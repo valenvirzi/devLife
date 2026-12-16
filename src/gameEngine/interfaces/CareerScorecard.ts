@@ -1,4 +1,5 @@
 import type { CareerGoalId } from "./CareerGoal";
+import type { MinigameStats, RunLogEntry } from "./Persistence";
 
 export type CareerGrade = "S" | "A" | "B" | "C" | "D";
 
@@ -23,4 +24,8 @@ export interface CareerScorecard {
   tasksCompleted: number;
   coursesCompleted: number;
   acquiredPerks?: string[];
+  backgroundId?: string;
+  activeModifiers?: string[];
+  minigameStats?: MinigameStats;
+  runLog?: RunLogEntry[];
 }

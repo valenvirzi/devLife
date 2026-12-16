@@ -3,6 +3,12 @@ import { JOB_TEMPLATES } from "../data/jobs";
 import { roundUpToNearestMultiple } from "../utils/roundAuxFunctions";
 import type { WeekRecapAlert } from "./advanceWeek";
 import { updateRunPeakMetrics } from "./careerLifecycle";
+import {
+  appendRunLogEntries,
+  appendRunLogEntry,
+  createJobEndedLog,
+  createPromotionLog,
+} from "./runLog";
 import { getSortedJobRequirements } from "./getSortedJobRequirements";
 import type { CareerRunState } from "./initialRun";
 import type { ConversionOffer, Job } from "./interfaces/Job";
@@ -370,6 +376,14 @@ export function requestPromotion<T extends CareerRunState>(
         availableJobs: state.availableJobs.filter(
           (offer) => offer.id !== readiness.nextJob.id,
         ),
+        runLog: appendRunLogEntry(
+          state.runLog,
+          createPromotionLog(state.currentWeek, {
+            company: readiness.nextJob.company,
+            seniority: readiness.nextJob.seniorityLevel,
+            salaryRaise: readiness.salaryRaise,
+          }),
+        ),
       },
       readiness.nextJob,
     );
@@ -450,6 +464,15 @@ export function declineConversionOffer<T extends CareerRunState>(
     state: {
       ...state,
       pendingConversionOffer: null,
+      runLog: appendRunLogEntry(
+        state.runLog,
+        createPromotionLog(state.currentWeek, {
+          company: offer.offeredJob.company,
+          seniority: offer.offeredJob.seniorityLevel,
+          salaryRaise: offer.salaryRaise,
+          viaConversion: true,
+        }),
+      ),
     },
   };
 }
@@ -739,6 +762,7 @@ export function processWeeklyJobTick<T extends CareerRunState>(
   let nextCompletedTasks = state.currentJobCompletedTasks;
   let nextCooldown = Math.max(0, state.promotionCooldownWeeks - 1);
   let nextPendingConversion = state.pendingConversionOffer;
+  const newLogEntries = [];
 
   // 1. Tick active Job Task deadline (if incomplete)
   if (nextTask && nextTask.currentProgress < nextTask.requiredProgress) {
@@ -755,6 +779,13 @@ export function processWeeklyJobTick<T extends CareerRunState>(
 
       if (nextMissedTasks >= MAX_MISSED_TASK_STRIKES) {
         // Fired at 3 strikes — clear current job while preserving experience
+        newLogEntries.push(
+          createJobEndedLog(state.currentWeek, {
+            company: currentJob.company,
+            seniority: currentJob.seniorityLevel,
+            reason: "fired",
+          }),
+        );
         alerts.push({
           id: "job_fired",
           severity: "danger",
@@ -917,6 +948,13 @@ export function processWeeklyJobTick<T extends CareerRunState>(
       }
 
       // Fixed-term contract concludes cleanly (experience preserved!)
+      newLogEntries.push(
+        createJobEndedLog(state.currentWeek, {
+          company: nextJob.company,
+          seniority: nextJob.seniorityLevel,
+          reason: "contract_ended",
+        }),
+      );
       nextJob = null;
       nextTask = null;
       nextMissedTasks = 0;
@@ -939,6 +977,9 @@ export function processWeeklyJobTick<T extends CareerRunState>(
       currentJobCompletedTasks: nextCompletedTasks,
       promotionCooldownWeeks: nextCooldown,
       pendingConversionOffer: nextPendingConversion,
+      ...(newLogEntries.length > 0
+        ? { runLog: appendRunLogEntries(state.runLog, newLogEntries) }
+        : {}),
     },
     alerts,
     requiresModal,

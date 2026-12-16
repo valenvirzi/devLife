@@ -259,6 +259,18 @@ function cloneCareerScorecard(entry: CareerScorecard): CareerScorecard {
       (id): id is string => typeof id === "string",
     );
   }
+  if (typeof entry.backgroundId === "string" && entry.backgroundId.length > 0) {
+    cloned.backgroundId = entry.backgroundId;
+  }
+  if (Array.isArray(entry.activeModifiers)) {
+    cloned.activeModifiers = sanitizeStringArray(entry.activeModifiers);
+  }
+  if (isRecord(entry.minigameStats)) {
+    cloned.minigameStats = sanitizeMinigameStats(entry.minigameStats);
+  }
+  if (Array.isArray(entry.runLog)) {
+    cloned.runLog = sanitizeRunLog(entry.runLog);
+  }
   return cloned;
 }
 

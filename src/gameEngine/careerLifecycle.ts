@@ -18,6 +18,7 @@ import type { PassiveItem } from "./interfaces/Item";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
 import { ALL_ITEMS } from "./itemsGeneration";
+import { appendRunLogEntries } from "./runLog";
 import { getItemResaleValue } from "./shopEngine";
 
 export const CAREER_HORIZON_WEEKS = 520;
@@ -437,6 +438,17 @@ export function buildCareerScorecard(
   const netWorth = calculateNetWorth(state, options?.itemsCatalog);
   const { grade } = calculateCareerGrade(state, outcome, options?.itemsCatalog);
   const acquiredPerks = getPlayerAcquiredPerks(state.player);
+  const activeModifiers = Array.isArray(state.activeModifiers)
+    ? [...state.activeModifiers]
+    : [];
+  const minigameStats = state.minigameStats
+    ? {
+        rounds: state.minigameStats.rounds,
+        grades: { ...state.minigameStats.grades },
+        bestStreak: state.minigameStats.bestStreak,
+      }
+    : undefined;
+  const runLog = appendRunLogEntries(state.runLog, []);
 
   return {
     id,
@@ -453,6 +465,10 @@ export function buildCareerScorecard(
     tasksCompleted: state.totalTasksCompleted,
     coursesCompleted: state.player.completedCoursesIds.length,
     acquiredPerks,
+    ...(state.backgroundId ? { backgroundId: state.backgroundId } : {}),
+    activeModifiers,
+    ...(minigameStats ? { minigameStats } : {}),
+    runLog,
   };
 }
 
@@ -601,6 +617,62 @@ export function summarizeCareerHistory(
     highestNetWorth,
     longestRunWeeks,
   };
+}
+
+export interface GoalPersonalBest {
+  goalId: CareerGoalId;
+  bestGrade: CareerGrade;
+  fastestWinWeeks: number | null;
+  totalRuns: number;
+  victories: number;
+  bestNetWorth: number;
+}
+
+export function getPersonalBestsByGoal(
+  history: readonly CareerScorecard[],
+): Partial<Record<CareerGoalId, GoalPersonalBest>> {
+  const bests: Partial<Record<CareerGoalId, GoalPersonalBest>> = {};
+
+  for (const entry of history) {
+    if (!entry.careerGoalId) continue;
+    const goalId = entry.careerGoalId;
+    const isGoalWin = entry.outcome === "goal_achieved";
+    const isWin = isVictoryOutcome(entry.outcome);
+    const existing = bests[goalId];
+
+    if (!existing) {
+      bests[goalId] = {
+        goalId,
+        bestGrade: entry.grade,
+        fastestWinWeeks: isGoalWin ? entry.weeksPlayed : null,
+        totalRuns: 1,
+        victories: isWin ? 1 : 0,
+        bestNetWorth: entry.netWorth,
+      };
+      continue;
+    }
+
+    const bestGrade =
+      GRADE_RANK[entry.grade] > GRADE_RANK[existing.bestGrade]
+        ? entry.grade
+        : existing.bestGrade;
+    const fastestWinWeeks = isGoalWin
+      ? existing.fastestWinWeeks === null
+        ? entry.weeksPlayed
+        : Math.min(existing.fastestWinWeeks, entry.weeksPlayed)
+      : existing.fastestWinWeeks;
+
+    bests[goalId] = {
+      goalId,
+      bestGrade,
+      fastestWinWeeks,
+      totalRuns: existing.totalRuns + 1,
+      victories: existing.victories + (isWin ? 1 : 0),
+      bestNetWorth: Math.max(existing.bestNetWorth, entry.netWorth),
+    };
+  }
+
+  return bests;
 }
 
 export type CareerGoalMilestone =
