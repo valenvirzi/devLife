@@ -83,15 +83,23 @@ src/data/codeVocabulary.ts // keywords, answers, valid guesses and symbols per c
 - Reduced motion: gameplay motion stays, decorative particles and screen shake go.
 - Shared code-flavoured data (keywords per tech, code symbols) lives in `src/data/codeVocabulary.ts`, reused by Word Rain, Keyword Guess and Commit Match. Tokens are code and stay the same in every language.
 
-## Bug Squash
+## Bug Squash `[live]`
 
-*Job Task pool.* A code editor panel (6–8 lines of themed, syntax-coloured fake code). **Bugs** crawl in from the line gutters along the lines toward the right edge. Tap a bug to squash it (splat + crunch SFX + haptic tick). A bug that reaches the end of its line **escapes** and turns the line red.
+*Job Task pool.* A code editor panel (6–8 lines of themed, syntax-coloured fake code). **Bugs** crawl in from the line gutters along the lines toward the right edge. Tap a bug to squash it (splat + crunch SFX + haptic tick via `minigameAction` FeedbackEvents). A bug that reaches the end of its line **escapes** and turns the line red.
 
 - **Features** (friendly sparkles: "✨ PR approved") also cross the board. Tapping one is a wrong tap (screen nudge + −points). This adds judgement, not just reflex.
-- Difficulty (task difficulty 1–3) scales spawn rate, crawl speed, feature ratio and duration (12 / 15 / 18 s).
+- Difficulty (task difficulty 1–3) scales duration, code lines, spawn interval, crawl speed, feature ratio, and max concurrent entities:
+
+| Difficulty | Duration | Lines | Spawn interval | Crawl speed (board/s) | Feature ratio | Max concurrent |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 12 s | 6 | 950 ms | 0.24 | 20% | 4 |
+| 2 | 15 s | 7 | 780 ms | 0.30 | 25% | 5 |
+| 3 | 18 s | 8 | 620 ms | 0.37 | 30% | 6 |
+
 - `performance = clamp((squashed − 0.5×wrongTaps) / spawned, 0, 1)`.
 - Visuals follow theme tokens (the CRT theme gets green phosphor bugs; Neo-Brutalism gets chunky outlined bugs).
 - Unlockable variants: **Prod Outage** (faster, more bugs, +25% payoff), **Night Shift** (dark board, bugs glow).
+- Lifetime counter `bugsSquashed` is written to `achievements.counters.bugsSquashed`.
 
 ## Word Rain
 

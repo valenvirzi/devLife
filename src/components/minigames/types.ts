@@ -19,7 +19,7 @@ export interface MinigameComponentProps {
   assist: FocusedSessionAssist;
   /** Course tech key for Final Project rounds. */
   techKey?: string;
-  /** Report a normalized performance in [0, 1]. Call once, at the end of the round. */
+  /** Report a normalized performance in [0, 1] and optional finish metadata. Call once, at the end of the round. */
   onFinish: (performance: number, meta?: MinigameFinishMeta) => void;
 }
 

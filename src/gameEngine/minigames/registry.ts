@@ -1,4 +1,5 @@
 import type { MinigameDefinition } from "./pool";
+import { getBugSquashParams } from "../../components/minigames/bugSquash/score";
 import {
   clampTier,
   wordRainDurationFor,
@@ -22,6 +23,44 @@ export const DEBUG_TAP: MinigameDefinition = {
   devOnly: true,
 };
 
+/** Bug Squash (Job Task pool): tap crawling bugs, avoid friendly features. */
+export const BUG_SQUASH: MinigameDefinition = {
+  id: "bugSquash",
+  titleKey: "minigames:bugSquash.title",
+  rulesKey: "minigames:bugSquash.rules",
+  pools: ["jobTask"],
+  durationFor: (difficulty) => getBugSquashParams(difficulty).durationMs,
+  difficultyParams: (difficulty) => {
+    const p = getBugSquashParams(difficulty);
+    return {
+      lines: p.lines,
+      spawnIntervalMs: p.spawnIntervalMs,
+      crawlSpeed: p.crawlSpeed,
+      featureRatio: p.featureRatio,
+      maxConcurrent: p.maxConcurrent,
+    };
+  },
+  variants: [
+    {
+      id: "bugSquash:prodOutage",
+      titleKey: "minigames:bugSquash.variants.prodOutage",
+      payoffMultiplier: 1.25,
+      params: {
+        speedMultiplier: 1.28,
+        spawnIntervalMultiplier: 0.78,
+        variantStyle: "prodOutage",
+      },
+    },
+    {
+      id: "bugSquash:nightShift",
+      titleKey: "minigames:bugSquash.variants.nightShift",
+      params: {
+        variantStyle: "nightShift",
+      },
+    },
+  ],
+};
+
 export const WORD_RAIN: MinigameDefinition = {
   id: "wordRain",
   titleKey: "minigames:wordRain.title",
@@ -35,5 +74,6 @@ export const WORD_RAIN: MinigameDefinition = {
 
 export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   DEBUG_TAP,
+  BUG_SQUASH,
   WORD_RAIN,
 ];
