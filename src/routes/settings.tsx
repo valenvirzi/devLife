@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../components/settings/LanguageSwitcher";
 import ClearLocalStorageBtn from "../components/settings/ClearLocalStorageBtn";
 import { MinigameSettings } from "../components/minigames/MinigameSettings";
+import { SoundHapticsSettings } from "../components/settings/SoundHapticsSettings";
 
 export const Route = createFileRoute("/settings")({
   component: RouteComponent,
@@ -20,6 +21,8 @@ function RouteComponent() {
       <LanguageSwitcher />
       <hr className="border-border" />
       <MinigameSettings />
+      <hr className="border-border" />
+      <SoundHapticsSettings />
       <hr className="border-border" />
       <ResetGameBtn />
       <ClearLocalStorageBtn />

@@ -42,6 +42,7 @@ export type FeedbackEvent =
   | { type: "endlessMode" }
   | { type: "themesAllUnlocked" }
   | { type: "perkChosen"; perkName: string }
+  | { type: "perkDraftDealt" }
   | { type: "themeUnlocked"; themeId: string; themeName: string }
   | { type: "achievementUnlocked"; achievementId: string }
   | { type: "minigameResult"; grade: string; progressAdded: number }
