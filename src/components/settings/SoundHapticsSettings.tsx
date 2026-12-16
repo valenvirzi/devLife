@@ -17,16 +17,16 @@ export function SoundHapticsSettings() {
   const setMasterMuted = useGameStore((state) => state.setMasterMuted);
   const setSfxVolume = useGameStore((state) => state.setSfxVolume);
   const setHaptics = useGameStore((state) => state.setHaptics);
+  const setMinigameTapAssist = useGameStore(
+    (state) => state.setMinigameTapAssist,
+  );
 
   const vibrationSupported = canVibrate();
   const soundAudible = sfxGain(settings) > 0;
 
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1">
-        <h3 className="font-semibold">{t("audio.title")}</h3>
-        <p className="text-text-muted text-sm">{t("audio.hint")}</p>
-      </div>
+    <div className="flex flex-col gap-3">
+      <p className="text-text-muted text-sm">{t("audio.hint")}</p>
 
       <ToggleRow
         id="setting-sound-muted"
@@ -64,6 +64,15 @@ export function SoundHapticsSettings() {
         checked={settings.haptics}
         disabled={!vibrationSupported}
         onChange={setHaptics}
+      />
+
+      <ToggleRow
+        id="setting-tap-assist"
+        label={t("minigames:settings.tapAssist")}
+        hint={t("minigames:settings.tapAssistHint")}
+        checked={settings.minigameTapAssist}
+        disabled={!settings.minigamesEnabled}
+        onChange={setMinigameTapAssist}
       />
 
       <div className="flex flex-wrap gap-2">
@@ -110,6 +119,6 @@ export function SoundHapticsSettings() {
           </ul>
         </details>
       )}
-    </section>
+    </div>
   );
 }

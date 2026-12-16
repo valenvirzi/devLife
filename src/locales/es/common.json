@@ -111,7 +111,43 @@
   "settings": {
     "settings": "Configuración",
     "theme": "Tema",
-    "language": "Idioma"
+    "language": "Idioma",
+    "sections": {
+      "game": "Juego",
+      "look": "Apariencia",
+      "soundHaptics": "Sonido y vibración",
+      "data": "Datos",
+      "help": "Ayuda"
+    },
+    "game": {
+      "fastAdvanceTitle": "Avance rápido"
+    },
+    "look": {
+      "reduceMotion": "Reducir movimiento",
+      "reduceMotionHint": "Desactiva transiciones, brillos y efectos de movimiento en toda la aplicación."
+    },
+    "data": {
+      "description": "Haz una copia de seguridad de tu progreso en JSON, restaura una copia anterior o reinicia tus datos.",
+      "export": "Exportar partida (JSON)",
+      "import": "Importar partida (JSON)",
+      "exportSuccess": "Partida exportada como JSON.",
+      "importSuccess": "Partida importada correctamente.",
+      "importConfirmTitle": "¿Importar datos guardados?",
+      "importConfirmAction": "Importar partida",
+      "importConfirmMessage": "¿Reemplazar tu partida actual con esta copia de seguridad?\n\nJugador: {{playerName}}\nSemana {{week}} · Nivel {{level}} · ${{money}}\nHistorial de carrera: {{history}} · Temas desbloqueados: {{themes}}",
+      "importErrors": {
+        "empty": "Ese archivo está vacío. Tu partida actual no se modificó.",
+        "invalid_json": "Ese archivo no es un JSON válido. Tu partida actual no se modificó.",
+        "invalid_format": "Ese archivo no parece una partida de DevLife. Tu partida actual no se modificó.",
+        "unsupported_version": "Esa partida fue creada con una versión más nueva de DevLife y no puede importarse aquí.",
+        "read_failed": "No se pudo leer ese archivo. Tu partida actual no se modificó."
+      },
+      "clearKeyword": "BORRAR",
+      "clearTypePrompt": "Escribe {{keyword}} para borrar permanentemente todos los datos guardados:"
+    },
+    "help": {
+      "versionLabel": "Versión de DevLife"
+    }
   },
   "audio": {
     "title": "Sonido y vibración",

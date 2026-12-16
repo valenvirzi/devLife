@@ -111,7 +111,43 @@
   "settings": {
     "settings": "Settings",
     "theme": "Theme",
-    "language": "Language"
+    "language": "Language",
+    "sections": {
+      "game": "Game",
+      "look": "Look",
+      "soundHaptics": "Sound & haptics",
+      "data": "Data",
+      "help": "Help"
+    },
+    "game": {
+      "fastAdvanceTitle": "Fast advance"
+    },
+    "look": {
+      "reduceMotion": "Reduce motion",
+      "reduceMotionHint": "Turns off transitions, shimmers, and motion effects across the app."
+    },
+    "data": {
+      "description": "Back up your progress to a JSON file, restore a previous backup, or reset your data.",
+      "export": "Export save (JSON)",
+      "import": "Import save (JSON)",
+      "exportSuccess": "Save exported as JSON.",
+      "importSuccess": "Save imported successfully.",
+      "importConfirmTitle": "Import saved data?",
+      "importConfirmAction": "Import save",
+      "importConfirmMessage": "Replace your current save with this backup?\n\nPlayer: {{playerName}}\nWeek {{week}} · Level {{level}} · ${{money}}\nCareer History: {{history}} · Unlocked Themes: {{themes}}",
+      "importErrors": {
+        "empty": "That file is empty. Your current save was not changed.",
+        "invalid_json": "That file is not valid JSON. Your current save was not changed.",
+        "invalid_format": "That file does not look like a DevLife save. Your current save was not changed.",
+        "unsupported_version": "That save was created by a newer version of DevLife and cannot be imported here.",
+        "read_failed": "Could not read that file. Your current save was not changed."
+      },
+      "clearKeyword": "DELETE",
+      "clearTypePrompt": "Type {{keyword}} to permanently erase all saved data:"
+    },
+    "help": {
+      "versionLabel": "DevLife version"
+    }
   },
   "audio": {
     "title": "Sound & haptics",

@@ -3,8 +3,11 @@ import type { WordRainInputMode } from "../../gameEngine/interfaces/Persistence"
 import {
   createInitialMetaState,
   type CrossRunMetaState,
+  type PersistedGameState,
   type SupportedLanguage,
 } from "../../gameEngine/initialRun";
+import { extractPersistedState } from "../../gameEngine/persistence";
+import { IDLE_WEEK_PRESENTATION } from "../../week/weekPresentation";
 import { isValidThemeId } from "../../gameEngine/achievements";
 import type { GameSliceCreator } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
@@ -39,6 +42,7 @@ export interface MetaSlice {
   dismissOnboardingHint: (id: OnboardingHintId) => void;
   skipOnboarding: () => void;
   replayOnboarding: () => void;
+  importSave: (imported: PersistedGameState) => void;
 }
 
 function sanitizeVolume(value: number): number {
@@ -124,4 +128,11 @@ export const createMetaSlice: GameSliceCreator<
   skipOnboarding: () =>
     set((state) => ({ onboarding: skipOnboarding(state.onboarding) })),
   replayOnboarding: () => set({ onboarding: replayOnboarding() }),
+  importSave: (imported) =>
+    set(() => ({
+      ...extractPersistedState(imported),
+      lastWeekRecap: null,
+      weekPresentation: IDLE_WEEK_PRESENTATION,
+      isPerkDraftModalOpen: false,
+    })),
 });
