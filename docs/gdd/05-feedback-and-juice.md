@@ -60,6 +60,20 @@ store action ──► engine result ──► emitFeedback(FeedbackEvent[]) ─
 - **Buttons:** press scale 0.97, release spring. Primary actions get a 1-frame highlight pulse on success.
 - **Work Session:** the progress bar fills with a sweep. A crit adds a "CRIT ×2" stamp with a small shake (respecting reduced motion). Completion turns the card success-tinted and the Claim button pops in.
 
+**Implementation decisions (#29, the design as built):**
+
+- **Anchors** (`FEEDBACK_ANCHORS`): `header-energy` and `header-focus` (the header bars), `header-money` (cash balance), `header-xp` (the XP readout), `current-job-task` and `course-final-project` (the progress block of each work card). Components register them with `useFeedbackAnchor`.
+- **Floater table** (`floaterMap.ts`): Energy and Focus deltas, cash from purchases, sales and item refunds, the Focus cost of a rejection, Decompress on both stats, XP from claims, course completion and random events, level-ups (`Lv. N`), progress gained per work action, and crits. Consume and week-advance events float nothing here: consume is already covered by its stat deltas.
+- **Glyphs:** icons are Lucide icons in stat colours, not emoji. The sign carries direction (`+12`, `−$340`). Money uses the same `−` minus as the notification chips.
+- **Crit stamp:** a `stamp` floater, "CRIT ×2", anchored on the work card. It slams in from 1.5× and shakes for 300 ms. Reduced motion keeps only the fade.
+- **Stagger and cap:** floaters on one anchor start 60 ms apart; at most 12 are live, and the oldest are dropped first.
+- **Layer:** a fixed, `pointer-events: none`, `aria-hidden` portal. It reads anchor positions once before paint and never changes page layout.
+- **Prevent instead of scold:** Work, Crunch, Claim, Buy, Enroll and Decompress show their blocked reason as the button label, in both languages: "Needs 12 Energy", "Buy · $340 short", "Locked · finish the previous tier", "Focus is already full". Their preventable error codes (`PREVENTABLE_ERROR_CODES`) no longer raise a notification. Any other error still shows as danger.
+- **Apply** has no Energy or money precondition in the engine. Its only blocked states (already applied, rejected, declined) already show as the button label, so it gets press feedback only.
+- **Highlight pulse:** a one-shot white flash on success. It lasts 120 ms (`--dur-fast`), not one frame: a single frame is too brief to see. Reduced motion turns it off.
+- **Bars** were already tweened, with gain flash and loss ghost, by the motion foundation (#19); no change was needed.
+- **Numbers:** `AnimatedNumber` now counts from the value on screen when a new value interrupts it, so there are no jumps. Header Energy and Focus values, and task and project progress, now count too.
+
 ## Reward ladder
 
 How loud a moment is depends on how rare and important it is. Never escalate routine actions.
