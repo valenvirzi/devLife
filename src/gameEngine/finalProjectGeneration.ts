@@ -423,50 +423,6 @@ const SPECIALIZATIONS_PROJECTS = {
         "Build a CLI tool that scans a repo for 'TODO' comments, unused dependencies, and complexity hotspots to generate a health report.",
     },
   ],
-  devOps: [
-    {
-      name: "The Automated Backup Script",
-      description:
-        "Write a Bash or Python script that compresses database dumps and uploads them to S3 on a nightly schedule.",
-    },
-    {
-      name: "The CI/CD Pipeline",
-      description:
-        "Configure a GitHub Actions workflow that runs tests, builds a Docker image, and pushes it to a registry upon push.",
-    },
-    {
-      name: "The Infrastructure as Code (IaC)",
-      description:
-        "Use Terraform or CloudFormation to provision a load-balanced server environment from scratch via code.",
-    },
-    {
-      name: "The Self-Healing Cluster",
-      description:
-        "Deploy a Kubernetes cluster with health checks and auto-scaling rules that automatically restarts failed pods.",
-    },
-  ],
-  gameDev: [
-    {
-      name: "The 2D Endless Runner",
-      description:
-        "Create a basic loop with player jumping physics, obstacle spawning, and score tracking.",
-    },
-    {
-      name: "The Top-Down RPG",
-      description:
-        "Implement a tile-based world with character movement, collision detection, and an inventory system.",
-    },
-    {
-      name: "The Pathfinding AI",
-      description:
-        "Build an enemy AI that uses A* (A-Star) or NavMesh algorithms to hunt the player through a complex maze.",
-    },
-    {
-      name: "The Multiplayer Arena",
-      description:
-        "Develop a networked game client/server architecture with lag compensation and state synchronization for multiple players.",
-    },
-  ],
 };
 
 export function generateFinalProject(currentCourse: Course): FinalProject {
@@ -514,12 +470,3 @@ export function generateFinalProject(currentCourse: Course): FinalProject {
 
   return generatedFinalProject;
 }
-
-// export interface FinalProject {
-//   id: string;
-//   title: string;
-//   description: string;
-//   requiredProgress: number;
-//   currentProgress: number;
-//   difficulty: number;
-// }

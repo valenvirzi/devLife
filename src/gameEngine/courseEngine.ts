@@ -12,10 +12,7 @@ import {
 } from "./perks";
 import { addExpToPlayer } from "./playerExpFunctions";
 import { increasePlayerSkills } from "./playerSkillsFunctions";
-import {
-  calculateUpdatedMainStat,
-  updatedPlayerMainStat,
-} from "./playerStatsFunctions";
+import { updateMainStat } from "./playerStatsFunctions";
 
 export const COURSE_EXPIRY_FOCUS_PENALTY = 10;
 
@@ -177,7 +174,7 @@ export function workOnCourseFinalProject<T extends CareerRunState>(
     player,
     Math.max(0, currentCourse.statImpact.energy),
   );
-  if (calculateUpdatedMainStat(player.currentEnergy, energyCost) < 0) {
+  if (updateMainStat(player.currentEnergy, { cost: energyCost }) < 0) {
     return { ok: false, error: "notEnoughEnergy" };
   }
 
@@ -192,11 +189,10 @@ export function workOnCourseFinalProject<T extends CareerRunState>(
     currentCourseFinalProject.requiredProgress,
     currentCourseFinalProject.currentProgress + baseProgress + safeBonus,
   );
-  const nextEnergy = updatedPlayerMainStat(
-    player.currentEnergy,
-    player.energyMax,
-    energyCost,
-  );
+  const nextEnergy = updateMainStat(player.currentEnergy, {
+    cost: energyCost,
+    max: player.energyMax,
+  });
   const isCompleted = nextProgress >= currentCourseFinalProject.requiredProgress;
 
   return {
