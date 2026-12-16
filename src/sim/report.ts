@@ -686,7 +686,10 @@ export function reportFileBaseName(report: SimReport): string {
   ].join("-");
 }
 
-/** JSON payload without per-run detail noise: group summaries stay readable. */
+/**
+ * JSON payload with the meta, the group summaries and every run record, so a
+ * report can be diffed or re-aggregated without replaying the runs.
+ */
 export function renderReportJson(report: SimReport): string {
   return `${JSON.stringify(report, null, 2)}\n`;
 }
