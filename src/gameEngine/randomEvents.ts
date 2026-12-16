@@ -1,17 +1,21 @@
 import { COMPANIES } from "../data/companies";
 import { JOB_TEMPLATES, type JobTemplate } from "../data/jobs";
 import { roundUpToNearestMultiple } from "../utils/roundAuxFunctions";
-import { updateRunPeakMetrics } from "./careerLifecycle";
+import { getSeniorityRank, updateRunPeakMetrics } from "./careerLifecycle";
 import type { CareerRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
+import type { ScheduledEvent } from "./interfaces/Persistence";
 import type { Player } from "./interfaces/Player";
 import type {
   AppliedRandomEventSummary,
   RandomEventChoice,
   RandomEventChoiceId,
+  RandomEventChoiceRequirement,
   RandomEventDefinition,
   RandomEventEffect,
   RandomEventHistoryState,
+  RandomEventRarity,
+  RandomEventStatKey,
 } from "./interfaces/RandomEvent";
 import { calculateStatImpact } from "./jobsGeneration";
 import { applyPerkXpBonus } from "./perks";
@@ -23,6 +27,7 @@ function makeChoice(
   eventId: string,
   choiceId: RandomEventChoiceId,
   effects: RandomEventEffect,
+  requirement?: RandomEventChoiceRequirement,
 ): RandomEventChoice {
   return {
     id: choiceId,
@@ -30,6 +35,18 @@ function makeChoice(
     previewKey: `events:deck.${eventId}.choices.${choiceId}.preview`,
     outcomeKey: `events:deck.${eventId}.choices.${choiceId}.outcome`,
     effects,
+    ...(requirement ? { requirement } : {}),
+  };
+}
+
+interface MakeEventOptions {
+  preconditions?: RandomEventDefinition["preconditions"];
+  rarity?: RandomEventRarity;
+  isMysterious?: boolean;
+  isChainFollowUp?: boolean;
+  choiceC?: {
+    effects: RandomEventEffect;
+    requirement?: RandomEventChoiceRequirement;
   };
 }
 
@@ -38,18 +55,33 @@ function makeEvent(
   category: RandomEventDefinition["category"],
   choiceAEffects: RandomEventEffect,
   choiceBEffects: RandomEventEffect,
-  preconditions?: RandomEventDefinition["preconditions"],
+  options?: MakeEventOptions,
 ): RandomEventDefinition {
+  const choiceA = makeChoice(id, "a", choiceAEffects);
+  const choiceB = makeChoice(id, "b", choiceBEffects);
+  const choices: RandomEventDefinition["choices"] = options?.choiceC
+    ? [
+        choiceA,
+        choiceB,
+        makeChoice(
+          id,
+          "c",
+          options.choiceC.effects,
+          options.choiceC.requirement,
+        ),
+      ]
+    : [choiceA, choiceB];
+
   return {
     id,
     category,
+    rarity: options?.rarity ?? "common",
+    ...(options?.isMysterious ? { isMysterious: true } : {}),
+    ...(options?.isChainFollowUp ? { isChainFollowUp: true } : {}),
     titleKey: `events:deck.${id}.title`,
     promptKey: `events:deck.${id}.prompt`,
-    ...(preconditions ? { preconditions } : {}),
-    choices: [
-      makeChoice(id, "a", choiceAEffects),
-      makeChoice(id, "b", choiceBEffects),
-    ],
+    ...(options?.preconditions ? { preconditions: options.preconditions } : {}),
+    choices,
   };
 }
 
@@ -71,6 +103,19 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       expDelta: 60,
       softSkillsDelta: 2,
     },
+    {
+      rarity: "common",
+      choiceC: {
+        requirement: { stat: "programmingSkills", min: 35 },
+        effects: {
+          energyDelta: -20,
+          focusDelta: -5,
+          expDelta: 220,
+          programmingSkillsDelta: 3,
+          moneyDelta: 280,
+        },
+      },
+    },
   ),
   makeEvent(
     "recruiter_cold_dm",
@@ -85,6 +130,18 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
     {
       focusDelta: 12,
       expDelta: 40,
+    },
+    {
+      rarity: "common",
+      choiceC: {
+        requirement: { stat: "softSkills", min: 35 },
+        effects: {
+          energyDelta: -15,
+          bonusJobOffers: 2,
+          resetJobSearchTries: true,
+          softSkillsDelta: 2,
+        },
+      },
     },
   ),
   makeEvent(
@@ -105,6 +162,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       expDelta: 80,
       softSkillsDelta: 1,
     },
+    { rarity: "uncommon" },
   ),
   makeEvent(
     "surprise_laptop_repair",
@@ -120,6 +178,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       learningSkillsDelta: 2,
       expDelta: 70,
     },
+    { rarity: "common" },
   ),
   makeEvent(
     "tech_meetup_panel",
@@ -137,6 +196,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       learningSkillsDelta: 2,
       expDelta: 50,
     },
+    { rarity: "common" },
   ),
   makeEvent(
     "isp_outage_crunch",
@@ -154,6 +214,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
         languages: { sql: 3 },
       },
     },
+    { rarity: "common" },
   ),
   makeEvent(
     "algorithm_study_group",
@@ -169,6 +230,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       focusDelta: 15,
       softSkillsDelta: 2,
     },
+    { rarity: "common" },
   ),
   makeEvent(
     "freelance_bug_bounty",
@@ -183,6 +245,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       energyDelta: 15,
       focusDelta: 10,
     },
+    { rarity: "common" },
   ),
 
   // --- Work-Only Events (requiresJob: true) (4) ---
@@ -203,7 +266,21 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       softSkillsDelta: 1,
       expDelta: 40,
     },
-    { requiresJob: true },
+    {
+      rarity: "uncommon",
+      preconditions: { requiresJob: true },
+      choiceC: {
+        requirement: { stat: "programmingSkills", min: 45 },
+        effects: {
+          energyDelta: -18,
+          focusDelta: -5,
+          moneyDelta: 300,
+          expDelta: 200,
+          programmingSkillsDelta: 3,
+          taskProgressBonus: 35,
+        },
+      },
+    },
   ),
   makeEvent(
     "architecture_review",
@@ -226,7 +303,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       },
       expDelta: 70,
     },
-    { requiresJob: true },
+    { rarity: "uncommon", preconditions: { requiresJob: true } },
   ),
   makeEvent(
     "manager_comp_checkin",
@@ -241,7 +318,18 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       energyDelta: 25,
       focusDelta: 25,
     },
-    { requiresJob: true },
+    {
+      rarity: "rare",
+      preconditions: { requiresJob: true },
+      choiceC: {
+        requirement: { stat: "softSkills", min: 40 },
+        effects: {
+          energyDelta: -10,
+          salaryRaisePercent: 0.08,
+          softSkillsDelta: 2,
+        },
+      },
+    },
   ),
   makeEvent(
     "legacy_spaghetti_module",
@@ -259,7 +347,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       programmingSkillsDelta: 1,
       expDelta: 60,
     },
-    { requiresJob: true },
+    { rarity: "common", preconditions: { requiresJob: true } },
   ),
 
   // --- Stress & Course Context Events (2) ---
@@ -277,7 +365,7 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       programmingSkillsDelta: 2,
       moneyDelta: 120,
     },
-    { maxFocus: 65 },
+    { rarity: "common", preconditions: { maxFocus: 65 } },
   ),
   makeEvent(
     "mentor_office_hours",
@@ -295,7 +383,471 @@ export const RANDOM_EVENTS_DECK: readonly RandomEventDefinition[] = [
       expDelta: 60,
       bonusJobOffers: 1,
     },
-    { requiresCourse: true },
+    { rarity: "common", preconditions: { requiresCourse: true } },
+  ),
+
+  // --- Early-Game Stage Events (6) ---
+  makeEvent(
+    "bootcamp_scholarship_flyer",
+    "career",
+    {
+      energyDelta: -15,
+      learningSkillsDelta: 3,
+      programmingSkillsDelta: 2,
+      expDelta: 110,
+    },
+    {
+      energyDelta: -5,
+      focusDelta: 10,
+      softSkillsDelta: 2,
+      bonusJobOffers: 1,
+    },
+    {
+      rarity: "common",
+      preconditions: { maxWeek: 50, requiresUnemployed: true },
+    },
+  ),
+  makeEvent(
+    "ramen_budget_week",
+    "personal",
+    {
+      moneyDelta: 70,
+      focusDelta: -8,
+      learningSkillsDelta: 1,
+    },
+    {
+      moneyDelta: -45,
+      energyDelta: 15,
+      focusDelta: 20,
+    },
+    { rarity: "common", preconditions: { maxWeek: 60, maxMoney: 600 } },
+  ),
+  makeEvent(
+    "first_pr_nitpicks",
+    "work",
+    {
+      energyDelta: -15,
+      programmingSkillsDelta: 2,
+      expDelta: 100,
+      taskProgressBonus: 15,
+    },
+    {
+      energyDelta: -5,
+      focusDelta: 10,
+      softSkillsDelta: 2,
+      expDelta: 50,
+    },
+    {
+      rarity: "common",
+      preconditions: { requiresJob: true, maxSeniority: "Junior" },
+    },
+  ),
+  makeEvent(
+    "secondhand_monitor_deal",
+    "personal",
+    {
+      moneyDelta: -90,
+      focusDelta: 15,
+      learningSkillsDelta: 2,
+      expDelta: 80,
+    },
+    {
+      energyDelta: 10,
+      focusDelta: 5,
+    },
+    { rarity: "uncommon", preconditions: { maxWeek: 80, minMoney: 90 } },
+  ),
+  makeEvent(
+    "career_fair_booth",
+    "market",
+    {
+      energyDelta: -20,
+      bonusJobOffers: 1,
+      resetJobSearchTries: true,
+      softSkillsDelta: 2,
+    },
+    {
+      energyDelta: -5,
+      focusDelta: 10,
+      expDelta: 50,
+    },
+    { rarity: "common", preconditions: { maxWeek: 70 } },
+  ),
+  makeEvent(
+    "coffee_shop_wifi_sprint",
+    "personal",
+    {
+      moneyDelta: -15,
+      energyDelta: -15,
+      expDelta: 110,
+      programmingSkillsDelta: 2,
+    },
+    {
+      moneyDelta: -10,
+      focusDelta: 20,
+    },
+    { rarity: "common", preconditions: { maxWeek: 90 } },
+  ),
+
+  // --- Mid-Game Stage Events (6) ---
+  makeEvent(
+    "team_scope_creep",
+    "work",
+    {
+      energyDelta: -10,
+      softSkillsDelta: 2,
+      taskProgressBonus: 20,
+    },
+    {
+      energyDelta: -25,
+      focusDelta: -12,
+      expDelta: 150,
+      moneyDelta: 150,
+    },
+    {
+      rarity: "common",
+      preconditions: { requiresJob: true, minWeek: 25 },
+      choiceC: {
+        requirement: { stat: "softSkills", min: 40 },
+        effects: {
+          energyDelta: -10,
+          focusDelta: 10,
+          taskProgressBonus: 30,
+          softSkillsDelta: 2,
+          expDelta: 100,
+        },
+      },
+    },
+  ),
+  makeEvent(
+    "coworker_pair_sos",
+    "work",
+    {
+      energyDelta: -20,
+      softSkillsDelta: 3,
+      programmingSkillsDelta: 2,
+      expDelta: 110,
+    },
+    {
+      energyDelta: -5,
+      focusDelta: 10,
+      taskProgressBonus: 15,
+    },
+    { rarity: "common", preconditions: { requiresJob: true, minWeek: 20 } },
+  ),
+  makeEvent(
+    "side_gig_landing_page",
+    "market",
+    {
+      energyDelta: -25,
+      focusDelta: -10,
+      moneyDelta: 320,
+      expDelta: 90,
+    },
+    {
+      focusDelta: 15,
+      softSkillsDelta: 2,
+      moneyDelta: 60,
+    },
+    { rarity: "uncommon", preconditions: { minWeek: 20 } },
+  ),
+  makeEvent(
+    "ergonomic_chair_sale",
+    "personal",
+    {
+      moneyDelta: -180,
+      energyDelta: 25,
+      focusDelta: 25,
+    },
+    {
+      focusDelta: 5,
+      expDelta: 40,
+    },
+    { rarity: "uncommon", preconditions: { minWeek: 30, minMoney: 180 } },
+  ),
+  makeEvent(
+    "mystery_recruiter_envelope",
+    "market",
+    {
+      energyDelta: -15,
+      bonusJobOffers: 2,
+      expDelta: 120,
+    },
+    {
+      focusDelta: 18,
+      expDelta: 60,
+    },
+    { rarity: "rare", isMysterious: true, preconditions: { minWeek: 25 } },
+  ),
+  makeEvent(
+    "conference_cfp_invite",
+    "career",
+    {
+      energyDelta: -25,
+      focusDelta: -10,
+      softSkillsDelta: 3,
+      expDelta: 220,
+      bonusJobOffers: 1,
+    },
+    {
+      energyDelta: -10,
+      focusDelta: 15,
+      learningSkillsDelta: 2,
+      expDelta: 90,
+    },
+    {
+      rarity: "rare",
+      preconditions: { minWeek: 35 },
+      choiceC: {
+        requirement: { stat: "learningSkills", min: 40 },
+        effects: {
+          energyDelta: -20,
+          softSkillsDelta: 3,
+          learningSkillsDelta: 3,
+          expDelta: 280,
+          moneyDelta: 250,
+        },
+      },
+    },
+  ),
+
+  // --- Late-Game Stage Events (4) ---
+  makeEvent(
+    "exec_roadmap_pitch",
+    "work",
+    {
+      energyDelta: -20,
+      focusDelta: -10,
+      salaryRaisePercent: 0.06,
+      expDelta: 200,
+      softSkillsDelta: 3,
+    },
+    {
+      energyDelta: -5,
+      focusDelta: 12,
+      expDelta: 80,
+    },
+    {
+      rarity: "rare",
+      preconditions: { requiresJob: true, minSeniority: "Mid-Level" },
+      choiceC: {
+        requirement: { stat: "softSkills", min: 55 },
+        effects: {
+          energyDelta: -15,
+          salaryRaisePercent: 0.08,
+          expDelta: 240,
+          softSkillsDelta: 4,
+        },
+      },
+    },
+  ),
+  makeEvent(
+    "headhunter_stealth_startup",
+    "market",
+    {
+      energyDelta: -15,
+      focusDelta: -5,
+      bonusJobOffers: 2,
+      resetJobSearchTries: true,
+      expDelta: 160,
+    },
+    {
+      focusDelta: 20,
+      expDelta: 100,
+    },
+    {
+      rarity: "rare",
+      isMysterious: true,
+      preconditions: { minWeek: 70, minSeniority: "Mid-Level" },
+    },
+  ),
+  makeEvent(
+    "oncall_midnight_pager",
+    "stress",
+    {
+      energyDelta: -30,
+      focusDelta: -18,
+      moneyDelta: 350,
+      expDelta: 180,
+      programmingSkillsDelta: 2,
+    },
+    {
+      energyDelta: -5,
+      focusDelta: 15,
+      softSkillsDelta: 1,
+    },
+    { rarity: "uncommon", preconditions: { requiresJob: true, minWeek: 50 } },
+  ),
+  makeEvent(
+    "mentee_promotion_prep",
+    "work",
+    {
+      energyDelta: -20,
+      softSkillsDelta: 4,
+      expDelta: 200,
+      skillImpact: {
+        specializations: { teamLead: 5 },
+      },
+    },
+    {
+      energyDelta: -5,
+      focusDelta: 10,
+      softSkillsDelta: 1,
+      expDelta: 70,
+    },
+    {
+      rarity: "uncommon",
+      preconditions: { requiresJob: true, minSeniority: "Senior" },
+    },
+  ),
+
+  // --- Two-Step Storyline Chains (4 starters + 4 follow-ups = 8) ---
+  makeEvent(
+    "chain_side_project_spark",
+    "career",
+    {
+      energyDelta: -25,
+      focusDelta: -10,
+      expDelta: 100,
+      programmingSkillsDelta: 2,
+      scheduleEvent: {
+        eventId: "chain_side_project_launch",
+        delayWeeks: 4,
+      },
+    },
+    {
+      focusDelta: 12,
+      expDelta: 40,
+    },
+    { rarity: "uncommon", preconditions: { minWeek: 15 } },
+  ),
+  makeEvent(
+    "chain_side_project_launch",
+    "career",
+    {
+      energyDelta: -20,
+      focusDelta: -5,
+      moneyDelta: 420,
+      expDelta: 220,
+      softSkillsDelta: 2,
+      bonusJobOffers: 1,
+    },
+    {
+      energyDelta: -10,
+      focusDelta: 15,
+      expDelta: 180,
+      programmingSkillsDelta: 3,
+      learningSkillsDelta: 2,
+    },
+    { rarity: "uncommon", isChainFollowUp: true },
+  ),
+  makeEvent(
+    "chain_tech_blog_draft",
+    "career",
+    {
+      energyDelta: -20,
+      focusDelta: -5,
+      expDelta: 110,
+      learningSkillsDelta: 2,
+      scheduleEvent: {
+        eventId: "chain_tech_blog_viral",
+        delayWeeks: 3,
+      },
+    },
+    {
+      focusDelta: 10,
+      expDelta: 50,
+      learningSkillsDelta: 1,
+    },
+    { rarity: "common", preconditions: { minWeek: 10 } },
+  ),
+  makeEvent(
+    "chain_tech_blog_viral",
+    "market",
+    {
+      energyDelta: -15,
+      moneyDelta: 300,
+      softSkillsDelta: 2,
+      bonusJobOffers: 1,
+      expDelta: 140,
+    },
+    {
+      focusDelta: 22,
+      expDelta: 80,
+    },
+    { rarity: "uncommon", isChainFollowUp: true },
+  ),
+  makeEvent(
+    "chain_burnout_boundary",
+    "stress",
+    {
+      energyDelta: -5,
+      focusDelta: 20,
+      softSkillsDelta: 2,
+      scheduleEvent: {
+        eventId: "chain_burnout_payoff",
+        delayWeeks: 4,
+      },
+    },
+    {
+      energyDelta: -20,
+      focusDelta: -12,
+      moneyDelta: 180,
+      expDelta: 130,
+    },
+    { rarity: "uncommon", preconditions: { maxFocus: 70, minWeek: 20 } },
+  ),
+  makeEvent(
+    "chain_burnout_payoff",
+    "stress",
+    {
+      energyDelta: 15,
+      focusDelta: 25,
+      softSkillsDelta: 3,
+      expDelta: 150,
+    },
+    {
+      energyDelta: 25,
+      focusDelta: 30,
+      expDelta: 80,
+    },
+    { rarity: "uncommon", isChainFollowUp: true },
+  ),
+  makeEvent(
+    "chain_mystery_audit_lead",
+    "market",
+    {
+      energyDelta: -20,
+      focusDelta: -8,
+      expDelta: 100,
+      programmingSkillsDelta: 2,
+      scheduleEvent: {
+        eventId: "chain_mystery_audit_payout",
+        delayWeeks: 5,
+      },
+    },
+    {
+      focusDelta: 15,
+      expDelta: 40,
+    },
+    { rarity: "rare", isMysterious: true, preconditions: { minWeek: 30 } },
+  ),
+  makeEvent(
+    "chain_mystery_audit_payout",
+    "market",
+    {
+      energyDelta: -10,
+      moneyDelta: 500,
+      expDelta: 240,
+      programmingSkillsDelta: 3,
+    },
+    {
+      focusDelta: 15,
+      expDelta: 180,
+      bonusJobOffers: 2,
+      softSkillsDelta: 2,
+    },
+    { rarity: "rare", isChainFollowUp: true },
   ),
 ];
 
@@ -317,10 +869,55 @@ export function getRandomEventById(
   return RANDOM_EVENTS_BY_ID.get(eventId);
 }
 
+export const RANDOM_EVENT_RARITY_WEIGHTS: Readonly<
+  Record<RandomEventRarity, number>
+> = {
+  common: 60,
+  uncommon: 30,
+  rare: 10,
+};
+
+export function getPlayerStatForEventRequirement(
+  player: Player,
+  stat: RandomEventStatKey,
+): number {
+  switch (stat) {
+    case "programmingSkills":
+      return player.programmingSkills;
+    case "softSkills":
+      return player.softSkills;
+    case "learningSkills":
+      return player.learningSkills;
+    case "money":
+      return player.money;
+    case "experience":
+      return player.experience;
+    case "level":
+      return player.level;
+  }
+}
+
+export function isRandomEventChoiceAvailable(
+  state: CareerRunState,
+  choice: RandomEventChoice,
+): boolean {
+  if (!choice.requirement) {
+    return true;
+  }
+  return (
+    getPlayerStatForEventRequirement(state.player, choice.requirement.stat) >=
+    choice.requirement.min
+  );
+}
+
 export function isRandomEventEligible(
   state: CareerRunState,
   event: RandomEventDefinition,
 ): boolean {
+  if (event.isChainFollowUp) {
+    return false;
+  }
+
   const preconditions = event.preconditions;
   if (!preconditions) {
     return true;
@@ -345,6 +942,12 @@ export function isRandomEventEligible(
     return false;
   }
   if (
+    preconditions.maxMoney !== undefined &&
+    state.player.money > preconditions.maxMoney
+  ) {
+    return false;
+  }
+  if (
     preconditions.maxFocus !== undefined &&
     state.player.currentFocus > preconditions.maxFocus
   ) {
@@ -357,10 +960,35 @@ export function isRandomEventEligible(
     return false;
   }
   if (
+    preconditions.maxWeek !== undefined &&
+    state.currentWeek > preconditions.maxWeek
+  ) {
+    return false;
+  }
+  if (
     preconditions.minExperience !== undefined &&
     state.player.experience < preconditions.minExperience
   ) {
     return false;
+  }
+  if (preconditions.minSeniority !== undefined) {
+    if (!state.currentJob) {
+      return false;
+    }
+    if (
+      getSeniorityRank(state.currentJob.seniorityLevel) <
+      getSeniorityRank(preconditions.minSeniority)
+    ) {
+      return false;
+    }
+  }
+  if (preconditions.maxSeniority !== undefined && state.currentJob) {
+    if (
+      getSeniorityRank(state.currentJob.seniorityLevel) >
+      getSeniorityRank(preconditions.maxSeniority)
+    ) {
+      return false;
+    }
   }
 
   return true;
@@ -368,7 +996,7 @@ export function isRandomEventEligible(
 
 export const MIN_WEEKS_BETWEEN_EVENTS = 6;
 export const MAX_WEEKS_BETWEEN_EVENTS = 10;
-export const RECENT_EVENT_HISTORY_SIZE = 4;
+export const RECENT_EVENT_HISTORY_SIZE = 14;
 
 const TRIGGER_CHANCE_BY_WEEKS: Readonly<Record<number, number>> = {
   6: 0.25,
@@ -380,6 +1008,28 @@ const TRIGGER_CHANCE_BY_WEEKS: Readonly<Record<number, number>> = {
 export interface RollRandomEventResult {
   triggeredEvent: RandomEventDefinition | null;
   randomEvents: RandomEventHistoryState;
+  scheduledEvents: ScheduledEvent[];
+}
+
+export function selectWeightedRandomEvent(
+  candidates: readonly RandomEventDefinition[],
+  rng: () => number = Math.random,
+): RandomEventDefinition {
+  const totalWeight = candidates.reduce((sum, event) => {
+    const rarity = event.rarity ?? "common";
+    return sum + RANDOM_EVENT_RARITY_WEIGHTS[rarity];
+  }, 0);
+
+  const roll = Math.max(0, Math.min(0.9999999999, rng())) * totalWeight;
+  let cumulative = 0;
+  for (const event of candidates) {
+    const rarity = event.rarity ?? "common";
+    cumulative += RANDOM_EVENT_RARITY_WEIGHTS[rarity];
+    if (roll < cumulative) {
+      return event;
+    }
+  }
+  return candidates[candidates.length - 1];
 }
 
 export function getRandomEventTriggerChance(
@@ -407,10 +1057,48 @@ export function rollRandomEventForWeek(
   rng: () => number = Math.random,
   deck: readonly RandomEventDefinition[] = RANDOM_EVENTS_DECK,
 ): RollRandomEventResult {
+  const currentScheduled = state.scheduledEvents ?? [];
+
   if (state.randomEvents.pendingEvent !== null) {
     return {
       triggeredEvent: null,
       randomEvents: state.randomEvents,
+      scheduledEvents: currentScheduled,
+    };
+  }
+
+  // Check for due scheduled chain follow-up events first
+  const dueIndex = currentScheduled.findIndex((entry) => {
+    if (entry.dueWeek > nextWeek) return false;
+    const def =
+      deck === RANDOM_EVENTS_DECK
+        ? getRandomEventById(entry.eventId)
+        : deck.find((event) => event.id === entry.eventId);
+    return Boolean(def);
+  });
+
+  if (dueIndex !== -1) {
+    const dueEntry = currentScheduled[dueIndex];
+    const scheduledEventDef = (
+      deck === RANDOM_EVENTS_DECK
+        ? getRandomEventById(dueEntry.eventId)
+        : deck.find((event) => event.id === dueEntry.eventId)
+    )!;
+    const remainingScheduled = currentScheduled.filter(
+      (_, idx) => idx !== dueIndex,
+    );
+
+    return {
+      triggeredEvent: scheduledEventDef,
+      randomEvents: {
+        weeksSinceLastEvent: 0,
+        recentEventIds: state.randomEvents.recentEventIds,
+        pendingEvent: {
+          eventId: scheduledEventDef.id,
+          triggeredWeek: nextWeek,
+        },
+      },
+      scheduledEvents: remainingScheduled,
     };
   }
 
@@ -424,6 +1112,7 @@ export function rollRandomEventForWeek(
         ...state.randomEvents,
         weeksSinceLastEvent: nextWeeksSinceLastEvent,
       },
+      scheduledEvents: currentScheduled,
     };
   }
 
@@ -435,6 +1124,7 @@ export function rollRandomEventForWeek(
         ...state.randomEvents,
         weeksSinceLastEvent: nextWeeksSinceLastEvent,
       },
+      scheduledEvents: currentScheduled,
     };
   }
 
@@ -445,6 +1135,7 @@ export function rollRandomEventForWeek(
         ...state.randomEvents,
         weeksSinceLastEvent: nextWeeksSinceLastEvent,
       },
+      scheduledEvents: currentScheduled,
     };
   }
 
@@ -462,9 +1153,7 @@ export function rollRandomEventForWeek(
     candidatePool = eligible;
   }
 
-  const roll = Math.max(0, Math.min(0.9999999999, rng()));
-  const selectedIndex = Math.floor(roll * candidatePool.length);
-  const chosenEvent = candidatePool[selectedIndex];
+  const chosenEvent = selectWeightedRandomEvent(candidatePool, rng);
 
   const nextRecentIds = [
     chosenEvent.id,
@@ -481,6 +1170,7 @@ export function rollRandomEventForWeek(
         triggeredWeek: nextWeek,
       },
     },
+    scheduledEvents: currentScheduled,
   };
 }
 
@@ -649,7 +1339,8 @@ function generateEventJobOffers(
 export type ResolveRandomEventErrorCode =
   | "no_pending_event"
   | "unknown_event"
-  | "invalid_choice";
+  | "invalid_choice"
+  | "choice_locked";
 
 export type ResolveRandomEventResult<T extends CareerRunState = CareerRunState> =
   | { ok: true; state: T; summary: AppliedRandomEventSummary }
@@ -678,6 +1369,10 @@ export function resolveRandomEventChoice<T extends CareerRunState>(
   const choice = eventDef.choices.find((item) => item.id === choiceId);
   if (!choice) {
     return { ok: false, error: "invalid_choice" };
+  }
+
+  if (!isRandomEventChoiceAvailable(state, choice)) {
+    return { ok: false, error: "choice_locked" };
   }
 
   const { effects } = choice;
@@ -825,6 +1520,19 @@ export function resolveRandomEventChoice<T extends CareerRunState>(
     ? 0
     : state.currentJobSearchTries;
 
+  const currentScheduled = state.scheduledEvents ?? [];
+  let nextScheduledEvents = currentScheduled;
+  let scheduledEventId: string | undefined;
+  let scheduledDueWeek: number | undefined;
+  if (effects.scheduleEvent) {
+    scheduledEventId = effects.scheduleEvent.eventId;
+    scheduledDueWeek = state.currentWeek + effects.scheduleEvent.delayWeeks;
+    nextScheduledEvents = [
+      ...currentScheduled.filter((entry) => entry.eventId !== scheduledEventId),
+      { eventId: scheduledEventId, dueWeek: scheduledDueWeek },
+    ];
+  }
+
   const nextState: T = updateRunPeakMetrics(
     {
       ...state,
@@ -834,6 +1542,7 @@ export function resolveRandomEventChoice<T extends CareerRunState>(
       currentCourseFinalProject: nextCourseProject,
       availableJobs: nextAvailableJobs,
       currentJobSearchTries: nextJobSearchTries,
+      scheduledEvents: nextScheduledEvents,
       randomEvents: {
         ...state.randomEvents,
         pendingEvent: null,
@@ -863,6 +1572,9 @@ export function resolveRandomEventChoice<T extends CareerRunState>(
       salaryRaiseAmount,
       taskProgressAdded,
       courseProgressAdded,
+      ...(scheduledEventId !== undefined
+        ? { scheduledEventId, scheduledDueWeek }
+        : {}),
     },
   };
 }

@@ -14,6 +14,36 @@
       "market": "Mercado Laboral",
       "stress": "Bienestar"
     },
+    "rarity": {
+      "common": "Común",
+      "uncommon": "Poco común",
+      "rare": "Raro"
+    },
+    "mysteriousBadge": "Misterioso",
+    "mysteriousEffect": "??? Resultado desconocido",
+    "chainFollowUpBadge": "Continuación",
+    "requirementUnlocked": "{{stat}} ≥ {{min}}",
+    "requirementLocked": "Requiere {{stat}} ≥ {{min}}",
+    "stats": {
+      "programmingSkills": "Programación",
+      "softSkills": "Hab. Blandas",
+      "learningSkills": "Aprendizaje",
+      "money": "Efectivo",
+      "experience": "Experiencia",
+      "level": "Nivel"
+    },
+    "chips": {
+      "xp": "+{{amount}} XP",
+      "programming": "{{sign}}{{amount}} Prog",
+      "soft": "{{sign}}{{amount}} Blandas",
+      "learning": "{{sign}}{{amount}} Aprend.",
+      "jobOffers": "+{{amount}} Oferta",
+      "searchReset": "Renueva Búsquedas",
+      "salaryRaise": "+{{percent}}% Salario",
+      "taskProgress": "+{{amount}} Tarea",
+      "courseProgress": "+{{amount}} Proyecto",
+      "storyContinues": "La historia continúa..."
+    },
     "outcome": {
       "levelUp_one": "¡Subiste de nivel! (+{{count}} mejora pendiente)",
       "levelUp_other": "¡Subiste de nivel! (+{{count}} mejoras pendientes)",
@@ -39,6 +69,11 @@
           "label": "Asistir a Charlas y Hacer Networking",
           "preview": "-10 Energía · +10 Cognición, +60 XP, +2 Habilidades Blandas",
           "outcome": "Evitaste el desvelo extremo, charlaste con colegas y volviste con nuevas ideas."
+        },
+        "c": {
+          "label": "Liderar un Speedrun de a Dos",
+          "preview": "Entrega un prototipo limpio y llévate el premio grande con menos desgaste.",
+          "outcome": "Tu arquitectura limpia sorprendió al jurado: mayor premio y menos agotamiento."
         }
       }
     },
@@ -55,6 +90,11 @@
           "label": "Rechazar con Cortesía y Seguir Enfocado",
           "preview": "+12 Cognición, +40 XP",
           "outcome": "Protegiste tu agenda y mantuviste la mente despejada para tus prioridades actuales."
+        },
+        "c": {
+          "label": "Aprovechar su Red de Referidos",
+          "preview": "Convierte la llamada en dos vacantes ocultas y búsquedas renovadas.",
+          "outcome": "Tu carisma los convenció: te enviaron dos Ofertas de Empleo no publicadas."
         }
       }
     },
@@ -167,6 +207,11 @@
           "label": "Seguir el Runbook y Hacer Traspaso",
           "preview": "-10 Energía · +5 Cognición, +1 Habilidades Blandas, +40 XP",
           "outcome": "Documentaste el incidente con calma y lo traspasaste a la guardia principal sin quemarte."
+        },
+        "c": {
+          "label": "Automatizar el Rollback",
+          "preview": "Escribe un script de hotfix limpio, restaura rápido y gana un bono.",
+          "outcome": "Tu rollback automatizado restauró producción en minutos y te valió un bono."
         }
       }
     },
@@ -199,6 +244,11 @@
           "label": "Pedir Días Pagos de Recarga",
           "preview": "+25 Energía, +25 Cognición",
           "outcome": "Tu manager aprobó días libres pagos adicionales y regresaste completamente renovado."
+        },
+        "c": {
+          "label": "Negociar con Datos de Mercado",
+          "preview": "Presenta métricas de impacto y referencias salariales para un mayor aumento.",
+          "outcome": "Tu presentación con datos logró un aumento salarial del 8% en el acto."
         }
       }
     },
@@ -247,6 +297,405 @@
           "label": "Pedir Consejos de Carrera y Stack",
           "preview": "+12 Cognición, +2 Habilidades Blandas, +60 XP, +1 Oferta de Empleo",
           "outcome": "Su guía despejó tus dudas y además te compartió una recomendación laboral de su red."
+        }
+      }
+    },
+    "bootcamp_scholarship_flyer": {
+      "title": "Pase de Taller Comunitario",
+      "prompt": "Un colectivo local de programación ofrece cupos gratuitos de fin de semana para devs sin empleo: laboratorio intensivo o networking laboral.",
+      "choices": {
+        "a": {
+          "label": "Unirte al Laboratorio Intensivo",
+          "preview": "Afina tus fundamentos con ejercicios prácticos guiados.",
+          "outcome": "Los ejercicios prácticos hicieron clic y elevaron tu confianza técnica."
+        },
+        "b": {
+          "label": "Asistir al Encuentro de Contratación",
+          "preview": "Conoce líderes técnicos locales y consigue una nueva vacante.",
+          "outcome": "Una charla amena se convirtió en una nueva Oferta de Empleo en tu tablero."
+        }
+      }
+    },
+    "ramen_budget_week": {
+      "title": "Semana a Presupuesto Ramen",
+      "prompt": "Tu saldo bancario está ajustado esta Semana. ¿Cocinas fideos instantáneos para ahorrar o te das un gusto con una comida de verdad?",
+      "choices": {
+        "a": {
+          "label": "Cocinar en Lote y Ahorrar",
+          "preview": "Mantén los gastos al mínimo a costa de algo de desgaste mental.",
+          "outcome": "Tu billetera respiró aliviada, aunque no quieras ver fideos por un mes."
+        },
+        "b": {
+          "label": "Darte un Gusto Merecido",
+          "preview": "Gasta un poco para recuperar Energía y Cognición.",
+          "outcome": "Una buena comida y una noche tranquila reiniciaron tu ánimo por completo."
+        }
+      }
+    },
+    "first_pr_nitpicks": {
+      "title": "Detalles en tu Primer PR",
+      "prompt": "Tu pull request volvió con 27 comentarios de revisión, en su mayoría detalles de nombres y formato de un dev senior.",
+      "choices": {
+        "a": {
+          "label": "Atender Cada Comentario con Cuidado",
+          "preview": "Pule el código, aprende las convenciones del equipo y avanza tu tarea.",
+          "outcome": "El revisor aprobó con elogios y tu tarea quedó mucho más cerca de completarse."
+        },
+        "b": {
+          "label": "Alinear Alcance con Cortesía",
+          "preview": "Separa bloqueantes de preferencias de estilo para cuidar tu Cognición.",
+          "outcome": "Una charla rápida alineó criterios y te ahorró horas de cambios innecesarios."
+        }
+      }
+    },
+    "secondhand_monitor_deal": {
+      "title": "Oferta de Monitor Usado",
+      "prompt": "Un dev que se muda al exterior vende un monitor de 27 pulgadas impecable a una fracción de su precio, solo en efectivo y hoy.",
+      "choices": {
+        "a": {
+          "label": "Comprar el Monitor",
+          "preview": "Mejora tu escritorio para ganar Cognición y velocidad de estudio.",
+          "outcome": "Trabajar con doble pantalla se siente como un superpoder."
+        },
+        "b": {
+          "label": "Guardar tu Efectivo",
+          "preview": "Mantén liquidez y reserva tu Energía para más adelante.",
+          "outcome": "Dejaste pasar la oferta y mantuviste tu colchón financiero intacto."
+        }
+      }
+    },
+    "career_fair_booth": {
+      "title": "Feria de Empleo Tech",
+      "prompt": "Una feria tecnológica regional reúne startups y empresas medianas buscando talento fresco.",
+      "choices": {
+        "a": {
+          "label": "Presentar tu Portafolio",
+          "preview": "Recorre los stands para conseguir Ofertas de Empleo y renovar búsquedas.",
+          "outcome": "Tus demos en vivo destacaron y llegó una nueva Oferta de Empleo."
+        },
+        "b": {
+          "label": "Charlar Sin Presión y Llevar Swag",
+          "preview": "Mantén el día liviano y sal con buena energía.",
+          "outcome": "Te llevaste un buzo cómodo, buenos consejos y cero estrés."
+        }
+      }
+    },
+    "coffee_shop_wifi_sprint": {
+      "title": "Sprint en Cafetería con Wi-Fi",
+      "prompt": "Tu casa se siente encerrada, así que vas a una cafetería luminosa con buen Wi-Fi y excelente café.",
+      "choices": {
+        "a": {
+          "label": "Auriculares y Sprint Profundo",
+          "preview": "Convierte cafeína en XP y crecimiento en programación.",
+          "outcome": "Tres horas de foco volaron y destrabaste un concepto difícil."
+        },
+        "b": {
+          "label": "Tomar el Café Sin Apuro",
+          "preview": "Tómate un respiro del trabajo y recupera Cognición.",
+          "outcome": "Mirar la calle despejó el ruido mental de toda la semana."
+        }
+      }
+    },
+    "team_scope_creep": {
+      "title": "Expansión de Alcance en Sprint",
+      "prompt": "A mitad del sprint, producto suma tres funciones 'rápidas' a tu Tarea Laboral sin mover la fecha límite.",
+      "choices": {
+        "a": {
+          "label": "Frenar con Estimaciones Claras",
+          "preview": "Defiende el alcance del sprint y mantén tu tarea en marcha.",
+          "outcome": "Tu desglose recortó los extras y protegió la entrega."
+        },
+        "b": {
+          "label": "Absorber el Alcance Extra",
+          "preview": "Haz horas extra por un bono y XP, a un alto costo de Cognición.",
+          "outcome": "Entregaste todo y recibiste un bono, aunque terminaste agotado."
+        },
+        "c": {
+          "label": "Negociar Entrega por Fases",
+          "preview": "Acuerda una v1 limpia ahora y v2 el próximo sprint.",
+          "outcome": "Todos quedaron conformes y tu tarea avanzó fuerte sin estrés."
+        }
+      }
+    },
+    "coworker_pair_sos": {
+      "title": "SOS de Debugging de un Colega",
+      "prompt": "Un compañero lleva desde ayer trabado con una condición de carrera asíncrona y te pide un par de ojos frescos.",
+      "choices": {
+        "a": {
+          "label": "Hacer Pair-Debugging Juntos",
+          "preview": "Invierte Energía para resolver el bug y fortalecer al equipo.",
+          "outcome": "Encontraste el closure desactualizado en veinte minutos; tu colega te debe una."
+        },
+        "b": {
+          "label": "Compartir Guía y Seguir con lo Tuyo",
+          "preview": "Pásale un recurso útil y mantén tu propio ritmo.",
+          "outcome": "Se destrabó con tu enlace mientras tú mantuviste tu impulso."
+        }
+      }
+    },
+    "side_gig_landing_page": {
+      "title": "Landing Page de Fin de Semana",
+      "prompt": "La panadería de una amistad necesita una landing rápida para móviles antes del lunes y paga en efectivo.",
+      "choices": {
+        "a": {
+          "label": "Construirla el Fin de Semana",
+          "preview": "Cambia Energía y Cognición del finde por un buen ingreso extra.",
+          "outcome": "Les encantó el sitio, pagaron al instante y te regalaron facturas."
+        },
+        "b": {
+          "label": "Referir a una Amistad Junior",
+          "preview": "Cuida tu Cognición y gana un pequeño agradecimiento.",
+          "outcome": "Tu amistad tomó el trabajo y te agradeció con una comisión simbólica."
+        }
+      }
+    },
+    "ergonomic_chair_sale": {
+      "title": "Liquidación de Sillas Ergonómicas",
+      "prompt": "Una startup cercana cierra su oficina y liquida sillas ergonómicas de gama alta al 70% de descuento.",
+      "choices": {
+        "a": {
+          "label": "Comprar Una para tu Escritorio",
+          "preview": "Invierte efectivo hoy por un impulso inmediato de Energía y Cognición.",
+          "outcome": "Tu espalda prácticamente suspiró de alivio apenas te sentaste."
+        },
+        "b": {
+          "label": "Pasar y Seguir Ahorrando",
+          "preview": "Conserva tu efectivo y mantente liviano.",
+          "outcome": "Evitaste la fila y mantuviste tus ahorros intactos."
+        }
+      }
+    },
+    "mystery_recruiter_envelope": {
+      "title": "Invitación Confidencial de Recruiter",
+      "prompt": "Llega un mensaje bajo NDA a tu bandeja: 'Rol de ingeniería confidencial. Responde en 24 horas para conocer detalles.'",
+      "choices": {
+        "a": {
+          "label": "Firmar el NDA y Ver de Qué Trata",
+          "preview": "Da un salto hacia lo desconocido.",
+          "outcome": "Detrás del telón había dos Ofertas de Empleo ocultas hechas a tu medida."
+        },
+        "b": {
+          "label": "Archivar sin Abrir",
+          "preview": "Ignora el misterio y protege tu tranquilidad.",
+          "outcome": "Evitaste el suspenso y disfrutaste una Semana calma y enfocada."
+        }
+      }
+    },
+    "conference_cfp_invite": {
+      "title": "Invitación a CFP de Conferencia",
+      "prompt": "Organizadores de una conferencia regional de devs te invitan a enviar una propuesta de charla antes del viernes.",
+      "choices": {
+        "a": {
+          "label": "Enviar una Charla Técnica",
+          "preview": "Invierte fuerte Energía por gran XP, Habilidades Blandas y visibilidad.",
+          "outcome": "Aceptaron tu charla y llamaste la atención de líderes de contratación."
+        },
+        "b": {
+          "label": "Asistir Como Oyente",
+          "preview": "Absorbe ideas, recarga Cognición y aprende a tu ritmo.",
+          "outcome": "Volviste con un cuaderno lleno de ideas y energía renovada."
+        },
+        "c": {
+          "label": "Dar un Taller Práctico Pago",
+          "preview": "Convierte tu aprendizaje en un taller pago con enorme XP.",
+          "outcome": "Tu taller agotó entradas: ganaste honorarios y excelentes reseñas."
+        }
+      }
+    },
+    "exec_roadmap_pitch": {
+      "title": "Revisión Ejecutiva de Roadmap",
+      "prompt": "La dirección abre el espacio para apuestas técnicas del próximo trimestre. Tienes una propuesta audaz que reduciría costos a la mitad.",
+      "choices": {
+        "a": {
+          "label": "Presentar la Reescritura Audaz",
+          "preview": "Invierte Energía y Cognición para ganar respaldo y un aumento.",
+          "outcome": "La dirección apoyó tu plan y premió tu iniciativa con un aumento."
+        },
+        "b": {
+          "label": "Proponer Mejoras Incrementales",
+          "preview": "Mantén el riesgo bajo y preserva tu Cognición.",
+          "outcome": "Tu plan moderado se aprobó sin fricción política."
+        },
+        "c": {
+          "label": "Alinear Stakeholders Primero",
+          "preview": "Construye consenso entre equipos para asegurar un aumento aún mayor.",
+          "outcome": "Cada VP asintió al unísono: tu propuesta y un 8% de aumento pasaron volando."
+        }
+      }
+    },
+    "headhunter_stealth_startup": {
+      "title": "Headhunter de Startup Stealth",
+      "prompt": "Un headhunter respaldado por fundadores te contacta por un rol fundador en una startup secreta de herramientas de IA.",
+      "choices": {
+        "a": {
+          "label": "Tomar el Briefing Secreto",
+          "preview": "Entra en una conversación confidencial.",
+          "outcome": "La charla abrió puertas a dos Ofertas de Empleo de alto impacto y nuevas búsquedas."
+        },
+        "b": {
+          "label": "Declinar con Cortesía",
+          "preview": "Mantén los pies en la tierra y evita sobresaltos.",
+          "outcome": "Seguiste enfocado en tu camino actual con la mente despejada."
+        }
+      }
+    },
+    "oncall_midnight_pager": {
+      "title": "Alerta de Guardia a Medianoche",
+      "prompt": "A las 2:14 AM suena tu teléfono con alertas P0: la latencia del checkout se multiplicó por 10 tras una migración.",
+      "choices": {
+        "a": {
+          "label": "Entrar al Puente de Incidente",
+          "preview": "Sacrifica sueño y Cognición por pago de guardia y mucha XP.",
+          "outcome": "Revertiste el índice defectuoso antes del amanecer y ganaste un bono."
+        },
+        "b": {
+          "label": "Pasar la Posta a Otra Zona Horaria",
+          "preview": "Escala de forma prolija al equipo en turno y cuida tu descanso.",
+          "outcome": "El equipo internacional tomó el incidente sin problemas y dormiste bien."
+        }
+      }
+    },
+    "mentee_promotion_prep": {
+      "title": "Paquete de Ascenso de tu Mentee",
+      "prompt": "Una persona junior a la que mentoreas te pide ayuda para pulir su paquete de ascenso antes de la calibración.",
+      "choices": {
+        "a": {
+          "label": "Acompañar a Fondo",
+          "preview": "Invierte Energía para potenciar tu liderazgo y Habilidades Blandas.",
+          "outcome": "Su paquete brilló en calibración y la dirección notó tu mentoría."
+        },
+        "b": {
+          "label": "Compartir una Checklist Rápida",
+          "preview": "Da feedback conciso y cuida tu propio ancho de banda.",
+          "outcome": "Tu checklist la ayudó a avanzar mientras cuidabas tu Cognición."
+        }
+      }
+    },
+    "chain_side_project_spark": {
+      "title": "Chispa de Proyecto Paralelo",
+      "prompt": "Una pequeña herramienta CLI que armaste para automatizar tu rutina podría resolver un problema real para otros devs.",
+      "choices": {
+        "a": {
+          "label": "Armar el MVP Este Fin de Semana",
+          "preview": "Pon Energía en un MVP funcional y mira qué pasa en unas Semanas.",
+          "outcome": "Subiste un primer MVP a un repo privado. A pulirlo y ver adónde llega."
+        },
+        "b": {
+          "label": "Guardarlo en tus Notas",
+          "preview": "Ahorra Energía y mantén tu Cognición intacta.",
+          "outcome": "Anotaste la idea para otro momento y disfrutaste un finde tranquilo."
+        }
+      }
+    },
+    "chain_side_project_launch": {
+      "title": "Día de Lanzamiento del Proyecto",
+      "prompt": "Tu proyecto paralelo por fin está pulido y los primeros testers están encantados. ¿Cómo lo lanzas al público?",
+      "choices": {
+        "a": {
+          "label": "Lanzar y Monetizar Versión Pro",
+          "preview": "Apuesta a un gran lanzamiento: efectivo, XP y atención de recruiters.",
+          "outcome": "¡Llegó a portada! Entraron licencias Pro y un líder técnico te escribió."
+        },
+        "b": {
+          "label": "Liberarlo Como Open Source",
+          "preview": "Comparte el código para crecer fuerte en técnica y Cognición.",
+          "outcome": "La comunidad lo adoró: llegaron PRs y tu oficio subió de nivel."
+        }
+      }
+    },
+    "chain_tech_blog_draft": {
+      "title": "Borrador de Artículo Técnico",
+      "prompt": "Acabas de resolver un bug sutil de rendimiento sin respuestas en internet. Escribirlo podría ayudar a miles de devs.",
+      "choices": {
+        "a": {
+          "label": "Publicar el Artículo a Fondo",
+          "preview": "Invierte Energía en diagramas y benchmarks; pronto verás reacciones.",
+          "outcome": "Presionaste publicar. Ahora a ver si la comunidad dev lo descubre."
+        },
+        "b": {
+          "label": "Dejarlo en tus Notas Privadas",
+          "preview": "Guarda el aprendizaje sin la presión de publicar.",
+          "outcome": "Tu wiki personal creció y tu semana siguió en calma."
+        }
+      }
+    },
+    "chain_tech_blog_viral": {
+      "title": "Tu Artículo Se Hizo Viral",
+      "prompt": "¡Tu artículo técnico encabezó tres newsletters de programación! Llegan comentarios, sponsors y mensajes sin parar.",
+      "choices": {
+        "a": {
+          "label": "Aprovechar la Ola y Cerrar Sponsors",
+          "preview": "Convierte la visibilidad en efectivo, Habilidades Blandas y una Oferta.",
+          "outcome": "Un sponsor pagó por una segunda parte y un tech lead te envió una Oferta."
+        },
+        "b": {
+          "label": "Silenciar Notificaciones y Descansar",
+          "preview": "Disfruta el orgullo en calma sin entrar en debates eternos.",
+          "outcome": "Sonreíste al ver las visitas, cerraste la pestaña y recargaste pilas."
+        }
+      }
+    },
+    "chain_burnout_boundary": {
+      "title": "Poner Límites a las Horas Extra",
+      "prompt": "Tu Cognición viene baja hace semanas. Puedes marcar límites firmes ahora o seguir empujando.",
+      "choices": {
+        "a": {
+          "label": "Marcar Límites Claros sin Horas Extra",
+          "preview": "Recupera tus tardes hoy: los hábitos sostenibles rinden en unas Semanas.",
+          "outcome": "Decir que no costó al principio, pero tu agenda se volvió mucho más sana."
+        },
+        "b": {
+          "label": "Empujar un Sprint Más",
+          "preview": "Cambia más Cognición por efectivo rápido y XP.",
+          "outcome": "Exprimiste resultados extra, aunque tus reservas quedaron al límite."
+        }
+      }
+    },
+    "chain_burnout_payoff": {
+      "title": "Frutos del Ritmo Sostenible",
+      "prompt": "Un mes de límites claros transformó tu ritmo: entregas mejor código en menos horas y descansas de verdad.",
+      "choices": {
+        "a": {
+          "label": "Compartir tu Método con el Equipo",
+          "preview": "Impulsa Energía, Cognición, Habilidades Blandas y XP liderando con el ejemplo.",
+          "outcome": "Tu equipo adoptó 'miércoles sin reuniones' y agradeció tu iniciativa."
+        },
+        "b": {
+          "label": "Disfrutar el Impulso en Calma",
+          "preview": "Recibe una gran recarga de Energía y Cognición.",
+          "outcome": "Vuelves a sentirte tú mismo: con energía, claridad y listo para lo que sigue."
+        }
+      }
+    },
+    "chain_mystery_audit_lead": {
+      "title": "Pista Anónima de Seguridad",
+      "prompt": "Llega un mensaje cifrado desde una cuenta anónima insinuando una vulnerabilidad crítica en un SDK de pagos muy usado.",
+      "choices": {
+        "a": {
+          "label": "Investigar la Pista en Silencio",
+          "preview": "Sigue el rastro en tu tiempo libre y ve adónde conduce.",
+          "outcome": "Reprodujiste el fallo en un entorno local y redactaste un reporte responsable."
+        },
+        "b": {
+          "label": "Ignorar el Correo Anónimo",
+          "preview": "Mantente fuera de terrenos turbios y cuida tu Cognición.",
+          "outcome": "Borraste el mensaje y seguiste adelante sin darle más vueltas."
+        }
+      }
+    },
+    "chain_mystery_audit_payout": {
+      "title": "Reporte de Seguridad Resuelto",
+      "prompt": "El proveedor confirmó tu vulnerabilidad, parcheó producción y te pregunta cómo prefieres recibir el reconocimiento.",
+      "choices": {
+        "a": {
+          "label": "Cobrar la Recompensa en Efectivo",
+          "preview": "Recibe el pago completo por divulgación responsable y XP.",
+          "outcome": "Entraron $500 a tu cuenta junto con el agradecimiento de su equipo de seguridad."
+        },
+        "b": {
+          "label": "Pedir Crédito Público en el Aviso",
+          "preview": "Pon tu nombre en el CVE y atrae grandes ofertas de ingeniería.",
+          "outcome": "Tu nombre en el aviso de seguridad atrajo dos Ofertas de Empleo destacadas."
         }
       }
     }
