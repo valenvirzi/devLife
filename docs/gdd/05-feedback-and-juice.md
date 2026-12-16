@@ -1,0 +1,95 @@
+# 05 · Feedback & juice
+
+Pillar 2: **feel every number.** Today the game has no animations (zero `@keyframes` in `index.css`), ~50 toast call sites that build strings by hand, and no sound. This section replaces that with one feedback layer and a clear hierarchy of how loud each moment is.
+
+Decision record: [ADR-0006](../adr/0006-feedback-event-layer.md).
+
+## Feedback layer (architecture)
+
+```
+store action ──► engine result ──► emitFeedback(FeedbackEvent[]) ──► subscribers
+                                                                    ├─ Notifications (pills)
+                                                                    ├─ Floaters (anchored "+12⚡")
+                                                                    ├─ Celebrations (overlays)
+                                                                    ├─ Sound (SFX map)
+                                                                    └─ Haptics
+```
+
+- `FeedbackEvent` is a typed union: `statDelta {stat, amount, anchor?}`, `moneyDelta`, `xpGain`, `levelUp`, `crit`, `taskComplete`, `taskClaimed`, `courseComplete`, `purchase`, `sale`, `consume`, `jobOffer`, `jobRejected`, `hired`, `promoted`, `fired`, `perkChosen`, `themeUnlocked`, `achievementUnlocked`, `minigameResult`, `weekAdvanced`, `warning {code}`, `runEnded {outcome}`, `error {code}`.
+- **Store actions emit events.** Components stop calling `toast.*` directly. A component may still emit a UI-only event (e.g. a copy confirmation).
+- Each subscriber maps events to its own output in one table (`feedbackMap.ts`), so changing how a moment feels is a one-place edit.
+- Anchors: components register DOM anchors (`useFeedbackAnchor("energy-bar")`) so floaters spawn where the number lives.
+- `prefers-reduced-motion` *or* the in-game "Reduce motion" setting: motion subscribers degrade to fades or no-ops. Sound and haptics have their own settings.
+
+## Notifications (toast redesign)
+
+**Problems today:** bottom-right 288 px stack that crowds the FAB on phones, plain text, hand-concatenated reward strings ("Rewards claimed (+45 XP, +1 Soft Skills)"), no enter/exit motion, no queue limit or dedupe, no pause, no `aria-live`, and error toasts for things the UI should have prevented.
+
+**New design: Notification pills**
+
+- **Placement:** top-centre, just under the sticky header, full width minus 16 px on mobile, max 420 px on desktop. Never covers the nav or the FAB.
+- **Anatomy:** leading icon in a tinted circle · title (one line) · optional **stat chips** row (`+45 XP` `+1 Soft` `−20⚡`, coloured by stat token) · optional action button ("View", "Undo" for a sale within 5 s) · thin countdown line.
+- **Variants:** `success`, `info`, `warning`, `danger`, and **`reward`** (XP/gold token, subtle shimmer sweep once).
+- **Stacking:** max 3 visible. Older ones compress into a stacked deck behind (Sonner-style), and tapping the deck expands it. Identical title+variant within 2 s merges into one with a `×2` counter.
+- **Timing:** info 3 s, success 3.5 s, reward 4 s, warning 6 s, danger stays until dismissed. Pause on hover, press or focus. Swipe up or sideways dismisses.
+- **Motion:** enter slide-down 8 px + fade (`--dur-base`, `--ease-out`), exit fade + scale 0.96 (`--dur-fast`). Reduced motion: fade only.
+- **A11y:** container `role="region" aria-label="Notifications"`; polite live region for info/success/reward, assertive for danger.
+- **API:** `notify({variant, title, chips?, action?, dedupeKey?})`. The old `toast.*` helpers become thin shims during migration, then are removed.
+
+**Prevent instead of scold:** buttons that would fail render **disabled-with-reason**: "Work · needs 12⚡", "Buy · $340 short". The error toast then only covers truly unexpected failures.
+
+## Micro-feedback (tier 0)
+
+- **Floaters:** "+12⚡" / "−5🧠" / "+$150" rise 24 px and fade over 700 ms from the anchor. Multiple floaters stagger 60 ms.
+- **Bars:** every ProgressBar tweens width (`--dur-slow`) and flashes its fill brighter on gain. A loss shows a "ghost" segment that drains after 300 ms (fighting-game style health bar).
+- **Numbers:** money, XP, level, week and stat values use an `AnimatedNumber` (count up/down over ≤ 600 ms, tabular figures).
+- **Buttons:** press scale 0.97, release spring. Primary actions get a 1-frame highlight pulse on success.
+- **Work Session:** the progress bar fills with a sweep. A crit adds a "CRIT ×2" stamp with a small shake (respecting reduced motion). Completion turns the card success-tinted and the Claim button pops in.
+
+## Reward ladder
+
+How loud a moment is depends on how rare and important it is. Never escalate routine actions.
+
+| Tier | Moments | Treatment |
+| --- | --- | --- |
+| 0 · Micro | Work Session, consumable, decompress, bookmark | Floaters, bar tweens, button feedback, soft tick SFX |
+| 1 · Notify | Task claimed, item bought/sold, course enrolled, application rejected | Notification pill with chips |
+| 2 · Banner | Level up, course completed, crit, offer received, streak milestone | Inline banner or glow on the source card + reward pill + SFX; XP bar bursts with particles on level up |
+| 3 · Reveal | Hired, promoted, Conversion accepted, Perk Draft, theme unlocked, achievement unlocked | Centered overlay with backdrop dim, staged reveal (title → icon pop → details), confetti for hired/promoted, "Equip theme now" CTA for themes |
+| 4 · Finale | Run victory / horizon | Scorecard: grade letter slams in, breakdown counts up row by row, confetti in theme colours, fanfare |
+| — · Defeat | Burnout / Bankruptcy | Desaturate + slow fade, quiet sting, empathetic copy, the timeline of what happened. No confetti. |
+
+**Perk Draft reveal:** the three cards deal in face-down, flip in sequence (120 ms stagger), and Rares get a rim glow. On pick, the chosen card flies to the Perks section/header badge while the others fall away.
+
+## Week transition
+
+Press Advance:
+
+1. FAB spins 180°, haptic tick, "whoosh" SFX (0–150 ms).
+2. Header week number flips (card-flip, 200 ms). Money counts from old to new. Energy and Focus bars tween, with floaters for salary, expenses and recovery.
+3. Recap appears: routine weeks get a compact **Week report** card that slides under the header and auto-collapses after 4 s into a chip. Weeks with warnings get the modal (as today) with the alerts as stacked danger/warning cards and the cash breakdown as an animated mini waterfall (salary ↑, expenses ↓, net).
+4. If a Random Event triggered, the event card deals in after the recap is dismissed.
+
+Total for routine weeks ≤ 900 ms. Tap anywhere skips to the end state. Holding the FAB for 600 ms performs a **fast advance** (no animation) for power players.
+
+## Motion tokens
+
+Defined in `index.css` next to the theme tokens (ADR-0004), consumed by Motion and CSS:
+
+```
+--dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 360ms; --dur-celebrate: 900ms;
+--ease-out: cubic-bezier(.2,.8,.2,1); --ease-spring: (Motion spring preset); --ease-snap: steps(3);
+```
+
+**Theme motion personality:** themes may override motion tokens. Neo-Brutalism uses snappy, hard offsets (`--ease-snap`, no fades). CRT Terminal adds a scanline flicker on reveals. Liquid Glass uses slow springs and blur-in. Neumorphism and Claymorphism use soft squash-and-stretch on press. Default and Light use the base set.
+
+## Sound
+
+- **Procedural SFX** with the Web Audio API (sfxr-style synthesis in `src/audio/sfx.ts`): no asset files, no licensing. Around 18 sounds: tap, work tick, crit, task complete, coin in, coin out, purchase, level up, perk flip, perk pick, promotion fanfare, achievement chime, warning, danger, week whoosh, minigame squash, minigame key, defeat sting.
+- Mapped from FeedbackEvents in one table. Global volume, SFX volume and mute in Settings (`soundLevel` exists in the old interface; it moves to the schema v2 settings).
+- The audio context starts on the first user gesture. Volume defaults to 70%.
+- **No background music in v1** (owner decision, 2026-12-15). Keep `musicVolume` reserved in settings for a post-launch track.
+
+## Haptics
+
+`navigator.vibrate` where supported (Android Chrome; iOS Safari ignores it, which is fine). Patterns: tick 8 ms (work, squash), success [12, 40, 12], warning [30, 60, 30], celebration [20, 30, 20, 30, 60]. Setting: on by default on touch devices, off on desktop.

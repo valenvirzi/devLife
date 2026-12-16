@@ -5,6 +5,10 @@
 - `npm run build` — TypeScript strict check (`tsc -b`) + Vite production build
 - `npm run lint` — ESLint check
 
+## Game design
+
+Read `docs/gdd/README.md` before designing or building any gameplay, UI, feedback or balance change: it is the design source of truth, and each issue links the GDD sections it implements. Orchestrating the launch epic (#15): `docs/gdd/08-roadmap.md`.
+
 ## Agent skills
 
 ### Issue tracker

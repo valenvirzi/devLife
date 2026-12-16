@@ -22,6 +22,26 @@ _Avoid_: Mental health, sanity, mood
 An active recovery action that converts spare **Energy** into immediate **Focus** recovery, serving as a tactical trade-off against deadlines and an escape valve from **Burnout**.
 _Avoid_: Rest, sleep, meditate
 
+**Work Session**:
+One unit of effort on a **Job Task** or **Final Project** that spends a fixed amount of **Energy** for a skill-scaled amount of progress.
+_Avoid_: Click, tap, work tick
+
+**Crunch**:
+Running as many **Work Sessions** as **Energy** allows in a single action.
+_Avoid_: Auto-work, bulk work
+
+**Focused Session**:
+An optional **Work Session** played as a **Minigame**, costing extra **Focus** and granting bonus progress by grade.
+_Avoid_: Minigame session, challenge mode
+
+**Minigame**:
+A 10–20 second skill round (such as Bug Squash or Word Rain) played inside a **Focused Session**.
+_Avoid_: Mini-game, puzzle, QTE
+
+**Focus Streak**:
+The count of consecutive **Focused Sessions** graded B or better, boosting their bonus progress.
+_Avoid_: Combo, chain
+
 ### Career Run & Outcomes
 
 **Career Run**:
@@ -100,6 +120,24 @@ _Avoid_: Rent, maintenance fee, bills
 A periodic narrative encounter between **Weeks** offering meaningful choices with stat, cash, or career trade-offs that differentiate each **Career Run**.
 _Avoid_: Pop-up, incident, encounter
 
+### Meta Progression
+
+**Achievement**:
+A cross-run milestone that unlocks permanently once met in any **Career Run**, sometimes granting an **Unlockable Theme**, **Background**, **Challenge Modifier**, or **Minigame** variant.
+_Avoid_: Trophy, badge, quest
+
 **Unlockable Theme**:
-A cross-run visual transformation (color palette or full UI design style) permanently unlocked by hitting a milestone during any **Career Run**.
-_Avoid_: Skin, achievement reward, color scheme
+A cross-run visual transformation (color palette or full UI design style) permanently unlocked by earning its **Achievement**.
+_Avoid_: Skin, color scheme
+
+**Background**:
+The starting origin chosen at New Career Setup that shifts a **Career Run**'s starting stats, cash, and obligations without granting permanent power.
+_Avoid_: Class, origin, character
+
+**Challenge Modifier**:
+An optional handicap chosen at New Career Setup that makes a **Career Run** harder in exchange for **Career Scorecard** points.
+_Avoid_: Difficulty, mutator, hard mode
+
+**Run Log**:
+The capped timeline of key moments in a **Career Run** (jobs, promotions, courses, event choices) retold on the **Career Scorecard**.
+_Avoid_: History, journal, event log

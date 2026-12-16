@@ -2,6 +2,8 @@
 
 ## 📖 Project Documentation
 
+- **[gdd/README.md](./gdd/README.md)** - **Game Design Document: design source of truth** (pillars, systems, balance targets, roadmap). The docs below predate it; where they disagree, the GDD wins.
+
 - **[PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)** - Comprehensive project analysis and overview
 - **[GAMEPLAY_MECHANICS.md](./GAMEPLAY_MECHANICS.md)** - Detailed gameplay mechanics and systems
 - **[TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md)** - Technical stack and architecture
