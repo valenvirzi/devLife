@@ -15,6 +15,8 @@ interface MainStatHeaderProps {
   stress?: number;
   /** Floater anchor for this stat (FEEDBACK_ANCHORS.energy or .focus). */
   anchorId: string;
+  /** Jump to the value with no tween (fast advance). */
+  instant?: boolean;
 }
 
 export default function MainStatHeader({
@@ -27,6 +29,7 @@ export default function MainStatHeader({
   recovery,
   stress = 0,
   anchorId,
+  instant = false,
 }: MainStatHeaderProps) {
   const { t } = useTranslation();
   const barAnchorRef = useFeedbackAnchor<HTMLDivElement>(anchorId);
@@ -52,11 +55,17 @@ export default function MainStatHeader({
             className={`bg-background absolute top-1.5 z-10 flex h-5.5 items-center gap-0.5 self-end overflow-hidden rounded px-1 text-xs ${border} border`}
           >
             <span className="text-base font-semibold">
-              <AnimatedNumber value={current} />
+              <AnimatedNumber value={current} instant={instant} />
             </span>
             <span className="text-text-muted">/{max}</span>
           </div>
-          <ProgressBar color={bg} height="h-4" current={current} max={max} />
+          <ProgressBar
+            color={bg}
+            height="h-4"
+            current={current}
+            max={max}
+            instant={instant}
+          />
         </div>
       </article>
       <article

@@ -20,6 +20,7 @@ import {
   isRandomEventChoiceAvailable,
 } from "../../gameEngine/randomEvents";
 import { useGameStore } from "../../store/useGameStore";
+import { useActiveBlockingModal } from "../../week/useWeekGates";
 import { Modal } from "../modals";
 
 interface EffectChip {
@@ -181,12 +182,19 @@ const RandomEventModal = () => {
   const pendingEvent = state.randomEvents.pendingEvent;
   const hasActiveScorecard = state.activeScorecard !== null;
   const resolveRandomEvent = state.resolveRandomEvent;
+  // One blocking decision at a time: the week warning and the recap come first.
+  const blockingModal = useActiveBlockingModal();
 
   const eventDef = pendingEvent
     ? getRandomEventById(pendingEvent.eventId)
     : undefined;
 
-  if (hasActiveScorecard || !pendingEvent || !eventDef) {
+  if (
+    hasActiveScorecard ||
+    !pendingEvent ||
+    !eventDef ||
+    blockingModal !== "randomEvent"
+  ) {
     return null;
   }
 

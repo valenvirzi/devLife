@@ -1,6 +1,7 @@
 import { Award, Briefcase, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../store/useGameStore";
+import { useActiveBlockingModal } from "../../week/useWeekGates";
 import { Modal } from "../modals";
 
 const ConversionOfferModal = () => {
@@ -8,13 +9,7 @@ const ConversionOfferModal = () => {
   const pendingConversionOffer = useGameStore(
     (state) => state.pendingConversionOffer,
   );
-  const lastWeekRecap = useGameStore((state) => state.lastWeekRecap);
-  const hasPendingEvent = useGameStore(
-    (state) => state.randomEvents.pendingEvent !== null,
-  );
-  const hasActiveScorecard = useGameStore(
-    (state) => state.activeScorecard !== null,
-  );
+  const blockingModal = useActiveBlockingModal();
   const acceptConversionOffer = useGameStore(
     (state) => state.acceptConversionOffer,
   );
@@ -22,12 +17,9 @@ const ConversionOfferModal = () => {
     (state) => state.declineConversionOffer,
   );
 
-  // Wait for any Career Scorecard, pending Random Event, or urgent WeekRecap modal to be dismissed first so modals never stack
-  const isOpen =
-    !!pendingConversionOffer &&
-    !hasActiveScorecard &&
-    !hasPendingEvent &&
-    !lastWeekRecap?.requiresModal;
+  // The gate picks one blocking modal at a time, so this never stacks on a
+  // Career Scorecard, a week warning or a Random Event.
+  const isOpen = !!pendingConversionOffer && blockingModal === "conversionOffer";
   if (!pendingConversionOffer || !isOpen) {
     return null;
   }

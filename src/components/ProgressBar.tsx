@@ -8,6 +8,8 @@ interface ProgressBarProps {
   color: string;
   height?: string;
   isComplete?: boolean;
+  /** Jump to the new width with no tween or flash (fast advance). */
+  instant?: boolean;
 }
 
 function ProgressBar({
@@ -16,9 +18,10 @@ function ProgressBar({
   color,
   height = "h-3",
   isComplete = false,
+  instant = false,
 }: ProgressBarProps) {
   const percentage = Math.min(100, Math.max(0, (current / max) * 100));
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() || instant;
   const previousPercentage = useRef(percentage);
   const [lossGhost, setLossGhost] = useState<number | null>(null);
   const [gainFlash, setGainFlash] = useState(false);

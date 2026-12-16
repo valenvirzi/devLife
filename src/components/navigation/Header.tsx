@@ -16,7 +16,8 @@ import {
   TriangleAlert,
   Zap,
 } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import WeekNumber from "../week/WeekNumber";
 import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
@@ -36,7 +37,25 @@ const Header = () => {
     setHasReadStorageWarning,
     openPerkDraftModal,
     unlockAllThemes,
+    weekPresentation,
+    setWeekPresentation,
   } = useGameStore();
+  // While the Advance Week sequence runs, the header keeps the values from
+  // before the advance until the reveal (GDD 05 · Week transition).
+  const holdingPrevious =
+    weekPresentation.stage === "animating" && !weekPresentation.revealed
+      ? weekPresentation.from
+      : null;
+  const shownWeek = holdingPrevious?.week ?? currentWeek;
+  const shownMoney = holdingPrevious?.money ?? player.money;
+  const shownEnergy = holdingPrevious?.energy ?? player.currentEnergy;
+  const shownFocus = holdingPrevious?.focus ?? player.currentFocus;
+  const instant = weekPresentation.instant;
+  // The instant flag only needs to last through one render: clear it after the
+  // children have jumped (their effects run before this one).
+  useEffect(() => {
+    if (instant) setWeekPresentation({ instant: false });
+  }, [instant, setWeekPresentation]);
   const settingsTapsRef = useRef({ count: 0, last: 0 });
   const xpAnchorRef = useFeedbackAnchor<HTMLSpanElement>(FEEDBACK_ANCHORS.xp);
   const moneyAnchorRef = useFeedbackAnchor<HTMLDivElement>(FEEDBACK_ANCHORS.money);
@@ -78,7 +97,7 @@ const Header = () => {
   const mainStats = [
     {
       title: "stats.energy",
-      current: player.currentEnergy,
+      current: shownEnergy,
       max: player.energyMax,
       recovery: player.energyRecovery,
       stress: 0,
@@ -90,7 +109,7 @@ const Header = () => {
     },
     {
       title: "stats.focus",
-      current: player.currentFocus,
+      current: shownFocus,
       max: player.focusMax,
       recovery: player.focusRecovery,
       stress: jobFocusStress,
@@ -176,7 +195,8 @@ const Header = () => {
             }`}
           >
             <AnimatedNumber
-              value={player.money}
+              value={shownMoney}
+              instant={instant}
               formatter={(value) =>
                 value < 0
                   ? `-$${Math.abs(Math.round(value)).toLocaleString()}`
@@ -196,7 +216,7 @@ const Header = () => {
             <CalendarClock className="h-4 w-4" />
             <span>
               {t("common.week")}{" "}
-              <AnimatedNumber value={currentWeek} />
+              <WeekNumber value={shownWeek} instant={instant} />
             </span>
           </div>
         </div>
@@ -215,6 +235,7 @@ const Header = () => {
               recovery={stat.recovery}
               stress={stat.stress}
               anchorId={stat.anchorId}
+              instant={instant}
             />
             <hr className="border-border" />
           </div>

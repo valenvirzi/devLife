@@ -22,6 +22,7 @@ import {
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
 import { useCelebrationStore } from "../../feedback/celebrationStore";
 import { useGameStore } from "../../store/useGameStore";
+import { useActiveBlockingModal } from "../../week/useWeekGates";
 import { Modal } from "../modals";
 import { useReducedMotion } from "../motion/useReducedMotion";
 
@@ -55,6 +56,7 @@ const PerkDraftModal = () => {
   );
   const player = useGameStore((state) => state.player);
   const runStatus = useGameStore((state) => state.runStatus);
+  const blockingModal = useActiveBlockingModal();
   const hasActiveScorecard = useGameStore(
     (state) => state.activeScorecard !== null,
   );
@@ -81,6 +83,7 @@ const PerkDraftModal = () => {
 
   if (
     !isPerkDraftModalOpen ||
+    blockingModal !== "perkDraft" ||
     hasActiveScorecard ||
     runStatus !== "active" ||
     player.pendingUpgrades <= 0 ||

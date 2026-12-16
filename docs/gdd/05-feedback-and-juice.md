@@ -101,7 +101,7 @@ How loud a moment is depends on how rare and important it is. Never escalate rou
 - **Reduced motion.** Fades only. No confetti, flips, particles, flights, slams or count-ups (values show at once).
 - **Not in #31:** the Defeat timeline of what happened (copy and layout were not in this slice), the quiet defeat sting (#32, sound) and the achievement reveal wiring (#37).
 
-## Week transition
+## Week transition [live]
 
 Press Advance:
 
@@ -111,6 +111,20 @@ Press Advance:
 4. If a Random Event triggered, the event card deals in after the recap is dismissed.
 
 Total for routine weeks ≤ 900 ms. Tap anywhere skips to the end state. Holding the FAB for 600 ms performs a **fast advance** (no animation) for power players.
+
+**Implementation decisions (#30, the design as built):**
+
+- **Timeline.** The spin runs on the FAB (150 ms). At **150 ms** the header switches to the new values: the week number flips (200 ms), money and the Energy and Focus bars tween, and the salary, expense and recovery floaters start (emitted as `moneyDelta` and `statDelta`, so the floater table places them). At **900 ms** the report or the warning modal appears. The header holds the pre-advance values until the reveal, so nothing jumps early.
+- **Skip.** A tap anywhere during the sequence settles it at once. A tap on the FAB during the sequence is a skip, never a second week. Skipping does not replay the floaters.
+- **Routine report.** The compact card slides under the header and collapses to a chip **4 s** after it settles. Tapping the chip re-opens the card for another 4 s. The chip's ✕ dismisses it. The card is not blocking.
+- **Warning week.** The modal is stacked alert cards, the animated cash waterfall (income up, expenses and upkeep down, then the net), the Energy and Focus deltas, and the **recovery options**: Decompress, the owned consumables, and a link to the Shop to sell or downgrade (the link dismisses the recap). Escape and the close button dismiss it. Warnings always block.
+- **Order.** Only one blocking modal shows at a time (`getActiveBlockingModal`): Career Scorecard → week warning → Random Event → Conversion Offer → Perk Draft. **Change from the previous build:** a Random Event used to show *before* a warning recap. It now waits for the warning to be dismissed. A routine report holds the Random Event and the Conversion Offer until it has settled (it does not have to be dismissed), and the Perk Draft is not held back, since the player opens it.
+- **Advance gating.** The FAB (and Shift+Enter) is disabled while a warning, Random Event, Conversion Offer or Perk Draft is open, or while the run has ended. **New:** a pending Conversion Offer disables the FAB, as a Random Event already did.
+- **Fast advance.** A hold of **600 ms** on the FAB, or **Shift+Enter** from the keyboard (documented in the FAB's tooltip and in this section), jumps straight to the end state: no spin, flip, tween, floaters or card animation. The routine result is the chip, and a warning still blocks. Shift+Enter does nothing while a text field has focus or a decision is on screen.
+- **Reduced motion.** No spin, flip, tween or cash bar animation. The floaters keep the fade only.
+- **Not in #30:** no haptic fires on the FAB hold or the sequence (haptics are #32).
+
+Keyboard summary: **Enter** (or Space) on the FAB advances normally, **Shift+Enter** fast-advances, and any advance during the sequence skips it.
 
 ## Motion tokens
 
