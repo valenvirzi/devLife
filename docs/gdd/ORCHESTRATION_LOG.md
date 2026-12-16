@@ -63,4 +63,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 01:05 · #40 · issue/40-run-log-career-history · — · dispatched · Wave 11 P4 via antigravity/gemini-4-neon (thought_level: low)
 2026-12-16 01:12 · #37 · issue/37-achievements · #87 · merged · Wave 11 P1 merged (36 achievements + theme migration); tests (838+4 todo)+lint+build green
 2026-12-16 01:12 · #39 · issue/39-minigame-variants · — · dispatched · Wave 12 P3 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-16 01:15 · #40 · issue/40-run-log-career-history · #86 · merged · Wave 11 P4 merged (Run Log + Career History); pausing new dispatches per owner request
 
