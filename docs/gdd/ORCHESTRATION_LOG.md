@@ -59,4 +59,6 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 00:46 · #32 · issue/32-sound-haptics · — · dispatched · Wave 10 J5 via claudeAgent/claude-haiku-5-5 (effort: high)
 2026-12-16 01:01 · #32 · issue/32-sound-haptics · #85 · merged · Wave 10 J5 merged; tests (757+4 todo)+lint+build green
 2026-12-16 01:01 · #37 · issue/37-achievements · — · dispatched · Wave 11 P1 via claudeAgent/claude-sonnet-5-5 (effort: low)
+2026-12-16 01:05 · #30 · issue/30-week-transition-recap · #84 · merged · Wave 10 J3 merged; main tests (789+4 todo)+build green
+2026-12-16 01:05 · #40 · issue/40-run-log-career-history · — · dispatched · Wave 11 P4 via antigravity/gemini-4-neon (thought_level: low)
 
