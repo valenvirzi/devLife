@@ -386,5 +386,10 @@
       "unlockedCount": "{{unlocked}} / {{total}} unlocked",
       "viewAll": "View all"
     }
+  },
+  "pwa": {
+    "updateAvailable": "Update available",
+    "reload": "Reload",
+    "offlineReady": "Ready to play offline"
   }
 }

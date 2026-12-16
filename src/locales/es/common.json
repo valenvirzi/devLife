@@ -386,5 +386,10 @@
       "unlockedCount": "{{unlocked}} / {{total}} desbloqueados",
       "viewAll": "Ver todos"
     }
+  },
+  "pwa": {
+    "updateAvailable": "Actualización disponible",
+    "reload": "Recargar",
+    "offlineReady": "Listo para jugar sin conexión"
   }
 }
