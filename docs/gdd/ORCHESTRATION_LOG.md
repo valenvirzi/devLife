@@ -92,3 +92,7 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 07:35 · #27 · issue/27-next-week-forecast · — · dispatched · Wave 16 C7 via antigravity/gemini-4-neon (thought_level: low)
 2026-12-16 07:39 · #47 · issue/47-settings-overhaul · #97 · merged · Wave 16 U7 merged (Settings overhaul + saveTransfer export/import + typed clear-all + 164L tests); Vercel + checks green
 2026-12-16 07:39 · #52 · issue/52-pwa-meta · — · dispatched · Wave 17 Q2 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-16 07:46 · #27 · issue/27-next-week-forecast · #98 · merged · Wave 16 C7 merged (projectNextWeek + Header forecast/danger hatch + aria-live + 277L tests)
+2026-12-16 07:46 · #52 · issue/52-pwa-meta · #99 · merged · Wave 17 Q2 merged (vite-plugin-pwa, icons/OG image, meta tags, in-app update notification + tests)
+2026-12-16 07:46 · #50 · issue/50-accessibility-pass · — · dispatched · Wave 18 U10 via antigravity/claude-sonnet-5-5 (thought_level: low)
+2026-12-16 07:46 · #51 · issue/51-docs-consolidation · — · dispatched · Wave 18 Q1 via antigravity/gemini-4-neon (thought_level: low)
