@@ -9,6 +9,7 @@ export function MinigameSettings() {
   const settings = useGameStore((s) => s.settings);
   const setMinigamesEnabled = useGameStore((s) => s.setMinigamesEnabled);
   const setMinigameExtendedTime = useGameStore((s) => s.setMinigameExtendedTime);
+  const setMinigameTapAssist = useGameStore((s) => s.setMinigameTapAssist);
   const setWordRainInputMode = useGameStore((s) => s.setWordRainInputMode);
 
   return (
@@ -28,6 +29,14 @@ export function MinigameSettings() {
         disabled={!settings.minigamesEnabled}
         onChange={setMinigameExtendedTime}
       />
+      <ToggleRow
+        id="setting-tap-assist"
+        label={t("settings.tapAssist")}
+        hint={t("settings.tapAssistHint")}
+        checked={settings.minigameTapAssist}
+        disabled={!settings.minigamesEnabled}
+        onChange={setMinigameTapAssist}
+      />
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <label htmlFor="setting-word-rain-mode" className="font-medium">
@@ -40,7 +49,7 @@ export function MinigameSettings() {
         <select
           id="setting-word-rain-mode"
           aria-describedby="setting-word-rain-mode-hint"
-          className="ui-card border-border bg-surface text-text h-9 shrink-0 rounded-md border px-2 text-sm font-medium"
+          className="ui-input min-h-11 shrink-0 px-2 text-sm font-medium"
           value={settings.wordRainInputMode}
           disabled={!settings.minigamesEnabled}
           onChange={(event) =>

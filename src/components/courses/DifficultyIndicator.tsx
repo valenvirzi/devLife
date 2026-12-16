@@ -1,32 +1,49 @@
+import { useTranslation } from "react-i18next";
+
+const MAX_DIFFICULTY = 5;
+
 const DifficultyIndicator = ({ difficulty }: { difficulty: number }) => {
+  const { t } = useTranslation();
+
   let bgColor = "";
   switch (difficulty) {
     case 1:
-      bgColor = "bg-green-500";
+      bgColor = "bg-success";
       break;
     case 2:
-      bgColor = "bg-lime-500";
+      bgColor = "bg-accent";
       break;
     case 3:
-      bgColor = "bg-yellow-400";
+      bgColor = "bg-warning";
       break;
     case 4:
-      bgColor = "bg-orange-400";
+      bgColor = "bg-warning";
       break;
     case 5:
-      bgColor = "bg-red-500";
+      bgColor = "bg-error";
       break;
     default:
-      bgColor = "bg-gray-400";
+      bgColor = "bg-border";
   }
 
   return (
-    <div className="flex items-center gap-1">
-      {Array.from({ length: difficulty }, (_, i) => (
+    <div
+      role="img"
+      aria-label={t("courses:courses.difficultyAria", {
+        level: difficulty,
+        max: MAX_DIFFICULTY,
+        defaultValue: `Difficulty ${difficulty} of ${MAX_DIFFICULTY}`,
+      })}
+      className="flex items-center gap-1"
+    >
+      {Array.from({ length: MAX_DIFFICULTY }, (_, i) => (
         <span
           key={i}
-          className={`aspect-square h-4.5 w-4.5 rounded-full ${bgColor}`}
-        ></span>
+          aria-hidden="true"
+          className={`aspect-square h-3.5 w-3.5 rounded-full ${
+            i < difficulty ? bgColor : "bg-border/60"
+          }`}
+        />
       ))}
     </div>
   );

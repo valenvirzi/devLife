@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { TextSearch } from "lucide-react";
+import { RotateCcw, TextSearch } from "lucide-react";
 import JobOfferCard from "./JobOfferCard";
 import { useGameStore } from "../../store/useGameStore";
 import type { Job } from "../../gameEngine/interfaces/Job";
@@ -10,12 +10,14 @@ const JobsList = ({
   remoteFilter,
   filteredAndSortedJobs,
   showBookmarked = false,
+  onResetFilters,
 }: {
   roleFilter: string;
   seniorityFilter: string;
   remoteFilter: boolean | null;
   filteredAndSortedJobs: Job[];
   showBookmarked: boolean;
+  onResetFilters?: () => void;
 }) => {
   const { t } = useTranslation();
   const { availableJobs } = useGameStore();
@@ -49,9 +51,21 @@ const JobsList = ({
           .
         </p>
       ) : filteredAndSortedJobs.length === 0 ? (
-        <p className="text-text-muted text-sm text-pretty">
-          {t("jobs:jobs.noJobsWithCurrentFilters")}.
-        </p>
+        <div className="flex flex-col items-start gap-2">
+          <p className="text-text-muted text-sm text-pretty">
+            {t("jobs:jobs.noJobsWithCurrentFilters")}.
+          </p>
+          {onResetFilters && (
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="ui-button-secondary flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t("jobs:filter.reset")}</span>
+            </button>
+          )}
+        </div>
       ) : (
         <ul className="flex flex-col gap-2">
           {filteredAndSortedJobs.map((job) => {

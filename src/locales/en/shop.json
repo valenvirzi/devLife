@@ -56,6 +56,8 @@
     "lifestyleDowngraded": "Downgraded {{name}} (+${{refund}}, -{{focusPenalty}} Focus).",
     "inventoryStripTitle": "Consumables Bag",
     "inventoryCount": "{{count}} ready",
+    "vitalFull": "Full",
+    "vitalFullHint": "Already at max",
     "inventoryEmptyShop": "No consumables in your bag yet — grab a quick boost below.",
     "inventoryEmptyDashboard": "No consumables ready. Stock up in the Shop for emergency recovery.",
     "visitShop": "Open Shop",

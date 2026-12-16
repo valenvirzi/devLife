@@ -23,8 +23,8 @@ function RouteComponent() {
   const setReduceMotion = useGameStore((state) => state.setReduceMotion);
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-4 pb-24">
-      <h2 className="text-xl font-bold">{t("settings.settings")}</h2>
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-4 pb-28">
+      <h1 className="text-xl font-bold">{t("settings.settings")}</h1>
 
       {/* Game */}
       <section

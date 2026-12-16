@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import {
   AlertTriangle,
@@ -71,12 +72,12 @@ function getEntryMeta(type: string) {
   }
 }
 
-export const RunLogTimeline = ({
-  entries,
-  maxHeightClassName = "max-h-56",
-}: RunLogTimelineProps) => {
+const DEFAULT_VISIBLE_ENTRIES = 8;
+
+export const RunLogTimeline = ({ entries }: RunLogTimelineProps) => {
   const { t } = useTranslation(["career", "perks", "events"]);
   const reduceMotion = useReducedMotion();
+  const [isExpanded, setIsExpanded] = useState(false);
 
   if (!entries || entries.length === 0) {
     return (
@@ -85,6 +86,10 @@ export const RunLogTimeline = ({
       </p>
     );
   }
+
+  const hasMore = entries.length > DEFAULT_VISIBLE_ENTRIES;
+  const visibleEntries =
+    isExpanded || !hasMore ? entries : entries.slice(-DEFAULT_VISIBLE_ENTRIES);
 
   const formatEntryText = (entry: RunLogEntry): string => {
     switch (entry.type) {
@@ -173,40 +178,55 @@ export const RunLogTimeline = ({
   };
 
   return (
-    <ol
-      className={`border-border relative ml-2.5 flex flex-col gap-2.5 overflow-y-auto border-l pl-4 pr-1 ${maxHeightClassName}`}
-    >
-      {entries.map((entry, idx) => {
-        const { icon: Icon, dotClass } = getEntryMeta(entry.type);
-        return (
-          <motion.li
-            key={`${entry.week}-${entry.type}-${idx}`}
-            className="relative flex flex-col gap-0.5 text-xs"
-            initial={reduceMotion ? false : { opacity: 0, x: -4 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : { duration: 0.18, delay: Math.min(idx * 0.02, 0.3) }
-            }
-          >
-            <span
-              className={`absolute -left-[25px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full border ${dotClass}`}
-              aria-hidden="true"
+    <div className="flex flex-col gap-3">
+      <ol className="border-border relative ml-2.5 flex flex-col gap-2.5 border-l pl-4 pr-1">
+        {visibleEntries.map((entry, idx) => {
+          const { icon: Icon, dotClass } = getEntryMeta(entry.type);
+          return (
+            <motion.li
+              key={`${entry.week}-${entry.type}-${idx}`}
+              className="relative flex flex-col gap-0.5 text-xs"
+              initial={reduceMotion ? false : { opacity: 0, x: -4 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.18, delay: Math.min(idx * 0.02, 0.3) }
+              }
             >
-              <Icon className="h-2.5 w-2.5" />
-            </span>
-            <span className="text-text leading-snug">
-              <span className="text-text-muted font-mono font-semibold">
-                {t("career:runLog.weekPrefix", { week: entry.week })}
+              <span
+                className={`absolute -left-[25px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full border ${dotClass}`}
+                aria-hidden="true"
+              >
+                <Icon className="h-2.5 w-2.5" />
               </span>
-              {" · "}
-              {formatEntryText(entry)}
-            </span>
-          </motion.li>
-        );
-      })}
-    </ol>
+              <span className="text-text leading-snug">
+                <span className="text-text-muted font-mono font-semibold">
+                  {t("career:runLog.weekPrefix", { week: entry.week })}
+                </span>
+                {" · "}
+                {formatEntryText(entry)}
+              </span>
+            </motion.li>
+          );
+        })}
+      </ol>
+      {hasMore && (
+        <button
+          type="button"
+          onClick={() => setIsExpanded((prev) => !prev)}
+          aria-expanded={isExpanded}
+          className="ui-button-secondary min-h-11 w-full px-3 text-xs font-semibold"
+        >
+          {isExpanded
+            ? t("career:runLog.showLess", { defaultValue: "Show less" })
+            : t("career:runLog.showAll", {
+                count: entries.length,
+                defaultValue: `Show all (${entries.length})`,
+              })}
+        </button>
+      )}
+    </div>
   );
 };
 

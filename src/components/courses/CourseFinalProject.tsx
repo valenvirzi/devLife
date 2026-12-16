@@ -93,7 +93,7 @@ const CourseFinalProject = () => {
           <span
             className={`text-sm font-medium ${
               !isComplete && (currentCourse?.duration ?? 0) <= 1
-                ? "text-warning font-bold"
+                ? "text-error font-bold"
                 : "text-text-muted"
             }`}
           >
@@ -165,7 +165,7 @@ const CourseFinalProject = () => {
       )}
       <div className="flex items-center gap-1">
         <Pressable
-          className={`flex h-10 w-full items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete || canWork ? "cursor-pointer" : ""} ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
+          className={`flex min-h-11 w-full items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete || canWork ? "cursor-pointer" : ""} ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
           type="button"
           onClick={isComplete ? handleClaimRewards : handleWorkOnFinalProject}
           disabled={!isComplete && !canWork}
@@ -190,7 +190,7 @@ const CourseFinalProject = () => {
         </Pressable>
         {!isComplete && (
           <Pressable
-            className={`ui-button-secondary flex h-10 w-full items-center justify-center p-2 text-sm font-bold ${canWork ? "cursor-pointer" : ""}`}
+            className={`ui-button-secondary flex min-h-11 w-full items-center justify-center p-2 text-sm font-bold ${canWork ? "cursor-pointer" : ""}`}
             type="button"
             onClick={handleCrunchFinalProject}
             disabled={!canWork}

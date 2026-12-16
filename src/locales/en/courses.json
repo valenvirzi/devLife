@@ -18,6 +18,7 @@
     "inProgress": "In Progress",
     "completed": "Completed",
     "difficulty": "Difficulty",
+    "difficultyAria": "Difficulty {{level}} of {{max}}",
     "duration": "Duration",
     "price": "Price",
     "free": "Free",

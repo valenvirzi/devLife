@@ -53,6 +53,13 @@ const JobFilters = ({
   const availableRoles = getUniqueValues(availableJobs, "title");
   const availableSeniorities = getUniqueValues(availableJobs, "seniorityLevel");
 
+  const getRoleLabel = (role: string) => {
+    const match = availableJobs.find((job) => job.title === role);
+    return match?.titleKey
+      ? t(match.titleKey, { ...match.titleParams, defaultValue: role })
+      : role;
+  };
+
   const activeCount =
     (filters.role ? 1 : 0) +
     (filters.seniority ? 1 : 0) +
@@ -108,7 +115,7 @@ const JobFilters = ({
         role="dialog"
         aria-modal="true"
         aria-label={t("jobs:filter.filtersAndSorting")}
-        className={`bg-background/70 fixed inset-0 z-30 flex flex-col justify-end backdrop-blur-xs md:hidden ${
+        className={`bg-background/70 fixed inset-0 z-50 flex flex-col justify-end backdrop-blur-xs md:hidden ${
           reducedMotion ? "" : "transition-opacity duration-200"
         } ${
           showFilters
@@ -145,7 +152,10 @@ const JobFilters = ({
               {t("jobs:filter.filters")}
             </h4>
             <div className="flex flex-col gap-1">
-              <label htmlFor="role-filter" className="text-xs font-semibold">
+              <label
+                htmlFor="role-filter-mobile"
+                className="text-xs font-semibold"
+              >
                 {t("jobs:filter.role")}
               </label>
               <select
@@ -159,14 +169,14 @@ const JobFilters = ({
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableRoles.map((role) => (
                   <option key={role} value={role}>
-                    {role}
+                    {getRoleLabel(role)}
                   </option>
                 ))}
               </select>
             </div>
             <div className="flex flex-col gap-1">
               <label
-                htmlFor="seniority-filter"
+                htmlFor="seniority-filter-mobile"
                 className="text-xs font-semibold"
               >
                 {t("jobs:filter.seniority")}
@@ -182,70 +192,72 @@ const JobFilters = ({
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableSeniorities.map((seniority) => (
                   <option key={seniority} value={seniority}>
-                    {seniority}
+                    {t(`jobs:templates.levels.${seniority}`, {
+                      defaultValue: seniority,
+                    })}
                   </option>
                 ))}
               </select>
             </div>
-            <div className="flex flex-col gap-1">
+            <fieldset className="flex flex-col gap-1">
               <legend className="text-xs font-semibold">
                 {t("jobs:filter.remote")}
               </legend>
               <div className="flex gap-3">
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === null ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1 p-2 px-4 focus-within:ring-2 ${filters.remote === null ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
-                    name="remote"
+                    name="remote-mobile"
                     value="all"
                     checked={filters.remote === null}
                     onChange={() =>
                       onFilterChange({ ...filters, remote: null })
                     }
-                    className="hidden cursor-pointer"
+                    className="sr-only"
                   />
                   <span className="text-sm">{t("jobs:filter.all")}</span>
                 </label>
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === true ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1 p-2 px-4 focus-within:ring-2 ${filters.remote === true ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
-                    name="remote"
+                    name="remote-mobile"
                     value="remote"
                     checked={filters.remote === true}
                     onChange={() =>
                       onFilterChange({ ...filters, remote: true })
                     }
-                    className="hidden cursor-pointer"
+                    className="sr-only"
                   />
                   <span className="text-sm">{t("jobs:filter.remote")}</span>
                 </label>
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === false ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1 p-2 px-4 focus-within:ring-2 ${filters.remote === false ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
-                    name="remote"
+                    name="remote-mobile"
                     value="local"
                     checked={filters.remote === false}
                     onChange={() =>
                       onFilterChange({ ...filters, remote: false })
                     }
-                    className="hidden cursor-pointer"
+                    className="sr-only"
                   />
                   <span className="text-sm">{t("jobs:filter.onSite")}</span>
                 </label>
               </div>
-            </div>
+            </fieldset>
           </section>
           <section className="flex flex-col gap-2">
             <h4 className="text-text-muted text-sm font-semibold uppercase">
               {t("jobs:filter.sortBy")}
             </h4>
             <div className="flex flex-col gap-1">
-              <label htmlFor="sort-by" className="text-xs font-semibold">
+              <label htmlFor="sort-by-mobile" className="text-xs font-semibold">
                 {t("jobs:filter.sortBy")}
               </label>
               <select
@@ -270,51 +282,68 @@ const JobFilters = ({
                 </option>
               </select>
             </div>
-            <div className="flex flex-col gap-1">
+            <fieldset className="flex flex-col gap-1">
               <legend className="text-xs font-semibold">
                 {t("jobs:filter.order")}
               </legend>
               <div className="flex gap-3">
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "desc" ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1.5 p-2 px-3 focus-within:ring-2 ${sort.order === "desc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
-                    name="sortOrder"
+                    name="sortOrder-mobile"
                     value="desc"
                     checked={sort.order === "desc"}
                     onChange={() => onSortChange({ ...sort, order: "desc" })}
-                    className="hidden cursor-pointer"
+                    aria-label={t("jobs:filter.descending")}
+                    className="sr-only"
                   />
-                  <ArrowDownWideNarrow />
+                  <ArrowDownWideNarrow className="h-4 w-4" aria-hidden="true" />
+                  <span className="text-sm">
+                    {t("jobs:filter.descendingShort", { defaultValue: "Desc" })}
+                  </span>
                 </label>
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "asc" ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1.5 p-2 px-3 focus-within:ring-2 ${sort.order === "asc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
-                    name="sortOrder"
+                    name="sortOrder-mobile"
                     value="asc"
                     checked={sort.order === "asc"}
                     onChange={() => onSortChange({ ...sort, order: "asc" })}
-                    className="hidden cursor-pointer"
+                    aria-label={t("jobs:filter.ascending")}
+                    className="sr-only"
                   />
-                  <ArrowUpWideNarrow />
+                  <ArrowUpWideNarrow className="h-4 w-4" aria-hidden="true" />
+                  <span className="text-sm">
+                    {t("jobs:filter.ascendingShort", { defaultValue: "Asc" })}
+                  </span>
                 </label>
               </div>
-            </div>
+            </fieldset>
           </section>
-          <button
-            onClick={() => {
-              onFilterChange({ role: "", seniority: "", remote: null });
-              onSortChange({ by: "none", order: "desc" });
-              toggleShowFilters();
-            }}
-            className="ui-button-secondary mt-1 flex cursor-pointer items-center gap-1 self-start p-2 text-sm"
-          >
-            <RotateCcw className="h-4 w-4" />
-            <span>{t("jobs:filter.reset")}</span>
-          </button>
+          <div className="mt-1 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                onFilterChange({ role: "", seniority: "", remote: null });
+                onSortChange({ by: "none", order: "desc" });
+              }}
+              className="ui-button-secondary flex cursor-pointer items-center justify-center gap-1.5 px-4 py-2 text-sm"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <span>{t("jobs:filter.reset")}</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleShowFilters}
+              className="ui-button-primary flex flex-1 cursor-pointer items-center justify-center px-4 py-2 text-sm font-semibold"
+            >
+              {t("jobs:filter.done", { defaultValue: "Done" })}
+            </button>
+          </div>
         </div>
       </div>
       {/* Default Filters UI */}
@@ -339,7 +368,7 @@ const JobFilters = ({
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableRoles.map((role) => (
                   <option key={role} value={role}>
-                    {role}
+                    {getRoleLabel(role)}
                   </option>
                 ))}
               </select>
@@ -362,18 +391,20 @@ const JobFilters = ({
                 <option value="">{t("jobs:filter.all")}</option>
                 {availableSeniorities.map((seniority) => (
                   <option key={seniority} value={seniority}>
-                    {seniority}
+                    {t(`jobs:templates.levels.${seniority}`, {
+                      defaultValue: seniority,
+                    })}
                   </option>
                 ))}
               </select>
             </div>
-            <div className="flex flex-col justify-between gap-1">
+            <fieldset className="flex flex-col justify-between gap-1">
               <legend className="text-xs font-semibold">
                 {t("jobs:filter.remote")}
               </legend>
               <div className="flex gap-2">
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === null ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1 p-2 px-4 focus-within:ring-2 ${filters.remote === null ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -383,12 +414,12 @@ const JobFilters = ({
                     onChange={() =>
                       onFilterChange({ ...filters, remote: null })
                     }
-                    className="hidden cursor-pointer"
+                    className="sr-only"
                   />
                   <span className="text-sm">{t("jobs:filter.all")}</span>
                 </label>
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === true ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1 p-2 px-4 focus-within:ring-2 ${filters.remote === true ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -398,12 +429,12 @@ const JobFilters = ({
                     onChange={() =>
                       onFilterChange({ ...filters, remote: true })
                     }
-                    className="hidden cursor-pointer"
+                    className="sr-only"
                   />
                   <span className="text-sm">{t("jobs:filter.remote")}</span>
                 </label>
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-4 ${filters.remote === false ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1 p-2 px-4 focus-within:ring-2 ${filters.remote === false ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -413,12 +444,12 @@ const JobFilters = ({
                     onChange={() =>
                       onFilterChange({ ...filters, remote: false })
                     }
-                    className="hidden cursor-pointer"
+                    className="sr-only"
                   />
                   <span className="text-sm">{t("jobs:filter.onSite")}</span>
                 </label>
               </div>
-            </div>
+            </fieldset>
           </div>
         </div>
         <div className="flex flex-col gap-2">
@@ -452,13 +483,13 @@ const JobFilters = ({
                 </option>
               </select>
             </div>
-            <div className="flex flex-col justify-between gap-1">
+            <fieldset className="flex flex-col justify-between gap-1">
               <legend className="text-xs font-semibold">
                 {t("jobs:filter.order")}
               </legend>
               <div className="flex gap-2">
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "desc" ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1.5 p-2 px-3 focus-within:ring-2 ${sort.order === "desc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -466,12 +497,16 @@ const JobFilters = ({
                     value="desc"
                     checked={sort.order === "desc"}
                     onChange={() => onSortChange({ ...sort, order: "desc" })}
-                    className="hidden cursor-pointer"
+                    aria-label={t("jobs:filter.descending")}
+                    className="sr-only"
                   />
-                  <ArrowDownWideNarrow />
+                  <ArrowDownWideNarrow className="h-4 w-4" aria-hidden="true" />
+                  <span className="text-sm">
+                    {t("jobs:filter.descendingShort", { defaultValue: "Desc" })}
+                  </span>
                 </label>
                 <label
-                  className={`flex cursor-pointer items-center gap-1 p-2 px-3 ${sort.order === "asc" ? "ui-button-primary" : "ui-button-secondary"}`}
+                  className={`focus-within:ring-accent flex cursor-pointer items-center gap-1.5 p-2 px-3 focus-within:ring-2 ${sort.order === "asc" ? "ui-button-primary" : "ui-button-secondary"}`}
                 >
                   <input
                     type="radio"
@@ -479,22 +514,27 @@ const JobFilters = ({
                     value="asc"
                     checked={sort.order === "asc"}
                     onChange={() => onSortChange({ ...sort, order: "asc" })}
-                    className="hidden cursor-pointer"
+                    aria-label={t("jobs:filter.ascending")}
+                    className="sr-only"
                   />
-                  <ArrowUpWideNarrow />
+                  <ArrowUpWideNarrow className="h-4 w-4" aria-hidden="true" />
+                  <span className="text-sm">
+                    {t("jobs:filter.ascendingShort", { defaultValue: "Asc" })}
+                  </span>
                 </label>
               </div>
-            </div>
+            </fieldset>
           </div>
         </div>
         <button
+          type="button"
           onClick={() => {
             onFilterChange({ role: "", seniority: "", remote: null });
             onSortChange({ by: "none", order: "desc" });
           }}
-          className="ui-button-primary flex items-center gap-2 self-end p-2 px-4 text-sm"
+          className="ui-button-secondary flex cursor-pointer items-center gap-2 self-end p-2 px-4 text-sm"
         >
-          <RotateCcw className="h-4 w-4" />
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
           <span>{t("jobs:filter.reset")}</span>
         </button>
       </div>

@@ -10,9 +10,9 @@ const CurrentCourseSection = () => {
   if (!currentCourse)
     return (
       <div className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold">
+        <h1 className="text-xl font-bold">
           {t("courses:courses.currentCourse")}
-        </h2>
+        </h1>
         <p className="text-text-muted text-center text-sm text-pretty">
           {t("courses:courses.currentlyNotEnrolled")}
         </p>
@@ -22,9 +22,9 @@ const CurrentCourseSection = () => {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xl font-bold">
+        <h1 className="text-xl font-bold">
           {t("courses:courses.currentCourse")}
-        </h2>
+        </h1>
         <DropCourseBtn />
       </div>
       <CurrentCourse />

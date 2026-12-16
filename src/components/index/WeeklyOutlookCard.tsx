@@ -1,4 +1,5 @@
-import { Brain, DollarSign, Zap } from "lucide-react";
+import { useState } from "react";
+import { Brain, ChevronDown, ChevronUp, DollarSign, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { calculateWeeklyExpenseBreakdown } from "../../gameEngine/advanceWeek";
 import {
@@ -10,6 +11,7 @@ import DecompressButton from "../DecompressButton";
 
 const WeeklyOutlookCard = () => {
   const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
   const player = useGameStore((state) => state.player);
   const currentJob = useGameStore((state) => state.currentJob);
   const activeModifiers = useGameStore((state) => state.activeModifiers);
@@ -27,21 +29,41 @@ const WeeklyOutlookCard = () => {
 
   return (
     <section className="ui-card flex flex-col gap-3 p-3.5">
-      <div className="flex items-center justify-between">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setExpanded((prev) => !prev)}
+        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left"
+      >
         <h2 className="text-text-muted text-xs font-semibold tracking-wider uppercase">
           {t("weeklyOutlook.title")}
         </h2>
-        <span
-          className={`text-xs font-bold ${
-            netCash >= 0 ? "text-money" : "text-error"
-          }`}
-        >
-          {t("weeklyOutlook.net")}: {netCash >= 0 ? `+$${netCash}` : `-$${Math.abs(netCash)}`}
-          /{t("common.weekShort")}
+        <span className="flex items-center gap-1.5">
+          <span
+            className={`text-xs font-bold tabular-nums ${
+              netCash >= 0 ? "text-money" : "text-error"
+            }`}
+          >
+            {t("weeklyOutlook.net")}:{" "}
+            {netCash >= 0 ? `+$${netCash}` : `-$${Math.abs(netCash)}`}/
+            {t("common.weekShort")}
+          </span>
+          {expanded ? (
+            <ChevronUp
+              className="text-text-muted h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+          ) : (
+            <ChevronDown
+              className="text-text-muted h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+          )}
         </span>
-      </div>
+      </button>
 
-      <div className="grid grid-cols-2 gap-2.5 text-xs">
+      {expanded && (
+        <div className="grid grid-cols-2 gap-2.5 text-xs">
         <div className="ui-surface flex flex-col gap-1.5 p-2.5">
           <div className="text-text-muted flex items-center gap-1 font-semibold uppercase">
             <DollarSign className="text-money h-3.5 w-3.5" />
@@ -113,7 +135,8 @@ const WeeklyOutlookCard = () => {
             </div>
           )}
         </div>
-      </div>
+        </div>
+      )}
 
       <DecompressButton />
     </section>

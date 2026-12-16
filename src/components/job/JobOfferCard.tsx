@@ -194,7 +194,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
 
   return (
     <article
-      className={`ui-card relative w-full max-w-md overflow-hidden font-sans ${isUnavailable ? "opacity-80" : ""}`}
+      className={`relative w-full overflow-hidden font-sans ${isUnavailable ? "ui-surface" : "ui-card"}`}
     >
       {/* COMPACT HEADER */}
       <div className="flex flex-col gap-3 p-4">

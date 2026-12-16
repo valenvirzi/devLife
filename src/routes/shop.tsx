@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   BookOpen,
   Brain,
-  CheckCircle2,
   Code2,
   Coffee,
   Home,
@@ -47,6 +46,8 @@ type ShopTabId =
   | "programming"
   | "softSkills"
   | "learning";
+
+type ShopFilterMode = "all" | "affordable" | "owned";
 
 interface ShopTabConfig {
   id: ShopTabId;
@@ -100,7 +101,7 @@ function ShopSectionGrid({
         )}
       </div>
 
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {items.map((item) => (
           <li key={item.id} className="flex">
             <ShopItemCard item={item} />
@@ -117,7 +118,7 @@ function RouteComponent() {
   const { player } = state;
 
   const [activeTab, setActiveTab] = useState<ShopTabId>("all");
-  const [ownedOnly, setOwnedOnly] = useState(false);
+  const [filterMode, setFilterMode] = useState<ShopFilterMode>("all");
 
   const summary = getShopSummary(state);
   const activeHousing = getActiveLifestyleItem(player, "housing");
@@ -142,14 +143,35 @@ function RouteComponent() {
   const filterItems = useMemo(() => {
     const ownedSet = new Set(player.ownedPassiveItemsIds);
     return (items: readonly ShopItem[]): ShopItem[] => {
-      if (!ownedOnly) return [...items];
-      return items.filter((item) =>
-        item.itemType === "passive"
-          ? ownedSet.has(item.id)
-          : (player.ownedConsumableItems[item.id] ?? 0) > 0,
-      );
+      if (filterMode === "all") return [...items];
+      if (filterMode === "owned") {
+        return items.filter((item) =>
+          item.itemType === "passive"
+            ? ownedSet.has(item.id)
+            : (player.ownedConsumableItems[item.id] ?? 0) > 0,
+        );
+      }
+      return items.filter((item) => {
+        if (item.cost > player.money) return false;
+        if (item.itemType === "passive") {
+          if (ownedSet.has(item.id)) return false;
+          if (item.lifestyleSlot) {
+            const activeInSlot =
+              item.lifestyleSlot === "housing" ? activeHousing : activeCommute;
+            if (activeInSlot && activeInSlot.tier > item.tier) return false;
+          }
+        }
+        return true;
+      });
     };
-  }, [ownedOnly, player.ownedConsumableItems, player.ownedPassiveItemsIds]);
+  }, [
+    activeCommute,
+    activeHousing,
+    filterMode,
+    player.money,
+    player.ownedConsumableItems,
+    player.ownedPassiveItemsIds,
+  ]);
 
   const sections = useMemo(() => {
     const list: {
@@ -233,9 +255,9 @@ function RouteComponent() {
     summary.ownedPassiveCount + summary.ownedConsumableCount;
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 sm:px-5">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold">{t("shop:shop.itemShop")}</h2>
+        <h1 className="text-xl font-bold">{t("shop:shop.itemShop")}</h1>
       </div>
 
       {/* Summary bar: total upkeep/week, items owned, weekly net cash */}
@@ -288,8 +310,8 @@ function RouteComponent() {
         </div>
       </section>
 
-      {/* Category tabs + Owned filter */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      {/* Category tabs + All / Affordable / Owned filter */}
+      <div className="flex flex-col gap-2">
         <div
           role="tablist"
           aria-label={t("shop:shop.categoryTabsAria")}
@@ -318,21 +340,61 @@ function RouteComponent() {
           })}
         </div>
 
-        <button
-          type="button"
-          aria-pressed={ownedOnly}
-          onClick={() => setOwnedOnly((prev) => !prev)}
-          className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-            ownedOnly
-              ? "bg-success/15 border-success text-success"
-              : "bg-surface border-border text-text-muted hover:text-text"
-          }`}
+        <div
+          role="group"
+          aria-label={t("shop:shop.filterAria", {
+            defaultValue: "Filter shop items",
+          })}
+          className="ui-segmented relative flex w-full p-1"
         >
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            {t("shop:shop.ownedFilterLabel", { count: totalOwnedCount })}
-          </span>
-        </button>
+          <div
+            aria-hidden="true"
+            className={`ui-segmented-thumb absolute top-1 bottom-1 w-[calc(33.333%-4px)] transition-all duration-200 ease-in-out ${
+              filterMode === "all"
+                ? "left-1"
+                : filterMode === "affordable"
+                  ? "left-[calc(33.333%+2px)]"
+                  : "left-[calc(66.666%+1px)]"
+            }`}
+          />
+          {(
+            [
+              {
+                id: "all" as const,
+                label: t("shop:shop.filterAll", { defaultValue: "All" }),
+              },
+              {
+                id: "affordable" as const,
+                label: t("shop:shop.filterAffordable", {
+                  defaultValue: "Affordable",
+                }),
+              },
+              {
+                id: "owned" as const,
+                label: t("shop:shop.ownedFilterLabel", {
+                  count: totalOwnedCount,
+                }),
+              },
+            ] as const
+          ).map((option) => {
+            const isSelected = filterMode === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setFilterMode(option.id)}
+                className={`relative z-10 flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-md px-2 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+                  isSelected
+                    ? "text-button-text"
+                    : "text-text-muted hover:text-text"
+                }`}
+              >
+                <span className="truncate">{option.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {(activeTab === "all" || activeTab === "consumables") && (
@@ -355,11 +417,16 @@ function RouteComponent() {
         <div className="ui-card flex flex-col items-center justify-center gap-3 p-8 text-center">
           <Package className="text-text-muted h-8 w-8" aria-hidden="true" />
           <p className="text-text-muted text-sm">
-            {t("shop:shop.ownedFilterEmpty")}
+            {filterMode === "affordable"
+              ? t("shop:shop.affordableFilterEmpty", {
+                  defaultValue:
+                    "No items you can afford in this category right now.",
+                })
+              : t("shop:shop.ownedFilterEmpty")}
           </p>
           <button
             type="button"
-            onClick={() => setOwnedOnly(false)}
+            onClick={() => setFilterMode("all")}
             className="ui-button-secondary min-h-11 cursor-pointer px-4 py-2 text-xs font-semibold"
           >
             {t("shop:shop.showAllItems")}

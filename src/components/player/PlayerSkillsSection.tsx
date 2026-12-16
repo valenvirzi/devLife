@@ -67,7 +67,7 @@ const PlayerSkillsSection = () => {
                     </div>
 
                     <div
-                      className="bg-surface border-border relative h-2.5 w-full overflow-hidden rounded-full border"
+                      className="ui-progress-track relative h-2.5 w-full"
                       role="progressbar"
                       aria-valuenow={clampedPercent}
                       aria-valuemin={0}
@@ -75,7 +75,7 @@ const PlayerSkillsSection = () => {
                       aria-label={t(`skills.${entry.id}`)}
                     >
                       <div
-                        className="bg-secondary h-full rounded-full transition-all duration-300"
+                        className="bg-xp h-full rounded-full transition-all duration-300"
                         style={{ width: `${clampedPercent}%` }}
                       />
                       {TIER_MARKS.slice(0, 3).map((mark) => (

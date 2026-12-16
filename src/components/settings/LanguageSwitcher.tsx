@@ -23,6 +23,7 @@ const LanguageSwitcher = () => {
                 isSelected ? "ui-button-primary" : "ui-button-secondary"
               }`}
               type="button"
+              aria-pressed={isSelected}
               onClick={() => {
                 if (!isSelected) {
                   setLanguage(lang.code as "en" | "es");

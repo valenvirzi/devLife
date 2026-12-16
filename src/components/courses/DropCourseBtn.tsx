@@ -21,11 +21,11 @@ const DropCourseBtn = () => {
   return (
     <>
       <button
-        className="ui-button-danger flex cursor-pointer items-center justify-center gap-1 p-1"
+        className="ui-button-danger flex min-h-11 cursor-pointer items-center justify-center gap-1 px-3"
         onClick={() => setIsConfirmOpen(true)}
         type="button"
       >
-        <Ban className="h-4 w-4" />
+        <Ban className="h-4 w-4" aria-hidden="true" />
         <span className="text-xs">{t("courses:courses.dropCourse")}</span>
       </button>
       <ConfirmModal

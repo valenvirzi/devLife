@@ -209,7 +209,7 @@ const NavBar = () => {
         <button
           className={`ui-fab absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full p-3 transition-all select-none ${
             isDisabled
-              ? "cursor-not-allowed opacity-50"
+              ? "cursor-not-allowed"
               : "cursor-pointer hover:brightness-110 active:scale-95"
           }`}
           type="button"

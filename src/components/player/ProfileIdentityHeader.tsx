@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { getCareerGoalById } from "../../gameEngine/careerLifecycle";
 import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
 import { useGameStore } from "../../store/useGameStore";
+import { useReducedMotion } from "../motion/useReducedMotion";
 
 interface ProfileIdentityHeaderProps {
   onEditName: () => void;
@@ -29,6 +30,7 @@ const ProfileIdentityHeader = ({
   const currentWeek = useGameStore((state) => state.currentWeek);
   const careerGoalId = useGameStore((state) => state.careerGoalId);
   const backgroundId = useGameStore((state) => state.backgroundId);
+  const reduceMotion = useReducedMotion();
 
   const xpForNext = getXpForNextLevel(player.level);
   const xpRatio = xpForNext > 0 ? Math.min(1, Math.max(0, player.currentXp / xpForNext)) : 0;
@@ -90,7 +92,7 @@ const ProfileIdentityHeader = ({
               type="button"
               onClick={onEditName}
               aria-label={t("profile.editNameAria")}
-              className="flex min-w-0 cursor-pointer items-center gap-2 text-left"
+              className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-md px-1 -mx-1 text-left focus-visible:outline-2 focus-visible:outline-accent"
             >
               <h1 className="text-text truncate text-2xl font-bold">
                 {player.name}
@@ -138,7 +140,9 @@ const ProfileIdentityHeader = ({
           aria-label={t("perks:header.claimUpgradeAria", {
             count: player.pendingUpgrades,
           })}
-          className="ui-button-primary flex cursor-pointer items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold"
+          className={`ui-button-primary flex cursor-pointer items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold ${
+            reduceMotion ? "" : "ui-shimmer"
+          }`}
         >
           <ArrowBigUpDash className="h-4 w-4 shrink-0" aria-hidden="true" />
           {t("profile.claimUpgrade", { count: player.pendingUpgrades })}

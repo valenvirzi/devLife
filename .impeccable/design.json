@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T09:35:00-03:00",
+  "title": "Design System: DevLife",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-signal": {
+        "role": "primary",
+        "displayName": "Cobalt Signal",
+        "canonical": "#679ef8",
+        "tonalRamp": ["#10203d", "#1b3666", "#274e91", "#3a6cc2", "#679ef8", "#8cb6fa", "#b8d2fc", "#e6f0fe"]
+      },
+      "cobalt-action": {
+        "role": "primary",
+        "displayName": "Cobalt Action",
+        "canonical": "#2563eb",
+        "tonalRamp": ["#0c1d4a", "#143078", "#1d46ab", "#2563eb", "#4f82f0", "#82a6f5", "#b5cbfa", "#e8effe"]
+      },
+      "violet-focus": {
+        "role": "secondary",
+        "displayName": "Violet Focus",
+        "canonical": "#a78bfa",
+        "tonalRamp": ["#211442", "#38226e", "#52329e", "#744cd1", "#a78bfa", "#bfa9fc", "#d9ccfd", "#f2edff"]
+      },
+      "sky-xp": {
+        "role": "accent",
+        "displayName": "Sky XP",
+        "canonical": "#38bdf8",
+        "tonalRamp": ["#0a2533", "#114159", "#1a6285", "#2589b8", "#38bdf8", "#6ccffa", "#a3e2fc", "#dff5fe"]
+      },
+      "emerald-money": {
+        "role": "success",
+        "displayName": "Emerald Money",
+        "canonical": "#34d399",
+        "tonalRamp": ["#09291e", "#104735", "#186b4f", "#239670", "#34d399", "#65e0b3", "#9eedcf", "#dcf9ee"]
+      },
+      "amber-warning": {
+        "role": "warning",
+        "displayName": "Amber Warning",
+        "canonical": "#fbbf24",
+        "tonalRamp": ["#332405", "#5c410a", "#8a6210", "#bf8a17", "#fbbf24", "#fcd15d", "#fde399", "#fef5d9"]
+      },
+      "solar-energy": {
+        "role": "warning",
+        "displayName": "Solar Energy",
+        "canonical": "#facc15",
+        "tonalRamp": ["#332903", "#5c4a06", "#8a6f09", "#bf9a0d", "#facc15", "#fbd950", "#fde78e", "#fef7d4"]
+      },
+      "coral-error": {
+        "role": "error",
+        "displayName": "Coral Error",
+        "canonical": "#f87171",
+        "tonalRamp": ["#381212", "#631f1f", "#942f2f", "#c74444", "#f87171", "#fa9696", "#fcc0c0", "#fee8e8"]
+      },
+      "midnight-canvas": {
+        "role": "neutral",
+        "displayName": "Midnight Canvas",
+        "canonical": "#0b1120",
+        "tonalRamp": ["#060912", "#0b1120", "#162033", "#2b3a55", "#475569", "#94a3b8", "#cbd5e1", "#f1f5f9"]
+      },
+      "slate-surface": {
+        "role": "neutral",
+        "displayName": "Slate Surface",
+        "canonical": "#162033",
+        "tonalRamp": ["#0b1120", "#11192b", "#162033", "#1b2840", "#2b3a55", "#64748b", "#cbd5e1", "#f1f5f9"]
+      },
+      "ice-ink": {
+        "role": "neutral",
+        "displayName": "Ice Ink",
+        "canonical": "#f1f5f9",
+        "tonalRamp": ["#0b1120", "#1e293b", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Screen titles, Career Scorecard grades, and major modal headers." },
+      "headline": { "displayName": "Headline", "purpose": "Card headers, active Job Task titles, and section dividers." },
+      "title": { "displayName": "Title", "purpose": "List item titles, Course names, and Perk names." },
+      "body": { "displayName": "Body", "purpose": "Event descriptions, status readouts, and standard UI copy." },
+      "label": { "displayName": "Label", "purpose": "Stat tags, badges, pill labels, and bottom navigation captions." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 4px 16px rgba(2, 6, 23, 0.35)", "purpose": "Primary content cards and notification toasts." },
+      { "name": "button", "value": "0 2px 6px rgba(2, 6, 23, 0.35)", "purpose": "Resting interactive buttons." },
+      { "name": "button-active", "value": "0 1px 2px rgba(2, 6, 23, 0.45)", "purpose": "Pressed button depth." },
+      { "name": "inset", "value": "inset 0 2px 4px rgba(2, 6, 23, 0.45)", "purpose": "Recessed inputs, segmented tracks, and progress tracks." },
+      { "name": "modal", "value": "0 20px 50px rgba(2, 6, 23, 0.65)", "purpose": "Blocking dialogs and Perk Draft overlays." },
+      { "name": "nav", "value": "0 -4px 20px rgba(2, 6, 23, 0.35)", "purpose": "Sticky top header and bottom tab bar." },
+      { "name": "fab", "value": "0 6px 20px rgba(37, 99, 235, 0.45)", "purpose": "Floating Advance Week / primary action button." }
+    ],
+    "motion": [
+      { "name": "dur-fast", "value": "120ms", "purpose": "Micro-interactions and button press feedback." },
+      { "name": "dur-base", "value": "200ms", "purpose": "Standard surface, border, and state transitions." },
+      { "name": "dur-slow", "value": "360ms", "purpose": "Modal reveals and layout shifts." },
+      { "name": "dur-celebrate", "value": "900ms", "purpose": "Level-up and reward shimmer sweeps." },
+      { "name": "ease-out", "value": "cubic-bezier(.2,.8,.2,1)", "purpose": "Default deceleration curve for UI transitions." },
+      { "name": "ease-spring", "value": "cubic-bezier(.34,1.56,.64,1)", "purpose": "Playful spring curve for reward and badge pops." },
+      { "name": "ease-snap", "value": "steps(3, end)", "purpose": "Stepped retro curve used by CRT and Neo-Brutalism themes." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary weekly action button with 44px tap target and tactile press feedback.",
+      "html": "<button class=\"ds-btn-primary\">Advance Week</button>",
+      "css": ".ds-btn-primary { min-height: 44px; padding: 10px 16px; background: var(--color-button, #2563eb); color: var(--color-button-text, #f8fafc); border: 1px solid var(--button-border-color, transparent); border-radius: var(--radius-button, 8px); box-shadow: var(--shadow-button, 0 2px 6px rgba(2,6,23,0.35)); font-weight: 600; font-size: 14px; cursor: pointer; transition: transform 120ms ease, filter 150ms ease, box-shadow 150ms ease; } .ds-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); } .ds-btn-primary:active { transform: scale(0.98); box-shadow: var(--shadow-button-active, 0 1px 2px rgba(2,6,23,0.45)); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-accent, #38bdf8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Elevated slate button for secondary actions like Decompress or inspecting details.",
+      "html": "<button class=\"ds-btn-secondary\">Decompress</button>",
+      "css": ".ds-btn-secondary { min-height: 44px; padding: 10px 16px; background: var(--surface-elevated, #1b2840); color: var(--color-text, #f1f5f9); border: 1px solid var(--color-border, #2b3a55); border-radius: var(--radius-button, 8px); box-shadow: var(--shadow-button, 0 2px 6px rgba(2,6,23,0.35)); font-weight: 600; font-size: 14px; cursor: pointer; transition: transform 120ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { transform: translateY(-1px); border-color: var(--color-accent, #38bdf8); } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-accent, #38bdf8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Success Button",
+      "kind": "button",
+      "refersTo": "button-success",
+      "description": "High-contrast emerald button for claiming rewards and promotions.",
+      "html": "<button class=\"ds-btn-success\">Claim Reward</button>",
+      "css": ".ds-btn-success { min-height: 44px; padding: 10px 16px; background: var(--color-success, #34d399); color: var(--color-background, #0b1120); border: 1px solid var(--button-border-color, transparent); border-radius: var(--radius-button, 8px); box-shadow: var(--shadow-button, 0 2px 6px rgba(2,6,23,0.35)); font-weight: 700; font-size: 14px; cursor: pointer; transition: transform 120ms ease, filter 150ms ease; } .ds-btn-success:hover { transform: translateY(-1px); filter: brightness(1.06); } .ds-btn-success:active { transform: scale(0.98); } .ds-btn-success:focus-visible { outline: 2px solid var(--color-accent, #38bdf8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Outlined destructive action using error ink on an elevated surface.",
+      "html": "<button class=\"ds-btn-danger\">Quit Job</button>",
+      "css": ".ds-btn-danger { min-height: 44px; padding: 10px 16px; background: var(--surface-elevated, #1b2840); color: var(--color-error, #f87171); border: 1px solid var(--color-error, #f87171); border-radius: var(--radius-button, 8px); box-shadow: var(--shadow-button, 0 2px 6px rgba(2,6,23,0.35)); font-weight: 600; font-size: 14px; cursor: pointer; transition: transform 120ms ease, filter 150ms ease; } .ds-btn-danger:hover { transform: translateY(-1px); filter: brightness(1.08); } .ds-btn-danger:active { transform: scale(0.98); } .ds-btn-danger:focus-visible { outline: 2px solid var(--color-error, #f87171); outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Primary content container for Job Tasks, Courses, and Shop items.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Refactor Auth Middleware</div><div class=\"ds-card-meta\">Due in 3 Weeks · +$420</div></div>",
+      "css": ".ds-card { background: var(--color-surface, #162033); color: var(--color-text, #f1f5f9); border: 1px solid var(--color-border, #2b3a55); border-radius: var(--radius-card, 12px); box-shadow: var(--shadow-card, 0 4px 16px rgba(2,6,23,0.35)); padding: 16px; } .ds-card-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; } .ds-card-meta { font-size: 12px; color: var(--color-text-muted, #94a3b8); }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed text input with inset shadow and accent focus border.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Developer name\" />",
+      "css": ".ds-input { min-height: 44px; padding: 10px 12px; background: var(--surface-subtle, #11192b); color: var(--color-text, #f1f5f9); border: 1px solid var(--color-border, #2b3a55); border-radius: var(--radius-input, 8px); box-shadow: var(--shadow-inset, inset 0 2px 4px rgba(2,6,23,0.45)); font-size: 14px; outline: none; transition: border-color 150ms ease; } .ds-input::placeholder { color: var(--color-text-muted, #94a3b8); } .ds-input:focus { border-color: var(--color-accent, #38bdf8); }"
+    },
+    {
+      "name": "Progress Track",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "Full-pill inset meter for Energy, Focus, XP, and Job Task progress.",
+      "html": "<div class=\"ds-track\"><div class=\"ds-track-fill\" style=\"width: 68%\"></div></div>",
+      "css": ".ds-track { width: 100%; height: 10px; background: var(--progress-track-bg, #0f172a); border: 1px solid var(--color-border, #2b3a55); border-radius: var(--radius-pill, 9999px); box-shadow: var(--shadow-inset, inset 0 2px 4px rgba(2,6,23,0.45)); overflow: hidden; } .ds-track-fill { height: 100%; background: var(--color-energy-stat, #facc15); border-radius: var(--radius-pill, 9999px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pocket IDE",
+    "overview": "DevLife is built like a crisp, tactile developer tool shrunk for one-handed mobile play. Its default dark-first canvas pairs deep midnight slate surfaces with high-contrast semantic stat colors so every Week's trade-offs—Energy, Focus, XP, and cash—read at a glance in 10–30 second sessions.\n\nEvery visual primitive is wired through semantic CSS custom properties (src/index.css, ADR-0004) rather than hardcoded utility colors. This allows the entire interface to transform cleanly across ten themes—Default Dark and Light modes, four developer-editor palettes (Monokai, Dracula, CRT Terminal, Synthwave '84), and four structural UI styles (Neo-Brutalism, Neumorphism, Claymorphism, Liquid Glass)—without breaking contrast or layout.",
+    "keyCharacteristics": [
+      "Dark-first semantic token architecture with full Light mode and 8 Unlockable Themes",
+      "Mobile-first single-column shell (max-width: 48rem) with 44 px minimum tap targets",
+      "Dedicated semantic stat colors (Energy yellow, Focus violet, XP sky, Money emerald)",
+      "Tactile press feedback (--button-hover-transform, --button-active-transform) and theme-aware motion curves",
+      "Reduced-motion safe shimmers and readable non-faded disabled states"
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Token Rule",
+        "body": "Every component color must reference a semantic CSS variable (var(--color-*), var(--surface-*))—never raw Tailwind palette classes—so all ten themes stay contrast-safe and visually coherent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Disabled Rule",
+        "body": "Disabled buttons switch to --surface-subtle with --color-text-muted and --color-border instead of lowering opacity, preserving text legibility on every theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Opaque Notification Rule",
+        "body": "Floating notification pills apply .notif-solid (layering --color-surface over --color-background) so translucent themes like Liquid Glass never let underlying text bleed through urgent alerts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use semantic CSS variables (--color-*, --surface-*, --radius-*, --shadow-*) and .ui-* primitives so all ten Unlockable Themes work automatically.",
+      "Do keep every interactive button at least 44px (2.75rem) tall for comfortable one-handed mobile play.",
+      "Do pair semantic stat colors (Energy #facc15, Focus #a78bfa, XP #38bdf8, Money #34d399) with icons or text labels so status is never color-only.",
+      "Do guard decorative animations (.ui-shimmer, .notif-shimmer) with prefers-reduced-motion: reduce."
+    ],
+    "donts": [
+      "Don't hardcode raw Tailwind colors (like bg-slate-800 or text-blue-500) on themed surfaces or controls.",
+      "Don't fade disabled buttons with opacity-50; rely on .ui-button-*:disabled to keep contrast readable.",
+      "Don't render translucent floating notifications without .notif-solid, which prevents background text bleed-through on Liquid Glass.",
+      "Don't exceed the 48rem .app-shell column width for core gameplay screens."
+    ]
+  }
+}

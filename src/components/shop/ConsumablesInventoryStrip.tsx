@@ -27,13 +27,33 @@ function formatEffectPreview(
   return parts.join(" · ");
 }
 
+function isConsumableAtMax(
+  item: ConsumableItem,
+  currentEnergy: number,
+  energyMax: number,
+  currentFocus: number,
+  focusMax: number,
+): boolean {
+  const restoresEnergy = (item.consumeEffect.currentEnergy ?? 0) > 0;
+  const restoresFocus = (item.consumeEffect.currentFocus ?? 0) > 0;
+  if (restoresEnergy && restoresFocus) {
+    return currentEnergy >= energyMax && currentFocus >= focusMax;
+  }
+  if (restoresEnergy) {
+    return currentEnergy >= energyMax;
+  }
+  if (restoresFocus) {
+    return currentFocus >= focusMax;
+  }
+  return false;
+}
+
 const ConsumablesInventoryStrip = ({
   context,
 }: ConsumablesInventoryStripProps) => {
   const { t } = useTranslation();
-  const ownedConsumables = useGameStore(
-    (state) => state.player.ownedConsumableItems,
-  );
+  const player = useGameStore((state) => state.player);
+  const ownedConsumables = player.ownedConsumableItems;
   const consumeItem = useGameStore((state) => state.consumeItem);
 
   const ownedEntries = CONSUMABLE_ITEMS.map((item) => ({
@@ -58,9 +78,9 @@ const ConsumablesInventoryStrip = ({
             className="text-warning h-4 w-4 shrink-0"
             aria-hidden="true"
           />
-          <h3 className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+          <h2 className="text-text-muted text-xs font-semibold tracking-wider uppercase">
             {t("shop:shop.inventoryStripTitle")}
-          </h3>
+          </h2>
         </div>
         <span className="bg-background/70 border-border text-text-muted rounded-full border px-2 py-0.5 text-[11px] font-semibold">
           {t("shop:shop.inventoryCount", { count: totalCount })}
@@ -96,18 +116,17 @@ const ConsumablesInventoryStrip = ({
               t("stats.focus"),
             );
 
+            const atMax = isConsumableAtMax(
+              item,
+              player.currentEnergy,
+              player.energyMax,
+              player.currentFocus,
+              player.focusMax,
+            );
+
             return (
               <li key={item.id} className="shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleUseConsumable(item)}
-                  aria-label={t("shop:shop.useConsumableAria", {
-                    name: itemName,
-                    count: quantity,
-                    effect: effectPreview,
-                  })}
-                  className="ui-surface hover:border-accent flex cursor-pointer items-center gap-2.5 px-2.5 py-2 text-left transition-all hover:brightness-110 active:scale-95"
-                >
+                <div className="ui-surface flex items-center gap-2.5 px-2.5 py-2 text-left">
                   <ShopItemVisual item={item} alt={itemName} size="compact" />
                   <div className="flex flex-col">
                     <div className="flex items-center gap-1.5">
@@ -122,10 +141,29 @@ const ConsumablesInventoryStrip = ({
                       {effectPreview}
                     </span>
                   </div>
-                  <span className="bg-button text-button-text ml-1 rounded-sm px-2 py-1 text-[11px] font-bold">
-                    {t("shop:shop.use")}
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    disabled={atMax}
+                    title={
+                      atMax
+                        ? t("shop:shop.vitalFullHint", {
+                            defaultValue: "Already at max",
+                          })
+                        : undefined
+                    }
+                    onClick={() => handleUseConsumable(item)}
+                    aria-label={t("shop:shop.useConsumableAria", {
+                      name: itemName,
+                      count: quantity,
+                      effect: effectPreview,
+                    })}
+                    className={`ui-button-primary ml-1 inline-flex min-h-11 items-center justify-center px-3 text-xs font-bold ${atMax ? "" : "cursor-pointer"}`}
+                  >
+                    {atMax
+                      ? t("shop:shop.vitalFull", { defaultValue: "Full" })
+                      : t("shop:shop.use")}
+                  </button>
+                </div>
               </li>
             );
           })}

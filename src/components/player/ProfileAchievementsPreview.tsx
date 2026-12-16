@@ -46,11 +46,7 @@ const ProfileAchievementsPreview = ({
         </span>
       </div>
 
-      <button
-        type="button"
-        onClick={onOpenAchievements}
-        className="ui-card flex cursor-pointer flex-col gap-3 p-3.5 text-left transition-opacity hover:opacity-95"
-      >
+      <div className="ui-card flex flex-col gap-3 p-3.5 text-left">
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {sortedPreview.map((def) => {
             const isUnlocked = Boolean(state.achievements.unlocked[def.id]);
@@ -65,9 +61,7 @@ const ProfileAchievementsPreview = ({
             return (
               <div
                 key={def.id}
-                className={`flex flex-col items-center gap-1 text-center ${
-                  isUnlocked ? "" : "opacity-75"
-                }`}
+                className="flex flex-col items-center gap-1 text-center"
               >
                 <ProgressRing
                   current={current}
@@ -79,7 +73,11 @@ const ProfileAchievementsPreview = ({
                     percent,
                   })}
                 />
-                <span className="text-text line-clamp-1 w-full text-[10px] font-semibold">
+                <span
+                  className={`line-clamp-1 w-full text-[10px] font-semibold ${
+                    isUnlocked ? "text-text" : "text-text-muted"
+                  }`}
+                >
                   {name}
                 </span>
               </div>
@@ -87,11 +85,17 @@ const ProfileAchievementsPreview = ({
           })}
         </div>
 
-        <div className="text-accent flex items-center justify-end gap-1 text-xs font-bold">
-          <span>{t("profile.achievementsPreview.viewAll")}</span>
-          <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={onOpenAchievements}
+            className="text-accent inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-bold focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <span>{t("profile.achievementsPreview.viewAll")}</span>
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </button>
         </div>
-      </button>
+      </div>
     </section>
   );
 };

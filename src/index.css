@@ -1095,6 +1095,14 @@ body::after {
     box-shadow: var(--shadow-button-active);
   }
 
+  .ui-fab:disabled {
+    background-color: var(--surface-subtle);
+    color: var(--color-text-muted);
+    border-color: var(--color-border);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
   .ui-progress-track {
     background-color: var(--progress-track-bg);
     border-style: solid;

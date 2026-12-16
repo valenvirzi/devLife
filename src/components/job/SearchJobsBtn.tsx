@@ -7,25 +7,26 @@ const SearchJobsBtn = () => {
   const { player, currentJobSearchTries, updateJobSearchResults } =
     useGameStore();
 
+  const isMaxed = currentJobSearchTries >= player.maxJobSearchTries;
+
   const handleUpdateJobs = () => {
     updateJobSearchResults(player);
   };
 
   return (
     <button
-      className={`ui-button-primary flex w-full items-center justify-center gap-2 px-4 py-2 font-semibold ${currentJobSearchTries >= player.maxJobSearchTries ? "cursor-not-allowed" : "cursor-pointer"}`}
+      className={`ui-button-primary flex w-full items-center justify-center gap-2 px-4 py-2 font-semibold ${isMaxed ? "" : "cursor-pointer"}`}
       type="button"
+      disabled={isMaxed}
       data-tour="search-jobs"
       onClick={handleUpdateJobs}
     >
-      <Search className="h-4 w-4" />
+      <Search className="h-4 w-4" aria-hidden="true" />
       <span>{t("jobs:jobs.searchJobs")}</span>
       <div
-        className={`flex items-center rounded-sm border border-current p-0.5 px-1 text-xs ${currentJobSearchTries >= player.maxJobSearchTries ? "gap-1" : ""}`}
+        className={`flex items-center rounded-sm border border-current p-0.5 px-1 text-xs ${isMaxed ? "gap-1" : ""}`}
       >
-        {currentJobSearchTries >= player.maxJobSearchTries ? (
-          <AlertTriangle className="h-4 w-4" />
-        ) : null}
+        {isMaxed ? <AlertTriangle className="h-4 w-4" aria-hidden="true" /> : null}
         <span>
           {currentJobSearchTries}/{player.maxJobSearchTries}
         </span>

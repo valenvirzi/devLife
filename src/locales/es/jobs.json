@@ -141,8 +141,11 @@
     "applicants": "Solicitantes",
     "order": "Orden",
     "ascending": "Ascendente",
+    "ascendingShort": "Asc",
     "descending": "Descendente",
-    "reset": "Reiniciar"
+    "descendingShort": "Desc",
+    "reset": "Reiniciar",
+    "done": "Listo"
   },
   "taskNames": {
     "easy": {

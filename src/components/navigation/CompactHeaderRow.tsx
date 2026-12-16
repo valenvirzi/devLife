@@ -61,7 +61,7 @@ export default function CompactHeaderRow({
     <div className="flex items-center gap-2 px-4 py-2">
       <ToggleIndexLink
         pathTo="/settings"
-        className="shrink-0 self-center"
+        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center"
         ariaLabel={t("settings.settings")}
         onTap={onSettingsTap}
       >

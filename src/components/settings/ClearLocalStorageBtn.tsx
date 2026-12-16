@@ -63,7 +63,7 @@ const ClearLocalStorageBtn = () => {
             value={typedValue}
             onChange={(event) => setTypedValue(event.target.value)}
             placeholder={keyword}
-            className="ui-surface border-border bg-surface text-text min-h-11 w-full px-3 py-2 text-sm"
+            className="ui-input min-h-11 w-full px-3 py-2 text-sm"
           />
         </div>
         <div className="flex justify-end gap-2 pt-1">
@@ -78,7 +78,7 @@ const ClearLocalStorageBtn = () => {
             type="button"
             disabled={!isConfirmed}
             onClick={handleConfirmClear}
-            className="ui-button-danger min-h-11 cursor-pointer px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+            className="ui-button-danger min-h-11 cursor-pointer px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed"
           >
             {t("common.clearLocalStorage")}
           </button>

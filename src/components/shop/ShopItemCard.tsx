@@ -154,19 +154,19 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
     setConfirmMode(null);
   };
 
+  const cardSurfaceClass = isSupersededLifestyle
+    ? "ui-surface border-border/70"
+    : "ui-card";
+
   const cardToneClasses = isActiveLifestyle
     ? "border-accent ring-1 ring-accent/40"
     : isOwned
       ? "border-success/70"
-      : isSupersededLifestyle
-        ? "opacity-80"
-        : canAfford
-          ? ""
-          : "opacity-90";
+      : "";
 
   return (
     <article
-      className={`ui-card flex h-full w-full flex-col justify-between gap-3 p-3 text-pretty ${cardToneClasses}`}
+      className={`${cardSurfaceClass} flex h-full w-full flex-col justify-between gap-3 p-3 text-pretty ${cardToneClasses}`}
     >
       <section className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-1.5">

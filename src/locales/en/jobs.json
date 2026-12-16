@@ -141,8 +141,11 @@
     "applicants": "Applicants",
     "order": "Order",
     "ascending": "Ascending",
+    "ascendingShort": "Asc",
     "descending": "Descending",
-    "reset": "Reset"
+    "descendingShort": "Desc",
+    "reset": "Reset",
+    "done": "Done"
   },
   "taskNames": {
     "easy": {

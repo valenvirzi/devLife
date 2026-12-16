@@ -25,6 +25,7 @@ import type { Course } from "../../gameEngine/interfaces/Course";
 import { isCourseAvailable } from "../../gameEngine/isCourseAvailable";
 import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
 import { getEffectiveCourseCost } from "../../gameEngine/perks";
+import { getFreeCourseTier } from "../../gameEngine/runSetup";
 import { useGameStore } from "../../store/useGameStore";
 import { ConfirmModal } from "../modals";
 import { Pressable } from "../motion/Pressable";
@@ -89,7 +90,9 @@ const CourseTrackView = ({
     careerGoalId,
     currentCourse,
     enrollInCourse,
+    backgroundId,
   } = useGameStore();
+  const freeCourseTier = getFreeCourseTier(backgroundId);
 
   const [familyFilter, setFamilyFilter] = useState<FamilyFilter>(
     initialFamily ?? "all",
@@ -117,11 +120,11 @@ const CourseTrackView = ({
           const paidCourse = paidCourses[idx];
           const freeAvail =
             !isCourseCompleted(player, freeCourse) &&
-            isCourseAvailable(player, freeCourse);
+            isCourseAvailable(player, freeCourse, freeCourseTier);
           const paidAvail =
             paidCourse != null &&
             !isCourseCompleted(player, paidCourse) &&
-            isCourseAvailable(player, paidCourse);
+            isCourseAvailable(player, paidCourse, freeCourseTier);
           return freeAvail || paidAvail;
         });
         if (availIdx >= 0) bestTier = availIdx;
@@ -194,8 +197,8 @@ const CourseTrackView = ({
     const paidDone = isCourseCompleted(player, paidCourse);
     if (freeDone && paidDone) return "done";
 
-    const freeAvail = isCourseAvailable(player, freeCourse);
-    const paidAvail = isCourseAvailable(player, paidCourse);
+    const freeAvail = isCourseAvailable(player, freeCourse, freeCourseTier);
+    const paidAvail = isCourseAvailable(player, paidCourse, freeCourseTier);
     if (freeAvail || paidAvail) return "available";
 
     if (freeDone || paidDone) return "done";
@@ -236,6 +239,22 @@ const CourseTrackView = ({
     setPendingReplaceCourse(null);
   };
 
+  const handleSelectRecommendation = (rec: CourseRecommendation) => {
+    if (familyFilter !== "all" && familyFilter !== rec.category) {
+      setFamilyFilter("all");
+    }
+    setSelectedNode({ tech: rec.tech, tierIndex: Math.max(0, rec.tier - 1) });
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`course-track-${rec.tech}`);
+      if (el) {
+        el.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      }
+    });
+  };
+
   const visibleFamilies =
     familyFilter === "all"
       ? FAMILIES
@@ -243,6 +262,55 @@ const CourseTrackView = ({
 
   return (
     <section className="flex flex-col gap-4">
+      {/* Recommended for you quick-jump strip */}
+      {recommendations.length > 0 && (
+        <div
+          aria-label={t("courses:courses.recommendedForYou", "Recommended for you")}
+          className="ui-card border-accent/40 flex flex-col gap-2 p-3"
+        >
+          <div className="text-accent flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              {t("courses:courses.recommendedForYou", "Recommended for you")}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {recommendations.slice(0, 3).map((rec) => {
+              const isSelected =
+                selectedNode?.tech === rec.tech &&
+                selectedNode?.tierIndex === rec.tier - 1;
+              const reasonLabel =
+                rec.reason === "promotion"
+                  ? t("courses:courses.recommendedForPromotion")
+                  : t("courses:courses.recommendedForGoal");
+
+              return (
+                <button
+                  key={rec.courseId}
+                  type="button"
+                  onClick={() => handleSelectRecommendation(rec)}
+                  className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-left text-xs transition-colors ${
+                    isSelected
+                      ? "border-accent bg-accent/20 text-text ring-accent/40 ring-1"
+                      : "border-border bg-surface text-text hover:border-accent/60"
+                  }`}
+                >
+                  <span className="font-semibold">
+                    {t(`skills.${rec.tech}`)}{" "}
+                    <span className="text-text-muted font-mono">
+                      {t("courses:courses.tierShort", { tier: rec.tier })}
+                    </span>
+                  </span>
+                  <span className="border-accent/40 bg-accent/15 text-accent rounded-full border px-2 py-0.5 text-[11px] font-semibold">
+                    {reasonLabel}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Family filter tabs */}
       <div
         role="tablist"
@@ -374,7 +442,7 @@ const CourseTrackView = ({
                               ? "border-success/60 bg-success/10 text-success"
                               : nodeState === "available"
                                 ? "border-border bg-surface text-text hover:border-primary/60"
-                                : "border-border/60 bg-surface-muted/60 text-text-muted opacity-75";
+                                : "border-border/60 bg-surface-muted/60 text-text-muted";
 
                         return (
                           <button
@@ -413,7 +481,7 @@ const CourseTrackView = ({
                             </div>
                             <span className="text-text-muted text-[10px] font-normal">
                               {freeDone && paidDone
-                                ? "F+P"
+                                ? "2/2"
                                 : paidDone
                                   ? t("courses:courses.paidShort")
                                   : freeDone
@@ -445,7 +513,11 @@ const CourseTrackView = ({
                           player,
                           activeCourse.cost,
                         );
-                        const available = isCourseAvailable(player, activeCourse);
+                        const available = isCourseAvailable(
+                          player,
+                          activeCourse,
+                          freeCourseTier,
+                        );
                         const completed = isCourseCompleted(player, activeCourse);
                         const currentlyEnrolled =
                           currentCourse?.id === activeCourse.id;
@@ -508,6 +580,7 @@ const CourseTrackView = ({
                               >
                                 <button
                                   type="button"
+                                  aria-pressed={activeVariant === "free"}
                                   onClick={() =>
                                     handleVariantChange(
                                       tech,
@@ -515,7 +588,7 @@ const CourseTrackView = ({
                                       "free",
                                     )
                                   }
-                                  className={`min-h-9 cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                  className={`min-h-11 cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                                     activeVariant === "free"
                                       ? "bg-primary text-primary-foreground"
                                       : "text-text-muted hover:text-text"
@@ -528,6 +601,7 @@ const CourseTrackView = ({
                                 </button>
                                 <button
                                   type="button"
+                                  aria-pressed={activeVariant === "paid"}
                                   onClick={() =>
                                     handleVariantChange(
                                       tech,
@@ -535,7 +609,7 @@ const CourseTrackView = ({
                                       "paid",
                                     )
                                   }
-                                  className={`min-h-9 cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                  className={`min-h-11 cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                                     activeVariant === "paid"
                                       ? "bg-primary text-primary-foreground"
                                       : "text-text-muted hover:text-text"

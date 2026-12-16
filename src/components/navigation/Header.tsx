@@ -258,7 +258,7 @@ const Header = () => {
                 <div className="flex items-center gap-2">
                   <ToggleIndexLink
                     pathTo="/settings"
-                    className="self-center"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center self-center"
                     ariaLabel={t("settings.settings")}
                     onTap={handleSettingsTap}
                   >

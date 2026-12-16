@@ -43,13 +43,7 @@ const CurrentJob = () => {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between">
-          <h3 className="text-text-muted font-medium tracking-wider uppercase">
-            {t("jobs:jobs.yourJob")}
-          </h3>
-          {currentJob.isRemote && <RemoteTag />}
-        </div>
-        <div className="flex justify-between gap-1">
+        <div className="flex items-start justify-between gap-2">
           <h2 className="text-text text-lg font-bold tracking-tight">
             {currentJob.titleKey
               ? t(currentJob.titleKey, {
@@ -58,11 +52,14 @@ const CurrentJob = () => {
                 })
               : currentJob.title}
           </h2>
-          <span className="mt-1 min-w-[9ch] text-text-muted text-right text-sm font-semibold uppercase">
-            {t(`jobs:templates.levels.${currentJob.seniorityLevel}`, {
-              defaultValue: currentJob.seniorityLevel,
-            })}
-          </span>
+          <div className="mt-1 flex shrink-0 items-center gap-1.5">
+            {currentJob.isRemote && <RemoteTag />}
+            <span className="text-text-muted text-right text-sm font-semibold uppercase">
+              {t(`jobs:templates.levels.${currentJob.seniorityLevel}`, {
+                defaultValue: currentJob.seniorityLevel,
+              })}
+            </span>
+          </div>
         </div>
         <div className="text-text-muted flex items-center justify-between gap-2 text-sm">
           <div className="flex items-center gap-2">

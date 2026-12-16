@@ -56,6 +56,8 @@
     "lifestyleDowngraded": "Bajaste {{name}} (+${{refund}}, -{{focusPenalty}} Cognición).",
     "inventoryStripTitle": "Mochila de Consumibles",
     "inventoryCount": "{{count}} listos",
+    "vitalFull": "Lleno",
+    "vitalFullHint": "Ya está al máximo",
     "inventoryEmptyShop": "Aún no tienes consumibles en tu mochila — compra un impulso rápido abajo.",
     "inventoryEmptyDashboard": "Sin consumibles listos. Compra en la Tienda para recuperaciones de emergencia.",
     "visitShop": "Ir a la Tienda",

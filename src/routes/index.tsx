@@ -22,7 +22,6 @@ function RouteComponent() {
         <IndexCourseSection />
         <hr className="border-border" />
         <IndexJobSection />
-        <hr className="border-border" />
       </section>
     </main>
   );

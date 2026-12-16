@@ -64,9 +64,9 @@ export default function AchievementsModal({
                   return (
                     <li
                       key={def.id}
-                      className={`ui-card flex items-center gap-3 p-3 ${
-                        isUnlocked ? "" : "opacity-80"
-                      }`}
+                      className={`${
+                        isUnlocked ? "ui-card" : "ui-surface"
+                      } flex items-center gap-3 p-3`}
                     >
                       <ProgressRing
                         current={current}
@@ -76,7 +76,13 @@ export default function AchievementsModal({
                         label={t("achievements.ringLabel", { name, percent })}
                       />
                       <div className="flex min-w-0 flex-col gap-0.5">
-                        <p className="text-sm font-bold">{name}</p>
+                        <p
+                          className={`text-sm font-bold ${
+                            isUnlocked ? "text-text" : "text-text-muted"
+                          }`}
+                        >
+                          {name}
+                        </p>
                         <p className="text-text-muted text-xs text-pretty">
                           {isHidden
                             ? t("achievements.hiddenHint")

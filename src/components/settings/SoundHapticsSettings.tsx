@@ -17,9 +17,6 @@ export function SoundHapticsSettings() {
   const setMasterMuted = useGameStore((state) => state.setMasterMuted);
   const setSfxVolume = useGameStore((state) => state.setSfxVolume);
   const setHaptics = useGameStore((state) => state.setHaptics);
-  const setMinigameTapAssist = useGameStore(
-    (state) => state.setMinigameTapAssist,
-  );
 
   const vibrationSupported = canVibrate();
   const soundAudible = sfxGain(settings) > 0;
@@ -64,15 +61,6 @@ export function SoundHapticsSettings() {
         checked={settings.haptics}
         disabled={!vibrationSupported}
         onChange={setHaptics}
-      />
-
-      <ToggleRow
-        id="setting-tap-assist"
-        label={t("minigames:settings.tapAssist")}
-        hint={t("minigames:settings.tapAssistHint")}
-        checked={settings.minigameTapAssist}
-        disabled={!settings.minigamesEnabled}
-        onChange={setMinigameTapAssist}
       />
 
       <div className="flex flex-wrap gap-2">

@@ -35,20 +35,20 @@ function ActionButton({
   const { t } = useTranslation();
   const variant =
     action.kind === "crunch" ? "ui-button-secondary" : action.kind === "claim" ? "ui-button-success" : "ui-button-primary";
+  const reason =
+    !action.enabled && energyCost !== undefined
+      ? t("agenda.needsEnergy", { cost: energyCost })
+      : undefined;
   return (
     <Pressable
       type="button"
-      className={`${variant} flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 px-3 text-xs font-bold ${action.enabled ? "cursor-pointer" : ""}`}
+      className={`${variant} flex min-w-0 flex-1 items-center justify-center gap-1.5 px-3 text-xs font-bold ${action.enabled ? "cursor-pointer" : ""}`}
       disabled={!action.enabled}
-      title={
-        !action.enabled && energyCost !== undefined
-          ? t("agenda.needsEnergy", { cost: energyCost })
-          : undefined
-      }
+      title={reason}
       onClick={onRun}
     >
-      <span className="truncate">{t(`agenda.action.${action.kind}`)}</span>
-      {(action.kind === "work") && energyCost !== undefined && (
+      <span className="truncate">{reason ?? t(`agenda.action.${action.kind}`)}</span>
+      {action.enabled && action.kind === "work" && energyCost !== undefined && (
         <span className="flex items-center gap-0.5 font-medium">
           <Zap className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
           {energyCost}
@@ -198,7 +198,7 @@ const AgendaCard = () => {
                           <Link
                             key="browse"
                             to="/job"
-                            className="ui-button-primary flex h-9 flex-1 items-center justify-center px-3 text-xs font-bold"
+                            className="ui-button-primary flex flex-1 items-center justify-center px-3 text-xs font-bold"
                           >
                             {t("agenda.action.browse")}
                           </Link>

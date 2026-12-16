@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Crosshair, Flame, Zap } from "lucide-react";
+import { Brain, Crosshair, Flame, Zap } from "lucide-react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import {
@@ -66,7 +66,7 @@ const FocusButton = ({ context }: FocusButtonProps) => {
     <div className="flex items-center gap-2">
       <Pressable
         type="button"
-        className={`ui-button-secondary flex h-10 min-w-0 flex-1 items-center justify-center gap-2 p-2 text-sm font-bold ${availability.available ? "cursor-pointer" : ""}`}
+        className={`ui-button-secondary flex min-w-0 flex-1 items-center justify-center gap-2 p-2 text-sm font-bold ${availability.available ? "cursor-pointer" : ""}`}
         disabled={!availability.available}
         title={reason ?? t("focusHint")}
         onClick={() => setOpen(true)}
@@ -78,6 +78,7 @@ const FocusButton = ({ context }: FocusButtonProps) => {
             <Zap className="h-4 w-4" strokeWidth={3} aria-hidden="true" />
             {availability.energyCost}
             <span aria-hidden="true">+</span>
+            <Brain className="h-3.5 w-3.5 text-focus-stat" aria-hidden="true" />
             {availability.focusCost}
           </span>
         )}
