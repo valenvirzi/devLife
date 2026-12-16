@@ -25,6 +25,7 @@ import type {
 } from "../actionResults";
 import {
   notifyThemeUnlocks,
+  notifySkillGains,
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
@@ -184,6 +185,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
     const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
+    notifySkillGains(result.skillsGained);
     return {
       success: true,
       baseXp: result.baseXp,
@@ -193,6 +195,8 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       softSkillsGained: result.softSkillsGained,
       learningSkillsGained: result.learningSkillsGained,
       leveledUp: result.leveledUp,
+      programmingSkillsGained: result.programmingSkillsGained,
+      skillsGained: result.skillsGained,
     };
   },
 

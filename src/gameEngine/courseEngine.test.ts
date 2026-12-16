@@ -383,6 +383,29 @@ describe("workOnCourseFinalProject and claimCourseFinalProjectRewards", () => {
     expect(isCourseAvailable(claimed.state.player, paidTier2)).toBe(true);
   });
 
+  it("grants programmingSkills when claiming paid course tier 3 or higher", () => {
+    const initial = createInitialRunState();
+    initial.player.money = 5000;
+    const paidTier1 = COURSES.languagesCourses.javaScript[0];
+    const paidTier2 = COURSES.languagesCourses.javaScript[1];
+    const paidTier3 = COURSES.languagesCourses.javaScript[2];
+    initial.player.completedCoursesIds = [paidTier1.id, paidTier2.id];
+    const enrolled = enrollInCourse(initial, paidTier3);
+    expect(enrolled.ok).toBe(true);
+    if (!enrolled.ok) return;
+
+    const finished = workOnCourseFinalProject(enrolled.state, 300);
+    expect(finished.ok).toBe(true);
+    if (!finished.ok) return;
+
+    const claimed = claimCourseFinalProjectRewards(finished.state);
+    expect(claimed.ok).toBe(true);
+    if (!claimed.ok) return;
+
+    expect(claimed.state.player.programmingSkills).toBe(11);
+    expect(claimed.skillsGained.programmingSkills).toBe(1);
+  });
+
   it("rejects claiming rewards when there is no active course", () => {
     const initial = createInitialRunState();
     expect(claimCourseFinalProjectRewards(initial)).toEqual({

@@ -59,3 +59,26 @@ export function notifyThemeUnlocks(newlyUnlocked: readonly ThemeId[]): void {
     );
   }
 }
+
+export function notifySkillGains(
+  skillsGained: Record<string, number>,
+): void {
+  for (const [skill, amount] of Object.entries(skillsGained)) {
+    if (amount <= 0) continue;
+    const skillName =
+      skill === "programmingSkills"
+        ? i18n.t("common:stats.programmingSkills")
+        : skill === "softSkills"
+          ? i18n.t("common:stats.softSkills")
+          : skill === "learningSkills"
+            ? i18n.t("common:stats.learningSkills")
+            : i18n.t(`common:skills.${skill}`, { defaultValue: skill });
+    toast.success(
+      i18n.t("common:skillGain", {
+        amount,
+        skill: skillName,
+        defaultValue: `+${amount} ${skillName}`,
+      }),
+    );
+  }
+}

@@ -146,6 +146,7 @@ export type ClaimCourseRewardsResult<
       rewardExp: number;
       learningSkillGain: number;
       skillImpact: Course["skillImpact"];
+      skillsGained: Record<string, number>;
     }
   | {
       ok: false;
@@ -241,6 +242,24 @@ export function claimCourseFinalProjectRewards<T extends CareerRunState>(
   )
     ? player.completedCoursesIds
     : [...player.completedCoursesIds, currentCourse.id];
+  const programmingSkillsGained =
+    currentCourse.cost > 0 && currentCourse.difficulty >= 3 ? 1 : 0;
+  const skillsGained: Record<string, number> = {
+    learningSkills: 1,
+  };
+  if (programmingSkillsGained > 0) {
+    skillsGained.programmingSkills = programmingSkillsGained;
+  }
+  for (const category of Object.keys(currentCourse.skillImpact)) {
+    const gains = currentCourse.skillImpact[
+      category as keyof Course["skillImpact"]
+    ];
+    if (gains) {
+      for (const [skill, gain] of Object.entries(gains)) {
+        skillsGained[skill] = gain;
+      }
+    }
+  }
 
   return {
     ok: true,
@@ -250,6 +269,8 @@ export function claimCourseFinalProjectRewards<T extends CareerRunState>(
         ...player,
         ...updatedXpPlayer,
         learningSkills: player.learningSkills + 1,
+        programmingSkills:
+          player.programmingSkills + programmingSkillsGained,
         skills: updatedSkills,
         completedCoursesIds,
       },
@@ -260,6 +281,7 @@ export function claimCourseFinalProjectRewards<T extends CareerRunState>(
     rewardExp,
     learningSkillGain: 1,
     skillImpact: currentCourse.skillImpact,
+    skillsGained,
   };
 }
 

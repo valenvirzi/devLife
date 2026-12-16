@@ -31,6 +31,7 @@
     "specializations": "Specializations"
   },
   "common": {
+    "skillGain": "+{{amount}} {{skill}}",
     "player": "Player",
     "money": "Money",
     "level": "Level",

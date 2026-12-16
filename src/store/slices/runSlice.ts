@@ -31,6 +31,7 @@ import type {
 } from "../actionResults";
 import {
   notifyThemeUnlocks,
+  notifySkillGains,
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
@@ -76,6 +77,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       isPerkDraftModalOpen: runEnded ? false : get().isPerkDraftModalOpen,
     });
     notifyThemeUnlocks(newlyUnlocked);
+    notifySkillGains(recap.skillsGained);
     return recap;
   },
 
