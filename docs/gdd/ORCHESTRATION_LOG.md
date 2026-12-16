@@ -67,3 +67,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 01:22 · #39 · issue/39-minigame-variants · #88 · merged · Wave 12 P3 merged; main tests (46 files, 885+4 todo)+lint+build green
 2026-12-16 01:22 · pause · main · — · paused · Paused cleanly per owner request (27/41 agent issues merged); next up: #38 (Wave 12 remaining), then Waves 13–19
 
+2026-12-16 01:31 · #38 · issue/38-backgrounds-modifiers · — · dispatched · Wave 12 P2 via antigravity/claude-sonnet-5-5 (thought_level: low)
+2026-12-16 01:31 · #44 · issue/44-courses-track-view · — · dispatched · Wave 13 U4 via antigravity/gemini-4-neon (thought_level: low)
