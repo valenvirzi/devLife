@@ -5,6 +5,8 @@ interface ToggleIndexLinkProps {
   pathTo: string;
   children: ReactNode;
   className?: string;
+  /** Accessible name for an icon-only link. */
+  ariaLabel?: string;
   /** Called on every click. Return true to suppress the default navigation. */
   onTap?: () => boolean | void;
 }
@@ -13,6 +15,7 @@ const ToggleIndexLink = ({
   pathTo,
   children,
   className,
+  ariaLabel,
   onTap,
 }: ToggleIndexLinkProps) => {
   const location = useLocation();
@@ -36,6 +39,7 @@ const ToggleIndexLink = ({
       className={`cursor-pointer ${className}`}
       style={style}
       type="button"
+      aria-label={ariaLabel}
     >
       {children}
     </button>

@@ -28,6 +28,7 @@ import {
   isModifierUnlocked,
 } from "../../gameEngine/runSetup";
 import { useGameStore } from "../../store/useGameStore";
+import StorageWarning from "../navigation/StorageWarning";
 
 function getGoalIcon(goalId: CareerGoalId) {
   switch (goalId) {
@@ -52,6 +53,12 @@ const NewCareerSetup = () => {
   const unlockedModifiers = useGameStore((state) => state.unlockedModifiers);
   const language = useGameStore((state) => state.language);
   const setLanguage = useGameStore((state) => state.setLanguage);
+  const hasReadStorageWarning = useGameStore(
+    (state) => state.hasReadStorageWarning,
+  );
+  const setHasReadStorageWarning = useGameStore(
+    (state) => state.setHasReadStorageWarning,
+  );
 
   const [stepIndex, setStepIndex] = useState(0);
   const [playerName, setPlayerName] = useState("");
@@ -487,6 +494,12 @@ const NewCareerSetup = () => {
           </div>
         </form>
       </div>
+      {/* Shown once at setup (GDD 06 · Onboarding); Settings keeps the text. */}
+      {!hasReadStorageWarning && (
+        <StorageWarning
+          handleReadAlert={() => setHasReadStorageWarning(true)}
+        />
+      )}
     </main>
   );
 };
