@@ -69,14 +69,14 @@ describe("pool eligibility", () => {
     });
     expect(prodJobTaskDraws.some((draw) => draw.minigameId === "debugTap")).toBe(false);
     expect(prodJobTaskDraws).toContainEqual({ minigameId: "bugSquash", variantId: null });
-    expect(
-      getEligibleDraws({
-        pool: "finalProject",
-        definitions: MINIGAME_DEFINITIONS,
-        unlockedVariants: [],
-        includeDevOnly: true,
-      }),
-    ).toContainEqual({ minigameId: "debugTap", variantId: null });
+    const devFinalProjectDraws = getEligibleDraws({
+      pool: "finalProject",
+      definitions: MINIGAME_DEFINITIONS,
+      unlockedVariants: [],
+      includeDevOnly: true,
+    });
+    expect(devFinalProjectDraws).toContainEqual({ minigameId: "debugTap", variantId: null });
+    expect(devFinalProjectDraws).toContainEqual({ minigameId: "wordRain", variantId: null });
   });
 });
 

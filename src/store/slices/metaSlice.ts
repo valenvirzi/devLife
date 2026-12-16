@@ -1,4 +1,5 @@
 import { ALL_THEME_IDS, type ThemeId } from "../../gameEngine/interfaces/Theme";
+import type { WordRainInputMode } from "../../gameEngine/interfaces/Persistence";
 import {
   createInitialMetaState,
   type CrossRunMetaState,
@@ -22,6 +23,7 @@ export interface MetaSlice {
   setMinigamesEnabled: (enabled: boolean) => void;
   setMinigameExtendedTime: (enabled: boolean) => void;
   setMinigameTapAssist: (enabled: boolean) => void;
+  setWordRainInputMode: (mode: WordRainInputMode) => void;
 }
 
 function sanitizeVolume(value: number): number {
@@ -82,5 +84,9 @@ export const createMetaSlice: GameSliceCreator<
   setMinigameTapAssist: (enabled) =>
     set((state) => ({
       settings: { ...state.settings, minigameTapAssist: enabled },
+    })),
+  setWordRainInputMode: (mode) =>
+    set((state) => ({
+      settings: { ...state.settings, wordRainInputMode: mode },
     })),
 });

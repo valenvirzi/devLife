@@ -169,3 +169,204 @@ export function getValidGuesses(tech?: string): string[] {
 export function getGuessAnswers(tech?: string): string[] {
   return Array.from(new Set(getVocabulary(tech).answers.filter(isGuessable)));
 }
+
+// ---------------------------------------------------------------------------
+// Word Rain decoy generation (GDD 03: Word Catch tap mode)
+// ---------------------------------------------------------------------------
+
+export type WordRainDecoyKind = "typo" | "crossTech" | "symbolTrap";
+
+export interface WordRainDecoy {
+  text: string;
+  kind: WordRainDecoyKind;
+}
+
+const SYMBOL_TRAPS: readonly string[] = [
+  "=<",
+  "=>=",
+  "!=!",
+  "===!",
+  "<=>",
+  "::=",
+  "&&&",
+  "|||",
+  "//?",
+  "[]}",
+  "{(})",
+  "->-",
+];
+
+const LOOKALIKE_SWAPS: Readonly<Record<string, string>> = {
+  a: "e",
+  e: "a",
+  i: "l",
+  l: "i",
+  o: "0",
+  s: "z",
+  c: "k",
+  t: "d",
+  n: "m",
+  m: "n",
+  r: "n",
+  u: "v",
+  A: "E",
+  E: "A",
+  I: "L",
+  L: "I",
+  O: "0",
+  S: "Z",
+};
+
+function pickFrom<T>(items: readonly T[], rng: () => number): T {
+  const index = Math.min(items.length - 1, Math.floor(rng() * items.length));
+  return items[index];
+}
+
+function swapAdjacent(word: string, index: number): string {
+  return (
+    word.slice(0, index) +
+    word[index + 1] +
+    word[index] +
+    word.slice(index + 2)
+  );
+}
+
+/**
+ * Pure typo generator for Word Rain decoys. At tier 4-5, prefers subtle
+ * adjacent-letter swaps and double-letter drops; never returns a word in
+ * `forbidden`.
+ */
+export function createTypoDecoy(
+  word: string,
+  tier: number,
+  rng: () => number,
+  forbidden: ReadonlySet<string>,
+): string | null {
+  const candidates: string[] = [];
+
+  // 1. Adjacent-character swaps (subtle, especially at tier 4-5)
+  for (let i = 0; i < word.length - 1; i++) {
+    if (word[i] !== word[i + 1] && word[i] !== " " && word[i + 1] !== " ") {
+      const swapped = swapAdjacent(word, i);
+      if (!forbidden.has(swapped)) candidates.push(swapped);
+    }
+  }
+
+  // 2. Drop an interior character (e.g. useEffect -> useEfect, SELECT -> SLECT)
+  if (word.length >= 4) {
+    for (let i = 1; i < word.length - 1; i++) {
+      if (word[i] === " ") continue;
+      const dropped = word.slice(0, i) + word.slice(i + 1);
+      if (!forbidden.has(dropped)) candidates.push(dropped);
+    }
+  }
+
+  // 3. Lookalike letter substitution (e.g. lambda -> lembda, props -> pr0ps)
+  for (let i = 0; i < word.length; i++) {
+    const replacement = LOOKALIKE_SWAPS[word[i]];
+    if (replacement) {
+      const substituted = word.slice(0, i) + replacement + word.slice(i + 1);
+      if (!forbidden.has(substituted)) candidates.push(substituted);
+    }
+  }
+
+  if (candidates.length === 0) return null;
+
+  // Higher tiers strongly favor the subtle swaps/drops at the front of the list.
+  if (tier >= 4 && candidates.length > 2) {
+    const subtlePool = candidates.slice(0, Math.max(2, Math.ceil(candidates.length * 0.6)));
+    return pickFrom(subtlePool, rng);
+  }
+
+  return pickFrom(candidates, rng);
+}
+
+/** Picks a keyword from another tech that is not a valid keyword of `tech`. */
+export function createCrossTechDecoy(
+  tech: string | undefined,
+  rng: () => number,
+): string {
+  const valid = new Set(getVocabulary(tech).keywords);
+  const currentTech: VocabularyTech =
+    tech && hasVocabulary(tech) ? tech : "javaScript";
+
+  const pool: string[] = [];
+  for (const otherTech of VOCABULARY_TECHS) {
+    if (otherTech === currentTech) continue;
+    for (const kw of CODE_VOCABULARY[otherTech].keywords) {
+      if (!valid.has(kw)) pool.push(kw);
+    }
+  }
+
+  return pool.length > 0 ? pickFrom(pool, rng) : "SELECT";
+}
+
+/** Produces a case-flipped keyword (e.g. `Def`) or a near-miss symbol trap (`=<`). */
+export function createSymbolOrCaseTrap(
+  tech: string | undefined,
+  rng: () => number,
+): string {
+  const vocab = getVocabulary(tech);
+  const valid = new Set(vocab.keywords);
+
+  const caseTraps: string[] = [];
+  for (const kw of vocab.keywords) {
+    if (/^[a-z]/.test(kw)) {
+      const capitalized = kw[0].toUpperCase() + kw.slice(1);
+      if (!valid.has(capitalized)) caseTraps.push(capitalized);
+    } else if (/^[A-Z]{2,}$/.test(kw)) {
+      const title = kw[0] + kw.slice(1).toLowerCase();
+      if (!valid.has(title)) caseTraps.push(title);
+    } else if (/^[A-Z][a-z]/.test(kw)) {
+      const lower = kw.toLowerCase();
+      if (!valid.has(lower)) caseTraps.push(lower);
+    }
+  }
+
+  const symbolTraps = SYMBOL_TRAPS.filter((s) => !valid.has(s));
+
+  if (caseTraps.length > 0 && rng() < 0.55) {
+    return pickFrom(caseTraps, rng);
+  }
+  if (symbolTraps.length > 0) {
+    return pickFrom(symbolTraps, rng);
+  }
+  return caseTraps.length > 0 ? pickFrom(caseTraps, rng) : "=<";
+}
+
+/**
+ * Pure decoy generator for Word Rain's Word Catch mode (GDD 03).
+ * Produces typos, cross-tech keywords, and symbol/case traps, and guarantees
+ * the returned string is never a valid keyword of the round's tech.
+ */
+export function generateWordRainDecoy(
+  tech: string | undefined,
+  tier: number,
+  rng: () => number,
+): WordRainDecoy {
+  const vocab = getVocabulary(tech);
+  const valid = new Set(vocab.keywords);
+  const roll = rng();
+
+  // Tier 4-5 leans slightly heavier on subtle typos & case traps.
+  const typoCutoff = tier >= 4 ? 0.5 : 0.45;
+  const crossTechCutoff = tier >= 4 ? 0.8 : 0.8;
+
+  if (roll < typoCutoff) {
+    const baseWord = pickFrom(vocab.keywords, rng);
+    const typo = createTypoDecoy(baseWord, tier, rng, valid);
+    if (typo && !valid.has(typo)) {
+      return { text: typo, kind: "typo" };
+    }
+  }
+
+  if (roll < crossTechCutoff) {
+    const cross = createCrossTechDecoy(tech, rng);
+    if (!valid.has(cross)) {
+      return { text: cross, kind: "crossTech" };
+    }
+  }
+
+  const trap = createSymbolOrCaseTrap(tech, rng);
+  return { text: valid.has(trap) ? "=<" : trap, kind: "symbolTrap" };
+}

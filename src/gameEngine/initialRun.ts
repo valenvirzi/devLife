@@ -223,6 +223,7 @@ export function createInitialMetaState(): CrossRunMetaState {
       minigamesEnabled: true,
       minigameExtendedTime: false,
       minigameTapAssist: false,
+      wordRainInputMode: "auto",
     },
     onboarding: {
       completedSteps: [],

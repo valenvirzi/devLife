@@ -353,11 +353,13 @@ export interface FocusedSessionInput {
   /** Variant id when a variant was drawn; bests are kept per variant. */
   minigameId: string;
   variantId?: string | null;
+  /** Optional mode suffix for per-mode best scores (e.g. "type" or "tap"). */
+  modeKey?: string | null;
+  /** Optional cross-run achievement counter increments to record in meta state. */
+  counters?: Readonly<Record<string, number>>;
   performance: number;
   assist?: FocusedSessionAssist;
   payoffMultiplier?: number;
-  /** Optional lifetime achievement counter deltas (e.g. `{ bugsSquashed: 8 }`). */
-  counters?: Record<string, number>;
 }
 
 export type FocusedSessionState = CareerRunState & {
@@ -478,21 +480,25 @@ export function resolveFocusedSession<T extends FocusedSessionState>(
     player = { ...player, ...addExpToPlayer(player, xpBurst) };
   }
 
-  const bestKey = input.variantId ?? input.minigameId;
+  const baseBestKey = input.variantId ?? input.minigameId;
+  const bestKey = input.modeKey ? `${baseBestKey}:${input.modeKey}` : baseBestKey;
   const bests = recordMinigameBest(state.minigameBests, bestKey, performance);
 
-  let achievements = state.achievements;
-  if (achievements && input.counters) {
-    const nextCounters = { ...achievements.counters };
+  let nextAchievements = state.achievements;
+  if (input.counters && state.achievements) {
+    const mergedCounters = { ...state.achievements.counters };
     let changed = false;
     for (const [key, delta] of Object.entries(input.counters)) {
       if (Number.isFinite(delta) && delta > 0) {
-        nextCounters[key] = (nextCounters[key] ?? 0) + Math.floor(delta);
+        mergedCounters[key] = (mergedCounters[key] ?? 0) + Math.floor(delta);
         changed = true;
       }
     }
     if (changed) {
-      achievements = { ...achievements, counters: nextCounters };
+      nextAchievements = {
+        ...state.achievements,
+        counters: mergedCounters,
+      };
     }
   }
 
@@ -506,7 +512,9 @@ export function resolveFocusedSession<T extends FocusedSessionState>(
       streak.bestStreak,
     ),
     minigameBests: bests,
-    ...(achievements ? { achievements } : {}),
+    ...(nextAchievements !== state.achievements
+      ? { achievements: nextAchievements }
+      : {}),
   };
 
   return {

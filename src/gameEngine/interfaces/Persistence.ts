@@ -1,3 +1,5 @@
+export type WordRainInputMode = "auto" | "type" | "tap";
+
 export interface GameSettings {
   sfxVolume: number;
   musicVolume: number;
@@ -7,6 +9,7 @@ export interface GameSettings {
   minigamesEnabled: boolean;
   minigameExtendedTime: boolean;
   minigameTapAssist: boolean;
+  wordRainInputMode: WordRainInputMode;
 }
 
 export type SettingsState = GameSettings;
