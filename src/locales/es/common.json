@@ -153,6 +153,38 @@
     "needsEnergy": "Necesitas {{cost}} de Energía",
     "focusFull": "El Foco ya está al máximo"
   },
+  "agenda": {
+    "title": "Esta semana",
+    "needsEnergy": "Necesita {{cost}} de Energía",
+    "action": {
+      "work": "Trabajar",
+      "crunch": "Maratón",
+      "claim": "Reclamar",
+      "draft": "Elegir",
+      "request": "Solicitar",
+      "search": "Buscar",
+      "browse": "Ver ofertas"
+    },
+    "jobTask_one": "Tarea {{name}} vence en {{count}} sem · {{sessions}} sesiones restantes",
+    "jobTask_other": "Tarea {{name}} vence en {{count}} sem · {{sessions}} sesiones restantes",
+    "finalProject_one": "Proyecto Final {{name}} {{percent}}% · {{count}} sem",
+    "finalProject_other": "Proyecto Final {{name}} {{percent}}% · {{count}} sem",
+    "complete": "{{name}} está lista. Reclama tus recompensas",
+    "pendingUpgrade_one": "{{count}} mejora pendiente",
+    "pendingUpgrade_other": "{{count}} mejoras pendientes",
+    "promotionReady": "Ascenso listo: {{title}}",
+    "jobSearch_one": "Sin empleo, {{count}} búsqueda restante",
+    "jobSearch_other": "Sin empleo, {{count}} búsquedas restantes",
+    "jobSearchNone": "Sin empleo y sin búsquedas restantes. Revisa tus ofertas",
+    "warning": {
+      "burnout": "Riesgo de agotamiento: sin Cognición ({{weeks}}/{{limit}} semanas). Recupérate antes de avanzar",
+      "debt": "Estás en deuda ({{weeks}}/{{limit}} semanas). Arregla tu dinero antes de avanzar"
+    },
+    "empty": {
+      "title": "Todo al día",
+      "body": "Nada te necesita esta semana. Avanza cuando quieras."
+    }
+  },
   "weeklyOutlook": {
     "title": "Resumen Semanal",
     "cashflow": "Flujo Semanal",

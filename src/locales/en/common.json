@@ -153,6 +153,38 @@
     "needsEnergy": "Needs {{cost}} Energy",
     "focusFull": "Focus is already full"
   },
+  "agenda": {
+    "title": "This Week",
+    "needsEnergy": "Needs {{cost}} Energy",
+    "action": {
+      "work": "Work",
+      "crunch": "Crunch",
+      "claim": "Claim",
+      "draft": "Draft",
+      "request": "Request",
+      "search": "Search",
+      "browse": "Browse"
+    },
+    "jobTask_one": "Task {{name}} due in {{count}} wk · {{sessions}} sessions left",
+    "jobTask_other": "Task {{name}} due in {{count}} wks · {{sessions}} sessions left",
+    "finalProject_one": "Final Project {{name}} {{percent}}% · {{count}} wk",
+    "finalProject_other": "Final Project {{name}} {{percent}}% · {{count}} wks",
+    "complete": "{{name}} is done. Claim your rewards",
+    "pendingUpgrade_one": "{{count}} upgrade waiting",
+    "pendingUpgrade_other": "{{count}} upgrades waiting",
+    "promotionReady": "Promotion ready: {{title}}",
+    "jobSearch_one": "No job, {{count}} search left",
+    "jobSearch_other": "No job, {{count}} searches left",
+    "jobSearchNone": "No job and no searches left. Check your offers",
+    "warning": {
+      "burnout": "Burnout risk: Focus is empty ({{weeks}}/{{limit}} weeks). Recover before you advance",
+      "debt": "In debt ({{weeks}}/{{limit}} weeks). Fix your cash before you advance"
+    },
+    "empty": {
+      "title": "All caught up",
+      "body": "Nothing needs you this week. Advance when ready."
+    }
+  },
   "weeklyOutlook": {
     "title": "Weekly Outlook",
     "cashflow": "Cashflow",

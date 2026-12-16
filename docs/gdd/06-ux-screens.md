@@ -18,13 +18,14 @@ Every screen redesign uses the shared surface primitives (`.ui-card`, `.ui-surfa
   - **advancing:** the sequence is playing (`aria-busy`). A tap skips it, and the icon spins 180° per advance.
 - **Settings gear** keeps the tester shortcut until the owner removes it (pre-launch checklist). Both header modes use the same handler, and the rule lives in `headerBehavior.ts` with tests.
 
-## Dashboard [change]
+## Dashboard [live]
 
 Today: goal card, weekly outlook, consumables strip, course and job summaries.
 
 Redesign: **"This Week" agenda first.**
 
 1. **Agenda card:** ordered list of what needs attention, each with an inline action: "Task *Patch Security Flaw* due in 1 wk · 2 sessions left [Work]", "Final Project 40% · 3 wks [Work]", "Pending upgrade [Draft]", "Promotion ready [Request]", "No job, 2 searches left [Search]". An empty state celebrates ("All caught up, advance when ready").
+   Built as the pure `buildWeeklyAgenda(state)` (`src/gameEngine/weeklyAgenda.ts`). Rank: warnings (burnout or debt streak, no action), urgent deadlines (1 wk or less), rewards to claim, pending upgrade, promotion ready, later deadlines by fewest weeks left, job search. Completed work shows [Claim]. Work and Crunch show disabled with the Energy cost when Energy is short; [Focus] is the Job Task or Final Project Focus button. With no job and no searches left the row offers [Browse] to the Jobs tab. The agenda is empty when no run is active.
 2. **Goal card** with next-milestone text and pace estimate.
 3. **Weekly outlook** (cash flow + Focus net) with the forecast.
 4. Consumables strip + Decompress.
