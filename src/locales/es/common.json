@@ -215,5 +215,22 @@
   "feedback": {
     "crit": "CRÍTICO ×2",
     "level": "Nv. {{level}}"
+  },
+  "reveal": {
+    "tapToSkip": "Toca para saltar",
+    "hired": {
+      "title": "¡Estás contratado!",
+      "details": "{{seniority}} {{title}} en {{company}}"
+    },
+    "promoted": {
+      "title": "¡Ascendido!",
+      "details": "{{company}} subió tu salario ${{raise}}/semana"
+    },
+    "theme": {
+      "title": "Tema desbloqueado",
+      "details": "{{theme}} ya está listo para usar.",
+      "equipNow": "Equipar ahora",
+      "later": "Más tarde"
+    }
   }
 }

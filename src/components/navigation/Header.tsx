@@ -16,13 +16,14 @@ import {
   TriangleAlert,
   Zap,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
 import { AnimatedNumber } from "../motion/AnimatedNumber";
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
 import { useFeedbackAnchor } from "../../feedback/useFeedbackAnchor";
+import { registerFeedbackAnchor } from "../../feedback/feedbackAnchors";
 
 const Header = () => {
   const { t } = useTranslation(["common", "perks", "errors"]);
@@ -39,6 +40,13 @@ const Header = () => {
   const settingsTapsRef = useRef({ count: 0, last: 0 });
   const xpAnchorRef = useFeedbackAnchor<HTMLSpanElement>(FEEDBACK_ANCHORS.xp);
   const moneyAnchorRef = useFeedbackAnchor<HTMLDivElement>(FEEDBACK_ANCHORS.money);
+  // The badge is conditional, so register it by callback ref: the anchor
+  // appears with the badge and goes away with it.
+  const registerPerkBadgeAnchor = useCallback(
+    (element: HTMLElement | null) =>
+      registerFeedbackAnchor(FEEDBACK_ANCHORS.perkBadge, element),
+    [],
+  );
 
   const totalWeeklyExpenses = calculateWeeklyExpenses(player);
   const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
@@ -118,6 +126,7 @@ const Header = () => {
             {player.pendingUpgrades > 0 && (
               <button
                 type="button"
+                ref={registerPerkBadgeAnchor}
                 onClick={() => openPerkDraftModal()}
                 aria-label={t("perks:header.claimUpgradeAria", {
                   count: player.pendingUpgrades,

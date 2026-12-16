@@ -215,5 +215,22 @@
   "feedback": {
     "crit": "CRIT ×2",
     "level": "Lv. {{level}}"
+  },
+  "reveal": {
+    "tapToSkip": "Tap to skip",
+    "hired": {
+      "title": "You're hired!",
+      "details": "{{seniority}} {{title}} at {{company}}"
+    },
+    "promoted": {
+      "title": "Promoted!",
+      "details": "{{company}} raised your salary by ${{raise}}/week"
+    },
+    "theme": {
+      "title": "Theme unlocked",
+      "details": "{{theme}} is ready to use.",
+      "equipNow": "Equip now",
+      "later": "Later"
+    }
   }
 }

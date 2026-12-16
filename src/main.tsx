@@ -10,11 +10,13 @@ import "./i18n/config";
 import { routeTree } from "./routeTree.gen";
 import { startNotificationFeed } from "./feedback/notificationFeed";
 import { startFloaterFeed } from "./feedback/floaterFeed";
+import { startCelebrationFeed } from "./feedback/celebrationFeed";
 
 // Create a new router instance
 const router = createRouter({ routeTree });
 startNotificationFeed();
 startFloaterFeed();
+startCelebrationFeed();
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {

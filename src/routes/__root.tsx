@@ -8,6 +8,8 @@ import Header from "../components/navigation/Header";
 import NavBar from "../components/navigation/NavBar";
 import NotificationStack from "../components/notifications/NotificationStack";
 import FloaterLayer from "../components/feedback/FloaterLayer";
+import CelebrationLayer from "../components/reveal/CelebrationLayer";
+import RevealOverlay from "../components/reveal/RevealOverlay";
 import CareerScorecardModal from "../components/career/CareerScorecardModal";
 import NewCareerSetup from "../components/career/NewCareerSetup";
 import ConversionOfferModal from "../components/job/ConversionOfferModal";
@@ -49,7 +51,9 @@ function RootComponent() {
             </>
           )}
           <FloaterLayer />
+          <CelebrationLayer />
           <NotificationStack />
+          <RevealOverlay />
           {/* <TanStackRouterDevtools position="bottom-right" /> */}
         </div>
       </ThemeProvider>
