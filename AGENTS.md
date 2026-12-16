@@ -17,7 +17,7 @@ Read `docs/gdd/README.md` before designing or building any gameplay, UI, feedbac
 
 ### Issue tracker
 
-Issues, specs, and active work are tracked in GitHub Issues (`valenvirzi/devLife`) via the `gh` CLI (superseding `docs/PROJECT_ROADMAP.md`). See `docs/agents/issue-tracker.md`.
+Issues, specs, and active work are tracked in GitHub Issues (`valenvirzi/devLife`) via the `gh` CLI (superseding `docs/archive/PROJECT_ROADMAP.md`). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
