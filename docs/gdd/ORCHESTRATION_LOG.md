@@ -74,3 +74,4 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 01:44 · pool · main · — · fallback · Antigravity 3rd-party 5h quota exhausted (resets ~4h47m); switching Claude slots to claudeAgent per owner fallback (Sonnet low for #38/#53, Haiku high for UI, keeping antigravity/gemini-4-neon low for #27/#52/#51)
 2026-12-16 01:44 · #41 · issue/41-header-nav-polish · — · dispatched · Wave 13 U1 re-dispatched via claudeAgent/claude-haiku-5-5 (effort: high)
 2026-12-16 01:44 · #38 · issue/38-backgrounds-modifiers · #90 · dispatched · Wave 12 P2 resumed from draft PR #90 via claudeAgent/claude-sonnet-5-5 (effort: low)
+2026-12-16 01:53 · #38 · issue/38-backgrounds-modifiers · #90 · merged · Wave 12 P2 merged (6 Backgrounds, 4 Modifiers, stepped setup, sim flags; Bootcamp Grad Polyglot +32pt flagged for #53); stopping after #41 per owner request
