@@ -5,6 +5,10 @@ import {
   wordRainDurationFor,
 } from "../../components/minigames/wordRain/score";
 import { getSpotTheBugParams } from "../../components/minigames/spotTheBug/score";
+import {
+  COMMIT_MATCH_DURATION_MS,
+  getCommitMatchParams,
+} from "../../components/minigames/commitMatch/score";
 
 /**
  * The minigame registry. Adding a minigame is one definition here plus one
@@ -91,9 +95,27 @@ export const SPOT_THE_BUG: MinigameDefinition = {
   },
 };
 
+/** Commit Match (Job Task + Final Project pools): same-as-previous symbol swipe. */
+export const COMMIT_MATCH: MinigameDefinition = {
+  id: "commitMatch",
+  titleKey: "minigames:commitMatch.title",
+  rulesKey: "minigames:commitMatch.rules",
+  pools: ["jobTask", "finalProject"],
+  durationFor: () => COMMIT_MATCH_DURATION_MS,
+  difficultyParams: (difficulty) => {
+    const p = getCommitMatchParams(difficulty);
+    return {
+      difficulty: p.difficulty,
+      targetScore: p.targetScore,
+      lookalikeChance: p.lookalikeChance,
+    };
+  },
+};
+
 export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   DEBUG_TAP,
   BUG_SQUASH,
   WORD_RAIN,
   SPOT_THE_BUG,
+  COMMIT_MATCH,
 ];

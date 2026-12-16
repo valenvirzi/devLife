@@ -112,5 +112,16 @@
     "normalItemLabel": "Icono de código",
     "demoFindHint": "Toca el icono distinto",
     "demoPenaltyHint": "Un error cuesta 1 s"
+  },
+  "commitMatch": {
+    "title": "Emparejar Commits",
+    "rules": "Recuerda cada símbolo de commit. Desliza a la derecha (o →) si la nueva carta coincide con la anterior, a la izquierda (o ←) si es distinta.",
+    "boardLabel": "Tablero de cartas de Emparejar Commits",
+    "scoreLabel": "Puntaje",
+    "combo": "x{{multiplier}}",
+    "same": "Igual",
+    "different": "Distinta",
+    "memoriseHint": "Memoriza este commit...",
+    "compareHint": "¿Igual a la anterior?"
   }
 }
