@@ -185,6 +185,20 @@ describe("balance simulator contract", () => {
       Object.values(grades.counts).reduce((sum, count) => sum + count, 0),
     ).toBe(grades.rounds);
     expect(grades.counts.F).toBeGreaterThan(0);
+
+    const forced = runSimulation({
+      runs: 3,
+      strategy: "grinder",
+      goal: "climb_to_lead",
+      seed: 9,
+      focusedSessionChance: 1,
+      gradeDistribution: { S: 0, A: 0, B: 0, C: 1, F: 0 },
+    });
+    const forcedGrades = forced.groups[0].gradeDistribution;
+    expect(forcedGrades.rounds).toBeGreaterThan(0);
+    expect(forcedGrades.counts.C).toBe(forcedGrades.rounds);
+    expect(forcedGrades.counts.S).toBe(0);
+    expect(forcedGrades.counts.F).toBe(0);
   });
 
   it.todo(

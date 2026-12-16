@@ -24,6 +24,8 @@ export interface SimOptions {
   seed: number;
   /** Probability that a Work Session is played as a Focused Session. */
   focusedSessionChance?: number;
+  /** Grade weights for Focused Sessions; normalized before use. */
+  gradeDistribution?: Record<SimGrade, number>;
   sampleIntervalWeeks?: number;
 }
 
@@ -169,6 +171,7 @@ export interface SimReportMeta {
   strategies: SimStrategyId[];
   goals: CareerGoalId[];
   focusedSessionChance: number;
+  gradeDistribution: Record<SimGrade, number>;
   sampleIntervalWeeks: number;
 }
 
