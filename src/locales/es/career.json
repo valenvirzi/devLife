@@ -20,13 +20,13 @@
     },
     "financial_freedom": {
       "title": "Libertad Financiera",
-      "description": "Haz crecer tus ingresos, controla el Mantenimiento semanal y ahorra $50,000 en efectivo.",
-      "target": "Alcanzar $50,000 en efectivo"
+      "description": "Haz crecer tus ingresos, controla el Mantenimiento semanal y ahorra $95,000 en efectivo.",
+      "target": "Alcanzar $95,000 en efectivo"
     },
     "full_stack_polyglot": {
       "title": "Políglota Full-Stack",
-      "description": "Domina ambos lados del stack alcanzando nivel 75 en Front-end y Back-end.",
-      "target": "Front-end 75 y Back-end 75"
+      "description": "Domina ambos lados del stack alcanzando nivel 95 en Front-end y Back-end.",
+      "target": "Front-end 95 y Back-end 95"
     }
   },
   "goalCard": {
@@ -38,7 +38,14 @@
     "moneyProgress": "${{current}} / ${{target}} en efectivo",
     "polyglotProgress": "Front-end {{frontEnd}}/{{target}} · Back-end {{backEnd}}/{{target}}",
     "burnoutRisk": "Alerta Burnout: {{streak}}/{{limit}} sem en 0 Cognición",
-    "debtWarning": "Gracia de deuda: {{weeks}}/{{limit}} sem en deuda"
+    "debtWarning": "Gracia de deuda: {{weeks}}/{{limit}} sem en deuda",
+    "nextSeniority": "Siguiente: {{next}}",
+    "nextMoney": "Próximo hito: ${{amount}}",
+    "nextPolyglot": "Siguiente: subir {{track}} a {{target}}",
+    "pace": "Ritmo: meta hacia la Semana ~{{week}}",
+    "paceUnknown": "Ritmo: aún sin datos suficientes",
+    "trackFrontEnd": "Front-end",
+    "trackBackEnd": "Back-end"
   },
   "scorecard": {
     "titleVictory": "¡Meta de Carrera Lograda!",

@@ -602,3 +602,56 @@ export function summarizeCareerHistory(
     longestRunWeeks,
   };
 }
+
+export type CareerGoalMilestone =
+  | { kind: "seniority"; nextSeniority: string }
+  | { kind: "money"; amount: number }
+  | { kind: "polyglot"; track: "frontEnd" | "backEnd"; target: number };
+
+/** Pace is not shown before this Week: early rates say nothing. */
+export const GOAL_PACE_MIN_WEEK = 8;
+
+export function getCareerGoalMilestone(
+  state: CareerRunState,
+): CareerGoalMilestone | null {
+  const progress = evaluateCareerGoalProgress(state);
+  if (progress.isAchieved) return null;
+
+  if (progress.goalId === "climb_to_lead") {
+    const rank = getSeniorityRank(progress.currentSeniority ?? "Unemployed");
+    return {
+      kind: "seniority",
+      nextSeniority: SENIORITY_RANK_ORDER[rank + 1] ?? "Lead",
+    };
+  }
+  if (progress.goalId === "financial_freedom") {
+    const step = FINANCIAL_FREEDOM_TARGET_MONEY / 4;
+    const next = Math.min(
+      FINANCIAL_FREEDOM_TARGET_MONEY,
+      (Math.floor(Math.max(0, progress.currentValue) / step) + 1) * step,
+    );
+    return { kind: "money", amount: next };
+  }
+  const front = progress.frontEndSkill ?? 0;
+  const back = progress.backEndSkill ?? 0;
+  return {
+    kind: "polyglot",
+    track: front <= back ? "frontEnd" : "backEnd",
+    target: POLYGLOT_TARGET_SKILL,
+  };
+}
+
+/**
+ * Weeks left at the run's average pace so far (linear extrapolation of the
+ * goal's progress). `null` while it would be noise or when there is no progress.
+ */
+export function estimateGoalWeeksRemaining(
+  state: CareerRunState,
+): number | null {
+  const progress = evaluateCareerGoalProgress(state);
+  if (progress.isAchieved) return 0;
+  if (state.currentWeek < GOAL_PACE_MIN_WEEK) return null;
+  const fraction = progress.progressPercent / 100;
+  if (fraction <= 0) return null;
+  return Math.round((state.currentWeek * (1 - fraction)) / fraction);
+}

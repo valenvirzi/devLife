@@ -55,11 +55,11 @@ Today one tap = one progress increment equal to a skill stat, so a task takes 8�
 
 | Goal | Win condition | Target median Week |
 | --- | --- | --- |
-| Climb to Lead | Hold any Lead role | ~200 |
-| Financial Freedom | Cash ≥ $50,000 (retune with sim) | ~200 |
-| Full-Stack Polyglot | frontEnd and backEnd specialization ≥ 75 | ~200 |
+| Climb to Lead | Hold any Lead role | ~189 (sim p50) |
+| Financial Freedom | Cash ≥ $95,000 (was $50,000) | ~196 (sim p50) |
+| Full-Stack Polyglot | frontEnd and backEnd specialization ≥ 95 (was 75) | ~165 (sim p50) |
 
-The goal card on the Dashboard shows progress, the **next milestone** ("Next: Mid-Level, 2 promotion checks left"), and an estimated pace ("on track for ~Week 210") [new].
+The goal card on the Dashboard shows progress, the **next milestone** (next seniority, next quarter of the cash target, or the lagging specialization), and an estimated pace ("On pace for ~Week N", linear extrapolation, hidden before Week 8) [live, C4].
 
 ## Fail states [live]
 
@@ -69,12 +69,12 @@ The goal card on the Dashboard shows progress, the **next milestone** ("Next: Mi
 
 ## Scorecard & grading [live → change]
 
-Current score (max ~105): seniority ≤ 30, net worth ≤ 25, level ≤ 10, skill mastery ≤ 10, tasks ≤ 10, courses ≤ 5, outcome bonus (goal +15, horizon +5). Grades: S ≥ 80, A ≥ 62, B ≥ 42, C ≥ 22, else D. Defeats cap at B.
+Current score (max ~105): seniority ≤ 30, net worth ≤ 25, level ≤ 10, skill mastery ≤ 10, tasks ≤ 10, courses ≤ 5, outcome bonus (goal +15, horizon +5). Grades (C4 retune; max score ~120 with tempo + mastery): S ≥ 114, A ≥ 94, B ≥ 62, C ≥ 35, else D. Competent wins score ~87–113, so they land mostly A with some B; S is rare. Defeats cap at B.
 
 **Changes [new]:**
 
-- **Tempo bonus:** goal achieved at Week ≤ 150 gives +10, falling linearly to 0 at Week 300. Rewards efficient play; tune with the simulator.
+- **Tempo bonus [live, C4]:** goal achieved at Week ≤ 150 gives +10, falling linearly to 0 at Week 300 (goal victories only; `calculateTempoBonus`).
 - **Challenge multiplier:** active Challenge Modifiers add score (see [`04`](04-meta-progression.md#challenge-modifiers-new)).
-- **Minigame mastery:** up to +5 for an average Focused Session grade ≥ A (only if ≥ 10 rounds played; skipping minigames never costs score, it just forgoes the bonus).
+- **Minigame mastery:** up to +5 for an average Focused Session grade ≥ A (only if ≥ 10 rounds played; skipping minigames never costs score, it just forgoes the bonus). Engine hook `calculateMinigameMasteryBonus` is live and guarded; nothing feeds it until minigames ship.
 - The Scorecard shows the breakdown per component with an animated reveal ([`05`](05-feedback-and-juice.md#reward-ladder)) and a **run timeline** of key moments ([`04`](04-meta-progression.md#career-history-live--change)).
 - Thresholds are re-tuned so the competent simulator strategy lands mostly B–A, and S is hard.

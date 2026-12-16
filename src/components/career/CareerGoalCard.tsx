@@ -14,8 +14,10 @@ import {
   CAREER_HORIZON_WEEKS,
   FINANCIAL_FREEDOM_TARGET_MONEY,
   POLYGLOT_TARGET_SKILL,
+  estimateGoalWeeksRemaining,
   evaluateCareerGoalProgress,
   getCareerGoalById,
+  getCareerGoalMilestone,
 } from "../../gameEngine/careerLifecycle";
 import type { CareerGoalId } from "../../gameEngine/interfaces/CareerGoal";
 import { useGameStore } from "../../store/useGameStore";
@@ -49,6 +51,32 @@ const CareerGoalCard = () => {
 
   const goalDef = getCareerGoalById(careerGoalId);
   const progress = evaluateCareerGoalProgress(state);
+  const milestone = getCareerGoalMilestone(state);
+  const weeksRemaining = estimateGoalWeeksRemaining(state);
+
+  const renderMilestone = () => {
+    if (!milestone) return null;
+    if (milestone.kind === "seniority") {
+      return t("career:goalCard.nextSeniority", {
+        next: t(`career:seniorities.${milestone.nextSeniority}`, {
+          defaultValue: milestone.nextSeniority,
+        }),
+      });
+    }
+    if (milestone.kind === "money") {
+      return t("career:goalCard.nextMoney", {
+        amount: milestone.amount.toLocaleString(),
+      });
+    }
+    return t("career:goalCard.nextPolyglot", {
+      track: t(
+        milestone.track === "frontEnd"
+          ? "career:goalCard.trackFrontEnd"
+          : "career:goalCard.trackBackEnd",
+      ),
+      target: milestone.target,
+    });
+  };
 
   const renderGoalProgressDetail = () => {
     if (progress.goalId === "climb_to_lead") {
@@ -134,6 +162,19 @@ const CareerGoalCard = () => {
           </span>
         </div>
       </div>
+
+      {!progress.isAchieved && (
+        <div className="text-text-muted flex flex-wrap items-center justify-between gap-1 text-xs">
+          <span className="text-text font-semibold">{renderMilestone()}</span>
+          <span>
+            {weeksRemaining === null
+              ? t("career:goalCard.paceUnknown")
+              : t("career:goalCard.pace", {
+                  week: currentWeek + weeksRemaining,
+                })}
+          </span>
+        </div>
+      )}
 
       {(consecutiveZeroFocusWeeks > 0 || consecutiveDebtWeeks > 0) && (
         <div className="flex flex-wrap gap-2 pt-0.5">

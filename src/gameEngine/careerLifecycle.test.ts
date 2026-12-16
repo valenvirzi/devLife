@@ -45,7 +45,9 @@ import {
   checkImmediateCareerGoalVictory,
   continueEndlessMode,
   enterCareerSetup,
+  estimateGoalWeeksRemaining,
   evaluateCareerGoalProgress,
+  getCareerGoalMilestone,
   isCareerGoalAchieved,
   startNewCareer,
   summarizeCareerHistory,
@@ -907,5 +909,35 @@ describe("career i18n parity", () => {
     const esKeys = collectLeafKeys(esCareer as Record<string, unknown>);
     expect(enKeys).toEqual(esKeys);
     expect(enKeys.length).toBeGreaterThan(30);
+  });
+});
+
+describe("Career Goal milestone and pace", () => {
+  it("names the next milestone per goal and hides it once achieved", () => {
+    const lead = createInitialRunState({ careerGoalId: "climb_to_lead", startImmediately: true });
+    expect(getCareerGoalMilestone(lead)).toEqual({ kind: "seniority", nextSeniority: "Intern" });
+
+    const money = createInitialRunState({ careerGoalId: "financial_freedom", startImmediately: true });
+    money.player.money = 30000;
+    expect(getCareerGoalMilestone(money)).toEqual({ kind: "money", amount: 47500 });
+    money.player.money = FINANCIAL_FREEDOM_TARGET_MONEY;
+    expect(getCareerGoalMilestone(money)).toBeNull();
+
+    const poly = createInitialRunState({ careerGoalId: "full_stack_polyglot", startImmediately: true });
+    poly.player.skills.specializations.frontEnd = 40;
+    poly.player.skills.specializations.backEnd = 20;
+    expect(getCareerGoalMilestone(poly)).toEqual({ kind: "polyglot", track: "backEnd", target: POLYGLOT_TARGET_SKILL });
+  });
+
+  it("extrapolates pace linearly and stays silent early or without progress", () => {
+    const run = createInitialRunState({ careerGoalId: "financial_freedom", startImmediately: true });
+    run.currentWeek = 4;
+    run.player.money = 20000;
+    expect(estimateGoalWeeksRemaining(run)).toBeNull();
+    run.currentWeek = 50;
+    run.player.money = 0;
+    expect(estimateGoalWeeksRemaining(run)).toBeNull();
+    run.player.money = FINANCIAL_FREEDOM_TARGET_MONEY / 2;
+    expect(estimateGoalWeeksRemaining(run)).toBe(50);
   });
 });
