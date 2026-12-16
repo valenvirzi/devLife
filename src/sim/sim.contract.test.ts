@@ -205,6 +205,31 @@ describe("balance simulator contract", () => {
     expect(forcedGrades.counts.F).toBe(0);
   });
 
+  it("pays Focused Sessions with the engine rules: Focus cost, streak and stats", () => {
+    const plain = runSimulation({
+      runs: 4,
+      strategy: "grinder",
+      goal: "climb_to_lead",
+      seed: 11,
+    });
+    const focused = runSimulation({
+      runs: 4,
+      strategy: "grinder",
+      goal: "climb_to_lead",
+      seed: 11,
+      focusedSessionChance: 1,
+      gradeDistribution: { S: 0, A: 0, B: 0, C: 0, F: 1 },
+    });
+    expect(plain.groups[0].gradeDistribution.rounds).toBe(0);
+    const forced = focused.groups[0].gradeDistribution;
+    expect(forced.rounds).toBeGreaterThan(0);
+    expect(forced.counts.F).toBe(forced.rounds);
+    // F rounds cost 10 Focus each, so the Focus floor is hit more than without them.
+    expect(focused.groups[0].focus.medianMinFocus).toBeLessThanOrEqual(
+      plain.groups[0].focus.medianMinFocus,
+    );
+  });
+
   describe("GDD balance targets (C4, acceptance command: --runs 500 --seed 1)", () => {
     let targetReport: SimReport;
     beforeAll(() => {

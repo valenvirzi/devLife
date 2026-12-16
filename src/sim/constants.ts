@@ -23,8 +23,9 @@ export const SIM_GRADES: readonly SimGrade[] = ["S", "A", "B", "C", "F"];
 
 /**
  * "Average player" grade distribution from `03-minigames.md#grades-and-payoff`.
- * Focused sessions are off by default until the framework lands (#34); when a
- * run enables them the simulator draws grades from this distribution.
+ * Focused sessions are off by default; when a run enables them the simulator
+ * draws grades from this distribution and pays them with the engine's own rules
+ * (`gameEngine/minigames/focusedSession.ts`: grade bonus, streak bonus, Focus cost).
  */
 export const DEFAULT_GRADE_DISTRIBUTION: Readonly<Record<SimGrade, number>> = {
   S: 0.15,
@@ -32,19 +33,6 @@ export const DEFAULT_GRADE_DISTRIBUTION: Readonly<Record<SimGrade, number>> = {
   B: 0.3,
   C: 0.15,
   F: 0.1,
-};
-
-/**
- * Bonus progress as a multiple of the base session progress
- * (`03-minigames.md#grades-and-payoff`). The Focus cost of a Focused Session is
- * not modelled yet: it belongs to the engine seam shipped in #34.
- */
-export const GRADE_PAYOFF_MULTIPLIER: Readonly<Record<SimGrade, number>> = {
-  S: 1.5,
-  A: 1,
-  B: 0.5,
-  C: 0.2,
-  F: 0,
 };
 
 export const DEFAULT_FOCUSED_SESSION_CHANCE = 0;
