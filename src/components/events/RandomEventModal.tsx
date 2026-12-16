@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
-  AppliedRandomEventSummary,
   RandomEventCategory,
   RandomEventChoiceId,
 } from "../../gameEngine/interfaces/RandomEvent";
@@ -31,16 +30,6 @@ function getCategoryIcon(category: RandomEventCategory) {
   }
 }
 
-function formatSigned(value: number): string {
-  return value > 0 ? `+${value}` : `${value}`;
-}
-
-function formatSignedMoney(value: number): string {
-  if (value > 0) return `+$${value}`;
-  if (value < 0) return `-$${Math.abs(value)}`;
-  return "$0";
-}
-
 const RandomEventModal = () => {
   const { t } = useTranslation(["common", "events", "errors"]);
   const pendingEvent = useGameStore((state) => state.randomEvents.pendingEvent);
@@ -56,87 +45,6 @@ const RandomEventModal = () => {
   if (hasActiveScorecard || !pendingEvent || !eventDef) {
     return null;
   }
-
-  const buildDeltaSummary = (summary: AppliedRandomEventSummary): string => {
-    const parts: string[] = [];
-
-    if (summary.moneyDelta !== 0) {
-      parts.push(formatSignedMoney(summary.moneyDelta));
-    }
-    if (summary.energyDelta !== 0) {
-      parts.push(
-        `${formatSigned(summary.energyDelta)} ${t("common:stats.energy")}`,
-      );
-    }
-    if (summary.focusDelta !== 0) {
-      parts.push(
-        `${formatSigned(summary.focusDelta)} ${t("common:stats.focus")}`,
-      );
-    }
-    if (summary.expGained > 0) {
-      parts.push(`+${summary.expGained} ${t("common:stats.xp")}`);
-    }
-    if (summary.levelsGained > 0) {
-      parts.push(
-        t("events:events.outcome.levelUp", { count: summary.levelsGained }),
-      );
-    }
-    if (summary.programmingSkillsDelta !== 0) {
-      parts.push(
-        `${formatSigned(summary.programmingSkillsDelta)} ${t("common:stats.programming")}`,
-      );
-    }
-    if (summary.softSkillsDelta !== 0) {
-      parts.push(
-        `${formatSigned(summary.softSkillsDelta)} ${t("common:stats.softSkills")}`,
-      );
-    }
-    if (summary.learningSkillsDelta !== 0) {
-      parts.push(
-        `${formatSigned(summary.learningSkillsDelta)} ${t("common:stats.learning")}`,
-      );
-    }
-    for (const [skillKey, delta] of Object.entries(summary.skillsGained)) {
-      if (delta !== 0) {
-        parts.push(
-          `${formatSigned(delta)} ${t(`common:skills.${skillKey}`, { defaultValue: skillKey })}`,
-        );
-      }
-    }
-    if (summary.salaryRaiseAmount > 0) {
-      parts.push(
-        t("events:events.outcome.salaryRaise", {
-          amount: summary.salaryRaiseAmount,
-        }),
-      );
-    }
-    if (summary.bonusJobOffersAdded > 0) {
-      parts.push(
-        t("events:events.outcome.bonusOffer", {
-          count: summary.bonusJobOffersAdded,
-        }),
-      );
-    }
-    if (summary.jobSearchTriesReset) {
-      parts.push(t("events:events.outcome.searchReset"));
-    }
-    if (summary.taskProgressAdded > 0) {
-      parts.push(
-        t("events:events.outcome.taskProgress", {
-          amount: summary.taskProgressAdded,
-        }),
-      );
-    }
-    if (summary.courseProgressAdded > 0) {
-      parts.push(
-        t("events:events.outcome.courseProgress", {
-          amount: summary.courseProgressAdded,
-        }),
-      );
-    }
-
-    return parts.join(" · ");
-  };
 
   const handleSelectChoice = (choiceId: RandomEventChoiceId) => {
     resolveRandomEvent(choiceId);

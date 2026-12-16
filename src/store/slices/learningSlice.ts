@@ -39,7 +39,7 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
       currentCourse: result.state.currentCourse,
       currentCourseFinalProject: result.state.currentCourseFinalProject,
     });
-    emitFeedback([{ type: "courseEnrolled", courseName: course.name }]);
+    emitFeedback([{ type: "courseEnrolled", courseName: course.titlePrefix }]);
     return { success: true };
   },
 
@@ -96,7 +96,7 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
-    emitFeedback([{ type: "courseComplete", courseName: get().currentCourse?.name }]);
+    emitFeedback([{ type: "courseComplete", courseName: get().currentCourse?.titlePrefix }]);
     return { success: true };
   },
 });

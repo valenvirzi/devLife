@@ -80,7 +80,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       isPerkDraftModalOpen: runEnded ? false : get().isPerkDraftModalOpen,
     });
     notifyThemeUnlocks(newlyUnlocked);
-    emitFeedback([{ type: "weekAdvanced", week: patch.week }]);
+    emitFeedback([{ type: "weekAdvanced", week: recap.week }]);
     return recap;
   },
 
@@ -125,7 +125,9 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
-    emitFeedback([{ type: "xpGain", amount: result.summary.expGained }].filter((event) => event.amount > 0));
+    if (result.summary.expGained > 0) {
+      emitFeedback([{ type: "xpGain", amount: result.summary.expGained }]);
+    }
     return {
       success: true,
       summary: result.summary,

@@ -47,7 +47,7 @@ export const createMetaSlice: GameSliceCreator<
     }),
 
   unlockAllThemes: () =>
-    set((state) => {
+    set(() => {
       emitFeedback([{ type: "themesAllUnlocked" }]);
       return { unlockedThemes: [...ALL_THEME_IDS] };
     }),

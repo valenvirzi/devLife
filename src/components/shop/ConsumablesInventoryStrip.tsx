@@ -10,22 +10,6 @@ interface ConsumablesInventoryStripProps {
   context: "dashboard" | "shop";
 }
 
-function formatConsumeDeltas(
-  energyDelta: number,
-  focusDelta: number,
-  energyLabel: string,
-  focusLabel: string,
-): string {
-  const parts: string[] = [];
-  if (energyDelta !== 0) {
-    parts.push(`${energyDelta > 0 ? "+" : ""}${energyDelta} ${energyLabel}`);
-  }
-  if (focusDelta !== 0) {
-    parts.push(`${focusDelta > 0 ? "+" : ""}${focusDelta} ${focusLabel}`);
-  }
-  return parts.join(", ");
-}
-
 function formatEffectPreview(
   item: ConsumableItem,
   energyLabel: string,
