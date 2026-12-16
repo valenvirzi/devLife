@@ -55,6 +55,8 @@ export interface RunSlice {
   startNewCareer: (options: {
     playerName: string;
     careerGoalId: CareerGoalId;
+    backgroundId?: string;
+    activeModifiers?: string[];
   }) => void;
   enterCareerSetup: () => void;
   continueEndlessMode: () => ActionResult;
@@ -195,6 +197,8 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
   startNewCareer: (options: {
     playerName: string;
     careerGoalId: CareerGoalId;
+    backgroundId?: string;
+    activeModifiers?: string[];
   }) =>
     set((state) => ({
       ...startNewCareerTransition(state, options),

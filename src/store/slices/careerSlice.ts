@@ -133,6 +133,8 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       player,
       state.availableJobs,
       state.currentJob,
+      Math.random,
+      state.activeModifiers,
     );
     if (newJobs.length === 0) {
       return { success: false, error: "maxAvailableJobsReached" };

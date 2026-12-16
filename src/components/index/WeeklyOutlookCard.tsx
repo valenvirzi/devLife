@@ -12,12 +12,17 @@ const WeeklyOutlookCard = () => {
   const { t } = useTranslation();
   const player = useGameStore((state) => state.player);
   const currentJob = useGameStore((state) => state.currentJob);
+  const activeModifiers = useGameStore((state) => state.activeModifiers);
 
   const { baseExpenses, weeklyUpkeep, totalExpenses } =
     calculateWeeklyExpenseBreakdown(player);
   const salary = getEffectiveWeeklySalary(player, currentJob);
   const netCash = salary - totalExpenses;
-  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
+  const jobFocusStress = getEffectiveJobFocusStress(
+    player,
+    currentJob,
+    activeModifiers,
+  );
   const netFocus = player.focusRecovery - jobFocusStress;
 
   return (

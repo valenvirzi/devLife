@@ -63,6 +63,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
   const {
     player,
     currentJob,
+    activeModifiers,
     applyToJob,
     acceptJobOffer,
     declineJobOffer,
@@ -72,7 +73,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
   const [isOfferModalOpen, setIsOfferModalOpen] = useState(false);
 
   const requirementsList = getSortedJobRequirements(player, job.requirements);
-  const odds = calculateJobApplicationOdds(player, job);
+  const odds = calculateJobApplicationOdds(player, job, activeModifiers);
 
   const handleApply = () => {
     if (job.applicationStatus === "offered") {

@@ -6,7 +6,10 @@ import {
   revertPassiveItemEffectsFromPlayer,
 } from "./ItemEffectsFunctions";
 import { ALL_ITEMS } from "./itemsGeneration";
-import { calculateWeeklyExpenses } from "./weeklyExpenses";
+import {
+  calculateWeeklyExpenses,
+  getWeeklyExpenseExtras,
+} from "./weeklyExpenses";
 
 export const RESALE_REFUND_RATIO = 0.5;
 export const LIFESTYLE_DOWNGRADE_FOCUS_PENALTY = 10;
@@ -145,7 +148,11 @@ export function buyShopItem<T extends CareerRunState>(
       state: {
         ...state,
         player: nextPlayer,
-        weeklyExpenses: calculateWeeklyExpenses(nextPlayer, effectiveCatalog),
+        weeklyExpenses: calculateWeeklyExpenses(
+        nextPlayer,
+        effectiveCatalog,
+        getWeeklyExpenseExtras(state, state.currentWeek + 1),
+      ),
       },
       costPaid: item.cost,
       replacedLifestyleItem,
@@ -216,7 +223,11 @@ export function sellShopItem<T extends CareerRunState>(
     state: {
       ...state,
       player: nextPlayer,
-      weeklyExpenses: calculateWeeklyExpenses(nextPlayer, effectiveCatalog),
+      weeklyExpenses: calculateWeeklyExpenses(
+        nextPlayer,
+        effectiveCatalog,
+        getWeeklyExpenseExtras(state, state.currentWeek + 1),
+      ),
     },
     refund,
     focusPenaltyApplied,

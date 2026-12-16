@@ -21,6 +21,7 @@ import {
 } from "../../gameEngine/careerLifecycle";
 import type { CareerGoalId } from "../../gameEngine/interfaces/CareerGoal";
 import { useGameStore } from "../../store/useGameStore";
+import { runModifiers } from "../../gameEngine/runSetup";
 import ProgressBar from "../ProgressBar";
 
 function getGoalIcon(goalId: CareerGoalId) {
@@ -195,7 +196,7 @@ const CareerGoalCard = () => {
               <span>
                 {t("career:goalCard.debtWarning", {
                   weeks: consecutiveDebtWeeks,
-                  limit: BANKRUPTCY_DEBT_WEEKS_LIMIT,
+                  limit: runModifiers(state).bankruptcyGraceWeeks ?? BANKRUPTCY_DEBT_WEEKS_LIMIT,
                 })}
               </span>
             </div>

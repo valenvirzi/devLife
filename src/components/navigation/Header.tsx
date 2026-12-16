@@ -33,6 +33,7 @@ const Header = () => {
     player,
     currentWeek,
     currentJob,
+    activeModifiers,
     hasReadStorageWarning,
     setHasReadStorageWarning,
     openPerkDraftModal,
@@ -69,7 +70,11 @@ const Header = () => {
 
   const totalWeeklyExpenses = calculateWeeklyExpenses(player);
   const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
-  const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
+  const jobFocusStress = getEffectiveJobFocusStress(
+    player,
+    currentJob,
+    activeModifiers,
+  );
 
   // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every theme.
   const handleSettingsTap = () => {

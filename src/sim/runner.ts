@@ -267,6 +267,7 @@ function executeAction(
         state.availableJobs,
         state.currentJob,
         ctx.rng,
+        state.activeModifiers,
       );
       for (const job of newJobs) {
         tracker.offersBySeniority[job.seniorityLevel] =
@@ -463,6 +464,7 @@ export function runCareer(config: RunConfig): RunRecord {
       const stress = getEffectiveJobFocusStress(
         state.player,
         state.currentJob,
+        state.activeModifiers,
       );
       tracker.maxJobStress = Math.max(tracker.maxJobStress, stress);
       tracker.jobStressWeeks += 1;

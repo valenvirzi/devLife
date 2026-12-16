@@ -7,6 +7,7 @@ import {
 } from "../utils/roundAuxFunctions";
 import type { Job } from "./interfaces/Job";
 import type { Player } from "./interfaces/Player";
+import { runModifiers } from "./runSetup";
 
 function getBestFitTemplate(
   player: Player,
@@ -225,9 +226,18 @@ export function lookForJobs(
   alreadyAvailableJobs: readonly Job[] = [],
   currentJob: Job | null = null,
   rng: () => number = Math.random,
+  activeModifiers: readonly string[] = [],
 ): Job[] {
+  const penalty = runModifiers(activeModifiers).jobSearchResultsPenalty;
+  const searchPlayer =
+    penalty > 0
+      ? {
+          ...player,
+          maxJobSearchResults: Math.max(1, player.maxJobSearchResults - penalty),
+        }
+      : player;
   return generateJobOffers(
-    player,
+    searchPlayer,
     JOB_TEMPLATES,
     COMPANIES,
     alreadyAvailableJobs,

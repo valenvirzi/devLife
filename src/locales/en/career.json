@@ -12,7 +12,24 @@
     "startButton": "Start Career Run",
     "selectedBadge": "Selected",
     "goalPersonalBestWin": "Best: Grade {{grade}} · Fastest win: Week {{weeks}}",
-    "goalPersonalBestGrade": "Best: Grade {{grade}}"
+    "goalPersonalBestGrade": "Best: Grade {{grade}}",
+    "stepLabel": "Step {{current}} of {{total}}",
+    "steps": {
+      "name": "Name",
+      "goal": "Career Goal",
+      "background": "Background",
+      "modifiers": "Challenge Modifiers"
+    },
+    "goalNoBest": "No personal best yet",
+    "lockedHint": "Locked. Unlock with the achievement \"{{name}}\": {{description}}",
+    "backgroundSectionTitle": "Choose Your Background",
+    "backgroundSectionHint": "Backgrounds shift where your run starts. They never add permanent power.",
+    "modifiersSectionTitle": "Challenge Modifiers (optional)",
+    "modifiersSectionHint": "Make the run harder to earn bonus Career Score. Stack as many as you dare.",
+    "modifierScore": "+{{score}} score",
+    "modifierScoreTotal": "Total bonus: +{{score}} Career Score",
+    "backButton": "Back",
+    "nextButton": "Next"
   },
   "goals": {
     "climb_to_lead": {
@@ -80,7 +97,8 @@
       "minigames": "Focused Sessions",
       "minigamesSummary": "{{rounds}} rounds · Best streak {{bestStreak}}",
       "perksTitle": "Active Perks",
-      "noPerks": "No Perks acquired this run."
+      "noPerks": "No Perks acquired this run.",
+      "modifierScore": "Modifier score bonus: +{{score}}"
     },
     "actions": {
       "continueEndless": "Continue Endless",
@@ -137,5 +155,59 @@
     "Mid-Level": "Mid-Level",
     "Senior": "Senior",
     "Lead": "Lead"
+  },
+  "backgrounds": {
+    "self-taught": "Self-Taught",
+    "student-hustler": "Student Hustler",
+    "bootcamp-grad": "Bootcamp Grad",
+    "cs-graduate": "CS Graduate",
+    "career-switcher": "Career Switcher",
+    "prodigy": "Prodigy"
+  },
+  "backgroundDetails": {
+    "self-taught": {
+      "flavour": "The baseline.",
+      "effects": "Default stats, $250"
+    },
+    "student-hustler": {
+      "flavour": "Courses first.",
+      "effects": "$150, Learning 16, Course tier 2 unlocked from the start"
+    },
+    "bootcamp-grad": {
+      "flavour": "Fast start into front-end, cash pressure.",
+      "effects": "Front-End 25, HTML/CSS/JS 20, $100, student loan $25/wk for 52 Weeks"
+    },
+    "cs-graduate": {
+      "flavour": "Strong skills, broke.",
+      "effects": "Programming 20, Back-End 20, SQL/Java/Python 18, $0, student loan $40/wk for 78 Weeks"
+    },
+    "career-switcher": {
+      "flavour": "Money and people skills, less stamina.",
+      "effects": "Soft Skills 30, $2,000, age 28, Energy recovery -3"
+    },
+    "prodigy": {
+      "flavour": "Strong but fragile.",
+      "effects": "All skills 15, 1 free Perk Draft at Week 0, max Focus -20"
+    }
+  },
+  "modifiers": {
+    "recession": "Recession",
+    "crunch-culture": "Crunch Culture",
+    "inflation": "Inflation",
+    "no-safety-net": "No Safety Net"
+  },
+  "modifierDetails": {
+    "recession": {
+      "effect": "-15 percentage points hire chance, -1 job search result."
+    },
+    "crunch-culture": {
+      "effect": "Job Focus stress x1.3."
+    },
+    "inflation": {
+      "effect": "Living expenses +$2 every 13 Weeks."
+    },
+    "no-safety-net": {
+      "effect": "Bankruptcy grace of 1 Week and an insolvency floor of -$300."
+    }
   }
 }
