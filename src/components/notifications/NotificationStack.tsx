@@ -126,7 +126,7 @@ function NotificationPill({
       onPointerDown={() => pauseNotification(notification.id)}
       onFocus={() => pauseNotification(notification.id)}
       onBlur={() => resumeNotification(notification.id)}
-      className={`bg-surface text-text border-border shadow-card relative flex w-full items-start gap-3 overflow-hidden rounded-card border p-3 pointer-events-auto ${
+      className={`notif-solid text-text border-border shadow-card relative flex w-full items-start gap-3 overflow-hidden rounded-card border p-3 pointer-events-auto ${
         isReward && !reduceMotion ? "notif-shimmer" : ""
       }`}
     >
@@ -255,7 +255,7 @@ export default function NotificationStack() {
             type="button"
             onClick={toggleExpanded}
             aria-expanded={true}
-            className="text-text-muted hover:text-text cursor-pointer self-center text-xs font-semibold transition-colors"
+            className="notif-solid border-border text-text-muted hover:text-text cursor-pointer self-center rounded-pill border px-3 py-1 text-xs font-semibold transition-colors"
           >
             {t("common:notifications.showLess")}
           </button>
@@ -278,7 +278,7 @@ export default function NotificationStack() {
               onClick={toggleExpanded}
               aria-expanded={false}
               aria-label={t("common:notifications.showAll", { count: notifications.length })}
-              className="bg-surface border-border rounded-card pointer-events-auto absolute inset-x-2 top-0 h-full cursor-pointer border"
+              className="notif-solid border-border rounded-card pointer-events-auto absolute inset-x-2 top-0 h-full cursor-pointer border"
               style={{
                 transform: `translateY(${(index + 1) * 6}px) scale(${1 - (index + 1) * 0.04})`,
                 zIndex: -(index + 1),

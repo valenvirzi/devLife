@@ -83,7 +83,6 @@
     "approvalChance": "Aprobación est.: {{chance}}%",
     "requestButton": "Solicitar Ascenso",
     "cooldownButton": "Espera: {{weeks}}s",
-    "approvedToast": "¡Ascendido a {{seniority}} {{title}}! Nuevo salario: ${{salary}}/sem (+${{raise}}).",
     "deniedToast": "Solicitud de ascenso denegada. Podrás volver a intentarlo en {{weeks}} semanas."
   },
   "conversion": {

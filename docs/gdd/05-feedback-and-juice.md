@@ -34,7 +34,21 @@ store action ──► engine result ──► emitFeedback(FeedbackEvent[]) ─
 - **Timing:** info 3 s, success 3.5 s, reward 4 s, warning 6 s, danger stays until dismissed. Pause on hover, press or focus. Swipe up or sideways dismisses.
 - **Motion:** enter slide-down 8 px + fade (`--dur-base`, `--ease-out`), exit fade + scale 0.96 (`--dur-fast`). Reduced motion: fade only.
 - **A11y:** container `role="region" aria-label="Notifications"`; polite live region for info/success/reward, assertive for danger.
-- **API:** `notify({variant, title, chips?, action?, dedupeKey?})`. The old `toast.*` helpers become thin shims during migration, then are removed.
+- **API:** `notify({variant, title, chips?, action?, dedupeKey?, durationMs?})`. The old `toast.*` helpers become thin shims during migration, then are removed.
+  The old `toast.*` helpers and `ToastContainer` are removed (#28).
+
+**Implementation decisions (#28, the design as built):**
+
+- **Chips carry every number.** Titles never embed rewards. A chip is `xp`, `money`, `energy`, `focus`, `progress` (Lucky Break bonus) or `skill`, and it is formatted `+45 XP`, `−$340`, `+1 Soft Skills`.
+- **Variant map.** `reward`: task claimed, course completed, Lucky Break, perk chosen, theme unlocked. `danger`: every game error. `warning`: rejected application, promotion denied, `warning` events. `info`: task completed, offer declined. `success`: everything else that had a toast.
+- **Skill gains** dedupe per skill (`dedupeKey: skill:<key>`), not by title, so a claim that gains two skills keeps both chips.
+- **Sale Undo.** The sale pill has a 5 s window (`durationMs` override) and an Undo action. Undo re-buys the item at its refund price, so the money nets to zero, and it restores the one-time Focus penalty of a Lifestyle downgrade (capped at Max Focus). It is implemented as an engine transition (`undoSellShopItem`), not a state snapshot. Hover or focus pause can keep the pill, and so the Undo, visible past 5 s.
+- **Deck.** Collapsed: the newest pill is in front with two layers behind. Tap a layer to expand. Expanded: all pills in a scrollable list with "Show less". The 3-visible cap is enforced by `selectVisibleNotifications`.
+- **Placement.** Under the sticky header, measured live (`ResizeObserver`) with an 8 px gap. Full width minus 8 px each side on mobile, max 420 px on desktop. Checked at 375 px and 1280 px: no overlap with the header, NavBar or FAB.
+- **Surfaces.** Pills are opaque (background colour under the surface tint), because Liquid Glass's translucent surface would otherwise show the page through the pill.
+- **Reduced motion.** Enter and exit fade only; the reward shimmer is off. The countdown line keeps running because it is a timer readout, not decoration.
+- **Live regions.** A polite `role="status"` for info, success, warning and reward; an assertive `role="alert"` for danger. Each announces the title and then its chips.
+- **Pause.** Pointer enter or press, and focus, pause the countdown. Leaving or blurring resumes it. A swipe sideways or up dismisses the pill.
 
 **Prevent instead of scold:** buttons that would fail render **disabled-with-reason**: "Work · needs 12⚡", "Buy · $340 short". The error toast then only covers truly unexpected failures.
 

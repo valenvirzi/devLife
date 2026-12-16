@@ -1115,6 +1115,13 @@ select option {
 
 /* Notification pills (GDD 05). Enter/exit run in Motion; the reward shimmer is
    only applied when motion is allowed, and the countdown line is a timer readout. */
+/* Opaque surface: a translucent --color-surface (Liquid Glass) would otherwise let
+   the page show through the pill. The background colour sits under the surface tint. */
+.notif-solid {
+  background-color: var(--color-background);
+  background-image: linear-gradient(var(--color-surface), var(--color-surface));
+}
+
 .notif-countdown {
   position: absolute;
   left: 0;
