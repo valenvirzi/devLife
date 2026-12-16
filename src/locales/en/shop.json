@@ -63,7 +63,27 @@
     "useConsumableAria": "Use {{name}} ({{count}} owned): {{effect}}",
     "consumableUsedWithDelta": "Used {{name}}: {{deltas}}.",
     "consumableUsedNoChange": "Used {{name}} (vitals already at limit).",
-    "saleUndone": "Sale undone: {{name}} is back in your inventory."
+    "saleUndone": "Sale undone: {{name}} is back in your inventory.",
+    "tabAll": "All",
+    "summaryBarAria": "Shop summary",
+    "summaryUpkeep": "Upkeep",
+    "summaryOwned": "Owned",
+    "summaryNetCash": "Net / wk",
+    "categoryTabsAria": "Shop categories",
+    "ownedFilterLabel": "Owned ({{count}})",
+    "ownedFilterEmpty": "You don't own any items in this category yet.",
+    "showAllItems": "Show all items",
+    "tierOfMax": "Tier {{tier}} of {{max}}",
+    "replacesItem": "Replaces {{name}}",
+    "previewStatsTitle": "Stat impact",
+    "previewConsumableEffect": "If used right now",
+    "previewCashLabel": "Cash",
+    "previewWeeklyNetCash": "Weekly net cash",
+    "previewWeeklyUpkeep": "Weekly upkeep",
+    "resaleRateHint": "50% resale value",
+    "downgradeFocusWarning": "Returns to free baseline and applies a one-time -{{focusPenalty}} Focus hit.",
+    "previewLostStatsTitle": "Stats lost",
+    "sellUndoHint": "Changed your mind? You can undo the sale from the notification for 5 seconds."
   },
   "items": {
     "lifestyle-housing-1-shared-room": {

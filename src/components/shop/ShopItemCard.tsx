@@ -1,23 +1,83 @@
 import { useState } from "react";
 import {
+  ArrowDownRight,
+  ArrowUpRight,
+  BookOpen,
+  Brain,
   CheckCircle2,
+  Code2,
   Coins,
   Repeat,
   Sparkles,
   TrendingUp,
+  Users,
+  Zap,
+  type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ShopItem } from "../../gameEngine/interfaces/Item";
 import {
-  LIFESTYLE_DOWNGRADE_FOCUS_PENALTY,
   getActiveLifestyleItem,
   getItemResaleValue,
 } from "../../gameEngine/shopEngine";
 import { useGameStore } from "../../store/useGameStore";
-import { ConfirmModal } from "../modals";
 import { Pressable } from "../motion/Pressable";
 import ShopItemVisual from "./ShopItemVisual";
-import StatImpactItem from "./StatImpactItem";
+import ShopTransactionModal from "./ShopTransactionModal";
+
+const CATEGORY_MAX_TIER: Record<ShopItem["category"], number> = {
+  lifestyle: 3,
+  consumable: 4,
+  energy: 6,
+  focus: 6,
+  programming: 6,
+  soft: 6,
+  learning: 6,
+};
+
+const STAT_CHIP_ICONS: Record<string, LucideIcon> = {
+  energyMax: Zap,
+  energyRecovery: Zap,
+  currentEnergy: Zap,
+  focusMax: Brain,
+  focusRecovery: Brain,
+  currentFocus: Brain,
+  programmingSkills: Code2,
+  softSkills: Users,
+  learningSkills: BookOpen,
+};
+
+function TierPips({
+  tier,
+  maxTier,
+  label,
+}: {
+  tier: number;
+  maxTier: number;
+  label: string;
+}) {
+  const count = Math.max(maxTier, tier);
+  return (
+    <span
+      className="inline-flex items-center gap-0.5"
+      role="img"
+      aria-label={label}
+      title={label}
+    >
+      {Array.from({ length: count }, (_, idx) => {
+        const filled = idx < tier;
+        return (
+          <span
+            key={idx}
+            className={`h-1.5 w-1.5 rounded-full ${
+              filled ? "bg-accent" : "bg-border"
+            }`}
+          />
+        );
+      })}
+    </span>
+  );
+}
 
 const ShopItemCard = ({ item }: { item: ShopItem }) => {
   const player = useGameStore((state) => state.player);
@@ -74,11 +134,11 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
     (entry): entry is [string, number] => entry[1] !== undefined,
   );
 
-  const previousLifestyleName = activeLifestyleInSlot
-    ? t(`shop:items.${activeLifestyleInSlot.id}.name`, {
-        defaultValue: activeLifestyleInSlot.name,
-      })
-    : "";
+  const maxTier = CATEGORY_MAX_TIER[item.category] ?? 6;
+  const tierAriaLabel = t("shop:shop.tierOfMax", {
+    tier: item.tier,
+    max: maxTier,
+  });
 
   const handleConfirmBuy = () => {
     setConfirmMode(null);
@@ -104,72 +164,34 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
           ? ""
           : "opacity-90";
 
-  const buyConfirmMessage =
-    isLifestyleUpgrade && activeLifestyleInSlot
-      ? t("shop:shop.upgradeLifestyleConfirm", {
-          name: itemName,
-          previousName: previousLifestyleName,
-          cost: item.cost,
-          upkeep: weeklyUpkeep,
-        })
-      : weeklyUpkeep > 0
-        ? t("shop:shop.buyUpkeepItemConfirm", {
-            name: itemName,
-            cost: item.cost,
-            upkeep: weeklyUpkeep,
-          })
-        : t("shop:shop.buyItemConfirm", {
-            name: itemName,
-            cost: item.cost,
-          });
-
-  const sellConfirmMessage = isActiveLifestyle
-    ? t("shop:shop.downgradeLifestyleConfirm", {
-        name: itemName,
-        refund: resaleValue,
-        upkeep: weeklyUpkeep,
-        focusPenalty: LIFESTYLE_DOWNGRADE_FOCUS_PENALTY,
-      })
-    : weeklyUpkeep > 0
-      ? t("shop:shop.sellUpkeepItemConfirm", {
-          name: itemName,
-          refund: resaleValue,
-          upkeep: weeklyUpkeep,
-        })
-      : t("shop:shop.sellItemConfirm", {
-          name: itemName,
-          refund: resaleValue,
-        });
-
   return (
     <article
       className={`ui-card flex h-full w-full flex-col justify-between gap-3 p-3 text-pretty ${cardToneClasses}`}
     >
       <section className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-1">
-          {isActiveLifestyle ? (
-            <span className="bg-accent/15 text-accent inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              {t("shop:shop.activeBadge")}
-            </span>
-          ) : isOwned ? (
-            <span className="bg-success/15 text-success inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
-              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-              {t("shop:shop.ownedBadge")}
-            </span>
-          ) : isSupersededLifestyle ? (
-            <span className="bg-border/60 text-text-muted inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold">
-              {t("shop:shop.supersededBadge")}
-            </span>
-          ) : consumableQty > 0 ? (
-            <span className="bg-warning/15 text-warning inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold">
-              {t("shop:shop.inBagCount", { count: consumableQty })}
-            </span>
-          ) : (
-            <span className="text-text-muted text-[11px] font-semibold uppercase">
-              {t("shop:shop.tierLabel", { tier: item.tier })}
-            </span>
-          )}
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            {isActiveLifestyle ? (
+              <span className="bg-accent/15 text-accent inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                {t("shop:shop.activeBadge")}
+              </span>
+            ) : isOwned ? (
+              <span className="bg-success/15 text-success inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold">
+                <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                {t("shop:shop.ownedBadge")}
+              </span>
+            ) : isSupersededLifestyle ? (
+              <span className="bg-border/60 text-text-muted inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold">
+                {t("shop:shop.supersededBadge")}
+              </span>
+            ) : consumableQty > 0 ? (
+              <span className="bg-warning/15 text-warning inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold">
+                {t("shop:shop.inBagCount", { count: consumableQty })}
+              </span>
+            ) : null}
+            <TierPips tier={item.tier} maxTier={maxTier} label={tierAriaLabel} />
+          </div>
 
           {weeklyUpkeep > 0 && (
             <span
@@ -195,28 +217,41 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <div className="ui-surface p-2">
-          <span className="text-text-muted mb-1 block text-[11px] font-semibold uppercase">
-            {item.itemType === "consumable"
-              ? t("shop:shop.instantEffect")
-              : t("shop:shop.bonuses")}
-          </span>
-          <ul className="flex flex-col gap-0.5">
-            {effectEntries.map(([statKey, statValue]) => (
-              <StatImpactItem
+        <div className="flex flex-wrap gap-1.5">
+          {effectEntries.map(([statKey, statValue]) => {
+            const isNegative = statValue < 0;
+            const StatIcon = STAT_CHIP_ICONS[statKey] ?? Zap;
+            const DirectionIcon = isNegative ? ArrowDownRight : ArrowUpRight;
+            return (
+              <span
                 key={statKey}
-                statKey={statKey}
-                statValue={statValue}
-              />
-            ))}
-          </ul>
+                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+                  isNegative
+                    ? "bg-error/10 border-error/30 text-error"
+                    : "bg-surface border-border text-text"
+                }`}
+              >
+                <StatIcon
+                  className={`h-3 w-3 shrink-0 ${
+                    isNegative ? "text-error" : "text-accent"
+                  }`}
+                  aria-hidden="true"
+                />
+                <DirectionIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>
+                  {isNegative ? statValue : `+${statValue}`}{" "}
+                  {t(`stats.${statKey}`)}
+                </span>
+              </span>
+            );
+          })}
         </div>
 
         {isOwned ? (
           <button
             type="button"
             onClick={() => setConfirmMode("sell")}
-            className="ui-button-secondary flex w-full cursor-pointer items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
+            className="ui-button-secondary flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold"
           >
             <Coins className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
@@ -229,7 +264,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
           <button
             type="button"
             disabled
-            className="ui-button-secondary w-full px-3 py-2 text-xs font-semibold"
+            className="ui-button-secondary min-h-11 w-full px-3 py-2 text-xs font-semibold"
           >
             {t("shop:shop.higherTierActive")}
           </button>
@@ -238,7 +273,7 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
             type="button"
             disabled={!canAfford}
             onClick={() => setConfirmMode("buy")}
-            className={`ui-button-primary flex w-full items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold ${
+            className={`ui-button-primary flex min-h-11 w-full items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold ${
               canAfford ? "cursor-pointer" : ""
             }`}
           >
@@ -247,9 +282,14 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
             )}
             <span>
               {!canAfford
-                ? t(isLifestyleUpgrade ? "shop:shop.upgradeShort" : "shop:shop.buyShort", {
-                    short: item.cost - player.money,
-                  })
+                ? t(
+                    isLifestyleUpgrade
+                      ? "shop:shop.upgradeShort"
+                      : "shop:shop.buyShort",
+                    {
+                      short: item.cost - player.money,
+                    },
+                  )
                 : isLifestyleUpgrade
                   ? t("shop:shop.upgradeFor", { cost: item.cost })
                   : t("shop:shop.buyFor", { cost: item.cost })}
@@ -258,36 +298,17 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
         )}
       </section>
 
-      <ConfirmModal
-        isOpen={confirmMode === "buy"}
-        title={
-          isLifestyleUpgrade
-            ? t("shop:shop.upgradeLifestyleTitle")
-            : t("shop:shop.buyItemTitle")
-        }
-        message={buyConfirmMessage}
-        confirmLabel={
-          isLifestyleUpgrade ? t("shop:shop.upgrade") : t("shop:shop.buy")
-        }
-        onConfirm={handleConfirmBuy}
-        onCancel={handleCancelModal}
-      />
-
-      <ConfirmModal
-        isOpen={confirmMode === "sell"}
-        title={
-          isActiveLifestyle
-            ? t("shop:shop.downgradeLifestyleTitle")
-            : t("shop:shop.sellItemTitle")
-        }
-        message={sellConfirmMessage}
-        confirmLabel={
-          isActiveLifestyle ? t("shop:shop.downgrade") : t("shop:shop.sell")
-        }
-        variant="warning"
-        onConfirm={handleConfirmSell}
-        onCancel={handleCancelModal}
-      />
+      {confirmMode && (
+        <ShopTransactionModal
+          isOpen
+          mode={confirmMode}
+          item={item}
+          onConfirm={
+            confirmMode === "buy" ? handleConfirmBuy : handleConfirmSell
+          }
+          onCancel={handleCancelModal}
+        />
+      )}
     </article>
   );
 };
