@@ -122,8 +122,6 @@ export function createInitialPlayer(name?: string): Player {
     completedCoursesIds: [],
     ownedPassiveItemsIds: [],
     ownedConsumableItems: {},
-    acquaintancesIds: [],
-    friendsIds: [],
   };
 }
 

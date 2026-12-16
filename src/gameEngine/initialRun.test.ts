@@ -55,8 +55,6 @@ describe("createInitialRunState", () => {
     expect(run.player.completedCoursesIds).toEqual([]);
     expect(run.player.ownedPassiveItemsIds).toEqual([]);
     expect(run.player.ownedConsumableItems).toEqual({});
-    expect(run.player.acquaintancesIds).toEqual([]);
-    expect(run.player.friendsIds).toEqual([]);
   });
 
   it("trims custom player names and creates independent run instances", () => {

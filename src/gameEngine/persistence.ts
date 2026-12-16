@@ -321,8 +321,6 @@ function sanitizePlayer(value: unknown): Player | null {
     completedCoursesIds: sanitizeStringArray(value.completedCoursesIds),
     ownedPassiveItemsIds: sanitizeStringArray(value.ownedPassiveItemsIds),
     ownedConsumableItems: sanitizeNumberRecord(value.ownedConsumableItems, {}),
-    acquaintancesIds: sanitizeStringArray(value.acquaintancesIds),
-    friendsIds: sanitizeStringArray(value.friendsIds),
     skills: {
       languages: sanitizeNumberRecord(
         rawSkills.languages,

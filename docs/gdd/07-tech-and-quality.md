@@ -50,19 +50,29 @@ A headless harness that plays whole runs through the pure engine, so balance wor
 - **Component tests (optional, new):** if an issue needs DOM tests (notifications stacking, focus trap), add `@testing-library/react` + `jsdom` per file through `// @vitest-environment jsdom`. Keep the default env Node.
 - Locale parity test ([`06`](06-ux-screens.md#i18n)). Shop catalog asset test (#12).
 
+## Store composition
+
+`src/store/useGameStore.ts` is the single public hook; it composes focused slices from `src/store/slices/`:
+
+| Slice | Owns |
+| --- | --- |
+| `runSlice.ts` | Weekly loop, career lifecycle (new career / setup / endless), perk drafts, Decompress, player name |
+| `careerSlice.ts` | Job market, applications, Job Tasks, promotions, Conversion Offers |
+| `learningSlice.ts` | Course enrollment, Final Project work and rewards |
+| `shopSlice.ts` | Buying, reselling and consuming items |
+| `metaSlice.ts` | Cross-run meta: language, themes, storage warning |
+| `uiSlice.ts` | Ephemeral UI state (`lastWeekRecap`, perk draft modal) |
+
+Rules: components import only `useGameStore`; a new action goes in the slice that owns its state; every transition result is written through `toThemeUnlockPatch(...)` + `notifyThemeUnlocks(...)` (`src/store/slices/shared.ts`) so theme unlocks stay in one place; slice files stay under ~300 lines.
+
 ## Tech debt (fold into the issues that touch the area, or the cleanup issue)
 
 | Item | Where |
 | --- | --- |
-| `useGameStore.ts` is 960+ lines; split into slices (run, career/job, learning, shop, meta/settings, ui) behind the same hook API | `src/store/` |
-| Stale interfaces: `Game`, `GameSummary`, `Player.acquaintancesIds/friendsIds`, TODO comments for Projects/Relationships/Investments | `gameEngine/interfaces/` |
-| `playerStatsFunctions.ts` has two overlapping helpers (TODO) | `gameEngine/` |
 | `data/jobs.ts` generator helpers (TODO) | `data/` |
-| `generateNewJobTask` store action unused? (verify) | store |
 | `NavItem` reads theme colours inline instead of tokens | `NavBar.tsx` |
 | Stale docs (`PROJECT_OVERVIEW`, `GAMEPLAY_MECHANICS`, `TECHNICAL_ARCHITECTURE`, 4 THEME docs, archived `PROJECT_ROADMAP`) disagree with the code | `docs/` |
 | `src/routeTree.gen.ts` shows as locally modified (generated file); decide whether it is committed and keep it consistent | root |
-| `finalProjectGeneration.ts` still contains DevOps/GameDev project data even though those tracks were cut | `gameEngine/` |
 
 ## Release
 

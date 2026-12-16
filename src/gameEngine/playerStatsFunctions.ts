@@ -1,33 +1,34 @@
-const calculateUpdatedMainStat = (
-  mainStat: number,
-  cost = 0,
-  recovery = 0,
-): number => {
-  return mainStat - cost + recovery;
-}; // This function will be used before updating the player's stats in order to check if the action that would lead to the update can be performed or not. Otherwise the update would happen regardless if the player's current stats are sufficient or not.
+export interface MainStatUpdate {
+  /** Energy or Focus spent by the action. Negative values are ignored. */
+  cost?: number;
+  /** Energy or Focus restored by the action. Negative values are ignored. */
+  recovery?: number;
+  /** When present the result is clamped into `0..max`; omit it to read the raw change. */
+  max?: number;
+}
 
-// TODO: Simplify these two functions into one by just giving the stat to update instead of the player object.
-const updatedPlayerMainStat = (
+/**
+ * Applies a cost and/or recovery to a main stat (Energy or Focus).
+ *
+ * Omit `max` to get the unclamped result, which is how callers check whether an
+ * action is affordable (`updateMainStat(current, { cost }) < 0`). Passing `max`
+ * clamps into `0..max` for the actual update.
+ */
+export function updateMainStat(
   currentMainStat: number,
-  maxMainStat: number,
-  cost = 0,
-  recovery = 0,
-): number => {
+  update: MainStatUpdate = {},
+): number {
+  const cost = Math.max(0, update.cost ?? 0);
+  const recovery = Math.max(0, update.recovery ?? 0);
+
   if (cost === 0 && recovery === 0) return currentMainStat;
-  if (cost < 0) cost = 0;
-  if (recovery < 0) recovery = 0;
-  const updatedMainStat = Math.max(
-    Math.min(
-      calculateUpdatedMainStat(currentMainStat, cost, recovery),
-      maxMainStat,
-    ),
-    0,
-  );
-  return updatedMainStat;
-};
 
-const clampStatValue = (value: number, maxValue: number): number => {
+  const nextMainStat = currentMainStat - cost + recovery;
+  return typeof update.max === "number"
+    ? clampStatValue(nextMainStat, update.max)
+    : nextMainStat;
+}
+
+export function clampStatValue(value: number, maxValue: number): number {
   return Math.max(0, Math.min(value, maxValue));
-};
-
-export { calculateUpdatedMainStat, updatedPlayerMainStat, clampStatValue };
+}
