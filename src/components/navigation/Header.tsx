@@ -20,6 +20,7 @@ import { useRef, useState } from "react";
 import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
+import { AnimatedNumber } from "../motion/AnimatedNumber";
 
 const Header = () => {
   const { t } = useTranslation(["common", "perks", "errors"]);
@@ -126,13 +127,11 @@ const Header = () => {
 
           <div className="text-xp flex items-center justify-between gap-2 text-sm font-semibold">
             <span>
-              {t("common.lv")}.{player.level}
+              {t("common.lv")}.<AnimatedNumber value={player.level} />
             </span>
             <span>
-              XP {player.currentXp}
-              <span className="text-xp">
-                /{getXpForNextLevel(player.level)}
-              </span>
+              XP <AnimatedNumber value={player.currentXp} />
+              <span className="text-xp">/{getXpForNextLevel(player.level)}</span>
             </span>
           </div>
           <ProgressBar
@@ -160,11 +159,14 @@ const Header = () => {
               player.money < 0 ? "text-error" : "text-money"
             }`}
           >
-            <span>
-              {player.money < 0
-                ? `-$${Math.abs(player.money)}`
-                : `$${player.money}`}
-            </span>
+            <AnimatedNumber
+              value={player.money}
+              formatter={(value) =>
+                value < 0
+                  ? `-$${Math.abs(Math.round(value)).toLocaleString()}`
+                  : `$${Math.round(value).toLocaleString()}`
+              }
+            />
           </div>
           <div className="flex items-center gap-1.5 text-xs font-medium">
             {weeklySalary > 0 && (
@@ -177,7 +179,8 @@ const Header = () => {
           <div className="text-text-muted flex items-center gap-1 text-sm">
             <CalendarClock className="h-4 w-4" />
             <span>
-              {t("common.week")} {currentWeek}
+              {t("common.week")}{" "}
+              <AnimatedNumber value={currentWeek} />
             </span>
           </div>
         </div>
