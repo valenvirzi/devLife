@@ -131,6 +131,14 @@ export function getStreakBonus(streak: number): number {
   );
 }
 
+/** Heat tier of the streak chip: 0 none, then 1-3 at streak 3, 5 and 10. */
+export function getStreakHeatTier(streak: number): 0 | 1 | 2 | 3 {
+  if (streak >= STREAK_ACHIEVEMENT_AT) return 3;
+  if (streak >= STREAK_XP_BURST_AT) return 2;
+  if (streak >= 3) return 1;
+  return 0;
+}
+
 export interface BonusProgressInput {
   baseProgress: number;
   grade: MinigameGrade;

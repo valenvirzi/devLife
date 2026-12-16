@@ -12,6 +12,7 @@ import enErrors from "../locales/en/errors.json";
 import enShop from "../locales/en/shop.json";
 import enPerks from "../locales/en/perks.json";
 import enCareer from "../locales/en/career.json";
+import enMinigames from "../locales/en/minigames.json";
 
 import esCommon from "../locales/es/common.json";
 import esJobs from "../locales/es/jobs.json";
@@ -23,6 +24,7 @@ import esErrors from "../locales/es/errors.json";
 import esShop from "../locales/es/shop.json";
 import esPerks from "../locales/es/perks.json";
 import esCareer from "../locales/es/career.json";
+import esMinigames from "../locales/es/minigames.json";
 import {
   GAME_STORAGE_KEY,
   parseStoredEnvelope,
@@ -41,6 +43,7 @@ const resources = {
     shop: enShop,
     perks: enPerks,
     career: enCareer,
+    minigames: enMinigames,
   },
   es: {
     common: esCommon,
@@ -53,6 +56,7 @@ const resources = {
     shop: esShop,
     perks: esPerks,
     career: esCareer,
+    minigames: esMinigames,
   },
 };
 
@@ -96,6 +100,7 @@ i18n
       "shop",
       "perks",
       "career",
+      "minigames",
     ],
     defaultNS: "common",
     interpolation: {

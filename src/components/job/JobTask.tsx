@@ -15,6 +15,7 @@ import { getTaskSessionsLeft } from "../../gameEngine/workSessions";
 import { AnimatedNumber } from "../motion/AnimatedNumber";
 import { Pressable } from "../motion/Pressable";
 import { useSuccessPulse } from "../motion/useSuccessPulse";
+import FocusButton from "../minigames/FocusButton";
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
 import { useFeedbackAnchor } from "../../feedback/useFeedbackAnchor";
 
@@ -174,6 +175,7 @@ const JobTask = ({ task }: JobTaskProps) => {
             </Pressable>
           )}
         </div>
+        {!isComplete && <FocusButton context="jobTask" />}
         {workSummary && (
           <span className="text-text-muted text-xs" aria-live="polite">
             {workSummary}

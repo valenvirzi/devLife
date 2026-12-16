@@ -10,6 +10,7 @@ import {
   getFocusCost,
   getFocusedSessionAvailability,
   getStreakBonus,
+  getStreakHeatTier,
   gradeFromPerformance,
   gradePerformance,
   resolveFocusedSession,
@@ -149,6 +150,12 @@ describe("streak", () => {
   it("tracks the best streak", () => {
     expect(updateStreak(2, 7, "B").bestStreak).toBe(7);
     expect(updateStreak(7, 7, "B").bestStreak).toBe(8);
+  });
+});
+
+describe("streak heat", () => {
+  it("has tiers at 3, 5 and 10", () => {
+    expect([0, 2, 3, 4, 5, 9, 10, 25].map(getStreakHeatTier)).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
   });
 });
 

@@ -1,0 +1,67 @@
+{
+  "focusButton": "Focus",
+  "focusSession": "Focused Session",
+  "focusCost": "{{energy}} Energy + {{focus}} Focus",
+  "focusHint": "Play a short round for bonus progress. Costs extra Focus, more if you fail.",
+  "streak": "Focus Streak {{count}}",
+  "streakTitle": "{{count}} B-or-better rounds in a row: +{{bonus}}% bonus progress",
+  "reason": {
+    "notEnoughEnergy": "Needs {{cost}} Energy",
+    "notEnoughFocus": "Needs {{cost}} Focus"
+  },
+  "host": {
+    "dialogLabel": "Focused Session",
+    "rules": "How to play",
+    "start": "Start",
+    "cancel": "Cancel",
+    "leave": "Leave (counts as F)",
+    "countdown": "Starting in {{count}}",
+    "go": "Go!",
+    "timeLeft": "Time left",
+    "extendedTime": "Extended time is on: +50% time, best grade A.",
+    "tapAssist": "Tap assist is on: hold the button to auto-tap, best grade B.",
+    "noMinigames": "No minigames are available yet.",
+    "close": "Close",
+    "error": "This session could not be completed.",
+    "continue": "Continue"
+  },
+  "results": {
+    "title": "Round result",
+    "grade": "Grade {{grade}}",
+    "score": "Score {{score}}%",
+    "base": "Base progress",
+    "bonus": "Bonus progress",
+    "streakBonus": "Includes +{{percent}}% streak bonus",
+    "streakUp": "Focus Streak {{count}}",
+    "streakReset": "Focus Streak lost",
+    "streakNone": "No streak yet",
+    "focusSpent": "-{{count}} Focus",
+    "xpBurst": "Streak burst: +{{count}} XP",
+    "streakMilestone": "Streak milestone reached!",
+    "newBest": "New personal best",
+    "progress": "Progress",
+    "left": "You left early: grade F.",
+    "grades": {
+      "S": "Flawless",
+      "A": "Great",
+      "B": "Good",
+      "C": "Shaky",
+      "F": "Failed"
+    }
+  },
+  "settings": {
+    "title": "Minigames",
+    "enabled": "Minigames",
+    "enabledHint": "Show the Focus button on Tasks and Final Projects. Plain Work always stays available.",
+    "extendedTime": "Extended time",
+    "extendedTimeHint": "+50% round time. The best grade you can earn is A.",
+    "tapAssist": "Tap assist",
+    "tapAssistHint": "Hold to auto-tap in mashing games. The best grade you can earn is B."
+  },
+  "debugTap": {
+    "title": "Debug Tap",
+    "rules": "Developer test round. Tap the button until the bar fills.",
+    "tap": "Tap",
+    "taps": "{{count}} / {{target}}"
+  }
+}
