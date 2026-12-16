@@ -371,7 +371,7 @@ describe("evaluatePromotionReadiness and requestPromotion", () => {
 
     expect(denied.cooldownWeeks).toBe(PROMOTION_COOLDOWN_WEEKS);
     expect(denied.state.promotionCooldownWeeks).toBe(4);
-    expect(denied.state.currentJob?.seniorityLevel).toBe("jr");
+    expect(denied.state.currentJob?.seniorityLevel).toBe("Junior");
 
     const blockedRetry = requestPromotion(denied.state, () => 0);
     expect(blockedRetry.ok).toBe(false);
