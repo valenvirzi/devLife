@@ -165,6 +165,10 @@ export function createInitialRunState(
   const startImmediately = options?.startImmediately ?? false;
   const backgroundId = options?.backgroundId ?? "";
   const timedUpkeeps = getBackgroundTimedUpkeeps(backgroundId);
+  const player = applyBackgroundToPlayer(
+    createInitialPlayer(options?.playerName),
+    backgroundId,
+  );
 
   return {
     isFirstTime: !startImmediately,
@@ -179,10 +183,7 @@ export function createInitialRunState(
     promotionsEarned: 0,
     activeScorecard: null,
     hasRecordedRunScorecard: false,
-    player: applyBackgroundToPlayer(
-      createInitialPlayer(options?.playerName),
-      backgroundId,
-    ),
+    player,
     currentWeek: 0,
     currentJobSearchTries: 0,
     currentJob: null,
@@ -216,6 +217,14 @@ export function createInitialRunState(
       decompressCount: 0,
       consumablesUsed: 0,
       companiesWorked: [],
+      startingSkills: {
+        programmingSkills: player.programmingSkills,
+        softSkills: player.softSkills,
+        learningSkills: player.learningSkills,
+        specializations: { ...player.skills.specializations },
+        languages: { ...player.skills.languages },
+        frameworks: { ...player.skills.frameworks },
+      },
     },
   };
 }

@@ -320,5 +320,35 @@
       "equipNow": "Equip now",
       "later": "Later"
     }
+  },
+  "profile": {
+    "editNameAria": "Edit player name",
+    "weekBadge": "Week {{week}}",
+    "xpProgress": "{{current}} / {{max}} XP",
+    "claimUpgrade": "Draft Perk ({{count}})",
+    "coreStatsHeading": "Core Stats",
+    "skillsHeading": "Skills",
+    "skillDeltaThisRun": "+{{delta}} this run",
+    "skillDeltaNegative": "{{delta}} this run",
+    "skillGroups": {
+      "specializations": "Specializations",
+      "languages": "Languages",
+      "frameworks": "Frameworks"
+    },
+    "runStatsHeading": "Run Stats",
+    "runStats": {
+      "tasksCompleted": "Tasks",
+      "coursesCompleted": "Courses",
+      "promotionsEarned": "Promotions",
+      "minigameRounds": "Focused Sessions",
+      "minigameGrades": "Minigame Grades",
+      "bestStreak": "Best streak: {{count}}",
+      "noMinigamesYet": "No Focused Sessions played yet."
+    },
+    "achievementsPreview": {
+      "heading": "Achievements",
+      "unlockedCount": "{{unlocked}} / {{total}} unlocked",
+      "viewAll": "View all"
+    }
   }
 }

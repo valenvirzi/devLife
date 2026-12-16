@@ -320,5 +320,35 @@
       "equipNow": "Equipar ahora",
       "later": "Más tarde"
     }
+  },
+  "profile": {
+    "editNameAria": "Editar nombre del jugador",
+    "weekBadge": "Semana {{week}}",
+    "xpProgress": "{{current}} / {{max}} XP",
+    "claimUpgrade": "Elegir Perk ({{count}})",
+    "coreStatsHeading": "Estadísticas Base",
+    "skillsHeading": "Habilidades",
+    "skillDeltaThisRun": "+{{delta}} esta carrera",
+    "skillDeltaNegative": "{{delta}} esta carrera",
+    "skillGroups": {
+      "specializations": "Especializaciones",
+      "languages": "Lenguajes",
+      "frameworks": "Frameworks"
+    },
+    "runStatsHeading": "Estadísticas de la Carrera",
+    "runStats": {
+      "tasksCompleted": "Tareas",
+      "coursesCompleted": "Cursos",
+      "promotionsEarned": "Ascensos",
+      "minigameRounds": "Sesiones Enfocadas",
+      "minigameGrades": "Notas de Minijuegos",
+      "bestStreak": "Mejor racha: {{count}}",
+      "noMinigamesYet": "Aún no jugaste Sesiones Enfocadas."
+    },
+    "achievementsPreview": {
+      "heading": "Logros",
+      "unlockedCount": "{{unlocked}} / {{total}} desbloqueados",
+      "viewAll": "Ver todos"
+    }
   }
 }

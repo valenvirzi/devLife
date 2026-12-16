@@ -66,10 +66,18 @@ describe("createInitialRunState", () => {
     expect(run.runLog).toEqual([]);
     expect(run.scheduledEvents).toEqual([]);
     expect(run.timedUpkeeps).toEqual([]);
-    expect(run.stats).toEqual({
+    expect(run.stats).toMatchObject({
       decompressCount: 0,
       consumablesUsed: 0,
       companiesWorked: [],
+      startingSkills: {
+        programmingSkills: run.player.programmingSkills,
+        softSkills: run.player.softSkills,
+        learningSkills: run.player.learningSkills,
+        specializations: run.player.skills.specializations,
+        languages: run.player.skills.languages,
+        frameworks: run.player.skills.frameworks,
+      },
     });
 
     const meta = createInitialMetaState();
