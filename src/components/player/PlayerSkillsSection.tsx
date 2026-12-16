@@ -20,7 +20,13 @@ const PlayerSkillsSection = () => {
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold">{t("profile.skillsHeading")}</h2>
-        <span className="text-text-muted font-mono text-[11px]">
+        <span
+          className="text-text-muted font-mono text-[11px]"
+          title={t("profile.skillTiersHint", {
+            defaultValue: "Skill tier milestones (25, 50, 75, 100)",
+          })}
+        >
+          {t("profile.skillTiersLabel", { defaultValue: "Tiers:" })}{" "}
           {TIER_MARKS.join(" · ")}
         </span>
       </div>

@@ -246,6 +246,16 @@ const NavBar = () => {
             <FastForward className="relative left-[1px] h-9 w-9" />
           </motion.span>
         </button>
+        {!isDisabled && (
+          <span
+            aria-hidden="true"
+            className="text-text-muted pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 text-[11px] font-medium whitespace-nowrap"
+          >
+            {t("common:navigation.fab.holdFastHint", {
+              defaultValue: "Hold: fast",
+            })}
+          </span>
+        )}
       </ul>
       {reasonText && (
         <span id={reasonId} className="sr-only">

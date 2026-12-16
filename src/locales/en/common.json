@@ -10,6 +10,7 @@
     "fab": {
       "unspentBadge": "⚡ {{count}} unspent",
       "unspentAria": "{{count}} Energy unspent",
+      "holdFastHint": "Hold: fast",
       "reason": {
         "runEnded": "This run has ended",
         "scorecard": "Read your Career Scorecard first",
@@ -383,6 +384,8 @@
     "claimUpgrade": "Draft Perk ({{count}})",
     "coreStatsHeading": "Core Stats",
     "skillsHeading": "Skills",
+    "skillTiersLabel": "Tiers:",
+    "skillTiersHint": "Skill tier milestones (25, 50, 75, 100)",
     "skillDeltaThisRun": "+{{delta}} this run",
     "skillDeltaNegative": "{{delta}} this run",
     "skillGroups": {

@@ -10,6 +10,7 @@
     "fab": {
       "unspentBadge": "⚡ {{count}} sin usar",
       "unspentAria": "{{count}} de Energía sin usar",
+      "holdFastHint": "Mantener: rápido",
       "reason": {
         "runEnded": "La partida ha terminado",
         "scorecard": "Primero revisa el resumen de tu carrera",
@@ -383,6 +384,8 @@
     "claimUpgrade": "Elegir Perk ({{count}})",
     "coreStatsHeading": "Estadísticas Base",
     "skillsHeading": "Habilidades",
+    "skillTiersLabel": "Niveles:",
+    "skillTiersHint": "Hitos de nivel de habilidad (25, 50, 75, 100)",
     "skillDeltaThisRun": "+{{delta}} esta carrera",
     "skillDeltaNegative": "{{delta}} esta carrera",
     "skillGroups": {

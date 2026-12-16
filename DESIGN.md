@@ -48,6 +48,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.02em"
+  micro:
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.02em"
 rounded:
   button: "8px"
   input: "8px"
@@ -160,6 +166,7 @@ A dark-first slate foundation anchored by electric cobalt actions and distinct, 
 - **Title** (`600`, `1rem`, line-height `1.35`): List item titles, **Course** names, and **Perk** names.
 - **Body** (`400`, `0.875rem`, line-height `1.5`): Event descriptions, status readouts, and standard UI copy.
 - **Label** (`600`, `0.75rem`, line-height `1.2`, tracking `0.02em`): Stat tags, badges, pill labels, and bottom navigation captions.
+- **Micro** (`600`, `0.6875rem` / `11px`, line-height `1.2`, tracking `0.02em`): Dense mobile counter pills, skill tier marks, and compact badge captions.
 
 ## Layout
 
