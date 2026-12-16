@@ -15,4 +15,8 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 22:10 · #49 · issue/49-i18n-completeness · #64 · merged · Wave 2 U9 merged; main tests (489+7 todo)+build green
 2026-12-15 22:10 · #20 · issue/20-feedback-event-layer · — · dispatched · Wave 3 F5 via GitHub Copilot
 2026-12-15 22:10 · #21 · issue/21-skill-growth-from-doing · — · dispatched · Wave 3 C1 via GitHub Copilot
+2026-12-15 22:26 · #20 · issue/20-feedback-event-layer · #66 · merged · Wave 3 F5 merged; main tests (492+7 todo)+build green
+2026-12-15 22:26 · #21 · issue/21-skill-growth-from-doing · #67 · merged · Wave 3 C1 merged (wired skillGained to F5 bus); main tests (495+7 todo)+build green
+2026-12-15 22:27 · #19 · issue/19-motion-foundation · — · dispatched · Wave 4 F4 via GitHub Copilot
+2026-12-15 22:27 · #22 · issue/22-work-sessions-crunch · — · dispatched · Wave 4 C2 via GitHub Copilot
 
