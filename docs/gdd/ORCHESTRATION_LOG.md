@@ -69,3 +69,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 
 2026-12-16 01:31 · #38 · issue/38-backgrounds-modifiers · — · dispatched · Wave 12 P2 via antigravity/claude-sonnet-5-5 (thought_level: low)
 2026-12-16 01:31 · #44 · issue/44-courses-track-view · — · dispatched · Wave 13 U4 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-16 01:42 · #44 · issue/44-courses-track-view · #89 · merged · Wave 13 U4 merged (CourseTrackView + recommendCourses); main tests (47 files, 892+4 todo)+lint+build green
+2026-12-16 01:42 · #41 · issue/41-header-nav-polish · — · dispatched · Wave 13 U1 via antigravity/claude-sonnet-5-5 (thought_level: low)
