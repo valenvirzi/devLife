@@ -70,6 +70,8 @@ export type WorkTaskActionResult =
       critBonus: number;
       energySpent: number;
       isCompleted: boolean;
+      sessionsCompleted: number;
+      critSessions: number;
     }
   | { success: false; error: string };
 
@@ -82,6 +84,8 @@ export type WorkProjectActionResult =
       critBonus: number;
       energySpent: number;
       isCompleted: boolean;
+      sessionsCompleted: number;
+      critSessions: number;
     }
   | { success: false; error: string };
 

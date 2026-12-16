@@ -13,6 +13,10 @@ import {
 import { addExpToPlayer } from "./playerExpFunctions";
 import { increasePlayerSkills } from "./playerSkillsFunctions";
 import { updateMainStat } from "./playerStatsFunctions";
+import {
+  getFinalProjectSessionProgress,
+  getFinalProjectSessionsLeft,
+} from "./workSessions";
 
 export const COURSE_EXPIRY_FOCUS_PENALTY = 10;
 
@@ -126,6 +130,8 @@ export type WorkOnFinalProjectResult<
       wasCritical: boolean;
       critBonus: number;
       isCompleted: boolean;
+      sessionsCompleted: number;
+      critSessions: number;
     }
   | {
       ok: false;
@@ -157,6 +163,7 @@ export function workOnCourseFinalProject<T extends CareerRunState>(
   state: T,
   bonusProgress = 0,
   rng: () => number = Math.random,
+  sessionCount = 1,
 ): WorkOnFinalProjectResult<T> {
   const { currentCourse, currentCourseFinalProject, player } = state;
 
@@ -179,43 +186,107 @@ export function workOnCourseFinalProject<T extends CareerRunState>(
     return { ok: false, error: "notEnoughEnergy" };
   }
 
-  const baseProgress = player.learningSkills;
-  const { wasCritical, critBonus } = rollLuckyBreakCrit(
-    player,
-    baseProgress,
-    rng,
-  );
-  const safeBonus = Math.max(0, bonusProgress) + critBonus;
-  const nextProgress = Math.min(
-    currentCourseFinalProject.requiredProgress,
-    currentCourseFinalProject.currentProgress + baseProgress + safeBonus,
-  );
-  const nextEnergy = updateMainStat(player.currentEnergy, {
-    cost: energyCost,
-    max: player.energyMax,
-  });
-  const isCompleted = nextProgress >= currentCourseFinalProject.requiredProgress;
+  const requestedSessions = Math.max(0, Math.floor(sessionCount));
+  const affordableSessions =
+    energyCost > 0
+      ? Math.floor(player.currentEnergy / energyCost)
+      : requestedSessions;
+  const sessionsToRun = Math.min(requestedSessions, affordableSessions);
 
-  return {
-    ok: true,
-    state: {
-      ...state,
+  let nextState = state;
+  let totalProgressAdded = 0;
+  let totalBonusProgress = 0;
+  let totalCritBonus = 0;
+  let sessionsCompleted = 0;
+  let critSessions = 0;
+  let isCompleted = false;
+
+  for (let session = 0; session < sessionsToRun; session += 1) {
+    const currentProject = nextState.currentCourseFinalProject;
+    if (!currentProject || currentProject.currentProgress >= currentProject.requiredProgress) {
+      break;
+    }
+    if (nextState.player.currentEnergy < energyCost) break;
+
+    const baseProgress = getFinalProjectSessionProgress(
+      nextState.player,
+      nextState.currentCourse!,
+    );
+    const { wasCritical, critBonus } = rollLuckyBreakCrit(
+      nextState.player,
+      baseProgress,
+      rng,
+    );
+    const safeBonus = Math.max(0, bonusProgress) + critBonus;
+    const nextProgress = Math.min(
+      currentProject.requiredProgress,
+      currentProject.currentProgress + baseProgress + safeBonus,
+    );
+    const nextEnergy = updateMainStat(nextState.player.currentEnergy, {
+      cost: energyCost,
+      max: nextState.player.energyMax,
+    });
+
+    totalProgressAdded += nextProgress - currentProject.currentProgress;
+    totalBonusProgress += Math.max(0, bonusProgress);
+    totalCritBonus += critBonus;
+    sessionsCompleted += 1;
+    if (wasCritical) critSessions += 1;
+    isCompleted = nextProgress >= currentProject.requiredProgress;
+
+    nextState = {
+      ...nextState,
       player: {
-        ...player,
+        ...nextState.player,
         currentEnergy: nextEnergy,
       },
       currentCourseFinalProject: {
-        ...currentCourseFinalProject,
+        ...currentProject,
         currentProgress: nextProgress,
       },
-    },
-    energySpent: player.currentEnergy - nextEnergy,
-    progressAdded: nextProgress - currentCourseFinalProject.currentProgress,
-    bonusProgressApplied: safeBonus,
-    wasCritical,
-    critBonus,
+    };
+    if (isCompleted) break;
+  }
+
+  return {
+    ok: true,
+    state: nextState,
+    energySpent: player.currentEnergy - nextState.player.currentEnergy,
+    progressAdded: totalProgressAdded,
+    bonusProgressApplied: totalBonusProgress,
+    wasCritical: critSessions > 0,
+    critBonus: totalCritBonus,
     isCompleted,
+    sessionsCompleted,
+    critSessions,
   };
+}
+
+export function crunchCourseFinalProject<T extends CareerRunState>(
+  state: T,
+  bonusProgress = 0,
+  rng: () => number = Math.random,
+): WorkOnFinalProjectResult<T> {
+  if (!state.currentCourse || !state.currentCourseFinalProject) {
+    return workOnCourseFinalProject(state, bonusProgress, rng, 1);
+  }
+  const cost = getEffectiveWorkEnergyCost(
+    state.player,
+    state.currentCourse.statImpact.energy,
+  );
+  const affordableSessions =
+    cost > 0 ? Math.floor(state.player.currentEnergy / cost) : 0;
+  const sessionsLeft = getFinalProjectSessionsLeft(
+    state.player,
+    state.currentCourse,
+    state.currentCourseFinalProject,
+  );
+  return workOnCourseFinalProject(
+    state,
+    bonusProgress,
+    rng,
+    Math.max(1, Math.min(affordableSessions, sessionsLeft)),
+  );
 }
 
 export function claimCourseFinalProjectRewards<T extends CareerRunState>(

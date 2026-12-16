@@ -4,6 +4,7 @@ import {
   dropCurrentCourse as dropCurrentCourseTransition,
   enrollInCourse as enrollInCourseTransition,
   workOnCourseFinalProject as workOnCourseFinalProjectTransition,
+  crunchCourseFinalProject as crunchCourseFinalProjectTransition,
 } from "../../gameEngine/courseEngine";
 import { checkImmediateCareerGoalVictory } from "../../gameEngine/careerLifecycle";
 import type {
@@ -24,6 +25,9 @@ export interface LearningSlice {
   enrollInCourse: (course: Course) => ActionResult;
   dropCurrentCourse: () => ActionResult;
   addProgressToCurrentCourseFinalProject: (
+    bonusProgress?: number,
+  ) => WorkProjectActionResult;
+  crunchCurrentCourseFinalProject: (
     bonusProgress?: number,
   ) => WorkProjectActionResult;
   claimCompletedCourseRewards: () => ClaimCourseActionResult;
@@ -88,6 +92,39 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
       critBonus: result.critBonus,
       energySpent: result.energySpent,
       isCompleted: result.isCompleted,
+      sessionsCompleted: result.sessionsCompleted,
+      critSessions: result.critSessions,
+    };
+  },
+
+  crunchCurrentCourseFinalProject: (
+    bonusProgress = 0,
+  ): WorkProjectActionResult => {
+    const result = crunchCourseFinalProjectTransition(get(), bonusProgress);
+    if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
+      return { success: false, error: result.error };
+    }
+    set({
+      player: result.state.player,
+      currentCourseFinalProject: result.state.currentCourseFinalProject,
+    });
+    if (result.wasCritical) {
+      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: "course-final-project" }]);
+    }
+    if (result.isCompleted) {
+      emitFeedback([{ type: "taskComplete" }]);
+    }
+    return {
+      success: true,
+      progressAdded: result.progressAdded,
+      bonusProgressApplied: result.bonusProgressApplied,
+      wasCritical: result.wasCritical,
+      critBonus: result.critBonus,
+      energySpent: result.energySpent,
+      isCompleted: result.isCompleted,
+      sessionsCompleted: result.sessionsCompleted,
+      critSessions: result.critSessions,
     };
   },
 

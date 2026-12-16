@@ -11,6 +11,7 @@ import {
   declineConversionOffer as declineConversionOfferTransition,
   requestPromotion as requestPromotionTransition,
   workOnJobTask as workOnJobTaskTransition,
+  crunchJobTask as crunchJobTaskTransition,
 } from "../../gameEngine/jobEngine";
 import { checkImmediateCareerGoalVictory } from "../../gameEngine/careerLifecycle";
 import { getMaxAvailableJobsAmountPossible } from "../../gameEngine/getMaxAvailableJobsAmountPossible";
@@ -40,6 +41,7 @@ export interface CareerSlice {
   toggleBookmarkJob: (jobId: string) => ActionResult;
   quitJob: () => ActionResult;
   addProgressToCurrentJobTask: (bonusProgress?: number) => WorkTaskActionResult;
+  crunchCurrentJobTask: (bonusProgress?: number) => WorkTaskActionResult;
   claimJobTaskRewards: () => ClaimTaskActionResult;
   requestPromotion: () => RequestPromotionActionResult;
   acceptConversionOffer: () => ConversionActionResult;
@@ -206,6 +208,37 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       critBonus: result.critBonus,
       energySpent: result.energySpent,
       isCompleted: result.isCompleted,
+      sessionsCompleted: result.sessionsCompleted,
+      critSessions: result.critSessions,
+    };
+  },
+
+  crunchCurrentJobTask: (bonusProgress = 0): WorkTaskActionResult => {
+    const result = crunchJobTaskTransition(get(), bonusProgress);
+    if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
+      return { success: false, error: result.error };
+    }
+    set({
+      player: result.state.player,
+      currentJobTask: result.state.currentJobTask,
+    });
+    if (result.wasCritical) {
+      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: "current-job-task" }]);
+    }
+    if (result.isCompleted) {
+      emitFeedback([{ type: "taskComplete" }]);
+    }
+    return {
+      success: true,
+      progressAdded: result.progressAdded,
+      bonusProgress: result.bonusProgress,
+      wasCritical: result.wasCritical,
+      critBonus: result.critBonus,
+      energySpent: result.energySpent,
+      isCompleted: result.isCompleted,
+      sessionsCompleted: result.sessionsCompleted,
+      critSessions: result.critSessions,
     };
   },
 
