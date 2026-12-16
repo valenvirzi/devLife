@@ -15,9 +15,12 @@ import {
   getEligibleRandomEvents,
   getRandomEventById,
   getRandomEventTriggerChance,
+  isRandomEventChoiceAvailable,
   resolveRandomEventChoice,
   rollRandomEventForWeek,
+  selectWeightedRandomEvent,
 } from "./randomEvents";
+import { migratePersistedState, PERSISTENCE_VERSION } from "./persistence";
 
 function makeJob(overrides: Partial<Job> = {}): Job {
   return {
@@ -54,9 +57,8 @@ function makeCourse(overrides: Partial<Course> = {}): Course {
 }
 
 describe("RANDOM_EVENTS_DECK", () => {
-  it("contains 12 to 15 distinct two-choice dev-life Random Events with unique IDs and lookup support", () => {
-    expect(RANDOM_EVENTS_DECK.length).toBeGreaterThanOrEqual(12);
-    expect(RANDOM_EVENTS_DECK.length).toBeLessThanOrEqual(15);
+  it("contains at least 36 distinct dev-life Random Events with unique IDs, chains, rarity, and 2-or-3 choices", () => {
+    expect(RANDOM_EVENTS_DECK.length).toBeGreaterThanOrEqual(36);
 
     const ids = RANDOM_EVENTS_DECK.map((event) => event.id);
     expect(new Set(ids).size).toBe(RANDOM_EVENTS_DECK.length);
@@ -75,13 +77,32 @@ describe("RANDOM_EVENTS_DECK", () => {
 
     expect(getRandomEventById("non_existent_event")).toBeUndefined();
 
+    let chainFollowUpCount = 0;
+    let mysteriousCount = 0;
+    let thirdChoiceCount = 0;
+
     for (const event of RANDOM_EVENTS_DECK) {
-      expect(event.choices).toHaveLength(2);
+      expect(event.choices.length).toBeGreaterThanOrEqual(2);
+      expect(event.choices.length).toBeLessThanOrEqual(3);
       expect(event.choices[0].id).toBe("a");
       expect(event.choices[1].id).toBe("b");
+      if (event.choices.length === 3) {
+        expect(event.choices[2].id).toBe("c");
+        thirdChoiceCount += 1;
+      }
+      if (event.isChainFollowUp) {
+        chainFollowUpCount += 1;
+      }
+      if (event.isMysterious) {
+        mysteriousCount += 1;
+      }
       expect(event.titleKey).toMatch(/^events:deck\./);
       expect(event.promptKey).toMatch(/^events:deck\./);
     }
+
+    expect(chainFollowUpCount).toBeGreaterThanOrEqual(3);
+    expect(mysteriousCount).toBeGreaterThanOrEqual(1);
+    expect(thirdChoiceCount).toBeGreaterThanOrEqual(3);
   });
 });
 
@@ -298,8 +319,17 @@ describe("rollRandomEventForWeek", () => {
 
   it("excludes events in recentEventIds and caps recentEventIds to the history window", () => {
     const run = createInitialRunState();
+    run.currentWeek = 40;
+    run.currentJob = makeJob({ seniorityLevel: "Mid-Level" });
+    run.currentCourse = makeCourse();
+    run.player.currentFocus = 50;
+    run.player.money = 500;
+
     const eligible = getEligibleRandomEvents(run);
-    const blockedIds = eligible.slice(0, RECENT_EVENT_HISTORY_SIZE).map((e) => e.id);
+    expect(eligible.length).toBeGreaterThan(RECENT_EVENT_HISTORY_SIZE);
+    const blockedIds = eligible
+      .slice(0, RECENT_EVENT_HISTORY_SIZE)
+      .map((e) => e.id);
 
     run.randomEvents = {
       weeksSinceLastEvent: MAX_WEEKS_BETWEEN_EVENTS - 1,
@@ -307,7 +337,7 @@ describe("rollRandomEventForWeek", () => {
       pendingEvent: null,
     };
 
-    const rolled = rollRandomEventForWeek(run, 10, () => 0);
+    const rolled = rollRandomEventForWeek(run, 41, () => 0);
     expect(rolled.triggeredEvent).not.toBeNull();
     expect(blockedIds).not.toContain(rolled.triggeredEvent!.id);
     expect(rolled.randomEvents.recentEventIds).toHaveLength(
@@ -316,6 +346,166 @@ describe("rollRandomEventForWeek", () => {
     expect(rolled.randomEvents.recentEventIds[0]).toBe(
       rolled.triggeredEvent!.id,
     );
+  });
+
+  it("weights rarity selection so common > uncommon > rare", () => {
+    const common = getRandomEventById("weekend_hackathon")!;
+    const uncommon = getRandomEventById("open_source_spotlight")!;
+    const rare = getRandomEventById("manager_comp_checkin")!;
+    const candidates = [common, uncommon, rare];
+
+    const counts: Record<string, number> = {
+      [common.id]: 0,
+      [uncommon.id]: 0,
+      [rare.id]: 0,
+    };
+
+    const samples = 1000;
+    for (let i = 0; i < samples; i++) {
+      const picked = selectWeightedRandomEvent(candidates, () => i / samples);
+      counts[picked.id] += 1;
+    }
+
+    expect(counts[common.id]).toBeGreaterThan(counts[uncommon.id]);
+    expect(counts[uncommon.id]).toBeGreaterThan(counts[rare.id]);
+    expect(counts[rare.id]).toBeGreaterThan(0);
+  });
+
+  it("gates events by stage (maxWeek, maxMoney, minSeniority, maxSeniority) and excludes chain follow-ups from normal rolls", () => {
+    const earlyRun = createInitialRunState();
+    earlyRun.currentWeek = 5;
+    earlyRun.player.money = 200;
+    const earlyIds = getEligibleRandomEvents(earlyRun).map((e) => e.id);
+    expect(earlyIds).toContain("ramen_budget_week");
+    expect(earlyIds).not.toContain("exec_roadmap_pitch");
+    expect(earlyIds).not.toContain("chain_side_project_launch");
+
+    const lateRun = createInitialRunState();
+    lateRun.currentWeek = 120;
+    lateRun.player.money = 5000;
+    lateRun.currentJob = makeJob({ seniorityLevel: "Senior" });
+    const lateIds = getEligibleRandomEvents(lateRun).map((e) => e.id);
+    expect(lateIds).not.toContain("ramen_budget_week");
+    expect(lateIds).not.toContain("first_pr_nitpicks");
+    expect(lateIds).toContain("exec_roadmap_pitch");
+    expect(lateIds).toContain("mentee_promotion_prep");
+    expect(lateIds).not.toContain("chain_side_project_launch");
+  });
+
+  it("schedules chain follow-up events on choice resolution, fires them when due, and survives save/reload persistence", () => {
+    const state = createInitialRunState();
+    state.currentWeek = 20;
+    state.randomEvents.pendingEvent = {
+      eventId: "chain_side_project_spark",
+      triggeredWeek: 20,
+    };
+
+    const resolved = resolveRandomEventChoice(state, "a", () => 0.5);
+    expect(resolved.ok).toBe(true);
+    if (!resolved.ok) return;
+
+    expect(resolved.summary.scheduledEventId).toBe("chain_side_project_launch");
+    expect(resolved.summary.scheduledDueWeek).toBe(24);
+    expect(resolved.state.scheduledEvents).toEqual([
+      { eventId: "chain_side_project_launch", dueWeek: 24 },
+    ]);
+
+    // Simulate save + reload through persistence migration
+    const serialized = JSON.parse(JSON.stringify(resolved.state));
+    const reloaded = migratePersistedState(serialized, PERSISTENCE_VERSION);
+    expect(reloaded.scheduledEvents).toEqual([
+      { eventId: "chain_side_project_launch", dueWeek: 24 },
+    ]);
+
+    // Week 23: not due yet
+    const week23Roll = rollRandomEventForWeek(reloaded, 23, () => 0.99);
+    expect(week23Roll.triggeredEvent).toBeNull();
+    expect(week23Roll.scheduledEvents).toHaveLength(1);
+
+    // Week 24: fires automatically and clears from scheduledEvents
+    const week24Roll = rollRandomEventForWeek(reloaded, 24, () => 0.99);
+    expect(week24Roll.triggeredEvent?.id).toBe("chain_side_project_launch");
+    expect(week24Roll.scheduledEvents).toEqual([]);
+    expect(week24Roll.randomEvents.pendingEvent).toEqual({
+      eventId: "chain_side_project_launch",
+      triggeredWeek: 24,
+    });
+  });
+
+  it("enforces stat requirements on optional third choices", () => {
+    const event = getRandomEventById("manager_comp_checkin")!;
+    const choiceC = event.choices[2]!;
+    expect(choiceC.requirement).toEqual({ stat: "softSkills", min: 40 });
+
+    const state = createInitialRunState();
+    state.currentJob = makeJob({ salary: 1000 });
+    state.player.softSkills = 20;
+    state.randomEvents.pendingEvent = {
+      eventId: "manager_comp_checkin",
+      triggeredWeek: 30,
+    };
+
+    expect(isRandomEventChoiceAvailable(state, choiceC)).toBe(false);
+    const lockedResult = resolveRandomEventChoice(state, "c", () => 0.5);
+    expect(lockedResult).toEqual({ ok: false, error: "choice_locked" });
+
+    state.player.softSkills = 45;
+    expect(isRandomEventChoiceAvailable(state, choiceC)).toBe(true);
+    const unlockedResult = resolveRandomEventChoice(state, "c", () => 0.5);
+    expect(unlockedResult.ok).toBe(true);
+    if (!unlockedResult.ok) return;
+    expect(unlockedResult.summary.salaryRaiseAmount).toBe(80);
+  });
+
+  it("keeps repeated events at <= 15% at p50 across 200-Week runs", () => {
+    const repeatRates: number[] = [];
+
+    for (let runIdx = 0; runIdx < 50; runIdx++) {
+      let seed = (runIdx + 1) * 7919;
+      const rng = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      };
+
+      const state = createInitialRunState();
+      const seenIds: string[] = [];
+
+      for (let week = 1; week <= 200; week++) {
+        state.currentWeek = week;
+        if (week === 6) {
+          state.currentJob = makeJob({ seniorityLevel: "Junior" });
+        } else if (week === 40) {
+          state.currentJob = makeJob({ seniorityLevel: "Mid-Level" });
+          state.player.money = 1000;
+        } else if (week === 90) {
+          state.currentJob = makeJob({ seniorityLevel: "Senior" });
+          state.player.money = 3000;
+        }
+        state.player.currentFocus = week % 5 === 0 ? 55 : 85;
+
+        const rolled = rollRandomEventForWeek(state, week, rng);
+        state.randomEvents = rolled.randomEvents;
+        state.scheduledEvents = rolled.scheduledEvents;
+
+        if (rolled.triggeredEvent) {
+          seenIds.push(rolled.triggeredEvent.id);
+          const resolved = resolveRandomEventChoice(state, "a", rng);
+          if (resolved.ok) {
+            state.randomEvents = resolved.state.randomEvents;
+            state.scheduledEvents = resolved.state.scheduledEvents;
+          }
+        }
+      }
+
+      const uniqueCount = new Set(seenIds).size;
+      const repeatRate =
+        seenIds.length > 0 ? (seenIds.length - uniqueCount) / seenIds.length : 0;
+      repeatRates.push(repeatRate);
+    }
+
+    repeatRates.sort((a, b) => a - b);
+    const p50 = repeatRates[Math.floor(repeatRates.length / 2)];
+    expect(p50).toBeLessThanOrEqual(0.15);
   });
 });
 
@@ -538,8 +728,14 @@ describe("events i18n parity", () => {
         expect(entry.title.trim().length).toBeGreaterThan(0);
         expect(entry.prompt.trim().length).toBeGreaterThan(0);
 
-        for (const choiceId of ["a", "b"] as const) {
-          const choiceEntry = entry.choices[choiceId];
+        for (const choice of event.choices) {
+          const choiceEntry = (
+            entry.choices as Record<
+              string,
+              { label: string; preview: string; outcome: string }
+            >
+          )[choice.id];
+          expect(choiceEntry).toBeDefined();
           expect(choiceEntry.label.trim().length).toBeGreaterThan(0);
           expect(choiceEntry.preview.trim().length).toBeGreaterThan(0);
           expect(choiceEntry.outcome.trim().length).toBeGreaterThan(0);
