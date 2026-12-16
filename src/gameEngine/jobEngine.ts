@@ -754,12 +754,16 @@ export function processWeeklyJobTick<T extends CareerRunState>(
 
     if (tenure > 0 && tenure % WEEKLY_GROWTH_INTERVAL_WEEKS === 0) {
       const nextSpecializations = { ...nextPlayer.skills.specializations };
+      const frontEndRequirement =
+        nextJob.requirements.specializations?.frontEnd ?? 0;
+      const backEndRequirement =
+        nextJob.requirements.specializations?.backEnd ?? 0;
       const trackSpecialization =
-        (nextJob.requirements.specializations?.frontEnd ?? 0) > 0
-          ? "frontEnd"
-          : (nextJob.requirements.specializations?.backEnd ?? 0) > 0
+        frontEndRequirement > 0 || backEndRequirement > 0
+          ? backEndRequirement > frontEndRequirement
             ? "backEnd"
-            : null;
+            : "frontEnd"
+          : null;
 
       if (trackSpecialization) {
         nextSpecializations[trackSpecialization] =
