@@ -100,5 +100,16 @@
     "locked": "¡Bloqueado!",
     "typePlaceholder": "Escribe una palabra que cae...",
     "tapHint": "Toca solo palabras reales de esta tecnología. Evita errores y señuelos (o pulsa una tecla para escribir)."
+  },
+  "commitMatch": {
+    "title": "Emparejar Commits",
+    "rules": "Recuerda cada símbolo de commit. Desliza a la derecha (o →) si la nueva carta coincide con la anterior, a la izquierda (o ←) si es distinta.",
+    "boardLabel": "Tablero de cartas de Emparejar Commits",
+    "scoreLabel": "Puntaje",
+    "combo": "x{{multiplier}}",
+    "same": "Igual",
+    "different": "Distinta",
+    "memoriseHint": "Memoriza este commit...",
+    "compareHint": "¿Igual a la anterior?"
   }
 }

@@ -100,5 +100,16 @@
     "locked": "Locked!",
     "typePlaceholder": "Type any falling keyword...",
     "tapHint": "Tap real keywords for this tech. Avoid typos and decoys (or press any key to type)."
+  },
+  "commitMatch": {
+    "title": "Commit Match",
+    "rules": "Remember each commit symbol. Swipe right (or →) if the new card matches the previous one, left (or ←) if it's different.",
+    "boardLabel": "Commit Match card board",
+    "scoreLabel": "Score",
+    "combo": "x{{multiplier}}",
+    "same": "Same",
+    "different": "Different",
+    "memoriseHint": "Memorise this commit...",
+    "compareHint": "Same as previous?"
   }
 }

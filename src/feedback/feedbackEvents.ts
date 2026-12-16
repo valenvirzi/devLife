@@ -48,7 +48,7 @@ export type FeedbackEvent =
   | {
       type: "minigameAction";
       minigameId: string;
-      action: "squash" | "decoyTap" | "escape";
+      action: "squash" | "decoyTap" | "escape" | "match" | "mismatch";
     }
   | { type: "weekAdvanced"; week: number }
   | { type: "skillGained"; skill: string; amount: number }

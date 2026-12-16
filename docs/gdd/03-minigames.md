@@ -11,7 +11,7 @@ Decision record: [ADR-0005](../adr/0005-minigames-as-optional-focused-sessions.m
 | [Bug Squash](#bug-squash) | — | Tap bugs crawling along code lines, avoid friendly decoys | Job Task | 12–18 s | **v1** |
 | [Word Rain](#word-rain) | Word Rain | Code words fall; type any visible word to clear it | Final Project | 15–20 s | **v1** `[live]` (replaces the earlier "Typing Sprint") |
 | [Spot the Bug](#spot-the-bug) | "Find Luigi" | Find the one bug in a crowd of moving lookalike icons | Job Task, Final Project | 15 s | **v1** |
-| [Commit Match](#commit-match) | Lumosity-style swipe | Swipe right if the card matches the previous one, left if not | Job Task, Final Project | 20 s | **v1** |
+| [Commit Match](#commit-match) | Lumosity-style swipe | Swipe right if the card matches the previous one, left if not | Job Task, Final Project | 20 s | **v1** `[live]` |
 | [Keyword Guess](#keyword-guess) | Wordle | Guess the course-tech keyword with letter hints | Final Project | ≤ 60 s | **v1** |
 | [Deploy Mash](#deploy-mash) | Click Spammer | Mash to fill the deploy bar | Job Task | 8–10 s | **v1** |
 | Precision Bar | Precision Bar | Tap when a sweeping marker is in the target zone; several hits, speeding up, centre = bonus | — | 10–15 s | [backlog](#post-launch-backlog) |
@@ -125,7 +125,7 @@ src/data/codeVocabulary.ts // keywords, answers, valid guesses and symbols per c
 - `performance = clamp(bugsFound / targetForDifficulty, 0, 1)`; target is about 5–7 rounds by difficulty.
 - Icon sets are original SVGs that use theme tokens.
 
-## Commit Match
+## Commit Match `[live]`
 
 *Job Task + Final Project pools.* Memory-speed matching: a card with a code symbol (a language logo glyph, an operator like `=>`, a bracket pair, a git icon) appears in the centre. From the second card on, **swipe right** (or →) if it is the same as the *previous* card, **left** (or ←) if not. Cards come as fast as the player answers, for 20 s. Correct answers build a combo multiplier on score. Wrong answers break it with a short shake.
 
