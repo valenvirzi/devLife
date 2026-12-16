@@ -281,6 +281,7 @@ export function advanceWeek<T extends CareerRunState>(
   const nextState: T = {
     ...trackedState,
     randomEvents: eventRoll.randomEvents,
+    scheduledEvents: eventRoll.scheduledEvents,
   };
   const recap: WeekRecap = {
     week: nextWeek,
