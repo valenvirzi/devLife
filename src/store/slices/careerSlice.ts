@@ -14,6 +14,7 @@ import {
   crunchJobTask as crunchJobTaskTransition,
 } from "../../gameEngine/jobEngine";
 import { checkImmediateCareerGoalVictory } from "../../gameEngine/careerLifecycle";
+import { appendRunLogEntry, createJobEndedLog } from "../../gameEngine/runLog";
 import { getMaxAvailableJobsAmountPossible } from "../../gameEngine/getMaxAvailableJobsAmountPossible";
 import { lookForJobs } from "../../gameEngine/jobsGeneration";
 import type {
@@ -181,6 +182,14 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
         ...state.player,
         currentJobTenure: undefined,
       },
+      runLog: appendRunLogEntry(
+        state.runLog,
+        createJobEndedLog(state.currentWeek, {
+          company: state.currentJob.company,
+          seniority: state.currentJob.seniorityLevel,
+          reason: "quit",
+        }),
+      ),
     });
     emitFeedback([{ type: "jobQuit" }]);
     return { success: true };

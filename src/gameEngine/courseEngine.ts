@@ -14,6 +14,7 @@ import {
 import { addExpToPlayer } from "./playerExpFunctions";
 import { increasePlayerSkills } from "./playerSkillsFunctions";
 import { updateMainStat } from "./playerStatsFunctions";
+import { appendRunLogEntry, createCourseCompletedLog } from "./runLog";
 import {
   getFinalProjectSessionProgress,
   getFinalProjectSessionsLeft,
@@ -349,6 +350,13 @@ export function claimCourseFinalProjectRewards<T extends CareerRunState>(
       },
       currentCourse: null,
       currentCourseFinalProject: null,
+      runLog: appendRunLogEntry(
+        state.runLog,
+        createCourseCompletedLog(state.currentWeek, {
+          courseTitle: currentCourse.titlePrefix,
+          courseId: currentCourse.id,
+        }),
+      ),
     },
     completedCourse: currentCourse,
     rewardExp,

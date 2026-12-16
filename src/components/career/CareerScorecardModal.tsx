@@ -6,12 +6,16 @@ import {
   CalendarClock,
   CheckSquare,
   DollarSign,
+  Flame,
+  Gamepad2,
   GraduationCap,
+  History,
   Infinity as InfinityIcon,
   RotateCcw,
   Sparkles,
   TrendingUp,
   Trophy,
+  UserCheck,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -26,6 +30,7 @@ import { Modal } from "../modals";
 import { AnimatedNumber } from "../motion/AnimatedNumber";
 import { useReducedMotion } from "../motion/useReducedMotion";
 import { Confetti } from "../reveal/Confetti";
+import { RunLogTimeline } from "./RunLogTimeline";
 
 /** GDD 05 · Tier 4 finale: the grade slams in, then the rows count up one by one. */
 const GRADE_DELAY_S = 0.1;
@@ -279,6 +284,67 @@ const CareerScorecardModal = () => {
           </div>
         )}
 
+        {/* Background, Modifiers & Minigame Stats (optional schema v2 fields) */}
+        {(activeScorecard.backgroundId ||
+          (activeScorecard.activeModifiers &&
+            activeScorecard.activeModifiers.length > 0) ||
+          (activeScorecard.minigameStats &&
+            activeScorecard.minigameStats.rounds > 0)) && (
+          <div className="ui-surface flex flex-col gap-2 p-2.5 text-xs">
+            {activeScorecard.backgroundId && (
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-text-muted inline-flex items-center gap-1 font-medium">
+                  <UserCheck className="h-3.5 w-3.5" />
+                  {t("career:scorecard.metrics.background")}
+                </span>
+                <span className="text-text font-semibold">
+                  {t(`career:backgrounds.${activeScorecard.backgroundId}`, {
+                    defaultValue: formatPerkIdFallback(
+                      activeScorecard.backgroundId,
+                    ),
+                  })}
+                </span>
+              </div>
+            )}
+            {activeScorecard.activeModifiers &&
+              activeScorecard.activeModifiers.length > 0 && (
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="text-text-muted inline-flex items-center gap-1 font-medium">
+                    <Flame className="text-warning h-3.5 w-3.5" />
+                    {t("career:scorecard.metrics.modifiers")}
+                  </span>
+                  <div className="flex flex-wrap gap-1">
+                    {activeScorecard.activeModifiers.map((modId) => (
+                      <span
+                        key={modId}
+                        className="border-warning/40 bg-warning/10 text-warning rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+                      >
+                        {t(`career:modifiers.${modId}`, {
+                          defaultValue: formatPerkIdFallback(modId),
+                        })}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            {activeScorecard.minigameStats &&
+              activeScorecard.minigameStats.rounds > 0 && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-text-muted inline-flex items-center gap-1 font-medium">
+                    <Gamepad2 className="text-accent h-3.5 w-3.5" />
+                    {t("career:scorecard.metrics.minigames")}
+                  </span>
+                  <span className="text-text font-semibold">
+                    {t("career:scorecard.metrics.minigamesSummary", {
+                      rounds: activeScorecard.minigameStats.rounds,
+                      bestStreak: activeScorecard.minigameStats.bestStreak,
+                    })}
+                  </span>
+                </div>
+              )}
+          </div>
+        )}
+
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 gap-2 text-xs">
           <MetricCell
@@ -429,6 +495,20 @@ const CareerScorecardModal = () => {
             </span>
           )}
         </MetricCell>
+
+        {/* Run Log Timeline */}
+        {activeScorecard.runLog && activeScorecard.runLog.length > 0 && (
+          <MetricCell
+            index={8}
+            className="ui-surface flex flex-col gap-2 p-3 text-xs"
+          >
+            <span className="text-text-muted flex items-center gap-1 font-semibold uppercase">
+              <History className="text-accent h-3.5 w-3.5" />
+              {t("career:runLog.title")} ({activeScorecard.runLog.length})
+            </span>
+            <RunLogTimeline entries={activeScorecard.runLog} />
+          </MetricCell>
+        )}
 
         {/* Actions */}
         <div className="flex flex-col gap-2 pt-1 sm:flex-row">

@@ -2,6 +2,7 @@ import { COMPANIES } from "../data/companies";
 import { JOB_TEMPLATES, type JobTemplate } from "../data/jobs";
 import { roundUpToNearestMultiple } from "../utils/roundAuxFunctions";
 import { getSeniorityRank, updateRunPeakMetrics } from "./careerLifecycle";
+import { appendRunLogEntry, createEventChoiceLog } from "./runLog";
 import type { CareerRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
 import type { ScheduledEvent } from "./interfaces/Persistence";
@@ -1547,6 +1548,13 @@ export function resolveRandomEventChoice<T extends CareerRunState>(
         ...state.randomEvents,
         pendingEvent: null,
       },
+      runLog: appendRunLogEntry(
+        state.runLog,
+        createEventChoiceLog(state.currentWeek, {
+          eventId: eventDef.id,
+          choiceId,
+        }),
+      ),
     },
     nextCurrentJob,
   );

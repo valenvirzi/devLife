@@ -22,6 +22,7 @@ import {
 import { clampStatValue } from "./playerStatsFunctions";
 import { bumpRunStat } from "./runStats";
 import { rollRandomEventForWeek } from "./randomEvents";
+import { appendRunLogEntries, createWarningLog } from "./runLog";
 import {
   calculateWeeklyExpenseBreakdown,
   calculateWeeklyExpenses,
@@ -198,7 +199,9 @@ export function advanceWeek<T extends CareerRunState>(
   const isBurnoutDefeat =
     nextConsecutiveZeroFocusWeeks >= BURNOUT_ZERO_FOCUS_LIMIT;
 
+  const warningLogs = [];
   if (nextFocus === 0 && !isBurnoutDefeat) {
+    warningLogs.push(createWarningLog(nextWeek, "burnout"));
     alerts.push({
       id: "focus_depleted",
       severity: "warning",
@@ -219,6 +222,9 @@ export function advanceWeek<T extends CareerRunState>(
   const isBankruptcyDefeat = isInsolvencyDefeat || isDebtGraceDefeat;
 
   if (nextMoney < 0 && !isBankruptcyDefeat) {
+    if (nextConsecutiveDebtWeeks === 1) {
+      warningLogs.push(createWarningLog(nextWeek, "bankruptcy"));
+    }
     alerts.push({
       id: "negative_balance",
       severity: "warning",
@@ -256,6 +262,9 @@ export function advanceWeek<T extends CareerRunState>(
     stats: nextStats,
     consecutiveZeroFocusWeeks: nextConsecutiveZeroFocusWeeks,
     consecutiveDebtWeeks: nextConsecutiveDebtWeeks,
+    ...(warningLogs.length > 0
+      ? { runLog: appendRunLogEntries(postTickState.runLog, warningLogs) }
+      : {}),
   };
 
   let triggeredOutcome: CareerOutcome | null = null;

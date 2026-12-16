@@ -9,6 +9,7 @@ import type {
   PerkStatModifiers,
 } from "./interfaces/Perk";
 import type { Player } from "./interfaces/Player";
+import { appendRunLogEntry, createPerkTakenLog } from "./runLog";
 import { clampStatValue } from "./playerStatsFunctions";
 
 export const PERK_DRAFT_SIZE = 3;
@@ -835,6 +836,13 @@ export function selectPerk<T extends CareerRunState>(
       player: nextPlayer,
       pendingPerkDraft: null,
       perkDraftRerolled: false,
+      runLog: appendRunLogEntry(
+        state.runLog,
+        createPerkTakenLog(state.currentWeek, {
+          perkId: perk.id,
+          stacks: currentStacks + 1,
+        }),
+      ),
     },
   };
 }

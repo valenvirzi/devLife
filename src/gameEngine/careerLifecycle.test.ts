@@ -28,6 +28,7 @@ import {
   BURNOUT_ZERO_FOCUS_LIMIT,
   CAREER_GOALS,
   CAREER_HORIZON_WEEKS,
+  getPersonalBestsByGoal,
   FINANCIAL_FREEDOM_TARGET_MONEY,
   POLYGLOT_TARGET_SKILL,
   appendScorecardToHistory,
@@ -939,5 +940,105 @@ describe("Career Goal milestone and pace", () => {
     expect(estimateGoalWeeksRemaining(run)).toBeNull();
     run.player.money = FINANCIAL_FREEDOM_TARGET_MONEY / 2;
     expect(estimateGoalWeeksRemaining(run)).toBe(50);
+  });
+});
+
+describe("Scorecard v2 fields & Personal Bests per Goal", () => {
+  it("stores backgroundId, activeModifiers, minigameStats, and runLog on finalized scorecards", () => {
+    const run = createInitialRunState({
+      playerName: "Ada",
+      careerGoalId: "climb_to_lead",
+      startImmediately: true,
+    });
+    run.backgroundId = "bootcamp_grad";
+    run.activeModifiers = ["inflation", "recession"];
+    run.minigameStats = {
+      rounds: 12,
+      grades: { S: 5, A: 4, B: 2, C: 1, F: 0 },
+      bestStreak: 6,
+    };
+    run.runLog = [
+      { week: 2, type: "job_started", company: "Boogle", seniority: "Intern", title: "FE Intern" },
+      { week: 34, type: "promotion", company: "Boogle", seniority: "Junior", salaryRaise: 120 },
+    ];
+
+    const scorecard = buildCareerScorecard(run, "goal_achieved", {
+      completedAt: "2026-12-16T00:00:00.000Z",
+    });
+
+    expect(scorecard.backgroundId).toBe("bootcamp_grad");
+    expect(scorecard.activeModifiers).toEqual(["inflation", "recession"]);
+    expect(scorecard.minigameStats).toEqual({
+      rounds: 12,
+      grades: { S: 5, A: 4, B: 2, C: 1, F: 0 },
+      bestStreak: 6,
+    });
+    expect(scorecard.runLog).toHaveLength(2);
+    expect(scorecard.runLog?.[1]).toMatchObject({ week: 34, type: "promotion" });
+  });
+
+  it("computes personal bests per Career Goal and handles legacy history entries without optional fields", () => {
+    const legacyEntry = {
+      id: "legacy-1",
+      playerName: "OldPlayer",
+      completedAt: "2026-01-01T00:00:00.000Z",
+      outcome: "burnout" as const,
+      grade: "C" as const,
+      weeksPlayed: 45,
+      peakSeniority: "Junior",
+      netWorth: 1200,
+      highestLevel: 3,
+      tasksCompleted: 8,
+      coursesCompleted: 2,
+    };
+
+    const bests = getPersonalBestsByGoal([
+      legacyEntry,
+      {
+        ...legacyEntry,
+        id: "run-lead-1",
+        careerGoalId: "climb_to_lead",
+        outcome: "goal_achieved",
+        grade: "A",
+        weeksPlayed: 180,
+        netWorth: 15000,
+      },
+      {
+        ...legacyEntry,
+        id: "run-lead-2",
+        careerGoalId: "climb_to_lead",
+        outcome: "goal_achieved",
+        grade: "S",
+        weeksPlayed: 145,
+        netWorth: 30000,
+      },
+      {
+        ...legacyEntry,
+        id: "run-ff-1",
+        careerGoalId: "financial_freedom",
+        outcome: "burnout",
+        grade: "B",
+        weeksPlayed: 90,
+        netWorth: 20000,
+      },
+    ]);
+
+    expect(bests.climb_to_lead).toEqual({
+      goalId: "climb_to_lead",
+      bestGrade: "S",
+      fastestWinWeeks: 145,
+      totalRuns: 2,
+      victories: 2,
+      bestNetWorth: 30000,
+    });
+    expect(bests.financial_freedom).toEqual({
+      goalId: "financial_freedom",
+      bestGrade: "B",
+      fastestWinWeeks: null,
+      totalRuns: 1,
+      victories: 0,
+      bestNetWorth: 20000,
+    });
+    expect(bests.full_stack_polyglot).toBeUndefined();
   });
 });

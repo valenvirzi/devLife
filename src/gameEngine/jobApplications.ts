@@ -1,4 +1,5 @@
 import { updateRunPeakMetrics } from "./careerLifecycle";
+import { appendRunLogEntry, createJobStartedLog } from "./runLog";
 import type { CareerRunState } from "./initialRun";
 import type { Job } from "./interfaces/Job";
 import type { RunStats } from "./interfaces/Persistence";
@@ -350,6 +351,14 @@ export function acceptJobOffer<T extends CareerRunState>(
       pendingConversionOffer: null,
       stats: trackAcceptedJob(state, cleanJob),
       availableJobs: state.availableJobs.filter((offer) => offer.id !== jobId),
+      runLog: appendRunLogEntry(
+        state.runLog,
+        createJobStartedLog(state.currentWeek, {
+          company: cleanJob.company,
+          seniority: cleanJob.seniorityLevel,
+          title: cleanJob.title,
+        }),
+      ),
     },
     cleanJob,
   );

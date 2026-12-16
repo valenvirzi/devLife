@@ -10,7 +10,9 @@
     "goalSectionHint": "Completa tu meta antes de tiempo o alcanza el Horizonte de Carrera de 520 Semanas para recibir tu Boleta de Carrera.",
     "baselineSummary": "Base: 18 años · $250 · 100 Energía y Cognición · $40/sem gastos",
     "startButton": "Iniciar Carrera",
-    "selectedBadge": "Seleccionada"
+    "selectedBadge": "Seleccionada",
+    "goalPersonalBestWin": "Récord: Nota {{grade}} · Victoria más rápida: Semana {{weeks}}",
+    "goalPersonalBestGrade": "Récord: Nota {{grade}}"
   },
   "goals": {
     "climb_to_lead": {
@@ -73,6 +75,10 @@
       "tasksCompleted": "Tareas Completadas",
       "coursesCompleted": "Cursos Completados",
       "careerGoal": "Meta de Carrera",
+      "background": "Trasfondo",
+      "modifiers": "Modificadores de Desafío",
+      "minigames": "Sesiones Enfocadas",
+      "minigamesSummary": "{{rounds}} rondas · Mejor racha {{bestStreak}}",
       "perksTitle": "Perks Activos",
       "noPerks": "No se adquirieron Perks en esta carrera."
     },
@@ -90,6 +96,9 @@
     "victories": "Victorias",
     "bestGrade": "Mejor Nota",
     "bestRunTitle": "Mejor Carrera Destacada",
+    "personalBestsTitle": "Récords por Meta",
+    "fastestWinLabel": "Victoria más rápida: Semana {{weeks}}",
+    "noWinYet": "Sin victoria aún",
     "highestNetWorth": "Mejor Patrimonio",
     "weeksLabel": "{{weeks}} sem",
     "tasksLabel": "{{count}} tareas",
@@ -99,6 +108,25 @@
       "career_horizon": "Horizonte de Carrera",
       "burnout": "Burnout",
       "bankruptcy": "Bancarrota"
+    }
+  },
+  "runLog": {
+    "title": "Línea de Tiempo",
+    "empty": "No hay hitos registrados para esta carrera.",
+    "weekPrefix": "Semana {{week}}",
+    "entries": {
+      "job_started": "Ingresó a {{company}} como {{seniority}} ({{title}})",
+      "job_ended_quit": "Renunció a {{company}}",
+      "job_ended_fired": "Despedido de {{company}}",
+      "job_ended_contract": "Contrato finalizado en {{company}}",
+      "promotion": "Ascendido a {{seniority}} en {{company}}",
+      "promotion_conversion": "Convertido a {{seniority}} en {{company}}",
+      "course_completed": "Curso completado: {{course}}",
+      "event_choice": "{{event}} — eligió \"{{choice}}\"",
+      "perk_taken": "Perk elegido: {{perk}}",
+      "perk_taken_stacked": "Perk elegido: {{perk}} (×{{stacks}})",
+      "warning_burnout": "Alerta de Burnout (0 Cognición)",
+      "warning_bankruptcy": "Alerta de deuda (saldo negativo)"
     }
   },
   "seniorities": {
