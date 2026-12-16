@@ -21,30 +21,36 @@ function makeJob(
     company: "Acme",
     description: "Build things",
     seniorityLevel: "Junior",
-    jobType: "full-time",
     salary: 200,
+    salaryModifier: 1,
+    otherApplicants: 0,
     isRemote: true,
     requirements: {
-      programmingSkills: 10,
-      softSkills: 5,
-      experience: 0,
-      skills: { languages: {}, frameworks: {}, specializations: {} },
+      minExperience: 0,
+      minProgrammingSkills: 10,
+      languages: {},
+      frameworks: {},
+      specializations: {},
     },
-    statImpact: { learningSkills: 1, softSkills: 1, focus: focusStress, ...statImpact },
+    statImpact: {
+      energy: 0,
+      learningSkills: 1,
+      softSkills: 1,
+      focus: focusStress,
+      ...statImpact,
+    },
     ...rest,
   };
 }
 
 function makeTask(overrides: Partial<Task> = {}): Task {
   return {
-    id: "task-1",
     name: "Fix bug",
-    description: "Fix it",
     difficulty: 1,
     duration: 2,
     requiredProgress: 100,
     currentProgress: 20,
-    energyCost: 15,
+    costPerProgress: 10,
     rewardExp: 50,
     ...overrides,
   };
@@ -54,13 +60,14 @@ function makeCourse(overrides: Partial<Course> = {}): Course {
   return {
     id: "course-1",
     titlePrefix: "JS 101",
-    description: "Learn JS",
     cost: 0,
     duration: 2,
     difficulty: 1,
     category: "languages",
-    techKey: "javascript",
-    statImpact: { javascript: 10 },
+    tech: "javascript",
+    statImpact: { energy: 15 },
+    skillImpact: { languages: { javascript: 10 } },
+    rewardExp: 50,
     ...overrides,
   };
 }
@@ -68,13 +75,11 @@ function makeCourse(overrides: Partial<Course> = {}): Course {
 function makeFinalProject(overrides: Partial<FinalProject> = {}): FinalProject {
   return {
     id: "fp-1",
-    name: "JS App",
+    title: "JS App",
     description: "Build an app",
     difficulty: 1,
     requiredProgress: 100,
     currentProgress: 30,
-    energyCost: 15,
-    rewardExp: 60,
     ...overrides,
   };
 }
@@ -107,7 +112,7 @@ function assertMatchesAdvanceWeek(state: CareerRunState) {
 
 describe("projectNextWeek", () => {
   it("matches advanceWeek on a standard unemployed week", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const state: CareerRunState = {
       ...base,
       player: {
@@ -125,7 +130,7 @@ describe("projectNextWeek", () => {
   });
 
   it("matches advanceWeek when employed with job stress and timed upkeep", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const state: CareerRunState = {
       ...base,
       currentJob: makeJob({ salary: 300, focusStress: 20 }),
@@ -145,7 +150,7 @@ describe("projectNextWeek", () => {
   });
 
   it("projects course deadline expiry penalty and matches advanceWeek", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const state: CareerRunState = {
       ...base,
       currentCourse: makeCourse({ duration: 1 }),
@@ -162,7 +167,7 @@ describe("projectNextWeek", () => {
   });
 
   it("projects job task deadline expiry penalty and firing risk on 3rd strike", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const state: CareerRunState = {
       ...base,
       currentJob: makeJob({ focusStress: 20 }),
@@ -182,7 +187,7 @@ describe("projectNextWeek", () => {
   });
 
   it("projects both course and job task expiring in the same week", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const state: CareerRunState = {
       ...base,
       currentJob: makeJob({ focusStress: 20 }),
@@ -204,7 +209,7 @@ describe("projectNextWeek", () => {
   });
 
   it("flags burnout warning on first week hitting 0 Focus and defeat on second", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const warningState: CareerRunState = {
       ...base,
       currentJob: makeJob({ focusStress: 30 }),
@@ -230,7 +235,7 @@ describe("projectNextWeek", () => {
   });
 
   it("flags debt warning when cash goes negative and defeat on bankruptcy", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const warningState: CareerRunState = {
       ...base,
       player: {
@@ -255,7 +260,7 @@ describe("projectNextWeek", () => {
   });
 
   it("flags debt defeat immediately when cash drops below insolvency floor", () => {
-    const base = createInitialRunState("Dev", "climb-to-lead");
+    const base = createInitialRunState({ playerName: "Dev", careerGoalId: "climb_to_lead" });
     const state: CareerRunState = {
       ...base,
       player: {

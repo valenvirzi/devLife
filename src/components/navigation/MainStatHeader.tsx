@@ -13,6 +13,14 @@ interface MainStatHeaderProps {
   max: number;
   recovery: number;
   stress?: number;
+  /** Next-Week projected value for the bar marker. */
+  projected?: number;
+  /** Net projected delta (includes deadline penalties). */
+  projectedDelta?: number;
+  /** Highlights the bar with a danger hatch (e.g. Burnout risk). */
+  dangerHatch?: boolean;
+  /** Accessible meter label including forecast/danger state. */
+  ariaLabel?: string;
   /** Floater anchor for this stat (FEEDBACK_ANCHORS.energy or .focus). */
   anchorId: string;
   /** Jump to the value with no tween (fast advance). */
@@ -28,31 +36,44 @@ export default function MainStatHeader({
   max,
   recovery,
   stress = 0,
+  projected,
+  projectedDelta,
+  dangerHatch = false,
+  ariaLabel,
   anchorId,
   instant = false,
 }: MainStatHeaderProps) {
   const { t } = useTranslation();
   const barAnchorRef = useFeedbackAnchor<HTMLDivElement>(anchorId);
-  const netRate = recovery - stress;
+  const netRate = projectedDelta ?? recovery - stress;
   const formattedRate = netRate >= 0 ? `+${netRate}` : `${netRate}`;
   const rateColorClass =
-    netRate < 0
+    dangerHatch || netRate < 0
       ? "text-error"
       : stress > 0 && netRate === 0
         ? "text-warning"
         : "";
+  const effectiveBorder = dangerHatch ? "border-error" : border;
 
   return (
     <div className="flex items-center gap-2 px-5">
       <article
-        className={`${border} flex w-full items-center gap-2 rounded-full border p-1 px-2`}
+        className={`${effectiveBorder} flex w-full items-center gap-2 rounded-full border p-1 px-2`}
       >
         <div className="bg-background flex items-center gap-2 font-semibold">
-          <Icon className={`h-5 w-5 ${text}`} />
+          <Icon className={`h-5 w-5 ${dangerHatch ? "text-error" : text}`} />
         </div>
-        <div ref={barAnchorRef} className="relative flex w-full flex-col">
+        <div
+          ref={barAnchorRef}
+          role="meter"
+          aria-label={ariaLabel}
+          aria-valuemin={0}
+          aria-valuemax={max}
+          aria-valuenow={current}
+          className="relative flex w-full flex-col"
+        >
           <div
-            className={`bg-background absolute top-1.5 z-10 flex h-5.5 items-center gap-0.5 self-end overflow-hidden rounded px-1 text-xs ${border} border`}
+            className={`bg-background absolute top-1.5 z-10 flex h-5.5 items-center gap-0.5 self-end overflow-hidden rounded px-1 text-xs ${effectiveBorder} border`}
           >
             <span className="text-base font-semibold">
               <AnimatedNumber value={current} instant={instant} />
@@ -64,12 +85,14 @@ export default function MainStatHeader({
             height="h-4"
             current={current}
             max={max}
+            projected={projected}
+            dangerHatch={dangerHatch}
             instant={instant}
           />
         </div>
       </article>
       <article
-        className={`${border} relative flex items-center justify-center self-stretch rounded-full border p-1 px-2`}
+        className={`${effectiveBorder} relative flex items-center justify-center self-stretch rounded-full border p-1 px-2`}
         title={stress > 0 ? `+${recovery} - ${stress}` : undefined}
       >
         <div className="flex items-center justify-center text-xs whitespace-nowrap">

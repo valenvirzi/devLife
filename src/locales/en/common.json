@@ -22,7 +22,26 @@
   "header": {
     "levelAria": "Level {{level}}, XP {{xp}} of {{needed}}",
     "energyAria": "Energy {{current}} of {{max}}",
-    "focusAria": "Focus {{current}} of {{max}}"
+    "focusAria": "Focus {{current}} of {{max}}",
+    "energyForecastAria": "Energy {{current}} of {{max}}, next week {{projected}}",
+    "focusForecastAria": "Focus {{current}} of {{max}}, next week {{projected}}",
+    "focusBurnoutAria": "Focus {{current}} of {{max}}, next week 0, Burnout risk",
+    "forecast": {
+      "burnoutWarning": "Burnout risk",
+      "burnoutDefeat": "Burnout next week",
+      "debtWarning": "Debt next week",
+      "debtDefeat": "Bankruptcy next week",
+      "taskExpiring": "Task due",
+      "firingRisk": "Firing risk",
+      "courseExpiring": "Course due",
+      "srBurnoutWarning": "Warning: Focus is projected to reach zero next week, risking Burnout.",
+      "srBurnoutDefeat": "Danger: Focus is projected to stay at zero next week, which will end the run in Burnout.",
+      "srDebtWarning": "Warning: Cash is projected to be negative next week.",
+      "srDebtDefeat": "Danger: Cash is projected to trigger Bankruptcy next week.",
+      "srTaskExpiring": "Warning: Active Job Task deadline expires next week.",
+      "srFiringRisk": "Danger: Missing the Job Task deadline next week will get you fired.",
+      "srCourseExpiring": "Warning: Active Course deadline expires next week."
+    }
   },
   "stats": {
     "energy": "Energy",

@@ -19,8 +19,14 @@ interface CompactHeaderRowProps {
   xpForNextLevel: number;
   money: number;
   week: number;
-  energy: { current: number; max: number };
-  focus: { current: number; max: number };
+  energy: { current: number; max: number; projected?: number };
+  focus: {
+    current: number;
+    max: number;
+    projected?: number;
+    dangerHatch?: boolean;
+  };
+  debtRisk?: boolean;
   pendingUpgrades: number;
   instant: boolean;
   onSettingsTap: () => boolean;
@@ -40,6 +46,7 @@ export default function CompactHeaderRow({
   week,
   energy,
   focus,
+  debtRisk = false,
   pendingUpgrades,
   instant,
   onSettingsTap,
@@ -80,7 +87,7 @@ export default function CompactHeaderRow({
       <div
         ref={moneyAnchorRef}
         className={`shrink-0 text-base font-bold ${
-          money < 0 ? "text-error" : "text-money"
+          money < 0 || debtRisk ? "text-error" : "text-money"
         }`}
       >
         <AnimatedNumber value={money} instant={instant} formatter={formatCash} />
@@ -94,28 +101,52 @@ export default function CompactHeaderRow({
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <CompactStatBar
           anchorId={FEEDBACK_ANCHORS.energy}
-          label={t("common.header.energyAria", {
-            current: energy.current,
-            max: energy.max,
-          })}
+          label={
+            energy.projected !== undefined
+              ? t("header.energyForecastAria", {
+                  current: energy.current,
+                  max: energy.max,
+                  projected: energy.projected,
+                })
+              : t("header.energyAria", {
+                  current: energy.current,
+                  max: energy.max,
+                })
+          }
           icon={Zap}
           text="text-energy-stat"
           color="bg-energy-stat"
           current={energy.current}
           max={energy.max}
+          projected={energy.projected}
           instant={instant}
         />
         <CompactStatBar
           anchorId={FEEDBACK_ANCHORS.focus}
-          label={t("common.header.focusAria", {
-            current: focus.current,
-            max: focus.max,
-          })}
+          label={
+            focus.dangerHatch
+              ? t("header.focusBurnoutAria", {
+                  current: focus.current,
+                  max: focus.max,
+                })
+              : focus.projected !== undefined
+                ? t("header.focusForecastAria", {
+                    current: focus.current,
+                    max: focus.max,
+                    projected: focus.projected,
+                  })
+                : t("header.focusAria", {
+                    current: focus.current,
+                    max: focus.max,
+                  })
+          }
           icon={Brain}
-          text="text-focus-stat"
+          text={focus.dangerHatch ? "text-error" : "text-focus-stat"}
           color="bg-focus-stat"
           current={focus.current}
           max={focus.max}
+          projected={focus.projected}
+          dangerHatch={focus.dangerHatch}
           instant={instant}
         />
       </div>
@@ -131,6 +162,8 @@ interface CompactStatBarProps {
   color: string;
   current: number;
   max: number;
+  projected?: number;
+  dangerHatch?: boolean;
   instant: boolean;
 }
 
@@ -142,6 +175,8 @@ function CompactStatBar({
   color,
   current,
   max,
+  projected,
+  dangerHatch = false,
   instant,
 }: CompactStatBarProps) {
   const anchorRef = useFeedbackAnchor<HTMLDivElement>(anchorId);
@@ -162,6 +197,8 @@ function CompactStatBar({
           height="h-2"
           current={current}
           max={max}
+          projected={projected}
+          dangerHatch={dangerHatch}
           instant={instant}
         />
       </div>

@@ -24,7 +24,8 @@ export type OnboardingHintId =
   | "debt"
   | "missedDeadline"
   | "promotionReady"
-  | "focusedSession";
+  | "focusedSession"
+  | "unspentEnergy";
 
 /** The GDD sequence, in the order the player meets it. */
 export const ONBOARDING_STEPS: readonly OnboardingStepId[] = [
@@ -54,6 +55,7 @@ export const ONBOARDING_HINTS: readonly OnboardingHintId[] = [
   "missedDeadline",
   "promotionReady",
   "focusedSession",
+  "unspentEnergy",
 ];
 
 /** First Focus below this share of max (GDD 06: "first time Focus < 60"). */
@@ -77,7 +79,9 @@ export type OnboardingInput = Pick<
   | "stats"
   | "currentCourse"
 > &
-  Partial<Pick<CareerRunState, "promotionCooldownWeeks">>;
+  Partial<
+    Pick<CareerRunState, "promotionCooldownWeeks" | "currentCourseFinalProject">
+  >;
 
 export type OnboardingPrompt =
   | { kind: "step"; id: OnboardingStepId }
@@ -159,6 +163,21 @@ function isHintTriggered(
     }
     case "focusedSession":
       return state.minigameStats.rounds > 0;
+    case "unspentEnergy": {
+      if (state.player.energyMax <= 0) return false;
+      if (state.player.currentEnergy < state.player.energyMax * 0.5) {
+        return false;
+      }
+      const hasOpenTask =
+        state.currentJobTask !== null &&
+        state.currentJobTask.currentProgress <
+          state.currentJobTask.requiredProgress;
+      const hasOpenProject =
+        state.currentCourseFinalProject != null &&
+        state.currentCourseFinalProject.currentProgress <
+          state.currentCourseFinalProject.requiredProgress;
+      return hasOpenTask || hasOpenProject;
+    }
   }
 }
 
