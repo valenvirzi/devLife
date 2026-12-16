@@ -24,4 +24,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 22:38 · sim · main · — · checkpoint · Post-Wave-4 sim (498 runs): lead 78.9%/57w, fin 42.8%/115w, poly 36.8%/110w; no regressions (C3/C4 rebalance next)
 2026-12-15 22:38 · #28 · issue/28-notification-system · — · dispatched · Wave 5 J1 via GitHub Copilot
 2026-12-15 22:38 · #23 · issue/23-early-game-economy-rebalance · — · dispatched · Wave 5 C3 via GitHub Copilot
+2026-12-15 22:43 · #23 · issue/23-early-game-economy-rebalance · — · blocked · GitHub Copilot monthly quota exceeded; alerted owner before switching to Gemini 4 Neon (low)
 
