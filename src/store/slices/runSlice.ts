@@ -1,0 +1,175 @@
+import type { CareerGoalId } from "../../gameEngine/interfaces/CareerGoal";
+import type { RandomEventChoiceId } from "../../gameEngine/interfaces/RandomEvent";
+import {
+  advanceWeek as advanceWeekTransition,
+  type WeekRecap,
+} from "../../gameEngine/advanceWeek";
+import { decompress as decompressTransition } from "../../gameEngine/decompress";
+import {
+  openPerkDraft as openPerkDraftTransition,
+  selectPerk as selectPerkTransition,
+} from "../../gameEngine/perks";
+import { resolveRandomEventChoice } from "../../gameEngine/randomEvents";
+import {
+  checkImmediateCareerGoalVictory,
+  continueEndlessMode as continueEndlessModeTransition,
+  enterCareerSetup as enterCareerSetupTransition,
+  startNewCareer as startNewCareerTransition,
+} from "../../gameEngine/careerLifecycle";
+import {
+  createInitialRunState,
+  resetCareerRunState,
+  type CareerRunState,
+  type InitialRunOptions,
+} from "../../gameEngine/initialRun";
+import type {
+  ActionResult,
+  DecompressActionResult,
+  OpenPerkDraftActionResult,
+  ResolveRandomEventActionResult,
+  SelectPerkActionResult,
+} from "../actionResults";
+import {
+  notifyThemeUnlocks,
+  toThemeUnlockPatch,
+  type GameSliceCreator,
+} from "./shared";
+
+/** Run & week actions: the weekly loop, career lifecycle and perk drafts. */
+export interface RunSlice {
+  changePlayerName: (name: string) => void;
+  advanceWeek: () => WeekRecap;
+  openPerkDraftModal: () => OpenPerkDraftActionResult;
+  selectPerk: (perkId: string) => SelectPerkActionResult;
+  resolveRandomEvent: (
+    choiceId: RandomEventChoiceId,
+  ) => ResolveRandomEventActionResult;
+  decompress: () => DecompressActionResult;
+  resetGame: (options?: InitialRunOptions) => void;
+  startNewCareer: (options: {
+    playerName: string;
+    careerGoalId: CareerGoalId;
+  }) => void;
+  enterCareerSetup: () => void;
+  continueEndlessMode: () => ActionResult;
+}
+
+export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
+  set,
+  get,
+) => ({
+  ...createInitialRunState(),
+
+  changePlayerName: (name) =>
+    set((state) => ({ player: { ...state.player, name } })),
+
+  advanceWeek: () => {
+    const { state: nextState, recap } = advanceWeekTransition(get());
+    if (recap.blockedByPendingEvent || recap.blockedByRunEnd) {
+      return recap;
+    }
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(nextState);
+    const runEnded = patch.activeScorecard !== null;
+    set({
+      ...patch,
+      lastWeekRecap: runEnded ? null : recap,
+      isPerkDraftModalOpen: runEnded ? false : get().isPerkDraftModalOpen,
+    });
+    notifyThemeUnlocks(newlyUnlocked);
+    return recap;
+  },
+
+  openPerkDraftModal: (): OpenPerkDraftActionResult => {
+    const result = openPerkDraftTransition(get());
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    set({
+      pendingPerkDraft: result.state.pendingPerkDraft,
+      isPerkDraftModalOpen: true,
+    });
+    return { success: true, draft: result.draft };
+  },
+
+  selectPerk: (perkId: string): SelectPerkActionResult => {
+    const result = selectPerkTransition(get(), perkId);
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    set({ ...patch, isPerkDraftModalOpen: false });
+    notifyThemeUnlocks(newlyUnlocked);
+    return {
+      success: true,
+      perk: result.perk,
+      stackCount: result.stackCount,
+    };
+  },
+
+  resolveRandomEvent: (
+    choiceId: RandomEventChoiceId,
+  ): ResolveRandomEventActionResult => {
+    const result = resolveRandomEventChoice(get(), choiceId);
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    const checked = checkImmediateCareerGoalVictory(result.state);
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    set(patch);
+    notifyThemeUnlocks(newlyUnlocked);
+    return {
+      success: true,
+      summary: result.summary,
+    };
+  },
+
+  decompress: (): DecompressActionResult => {
+    const result = decompressTransition(get());
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    set({ player: result.state.player });
+    return {
+      success: true,
+      energySpent: result.energySpent,
+      focusGained: result.focusGained,
+    };
+  },
+
+  resetGame: (options?: InitialRunOptions) =>
+    set((state) => ({
+      ...resetCareerRunState(state, options),
+      lastWeekRecap: null,
+      isPerkDraftModalOpen: false,
+    })),
+
+  startNewCareer: (options: {
+    playerName: string;
+    careerGoalId: CareerGoalId;
+  }) =>
+    set((state) => ({
+      ...startNewCareerTransition(state, options),
+      lastWeekRecap: null,
+      isPerkDraftModalOpen: false,
+    })),
+
+  enterCareerSetup: () =>
+    set((state) => ({
+      ...enterCareerSetupTransition(state),
+      lastWeekRecap: null,
+      isPerkDraftModalOpen: false,
+    })),
+
+  continueEndlessMode: (): ActionResult => {
+    const result = continueEndlessModeTransition(get());
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    set({
+      isEndlessMode: result.state.isEndlessMode,
+      runStatus: result.state.runStatus,
+      activeScorecard: result.state.activeScorecard,
+    });
+    return { success: true };
+  },
+});

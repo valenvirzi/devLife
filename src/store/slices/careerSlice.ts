@@ -1,0 +1,247 @@
+import type { Job } from "../../gameEngine/interfaces/Job";
+import type { Player } from "../../gameEngine/interfaces/Player";
+import {
+  acceptJobOffer as acceptJobOfferTransition,
+  applyToJobOffer as applyToJobOfferTransition,
+  declineJobOffer as declineJobOfferTransition,
+} from "../../gameEngine/jobApplications";
+import {
+  acceptConversionOffer as acceptConversionOfferTransition,
+  claimJobTaskReward as claimJobTaskRewardTransition,
+  declineConversionOffer as declineConversionOfferTransition,
+  requestPromotion as requestPromotionTransition,
+  workOnJobTask as workOnJobTaskTransition,
+} from "../../gameEngine/jobEngine";
+import { checkImmediateCareerGoalVictory } from "../../gameEngine/careerLifecycle";
+import { getMaxAvailableJobsAmountPossible } from "../../gameEngine/getMaxAvailableJobsAmountPossible";
+import { lookForJobs } from "../../gameEngine/jobsGeneration";
+import type {
+  ActionResult,
+  ApplyJobActionResult,
+  ClaimTaskActionResult,
+  ConversionActionResult,
+  RequestPromotionActionResult,
+  WorkTaskActionResult,
+} from "../actionResults";
+import {
+  notifyThemeUnlocks,
+  toThemeUnlockPatch,
+  type GameSliceCreator,
+} from "./shared";
+
+/** Career & job actions: job market, job tasks, promotions and conversion offers. */
+export interface CareerSlice {
+  applyToJob: (jobId: string) => ApplyJobActionResult;
+  acceptJobOffer: (jobId: string) => ActionResult;
+  declineJobOffer: (jobId: string) => ActionResult;
+  updateJobSearchResults: (player: Player) => ActionResult;
+  toggleBookmarkJob: (jobId: string) => ActionResult;
+  quitJob: () => ActionResult;
+  addProgressToCurrentJobTask: (bonusProgress?: number) => WorkTaskActionResult;
+  claimJobTaskRewards: () => ClaimTaskActionResult;
+  requestPromotion: () => RequestPromotionActionResult;
+  acceptConversionOffer: () => ConversionActionResult;
+  declineConversionOffer: () => ConversionActionResult;
+}
+
+export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
+  applyToJob: (jobId: string): ApplyJobActionResult => {
+    const result = applyToJobOfferTransition(get(), jobId);
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    set({
+      player: result.state.player,
+      availableJobs: result.state.availableJobs,
+    });
+    if (result.accepted) {
+      return {
+        success: true,
+        accepted: true,
+        job: result.job,
+        odds: result.odds,
+      };
+    }
+    return {
+      success: true,
+      accepted: false,
+      job: result.job,
+      odds: result.odds,
+      focusPenalty: result.focusPenalty,
+      biggestGap: result.biggestGap,
+    };
+  },
+
+  acceptJobOffer: (jobId: string): ActionResult => {
+    const result = acceptJobOfferTransition(get(), jobId);
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    const checked = checkImmediateCareerGoalVictory(result.state);
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    set(patch);
+    notifyThemeUnlocks(newlyUnlocked);
+    return { success: true };
+  },
+
+  declineJobOffer: (jobId: string): ActionResult => {
+    const result = declineJobOfferTransition(get(), jobId);
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    set({ availableJobs: result.state.availableJobs });
+    return { success: true };
+  },
+
+  updateJobSearchResults: (player: Player): ActionResult => {
+    const state = get();
+    if (state.currentJobSearchTries >= player.maxJobSearchTries) {
+      return { success: false, error: "maxSearchTriesReached" };
+    }
+    if (state.availableJobs.length >= getMaxAvailableJobsAmountPossible()) {
+      return { success: false, error: "maxAvailableJobsReached" };
+    }
+    const newJobs: Job[] = lookForJobs(
+      player,
+      state.availableJobs,
+      state.currentJob,
+    );
+    if (newJobs.length === 0) {
+      return { success: false, error: "maxAvailableJobsReached" };
+    }
+    set({
+      availableJobs: [...state.availableJobs, ...newJobs],
+      currentJobSearchTries: state.currentJobSearchTries + 1,
+    });
+    return { success: true };
+  },
+
+  toggleBookmarkJob: (jobId: string): ActionResult => {
+    const state = get();
+    const targetJob = state.availableJobs.find((job) => job.id === jobId);
+    const bookmarkedCount = state.availableJobs.filter(
+      (job) => job.isBookmarked,
+    ).length;
+    if (
+      bookmarkedCount >= state.player.bookmarkedJobsLimit &&
+      !targetJob?.isBookmarked
+    ) {
+      return { success: false, error: "bookmarkedJobsLimitReached" };
+    }
+    set({
+      availableJobs: state.availableJobs.map((job) =>
+        job.id === jobId ? { ...job, isBookmarked: !job.isBookmarked } : job,
+      ),
+    });
+    return { success: true };
+  },
+
+  quitJob: (): ActionResult => {
+    const state = get();
+    if (!state.currentJob) {
+      return { success: false, error: "noActiveJob" };
+    }
+    set({
+      currentJob: null,
+      currentJobTask: null,
+      currentJobMissedTasks: 0,
+      currentJobCompletedTasks: 0,
+      promotionCooldownWeeks: 0,
+      pendingConversionOffer: null,
+      player: {
+        ...state.player,
+        currentJobTenure: undefined,
+      },
+    });
+    return { success: true };
+  },
+
+  addProgressToCurrentJobTask: (bonusProgress = 0): WorkTaskActionResult => {
+    const result = workOnJobTaskTransition(get(), bonusProgress);
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    set({
+      player: result.state.player,
+      currentJobTask: result.state.currentJobTask,
+    });
+    return {
+      success: true,
+      progressAdded: result.progressAdded,
+      bonusProgress: result.bonusProgress,
+      wasCritical: result.wasCritical,
+      critBonus: result.critBonus,
+      energySpent: result.energySpent,
+      isCompleted: result.isCompleted,
+    };
+  },
+
+  claimJobTaskRewards: (): ClaimTaskActionResult => {
+    const result = claimJobTaskRewardTransition(get());
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    set(patch);
+    notifyThemeUnlocks(newlyUnlocked);
+    return {
+      success: true,
+      baseXp: result.baseXp,
+      bonusXp: result.bonusXp,
+      totalXp: result.totalXp,
+      learningBonusPercent: result.learningBonusPercent,
+      softSkillsGained: result.softSkillsGained,
+      learningSkillsGained: result.learningSkillsGained,
+      leveledUp: result.leveledUp,
+    };
+  },
+
+  requestPromotion: (): RequestPromotionActionResult => {
+    const result = requestPromotionTransition(get());
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    const checked = result.approved
+      ? checkImmediateCareerGoalVictory(result.state)
+      : { state: result.state };
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    set(patch);
+    notifyThemeUnlocks(newlyUnlocked);
+    if (result.approved) {
+      return {
+        success: true,
+        approved: true,
+        promotedJob: result.promotedJob,
+        salaryRaise: result.salaryRaise,
+        approvalChancePercent: result.approvalChancePercent,
+      };
+    }
+    return {
+      success: true,
+      approved: false,
+      cooldownWeeks: result.cooldownWeeks,
+      approvalChancePercent: result.approvalChancePercent,
+    };
+  },
+
+  acceptConversionOffer: (): ConversionActionResult => {
+    const result = acceptConversionOfferTransition(get());
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    const checked = checkImmediateCareerGoalVictory(result.state);
+    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    set(patch);
+    notifyThemeUnlocks(newlyUnlocked);
+    return { success: true, offer: result.offer };
+  },
+
+  declineConversionOffer: (): ConversionActionResult => {
+    const result = declineConversionOfferTransition(get());
+    if (!result.ok) {
+      return { success: false, error: result.error };
+    }
+    set({ pendingConversionOffer: result.state.pendingConversionOffer });
+    return { success: true, offer: result.offer };
+  },
+});
