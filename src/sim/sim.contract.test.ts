@@ -1,0 +1,211 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { CONTRACT_GUARDS, GDD_TARGETS } from "./constants";
+import { runSimulation } from "./report";
+import type { SimGroupSummary, SimReport } from "./types";
+
+/**
+ * Balance contract: a small, seeded sample of whole runs through the pure
+ * engine, asserted loosely. Tight GDD targets that the current engine cannot
+ * meet yet are `it.todo` so the gap is visible and the enabling issue is named;
+ * they must be promoted to real assertions when that issue lands.
+ *
+ * Tolerances live only in `constants.ts` (`CONTRACT_GUARDS`).
+ */
+const CONTRACT_RUNS = 60;
+const CONTRACT_SEED = 20251215;
+
+let report: SimReport;
+let randomReport: SimReport;
+
+function groupOf(
+  source: SimReport,
+  goal: SimGroupSummary["goal"],
+): SimGroupSummary {
+  const group = source.groups.find((entry) => entry.goal === goal);
+  if (!group) throw new Error(`Missing ${goal} group in simulator report`);
+  return group;
+}
+
+describe("balance simulator contract", () => {
+  beforeAll(() => {
+    report = runSimulation({
+      runs: CONTRACT_RUNS,
+      strategy: "competent",
+      goal: "all",
+      seed: CONTRACT_SEED,
+    });
+    randomReport = runSimulation({
+      runs: 24,
+      strategy: "random",
+      goal: "all",
+      seed: CONTRACT_SEED,
+    });
+  });
+
+  it("plays every run to a terminal outcome inside the Career Horizon", () => {
+    expect(report.runs.length).toBeGreaterThanOrEqual(CONTRACT_RUNS);
+    for (const run of report.runs) {
+      expect(run.outcome).not.toBeNull();
+      expect(run.weeksPlayed).toBeGreaterThanOrEqual(0);
+      expect(run.weeksPlayed).toBeLessThanOrEqual(
+        GDD_TARGETS.careerHorizonWeeks,
+      );
+    }
+    expect(
+      report.runs.filter((run) => run.outcome === null),
+    ).toHaveLength(0);
+  });
+
+  it("keeps competent play winnable and random play mostly failing", () => {
+    for (const goal of report.meta.goals) {
+      const group = groupOf(report, goal);
+      expect(group.winRate).toBeGreaterThanOrEqual(
+        CONTRACT_GUARDS.competentWinRateMin,
+      );
+      expect(group.failureRate).toBeGreaterThanOrEqual(
+        CONTRACT_GUARDS.competentFailureRate.min,
+      );
+      expect(group.failureRate).toBeLessThanOrEqual(
+        CONTRACT_GUARDS.competentFailureRate.max,
+      );
+      if (group.weeksToWin.p50 !== null) {
+        expect(group.weeksToWin.p50).toBeGreaterThanOrEqual(
+          CONTRACT_GUARDS.competentMedianWinWeeks.min,
+        );
+        expect(group.weeksToWin.p50).toBeLessThanOrEqual(
+          CONTRACT_GUARDS.competentMedianWinWeeks.max,
+        );
+      }
+    }
+
+    for (const goal of randomReport.meta.goals) {
+      const group = groupOf(randomReport, goal);
+      expect(group.failureRate).toBeGreaterThanOrEqual(
+        CONTRACT_GUARDS.randomFailureRateMin,
+      );
+    }
+  });
+
+  it("gets the first job and first level early enough to stay a career", () => {
+    for (const goal of report.meta.goals) {
+      const group = groupOf(report, goal);
+      expect(group.firstJobWeek.median).not.toBeNull();
+      if (group.firstJobWeek.median !== null) {
+        expect(group.firstJobWeek.median).toBeLessThanOrEqual(
+          CONTRACT_GUARDS.firstJobWeekMax,
+        );
+      }
+      const firstLevel = group.firstLevelWeek.p50;
+      if (firstLevel !== null) {
+        expect(firstLevel).toBeGreaterThanOrEqual(
+          CONTRACT_GUARDS.firstLevelWeek.min,
+        );
+        expect(firstLevel).toBeLessThanOrEqual(
+          CONTRACT_GUARDS.firstLevelWeek.max,
+        );
+      }
+    }
+  });
+
+  it("keeps level growth and Work Session counts in range", () => {
+    for (const goal of report.meta.goals) {
+      const group = groupOf(report, goal);
+      const levels = group.levelsPerRun.p50;
+      if (levels !== null) {
+        expect(levels).toBeGreaterThanOrEqual(
+          CONTRACT_GUARDS.levelsPerRun.min,
+        );
+        expect(levels).toBeLessThanOrEqual(
+          CONTRACT_GUARDS.levelsPerRun.max,
+        );
+      }
+      if (group.tasks.sessionsPerTaskMean !== null) {
+        expect(group.tasks.sessionsPerTaskMean).toBeGreaterThanOrEqual(
+          CONTRACT_GUARDS.jobTaskSessions.min,
+        );
+        expect(group.tasks.sessionsPerTaskMean).toBeLessThanOrEqual(
+          CONTRACT_GUARDS.jobTaskSessions.max,
+        );
+      }
+      if (group.projects.sessionsPerProjectMean !== null) {
+        expect(group.projects.sessionsPerProjectMean).toBeGreaterThanOrEqual(
+          CONTRACT_GUARDS.finalProjectSessions.min,
+        );
+        expect(group.projects.sessionsPerProjectMean).toBeLessThanOrEqual(
+          CONTRACT_GUARDS.finalProjectSessions.max,
+        );
+      }
+    }
+  });
+
+  it("does not let one Career Goal collapse relative to the others", () => {
+    const medians = report.meta.goals
+      .map((goal) => groupOf(report, goal).weeksToWin.p50)
+      .filter((median): median is number => median !== null && median > 0);
+    expect(medians.length).toBeGreaterThan(1);
+    const ratio = Math.max(...medians) / Math.min(...medians);
+    expect(ratio).toBeLessThanOrEqual(
+      CONTRACT_GUARDS.goalMedianSpreadRatioMax,
+    );
+  });
+
+  it("spends every level-up on a Perk pick", () => {
+    for (const run of report.runs) {
+      if (run.levelsGained > 0) {
+        expect(run.perkPicks.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("is deterministic: the same seed produces the same report", () => {
+    const options = {
+      runs: 12,
+      strategy: "competent" as const,
+      goal: "climb_to_lead" as const,
+      seed: 424242,
+    };
+    const first = runSimulation(options);
+    const second = runSimulation(options);
+
+    expect(JSON.stringify(second)).toBe(JSON.stringify(first));
+  });
+
+  it("draws Focused Session grades from the configurable distribution", () => {
+    const focused = runSimulation({
+      runs: 6,
+      strategy: "grinder",
+      goal: "climb_to_lead",
+      seed: 7,
+      focusedSessionChance: 1,
+    });
+    const grades = focused.groups[0].gradeDistribution;
+
+    expect(grades.rounds).toBeGreaterThan(0);
+    expect(
+      Object.values(grades.counts).reduce((sum, count) => sum + count, 0),
+    ).toBe(grades.rounds);
+    expect(grades.counts.F).toBeGreaterThan(0);
+  });
+
+  it.todo(
+    "competent median winning run lands in 150–250 Weeks (GDD target) — blocked by #21 skill growth, #22 Work Sessions and #23 rebalance",
+  );
+  it.todo(
+    "competent run failure rate lands in 10–25% (GDD target) — blocked by #22 and #23",
+  );
+  it.todo(
+    "first level-up lands in Week 2–4 (GDD target) — blocked by #21",
+  );
+  it.todo(
+    "15–25 level-ups per winning run (GDD target) — blocked by #21",
+  );
+  it.todo(
+    "each Career Goal's median weeks to win is within ±20% of the others (GDD target) — blocked by #23",
+  );
+  it.todo(
+    "Job Task completion costs 3–6 Work Sessions for competent play (GDD target) — blocked by #21",
+  );
+  it.todo(
+    "Course Final Project completion costs 3–8 Work Sessions for competent play (GDD target) — blocked by #23",
+  );
+});

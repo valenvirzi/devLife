@@ -40,7 +40,7 @@ A headless harness that plays whole runs through the pure engine, so balance wor
 
 - Location: `src/sim/` (engine-only imports, no React). Entry script: `npm run sim -- --runs 500 --strategy competent --goal all --seed 1`.
 - **Strategies (bots):** `random`, `competent` (searches jobs, applies to the best hire chance, works tasks before deadlines, takes courses toward the goal, decompresses at Focus < 35, buys lifestyle when net cash allows, picks perks by a simple weight), `grinder` (all work, no recovery), `scholar` (courses first). Minigame outcomes are drawn from a configurable grade distribution.
-- **Report** (markdown + JSON to `sim-reports/`, gitignored): win/fail rate by goal, weeks-to-win percentiles (p10/p50/p90), fail causes, level-per-week curve, cash curve, first-job Week, grade distribution, perk pick rates, event frequency, achievement unlock rates.
+- **Report** (markdown + JSON to `sim-reports/`, gitignored): win/fail rate by goal, weeks-to-win percentiles (p10/p50/p90), fail causes, level-per-week curve, cash curve, first-job Week, grade distribution, perk pick rates, event frequency, achievement unlock rates. `--runs` is the total across strategy × goal groups, split evenly. Until Achievements ship (#4x), the achievement section reports milestone proxies derived from run stats.
 - **Contract test:** a small deterministic `sim.contract.test.ts` (e.g. 50 seeded competent runs) asserts the [targets](README.md#targets-the-numbers-that-define-balanced) loosely, so balance regressions fail CI. Tolerances live in one constants file.
 
 ## Testing
