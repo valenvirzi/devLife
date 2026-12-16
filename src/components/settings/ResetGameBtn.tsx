@@ -19,9 +19,9 @@ const ResetGameBtn = () => {
       <button
         type="button"
         onClick={() => setIsConfirmOpen(true)}
-        className="ui-button-danger flex cursor-pointer items-center justify-center gap-2 p-4"
+        className="ui-button-danger flex min-h-11 cursor-pointer items-center justify-center gap-2 px-4 py-3 text-sm font-semibold"
       >
-        <Power className="h-6 w-6" />
+        <Power className="h-5 w-5 shrink-0" aria-hidden="true" />
         <span>{t("common.resetGame")}</span>
       </button>
       <ConfirmModal

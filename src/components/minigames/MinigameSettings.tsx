@@ -9,12 +9,10 @@ export function MinigameSettings() {
   const settings = useGameStore((s) => s.settings);
   const setMinigamesEnabled = useGameStore((s) => s.setMinigamesEnabled);
   const setMinigameExtendedTime = useGameStore((s) => s.setMinigameExtendedTime);
-  const setMinigameTapAssist = useGameStore((s) => s.setMinigameTapAssist);
   const setWordRainInputMode = useGameStore((s) => s.setWordRainInputMode);
 
   return (
-    <section className="flex flex-col gap-3">
-      <h3 className="font-semibold">{t("settings.title")}</h3>
+    <div className="flex flex-col gap-3">
       <ToggleRow
         id="setting-minigames"
         label={t("settings.enabled")}
@@ -29,14 +27,6 @@ export function MinigameSettings() {
         checked={settings.minigameExtendedTime}
         disabled={!settings.minigamesEnabled}
         onChange={setMinigameExtendedTime}
-      />
-      <ToggleRow
-        id="setting-tap-assist"
-        label={t("settings.tapAssist")}
-        hint={t("settings.tapAssistHint")}
-        checked={settings.minigameTapAssist}
-        disabled={!settings.minigamesEnabled}
-        onChange={setMinigameTapAssist}
       />
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
@@ -62,6 +52,6 @@ export function MinigameSettings() {
           <option value="tap">{t("settings.wordRainModeTap")}</option>
         </select>
       </div>
-    </section>
+    </div>
   );
 }

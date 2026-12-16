@@ -56,7 +56,7 @@ Redesign: **"This Week" agenda first.**
 - Perk build: icons with stack counts and a one-line summary of totals ("+30⚡ max, +20% XP, 20% crit").
 - Achievements entry (grid preview), Career History, run stats (tasks, courses, minigame grades).
 
-## Settings
+## Settings [live]
 
 Sections: **Game** (language, minigames on/off, extended minigame time, fast-advance hint), **Look** (theme gallery with unlock hints, reduce motion), **Sound & haptics** (master, SFX, haptics, tap assist for Deploy Mash), **Data** (export save as a JSON file, import with validation through `persistence.ts`, reset run, clear all with a typed confirmation), **Help** (replay tutorial, storage warning text, version).
 
