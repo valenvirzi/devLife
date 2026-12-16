@@ -29,4 +29,6 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 22:52 · #23 · issue/23-early-game-economy-rebalance · — · dispatched · Wave 5 C3 via claudeAgent/claude-sonnet-5-5 (effort: low)
 2026-12-15 23:03 · #23 · issue/23-early-game-economy-rebalance · #71 · merged · Wave 5 C3 merged; main tests (503+7 todo)+build green
 2026-12-15 23:03 · #25 · issue/25-random-events-expansion · — · dispatched · Wave 6 C5 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-15 23:12 · #28 · issue/28-notification-system · #70 · merged · Wave 5 J1 merged; main tests (520+7 todo)+build green
+2026-12-15 23:12 · #29 · issue/29-micro-feedback · — · dispatched · Wave 6 J2 via claudeAgent/claude-haiku-5-5 (effort: high)
 
