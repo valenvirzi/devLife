@@ -186,6 +186,22 @@ function isJobUpgrade(current: Job | null, candidate: Job): boolean {
 }
 
 /**
+ * Polyglot needs both specializations at the target; Job Tasks only train the
+ * job's own track, so a competent Polyglot prefers jobs on its weaker one.
+ */
+function polyglotTrackBonus(
+  state: CareerRunState,
+  job: Job,
+  goal?: CareerGoalId,
+): number {
+  if (goal !== "full_stack_polyglot") return 0;
+  const frontEnd = state.player.skills.specializations.frontEnd ?? 0;
+  const backEnd = state.player.skills.specializations.backEnd ?? 0;
+  const weaker = frontEnd <= backEnd ? "frontEnd" : "backEnd";
+  return (job.requirements.specializations?.[weaker] ?? 0) > 0 ? 25 : 0;
+}
+
+/**
  * Best hire chance among offers that are an upgrade. `requireSalary` drops the
  * $0 Intern trap (defect B1) for competent/scholar play.
  */
@@ -193,20 +209,35 @@ function getBestHireCandidate(
   state: CareerRunState,
   requireUpgrade: boolean,
   requireSalary: boolean,
+  goal?: CareerGoalId,
 ): Job | null {
   let best: Job | null = null;
   let bestChance = -1;
   for (const job of state.availableJobs) {
     if (job.applicationStatus) continue;
-    if (requireUpgrade && !isJobUpgrade(state.currentJob, job)) continue;
+    const trackBonus = polyglotTrackBonus(state, job, goal);
+    const sideStep =
+      trackBonus > 0 &&
+      state.currentJob !== null &&
+      getSeniorityRank(job.seniorityLevel) >=
+        getSeniorityRank(state.currentJob.seniorityLevel) &&
+      (state.currentJob.requirements.specializations?.[
+        (state.player.skills.specializations.frontEnd ?? 0) <=
+        (state.player.skills.specializations.backEnd ?? 0)
+          ? "frontEnd"
+          : "backEnd"
+      ] ?? 0) === 0;
+    if (requireUpgrade && !isJobUpgrade(state.currentJob, job) && !sideStep)
+      continue;
     if (requireSalary && job.salary <= 0) continue;
     const odds = calculateJobApplicationOdds(
       state.player,
       job,
       state.activeModifiers,
     );
-    if (odds.hireChancePercent > bestChance) {
-      bestChance = odds.hireChancePercent;
+    const score = odds.hireChancePercent + trackBonus;
+    if (score > bestChance) {
+      bestChance = score;
       best = job;
     }
   }
@@ -413,7 +444,7 @@ const competentStrategy: SimStrategy = {
       return { type: "searchJobs" };
     }
 
-    const candidate = getBestHireCandidate(state, true, true);
+    const candidate = getBestHireCandidate(state, true, true, ctx.goal);
     if (
       candidate &&
       (state.currentJob === null || state.currentWeek % 3 === 0)
@@ -427,7 +458,7 @@ const competentStrategy: SimStrategy = {
       return { type: "workJobTask" };
     }
 
-    if (canDecompress(state, 35)) return { type: "decompress" };
+    if (canDecompress(state, 60)) return { type: "decompress" };
 
     if (isProjectCompleted(state)) return { type: "claimCourse" };
     if (canWorkTask(state)) return { type: "workJobTask" };
