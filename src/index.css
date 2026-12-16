@@ -824,6 +824,16 @@ body::after {
     box-shadow: var(--shadow-inset);
   }
 
+  /* Tap targets stay at least 44 px tall (GDD 06 Accessibility). */
+  .ui-button,
+  .ui-button-primary,
+  .ui-button-secondary,
+  .ui-button-success,
+  .ui-button-warning,
+  .ui-button-danger {
+    min-height: 2.75rem;
+  }
+
   .ui-button {
     border-style: solid;
     border-width: var(--border-width);

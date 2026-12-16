@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { Flame, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 import {
   getContextTier,
   scaleDuration,
@@ -181,22 +182,10 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
     }
   }, [phase, onClose]);
 
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        if (phase === "results") onClose();
-        else leave();
-      }
-    };
-    document.addEventListener("keydown", handleKey);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKey);
-    };
-  }, [phase, leave, onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true, {
+    onEscape: () => (phase === "results" ? onClose() : leave()),
+  });
 
   useEffect(() => {
     if (phase === "results") continueRef.current?.focus();
@@ -218,15 +207,17 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
   return createPortal(
     <div
       role="dialog"
+      ref={dialogRef}
+      tabIndex={-1}
       aria-modal="true"
       aria-label={t("host.dialogLabel")}
-      className="bg-background text-text fixed inset-0 z-50 flex flex-col overflow-y-auto"
+      className="bg-background text-text fixed inset-0 z-50 flex flex-col overflow-y-auto focus:outline-none"
     >
       <div className="mx-auto flex min-h-full w-full max-w-md flex-1 flex-col gap-5 px-5 py-6">
         {!plan || !registration ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
             <p className="text-text-muted">{t("host.noMinigames")}</p>
-            <button type="button" className="ui-button-secondary h-10 px-4 font-bold" onClick={onClose}>
+            <button type="button" className="ui-button-secondary h-11 px-4 font-bold" onClick={onClose}>
               {t("host.close")}
             </button>
           </div>
@@ -299,7 +290,7 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
                 >
                   {count > 0 ? count : t("host.go")}
                 </motion.span>
-                <button type="button" className="ui-button-secondary h-10 px-4 font-bold" onClick={leave}>
+                <button type="button" className="ui-button-secondary h-11 px-4 font-bold" onClick={leave}>
                   {t("host.cancel")}
                 </button>
               </div>
@@ -329,7 +320,7 @@ const FocusedSessionHost = ({ context, onClose }: FocusedSessionHostProps) => {
                     onFinish={handleComponentFinish}
                   />
                 </div>
-                <button type="button" className="ui-button-secondary h-10 font-bold" onClick={leave}>
+                <button type="button" className="ui-button-secondary h-11 font-bold" onClick={leave}>
                   {t("host.leave")}
                 </button>
               </div>

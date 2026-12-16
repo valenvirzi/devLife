@@ -182,7 +182,7 @@ function CoachMark({ prompt }: { prompt: OnboardingPrompt }) {
           {isStep ? (
             <button
               type="button"
-              className="text-text-muted cursor-pointer text-xs underline"
+              className="text-text-muted min-h-11 cursor-pointer px-2 text-xs underline"
               onClick={skip}
             >
               {t("tutorial.coach.skip")}
@@ -193,7 +193,7 @@ function CoachMark({ prompt }: { prompt: OnboardingPrompt }) {
           {needsAck && (
             <button
               type="button"
-              className="ui-button-primary cursor-pointer px-3 py-1 text-sm font-semibold"
+              className="ui-button-primary min-h-11 cursor-pointer px-4 py-1 text-sm font-semibold"
               onClick={acknowledge}
             >
               {prompt.kind === "step" && prompt.id === "welcome"

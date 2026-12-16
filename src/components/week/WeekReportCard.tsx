@@ -86,7 +86,7 @@ export function WeekReportCard({ recap }: WeekReportProps) {
           type="button"
           onClick={dismissWeekRecap}
           aria-label={t("weekRecap.dismiss")}
-          className="text-text-muted hover:text-text shrink-0 cursor-pointer rounded p-0.5 transition-colors"
+          className="text-text-muted hover:text-text flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
@@ -113,7 +113,7 @@ export function WeekReportChip({ recap }: WeekReportProps) {
           energy: formatSignedNumber(energyDelta),
           focus: formatSignedNumber(focusDelta),
         })}
-        className="ui-surface inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-1 font-semibold"
+        className="ui-surface inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 py-1 font-semibold"
       >
         <span className="text-text">
           {t("common.week")} {week}
@@ -134,7 +134,7 @@ export function WeekReportChip({ recap }: WeekReportProps) {
         type="button"
         onClick={dismissWeekRecap}
         aria-label={t("weekRecap.dismiss")}
-        className="text-text-muted hover:text-text cursor-pointer rounded p-0.5 transition-colors"
+        className="text-text-muted hover:text-text flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded transition-colors"
       >
         <X className="h-4 w-4" />
       </button>

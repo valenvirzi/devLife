@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 export interface ModalProps {
   isOpen: boolean;
@@ -21,15 +22,6 @@ const SIZE_CLASSES: Record<NonNullable<ModalProps["size"]>, string> = {
   lg: "max-w-lg",
 };
 
-const FOCUSABLE_SELECTOR = [
-  "a[href]",
-  "button:not([disabled])",
-  "input:not([disabled])",
-  "select:not([disabled])",
-  "textarea:not([disabled])",
-  '[tabindex]:not([tabindex="-1"])',
-].join(", ");
-
 const Modal = ({
   isOpen,
   onClose,
@@ -45,68 +37,9 @@ const Modal = ({
   const titleId = useId();
   const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
-  const onCloseRef = useRef(onClose);
-
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  }, [onClose]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const dialogEl = dialogRef.current;
-    if (dialogEl) {
-      const focusable = dialogEl.querySelectorAll<HTMLElement>(
-        FOCUSABLE_SELECTOR,
-      );
-      if (focusable.length > 0) {
-        focusable[0].focus();
-      } else {
-        dialogEl.focus();
-      }
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && closeOnEscape && onCloseRef.current) {
-        event.preventDefault();
-        onCloseRef.current();
-        return;
-      }
-
-      if (event.key === "Tab" && dialogRef.current) {
-        const focusable = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        );
-        if (focusable.length === 0) {
-          event.preventDefault();
-          dialogRef.current.focus();
-          return;
-        }
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previouslyFocused?.focus();
-    };
-  }, [isOpen, closeOnEscape]);
+  useFocusTrap(dialogRef, isOpen, {
+    onEscape: closeOnEscape && onClose ? onClose : undefined,
+  });
 
   if (!isOpen) return null;
 
@@ -156,7 +89,7 @@ const Modal = ({
                 type="button"
                 onClick={onClose}
                 aria-label={t("common.close")}
-                className="text-text-muted hover:text-text hover:bg-background/60 shrink-0 cursor-pointer rounded-sm p-1 transition-colors"
+                className="text-text-muted hover:text-text hover:bg-background/60 flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
