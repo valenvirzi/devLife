@@ -37,4 +37,6 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 23:30 · #31 · issue/31-reward-reveals · — · dispatched · Wave 7 J4 via claudeAgent/claude-haiku-5-5 (effort: high)
 2026-12-15 23:39 · #24 · issue/24-ladder-goals-grading · #74 · merged · Wave 7 C4 merged; main tests (547+4 todo)+build green; 3 GDD targets now enforced
 2026-12-15 23:39 · #34 · issue/34-focused-session-framework · — · dispatched · Wave 8 M1 via claudeAgent/claude-sonnet-5-5 (effort: low)
+2026-12-15 23:44 · #31 · issue/31-reward-reveals · #75 · merged · Wave 7 J4 merged (finished Scorecard finale from handoff); main tests (556+4 todo)+build green
+2026-12-15 23:44 · #26 · issue/26-perk-pool-redesign · — · dispatched · Wave 8 C6 via antigravity/gemini-4-neon (thought_level: low)
 
