@@ -8,6 +8,8 @@ import SpotTheBug from "./spotTheBug/Component";
 import SpotTheBugDemo from "./spotTheBug/Demo";
 import CommitMatch from "./commitMatch/Component";
 import CommitMatchDemo from "./commitMatch/Demo";
+import KeywordGuess from "./keywordGuess/Component";
+import KeywordGuessDemo from "./keywordGuess/Demo";
 import DeployMash from "./deployMash/Component";
 import DeployMashDemo from "./deployMash/Demo";
 
@@ -21,5 +23,6 @@ export const MINIGAME_COMPONENTS: Readonly<Record<string, MinigameRegistration>>
   wordRain: { Component: WordRain, Demo: WordRainDemo },
   spotTheBug: { Component: SpotTheBug, Demo: SpotTheBugDemo },
   commitMatch: { Component: CommitMatch, Demo: CommitMatchDemo },
+  keywordGuess: { Component: KeywordGuess, Demo: KeywordGuessDemo },
   deployMash: { Component: DeployMash, Demo: DeployMashDemo },
 };

@@ -8,11 +8,11 @@ Decision record: [ADR-0005](../adr/0005-minigames-as-optional-focused-sessions.m
 
 | Minigame | Inspired by (owner's idea) | Mechanic | Pools | Round | Launch |
 | --- | --- | --- | --- | --- | --- |
-| [Bug Squash](#bug-squash) | — | Tap bugs crawling along code lines, avoid friendly decoys | Job Task | 12–18 s | **v1** |
+| [Bug Squash](#bug-squash) | — | Tap bugs crawling along code lines, avoid friendly decoys | Job Task | 12–18 s | **v1** `[live]` |
 | [Word Rain](#word-rain) | Word Rain | Code words fall; type any visible word to clear it | Final Project | 15–20 s | **v1** `[live]` (replaces the earlier "Typing Sprint") |
-| [Spot the Bug](#spot-the-bug) | "Find Luigi" | Find the one bug in a crowd of moving lookalike icons | Job Task, Final Project | 15 s | **v1** |
+| [Spot the Bug](#spot-the-bug) | "Find Luigi" | Find the one bug in a crowd of moving lookalike icons | Job Task, Final Project | 15 s | **v1** `[live]` |
 | [Commit Match](#commit-match) | Lumosity-style swipe | Swipe right if the card matches the previous one, left if not | Job Task, Final Project | 20 s | **v1** `[live]` |
-| [Keyword Guess](#keyword-guess) | Wordle | Guess the course-tech keyword with letter hints | Final Project | ≤ 60 s | **v1** |
+| [Keyword Guess](#keyword-guess) | Wordle | Guess the course-tech keyword with letter hints | Final Project | ≤ 60 s | **v1** `[live]` |
 | [Deploy Mash](#deploy-mash) | Click Spammer | Mash to fill the deploy bar | Job Task | 8–10 s | **v1** `[live]` |
 | Precision Bar | Precision Bar | Tap when a sweeping marker is in the target zone; several hits, speeding up, centre = bonus | — | 10–15 s | [backlog](#post-launch-backlog) |
 | Hold & Release | Hold and Release | Hold to charge a gauge that may overshoot; release inside the green zone; the zone shrinks and moves | — | 10–15 s | [backlog](#post-launch-backlog) |
@@ -135,7 +135,7 @@ src/data/codeVocabulary.ts // keywords, answers, valid guesses and symbols per c
 - `performance = clamp(score / targetScore, 0, 1)` where score = Σ correct × combo; target by difficulty.
 - Keyboard: ←/→. Mouse: buttons under the card. Touch: swipe or the buttons.
 
-## Keyword Guess
+## Keyword Guess `[live]`
 
 *Final Project pool.* A guess-the-word puzzle with an original look: the hidden answer is a 4–6 letter keyword from the course tech (`ASYNC`, `SCOPE`, `MERGE`, `QUERY`, `CLASS`…). The player has **5 guesses**. Each guess must be a word from that tech's vocabulary list (a guess outside it is rejected with a shake and doesn't cost a try). Letters are marked: right letter in the right place, right letter in the wrong place, letter not in the word. The marks use the theme's success/warning/muted tokens plus shape markers so they don't rely on colour.
 
