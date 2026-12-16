@@ -39,4 +39,7 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 23:39 · #34 · issue/34-focused-session-framework · — · dispatched · Wave 8 M1 via claudeAgent/claude-sonnet-5-5 (effort: low)
 2026-12-15 23:44 · #31 · issue/31-reward-reveals · #75 · merged · Wave 7 J4 merged (finished Scorecard finale from handoff); main tests (556+4 todo)+build green
 2026-12-15 23:44 · #26 · issue/26-perk-pool-redesign · — · dispatched · Wave 8 C6 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-15 23:58 · #34 · issue/34-focused-session-framework · #76 · merged · Wave 8 M1 merged; main tests (636+4 todo)+build green
+2026-12-15 23:58 · #26 · issue/26-perk-pool-redesign · #77 · merged · Wave 8 C6 merged; main tests (638+4 todo)+build green
+2026-12-15 23:58 · handoff · main · — · handoff · Waves 1-8 complete (16/41); pausing before Wave 9 for fresh session handoff
 
