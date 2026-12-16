@@ -52,7 +52,7 @@ describe("v1.0 course catalog, Final Project generation, and Lead career track a
 
   it("requires teamLead specialization on all Lead-level job templates alongside their stack", () => {
     const leadTemplates = JOB_TEMPLATES.filter(
-      (template) => template.seniorityLevel === "Lead",
+      (template) => template.seniorityLevel === "lead",
     );
     expect(leadTemplates.length).toBeGreaterThanOrEqual(3);
 
@@ -67,7 +67,7 @@ describe("v1.0 course catalog, Final Project generation, and Lead career track a
     }
 
     const nonLeadTemplates = JOB_TEMPLATES.filter(
-      (template) => template.seniorityLevel !== "Lead",
+      (template) => template.seniorityLevel !== "lead",
     );
     for (const template of nonLeadTemplates) {
       expect(template.baseRequirements.specializations.teamLead ?? 0).toBe(0);
@@ -120,6 +120,13 @@ describe("v1.0 course catalog, Final Project generation, and Lead career track a
       expect(project.id).toBe(`finalProject-${course.id}`);
       expect(project.title.length).toBeGreaterThan(0);
       expect(project.description.length).toBeGreaterThan(0);
+      const projectIndex = Math.min(Math.floor(course.difficulty - 1), 4);
+      expect(project.titleKey).toBe(
+        `courses:finalProjects.${course.category}.${course.tech}.${projectIndex}.title`,
+      );
+      expect(project.descriptionKey).toBe(
+        `courses:finalProjects.${course.category}.${course.tech}.${projectIndex}.description`,
+      );
       expect(project.currentProgress).toBe(0);
       expect(project.requiredProgress).toBe(100 * course.difficulty);
       expect(project.difficulty).toBe(course.difficulty);

@@ -143,8 +143,15 @@ const JobOfferCard = ({ job }: { job: Job }) => {
     if (result.success) {
       toast.success(
         t("jobs:application.acceptedToast", {
-          seniority: job.seniorityLevel,
-          title: job.title,
+          seniority: t(`jobs:templates.levels.${job.seniorityLevel}`, {
+            defaultValue: job.seniorityLevel,
+          }),
+          title: job.titleKey
+            ? t(job.titleKey, {
+                ...job.titleParams,
+                defaultValue: job.title,
+              })
+            : job.title,
           company: job.company,
         }),
       );
@@ -193,7 +200,9 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           <div className="flex items-start justify-between text-lg">
             <div className="flex items-center gap-2">
               <span className="text-text-muted font-medium">
-                {job.seniorityLevel}
+                {t(`jobs:templates.levels.${job.seniorityLevel}`, {
+                  defaultValue: job.seniorityLevel,
+                })}
               </span>
               {isRejected && (
                 <span className="border-error/50 bg-error/15 text-error inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs font-semibold">
@@ -223,7 +232,12 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             </div>
           </div>
           <h2 className="text-text text-lg font-bold tracking-tight">
-            {job.title}
+            {job.titleKey
+              ? t(job.titleKey, {
+                  ...job.titleParams,
+                  defaultValue: job.title,
+                })
+              : job.title}
           </h2>
           <div className="text-text-muted flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
@@ -451,8 +465,16 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             <p className="text-text text-sm">
               {t("jobs:application.offerModalMessage", {
                 company: job.company,
-                seniority: job.seniorityLevel,
-                title: job.title,
+                seniority: t(
+                  `jobs:templates.levels.${job.seniorityLevel}`,
+                  { defaultValue: job.seniorityLevel },
+                ),
+                title: job.titleKey
+                  ? t(job.titleKey, {
+                      ...job.titleParams,
+                      defaultValue: job.title,
+                    })
+                  : job.title,
                 salary: job.salary,
               })}
             </p>
@@ -462,8 +484,16 @@ const JobOfferCard = ({ job }: { job: Job }) => {
             <div className="border-warning/50 bg-warning/15 text-text rounded-md border p-3 text-xs">
               <p className="font-semibold">
                 {t("jobs:application.offerQuitWarning", {
-                  currentSeniority: currentJob.seniorityLevel,
-                  currentTitle: currentJob.title,
+                  currentSeniority: t(
+                    `jobs:templates.levels.${currentJob.seniorityLevel}`,
+                    { defaultValue: currentJob.seniorityLevel },
+                  ),
+                  currentTitle: currentJob.titleKey
+                    ? t(currentJob.titleKey, {
+                        ...currentJob.titleParams,
+                        defaultValue: currentJob.title,
+                      })
+                    : currentJob.title,
                   currentCompany: currentJob.company,
                 })}
               </p>

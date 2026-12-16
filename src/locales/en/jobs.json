@@ -120,5 +120,80 @@
     "ascending": "Ascending",
     "descending": "Descending",
     "reset": "Reset"
+  },
+  "taskNames": {
+    "easy": {
+      "reviewDocumentation": "Review and Update All Documentation for Module X",
+      "patchSecurity": "Patch Security Flaw in Secondary Service Layer",
+      "standardizeUi": "Standardize User Interface Component Library (V2)",
+      "addTelemetry": "Implement Basic Telemetry and Logging for New Endpoint",
+      "resolveIncidents": "Resolve Three Triage-Priority Production Incidents",
+      "migrateConfig": "Migrate Legacy Configuration Files to New Format",
+      "deployHotfix": "Deploy Hotfix to Address Critical Bug Report"
+    },
+    "normal": {
+      "integrateApi": "Integrate Third-Party API for Data Enrichment",
+      "buildTestSuite": "Develop End-to-End Testing Suite for Core Service",
+      "refactorMonolith": "Refactor Outdated Monolithic Logic into Modular Components",
+      "buildDashboard": "Design and Build a New Real-Time Dashboard",
+      "automateDeployment": "Formalize and Automate Deployment Pipeline Stage",
+      "centralizeErrors": "Establish Centralized Error Handling Across All Applications",
+      "addAccessControl": "Implement Access Control Layer for Role-Based Permissions"
+    },
+    "hard": {
+      "disasterRecovery": "Architect and Deploy Multi-Region Disaster Recovery Solution",
+      "databaseSharding": "Implement Comprehensive Database Sharding Strategy",
+      "optimizeLatency": "Optimize System Performance to Achieve Target Latency (Sub-50ms)",
+      "cloudMigration": "Lead Migration from Current Cloud Provider to a New Platform",
+      "securityPolicy": "Define and Enforce New Global Security Policy",
+      "ingestionPipeline": "Re-engineer Core Data Ingestion Pipeline for Scale",
+      "reduceTechDebt": "Execute Major Technical Debt Reduction Initiative"
+    }
+  },
+  "templates": {
+    "levels": {
+      "intern": "Intern",
+      "trainee": "Trainee",
+      "jr": "Junior",
+      "mid": "Mid-Level",
+      "senior": "Senior",
+      "lead": "Lead"
+    },
+    "titles": {
+      "frontEnd": {
+        "intern": "Front-End Developer",
+        "trainee": "Front-End Developer",
+        "jr": "Front-End Developer",
+        "mid": "Front-End Developer",
+        "senior": "Front-End Developer",
+        "lead": "Front-End Developer"
+      },
+      "backEnd": {
+        "intern": {
+          "java": "Backend Developer (Java)",
+          "python": "Backend Developer (Python)"
+        },
+        "trainee": {
+          "java": "Backend Developer (Java)",
+          "python": "Backend Developer (Python)"
+        },
+        "jr": {
+          "java": "Backend Developer (Java)",
+          "python": "Backend Developer (Python)"
+        },
+        "mid": {
+          "java": "Backend Developer (Java)",
+          "python": "Backend Developer (Python)"
+        },
+        "senior": {
+          "java": "Backend Developer (Java)",
+          "python": "Backend Developer (Python)"
+        },
+        "lead": {
+          "java": "Backend Developer (Java)",
+          "python": "Backend Developer (Python)"
+        }
+      }
+    }
   }
 }

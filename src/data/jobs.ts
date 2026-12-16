@@ -1,9 +1,10 @@
-import { uppercaseFirstLetterOfString } from "../utils/uppercaseFirstLetterOfString";
-
 export interface JobTemplate {
   id: string; // e.g., 'front_end_dev_jr'
   title: string;
   description: string;
+  titleKey?: string;
+  descriptionKey?: string;
+  titleParams?: Record<string, string>;
   baseSalary: number;
   duration?: number; // Duration of the contract in weeks, optional
   seniorityLevel: string;
@@ -47,7 +48,6 @@ function multiplyRecord(base: Record<string, number>, factor: number) {
 const LEVELS = [
   {
     key: "intern",
-    title: "Intern",
     salaryFactor: 0,
     experienceWeeks: 0,
     progSkill: 0,
@@ -59,7 +59,6 @@ const LEVELS = [
   },
   {
     key: "trainee",
-    title: "Trainee",
     salaryFactor: 1,
     experienceWeeks: 0,
     progSkill: 10,
@@ -71,7 +70,6 @@ const LEVELS = [
   },
   {
     key: "jr",
-    title: "Junior",
     salaryFactor: 2,
     experienceWeeks: 26,
     progSkill: 25,
@@ -83,7 +81,6 @@ const LEVELS = [
   },
   {
     key: "mid",
-    title: "Mid-Level",
     salaryFactor: 4,
     experienceWeeks: 156,
     progSkill: 50,
@@ -95,7 +92,6 @@ const LEVELS = [
   },
   {
     key: "senior",
-    title: "Senior",
     salaryFactor: 6,
     experienceWeeks: 261,
     progSkill: 80,
@@ -107,7 +103,6 @@ const LEVELS = [
   },
   {
     key: "lead",
-    title: "Lead",
     salaryFactor: 7.5,
     experienceWeeks: 365,
     progSkill: 95,
@@ -122,7 +117,7 @@ const LEVELS = [
 
 type FamilyDef = {
   idPrefix: string; // e.g. front_end_dev
-  titlePrefix: string; // e.g. Front-End Developer
+  titleKey: string;
   baseSalary: number;
   baseSpecializations: Record<string, number>;
   baseLanguages: Record<string, number>;
@@ -133,7 +128,7 @@ type FamilyDef = {
 const FAMILIES: FamilyDef[] = [
   {
     idPrefix: "front_end_dev",
-    titlePrefix: "Front-End Developer",
+    titleKey: "jobs:templates.titles.frontEnd",
     baseSalary: 150,
     baseSpecializations: { frontEnd: 100 },
     baseLanguages: { html: 100, css: 98, javaScript: 95, typeScript: 95 },
@@ -142,7 +137,7 @@ const FAMILIES: FamilyDef[] = [
   },
   {
     idPrefix: "back_end_dev",
-    titlePrefix: "Backend Developer",
+    titleKey: "jobs:templates.titles.backEnd",
     baseSalary: 200,
     baseSpecializations: { backEnd: 100 },
     baseLanguages: { sql: 95, java: 98, python: 98, javaScript: 90 },
@@ -161,7 +156,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
         const variants = ["java", "python"];
         for (const variant of variants) {
           const id = `${family.idPrefix}_${level.key}_${variant}`;
-          const title = `${family.titlePrefix} (${uppercaseFirstLetterOfString(variant)})`;
+          const titleKey = `${family.titleKey}.${level.key}.${variant}`;
           const salary = Math.round(family.baseSalary * level.salaryFactor);
 
           const specializations = multiplyRecord(
@@ -230,11 +225,13 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
 
           templates.push({
             id,
-            title,
-            description: `${title}`,
+            title: titleKey,
+            titleKey,
+            description: titleKey,
+            descriptionKey: titleKey,
             baseSalary: salary,
             duration: level.duration,
-            seniorityLevel: level.title,
+            seniorityLevel: level.key,
             baseRequirements: {
               minExperience: level.experienceWeeks,
               minProgrammingSkills: level.progSkill,
@@ -255,7 +252,7 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
       } else {
         // front-end (single variant)
         const id = `${family.idPrefix}_${level.key}`;
-        const title = `${family.titlePrefix}`;
+        const titleKey = `${family.titleKey}.${level.key}`;
         const salary =
           Math.round(family.baseSalary * level.salaryFactor) ||
           (level.key === "intern"
@@ -280,11 +277,13 @@ export const JOB_TEMPLATES: JobTemplate[] = (function generate() {
 
         templates.push({
           id,
-          title,
-          description: `${title}`,
+          title: titleKey,
+          titleKey,
+          description: titleKey,
+          descriptionKey: titleKey,
           baseSalary: salary,
           duration: level.duration,
-          seniorityLevel: level.title,
+          seniorityLevel: level.key,
           baseRequirements: {
             minExperience: level.experienceWeeks,
             minProgrammingSkills: level.progSkill,

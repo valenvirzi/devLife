@@ -69,7 +69,21 @@ export function getCareerGoalById(goalId: CareerGoalId): CareerGoalDefinition {
 }
 
 export function getSeniorityRank(seniority: string): number {
-  const index = SENIORITY_RANK_ORDER.indexOf(seniority);
+  const normalizedSeniority =
+    seniority === "intern"
+      ? "Intern"
+      : seniority === "trainee"
+        ? "Trainee"
+        : seniority === "jr"
+          ? "Junior"
+          : seniority === "mid"
+            ? "Mid-Level"
+            : seniority === "senior"
+              ? "Senior"
+              : seniority === "lead"
+                ? "Lead"
+                : seniority;
+  const index = SENIORITY_RANK_ORDER.indexOf(normalizedSeniority);
   return index >= 0 ? index : 0;
 }
 
@@ -78,9 +92,18 @@ export function getHigherSeniority(
   candidate?: string | null,
 ): string {
   if (!candidate) return currentPeak;
-  return getSeniorityRank(candidate) > getSeniorityRank(currentPeak)
-    ? candidate
-    : currentPeak;
+  if (getSeniorityRank(candidate) <= getSeniorityRank(currentPeak)) {
+    return currentPeak;
+  }
+  const displayNames: Record<string, string> = {
+    intern: "Intern",
+    trainee: "Trainee",
+    jr: "Junior",
+    mid: "Mid-Level",
+    senior: "Senior",
+    lead: "Lead",
+  };
+  return displayNames[candidate] ?? candidate;
 }
 
 export function updateRunPeakMetrics<T extends CareerRunState>(
@@ -146,7 +169,7 @@ export function evaluateCareerGoalProgress(
     const currentSeniority = state.currentJob?.seniorityLevel ?? "Unemployed";
     const currentRank = getSeniorityRank(currentSeniority);
     const targetRank = SENIORITY_RANK_ORDER.length - 1;
-    const isAchieved = currentSeniority === "Lead";
+    const isAchieved = getSeniorityRank(currentSeniority) === SENIORITY_RANK_ORDER.length - 1;
     const progressPercent = Math.min(
       100,
       Math.round((currentRank / targetRank) * 100),

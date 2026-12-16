@@ -120,5 +120,80 @@
     "ascending": "Ascendente",
     "descending": "Descendente",
     "reset": "Reiniciar"
+  },
+  "taskNames": {
+    "easy": {
+      "reviewDocumentation": "Revisar y actualizar toda la documentación del módulo X",
+      "patchSecurity": "Corregir una falla de seguridad en la capa de servicios secundaria",
+      "standardizeUi": "Estandarizar la biblioteca de componentes de interfaz (V2)",
+      "addTelemetry": "Implementar telemetría y registros básicos para el nuevo endpoint",
+      "resolveIncidents": "Resolver tres incidentes de producción prioritarios",
+      "migrateConfig": "Migrar archivos de configuración heredados al nuevo formato",
+      "deployHotfix": "Desplegar una corrección urgente para reportar un error crítico"
+    },
+    "normal": {
+      "integrateApi": "Integrar una API de terceros para enriquecer datos",
+      "buildTestSuite": "Desarrollar una suite de pruebas de extremo a extremo para el servicio principal",
+      "refactorMonolith": "Refactorizar lógica monolítica obsoleta en componentes modulares",
+      "buildDashboard": "Diseñar y construir un nuevo panel de datos en tiempo real",
+      "automateDeployment": "Formalizar y automatizar la etapa del pipeline de despliegue",
+      "centralizeErrors": "Establecer el manejo centralizado de errores en todas las aplicaciones",
+      "addAccessControl": "Implementar una capa de acceso basada en permisos por rol"
+    },
+    "hard": {
+      "disasterRecovery": "Arquitectar y desplegar una solución multirregional de recuperación ante desastres",
+      "databaseSharding": "Implementar una estrategia integral de particionado de bases de datos",
+      "optimizeLatency": "Optimizar el rendimiento del sistema para alcanzar una latencia inferior a 50 ms",
+      "cloudMigration": "Liderar la migración del proveedor de nube actual a una nueva plataforma",
+      "securityPolicy": "Definir y aplicar una nueva política global de seguridad",
+      "ingestionPipeline": "Rediseñar el pipeline principal de ingesta de datos para escalar",
+      "reduceTechDebt": "Ejecutar una iniciativa importante de reducción de deuda técnica"
+    }
+  },
+  "templates": {
+    "levels": {
+      "intern": "Pasante",
+      "trainee": "Practicante",
+      "jr": "Junior",
+      "mid": "Semisenior",
+      "senior": "Senior",
+      "lead": "Líder"
+    },
+    "titles": {
+      "frontEnd": {
+        "intern": "Desarrollador Front-End",
+        "trainee": "Desarrollador Front-End",
+        "jr": "Desarrollador Front-End",
+        "mid": "Desarrollador Front-End",
+        "senior": "Desarrollador Front-End",
+        "lead": "Desarrollador Front-End"
+      },
+      "backEnd": {
+        "intern": {
+          "java": "Desarrollador Backend (Java)",
+          "python": "Desarrollador Backend (Python)"
+        },
+        "trainee": {
+          "java": "Desarrollador Backend (Java)",
+          "python": "Desarrollador Backend (Python)"
+        },
+        "jr": {
+          "java": "Desarrollador Backend (Java)",
+          "python": "Desarrollador Backend (Python)"
+        },
+        "mid": {
+          "java": "Desarrollador Backend (Java)",
+          "python": "Desarrollador Backend (Python)"
+        },
+        "senior": {
+          "java": "Desarrollador Backend (Java)",
+          "python": "Desarrollador Backend (Python)"
+        },
+        "lead": {
+          "java": "Desarrollador Backend (Java)",
+          "python": "Desarrollador Backend (Python)"
+        }
+      }
+    }
   }
 }

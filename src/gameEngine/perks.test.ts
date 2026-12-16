@@ -445,7 +445,7 @@ describe("Perk mechanical effects across game systems", () => {
 
     // Promotion readiness & approval roll using a real Junior template
     const juniorTemplate = JOB_TEMPLATES.find(
-      (tpl) => tpl.seniorityLevel === "Junior" && tpl.basePromotions.length > 0,
+      (tpl) => tpl.seniorityLevel === "jr" && tpl.basePromotions.length > 0,
     );
     expect(juniorTemplate).toBeDefined();
     if (!juniorTemplate) return;

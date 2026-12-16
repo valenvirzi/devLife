@@ -115,7 +115,9 @@ const JobTask = ({ task }: JobTaskProps) => {
           </span>
         </div>
         <h3 className="text-text leading-none font-semibold text-pretty">
-          {task.name}
+          {task.nameKey
+            ? t(task.nameKey, { defaultValue: task.name })
+            : task.name}
         </h3>
       </div>
       <div>
