@@ -35,7 +35,8 @@
       "debt": "You are in debt. Stay broke for too many weeks and the run ends. Earn or cut costs.",
       "missedDeadline": "You missed a deadline. Three strikes cost you the job, so finish tasks on time.",
       "promotionReady": "You are ready for a promotion. Request it from the Jobs tab for a raise.",
-      "focusedSession": "Focused Sessions are a quick minigame: a better grade means more progress."
+      "focusedSession": "Focused Sessions are a quick minigame: a better grade means more progress.",
+      "unspentEnergy": "The Energy badge on Advance Week reminds you when you still have Energy left for open tasks or projects. You can still advance anytime."
     }
   }
 }

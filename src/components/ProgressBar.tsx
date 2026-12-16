@@ -10,6 +10,10 @@ interface ProgressBarProps {
   isComplete?: boolean;
   /** Jump to the new width with no tween or flash (fast advance). */
   instant?: boolean;
+  /** Next-Week projected value, rendered as a forecast marker on the bar. */
+  projected?: number;
+  /** Renders a hatched danger overlay (e.g. Focus projected to hit 0). */
+  dangerHatch?: boolean;
 }
 
 function ProgressBar({
@@ -19,8 +23,15 @@ function ProgressBar({
   height = "h-3",
   isComplete = false,
   instant = false,
+  projected,
+  dangerHatch = false,
 }: ProgressBarProps) {
-  const percentage = Math.min(100, Math.max(0, (current / max) * 100));
+  const safeMax = max > 0 ? max : 1;
+  const percentage = Math.min(100, Math.max(0, (current / safeMax) * 100));
+  const projectedPercentage =
+    projected !== undefined
+      ? Math.min(100, Math.max(0, (projected / safeMax) * 100))
+      : null;
   const reduceMotion = useReducedMotion() || instant;
   const previousPercentage = useRef(percentage);
   const [lossGhost, setLossGhost] = useState<number | null>(null);
@@ -94,6 +105,45 @@ function ProgressBar({
             />
           )}
         </motion.div>
+
+        {/* Next-Week forecast segment & marker (GDD 01 · The Week, GDD 06 · Header) */}
+        {projectedPercentage !== null && projectedPercentage > percentage && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 bg-text/20"
+            style={{
+              left: `${percentage}%`,
+              width: `${projectedPercentage - percentage}%`,
+            }}
+          />
+        )}
+        {projectedPercentage !== null && projectedPercentage < percentage && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 bg-error/35"
+            style={{
+              left: `${projectedPercentage}%`,
+              width: `${percentage - projectedPercentage}%`,
+            }}
+          />
+        )}
+        {dangerHatch && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(-45deg,transparent,transparent_4px,var(--color-error)_4px,var(--color-error)_8px)] opacity-45"
+          />
+        )}
+        {projectedPercentage !== null && projectedPercentage !== percentage && (
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 w-0.5 ${
+              dangerHatch ? "bg-error" : "bg-text/80"
+            }`}
+            style={{
+              left: `clamp(0px, calc(${projectedPercentage}% - 1px), calc(100% - 2px))`,
+            }}
+          />
+        )}
     </div>
   );
 }

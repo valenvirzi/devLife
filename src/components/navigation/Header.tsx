@@ -1,15 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { motion } from "motion/react";
 import { useGameStore } from "../../store/useGameStore";
 import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
-import { calculateWeeklyExpenses } from "../../gameEngine/advanceWeek";
-import {
-  getEffectiveJobFocusStress,
-  getEffectiveWeeklySalary,
-} from "../../gameEngine/perks";
+import { projectNextWeek } from "../../gameEngine/projectNextWeek";
 import ProgressBar from "../ProgressBar";
 import ToggleIndexLink from "./ToggleIndexLink";
 import {
+  AlertTriangle,
   Brain,
   CalendarClock,
   ChevronRight,
@@ -34,7 +31,14 @@ const Header = () => {
     player,
     currentWeek,
     currentJob,
+    currentJobTask,
+    currentJobMissedTasks,
+    currentCourse,
+    currentCourseFinalProject,
+    consecutiveZeroFocusWeeks,
+    consecutiveDebtWeeks,
     activeModifiers,
+    timedUpkeeps,
     openPerkDraftModal,
     unlockAllThemes,
     weekPresentation,
@@ -62,14 +66,96 @@ const Header = () => {
   const xpAnchorRef = useFeedbackAnchorRef<HTMLSpanElement>(FEEDBACK_ANCHORS.xp);
   const moneyAnchorRef = useFeedbackAnchorRef<HTMLDivElement>(FEEDBACK_ANCHORS.money);
 
-  const totalWeeklyExpenses = calculateWeeklyExpenses(player);
-  const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
-  const jobFocusStress = getEffectiveJobFocusStress(
-    player,
-    currentJob,
-    activeModifiers,
+  const forecast = useMemo(
+    () =>
+      projectNextWeek({
+        player,
+        currentWeek,
+        currentJob,
+        currentJobTask,
+        currentJobMissedTasks,
+        currentCourse,
+        currentCourseFinalProject,
+        consecutiveZeroFocusWeeks,
+        consecutiveDebtWeeks,
+        activeModifiers,
+        timedUpkeeps,
+      }),
+    [
+      player,
+      currentWeek,
+      currentJob,
+      currentJobTask,
+      currentJobMissedTasks,
+      currentCourse,
+      currentCourseFinalProject,
+      consecutiveZeroFocusWeeks,
+      consecutiveDebtWeeks,
+      activeModifiers,
+      timedUpkeeps,
+    ],
   );
+  const weeklyIncome = forecast.salary + forecast.sideHustleIncome;
+  const totalWeeklyExpenses = forecast.totalExpenses;
+  const burnoutThreat = forecast.burnoutRisk !== "none";
+  const debtThreat = forecast.debtRisk !== "none";
   const xpForNextLevel = getXpForNextLevel(player.level);
+
+  const forecastWarnings: { id: string; label: string; severity: "error" | "warning" }[] = [];
+  const srAnnouncements: string[] = [];
+  if (forecast.burnoutRisk === "defeat") {
+    forecastWarnings.push({
+      id: "burnout",
+      label: t("header.forecast.burnoutDefeat"),
+      severity: "error",
+    });
+    srAnnouncements.push(t("header.forecast.srBurnoutDefeat"));
+  } else if (forecast.burnoutRisk === "warning") {
+    forecastWarnings.push({
+      id: "burnout",
+      label: t("header.forecast.burnoutWarning"),
+      severity: "error",
+    });
+    srAnnouncements.push(t("header.forecast.srBurnoutWarning"));
+  }
+  if (forecast.debtRisk === "defeat") {
+    forecastWarnings.push({
+      id: "debt",
+      label: t("header.forecast.debtDefeat"),
+      severity: "error",
+    });
+    srAnnouncements.push(t("header.forecast.srDebtDefeat"));
+  } else if (forecast.debtRisk === "warning") {
+    forecastWarnings.push({
+      id: "debt",
+      label: t("header.forecast.debtWarning"),
+      severity: "error",
+    });
+    srAnnouncements.push(t("header.forecast.srDebtWarning"));
+  }
+  if (forecast.firingRisk) {
+    forecastWarnings.push({
+      id: "task",
+      label: t("header.forecast.firingRisk"),
+      severity: "error",
+    });
+    srAnnouncements.push(t("header.forecast.srFiringRisk"));
+  } else if (forecast.jobTaskExpiring) {
+    forecastWarnings.push({
+      id: "task",
+      label: t("header.forecast.taskExpiring"),
+      severity: "warning",
+    });
+    srAnnouncements.push(t("header.forecast.srTaskExpiring"));
+  }
+  if (forecast.courseExpiring) {
+    forecastWarnings.push({
+      id: "course",
+      label: t("header.forecast.courseExpiring"),
+      severity: "warning",
+    });
+    srAnnouncements.push(t("header.forecast.srCourseExpiring"));
+  }
 
   // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every
   // theme. The rule lives in headerBehavior.ts; both header modes use this handler.
@@ -89,6 +175,14 @@ const Header = () => {
       max: player.energyMax,
       recovery: player.energyRecovery,
       stress: 0,
+      projected: forecast.projectedEnergy,
+      projectedDelta: forecast.energyDelta,
+      dangerHatch: false,
+      ariaLabel: t("header.energyForecastAria", {
+        current: shownEnergy,
+        max: player.energyMax,
+        projected: forecast.projectedEnergy,
+      }),
       anchorId: FEEDBACK_ANCHORS.energy,
       border: "border-energy-stat",
       bg: "bg-energy-stat",
@@ -100,7 +194,20 @@ const Header = () => {
       current: shownFocus,
       max: player.focusMax,
       recovery: player.focusRecovery,
-      stress: jobFocusStress,
+      stress: forecast.jobFocusStress,
+      projected: forecast.projectedFocus,
+      projectedDelta: forecast.focusDelta,
+      dangerHatch: burnoutThreat,
+      ariaLabel: burnoutThreat
+        ? t("header.focusBurnoutAria", {
+            current: shownFocus,
+            max: player.focusMax,
+          })
+        : t("header.focusForecastAria", {
+            current: shownFocus,
+            max: player.focusMax,
+            projected: forecast.projectedFocus,
+          }),
       anchorId: FEEDBACK_ANCHORS.focus,
       border: "border-focus-stat",
       bg: "bg-focus-stat",
@@ -127,8 +234,18 @@ const Header = () => {
             xpForNextLevel={xpForNextLevel}
             money={shownMoney}
             week={shownWeek}
-            energy={{ current: shownEnergy, max: player.energyMax }}
-            focus={{ current: shownFocus, max: player.focusMax }}
+            energy={{
+              current: shownEnergy,
+              max: player.energyMax,
+              projected: forecast.projectedEnergy,
+            }}
+            focus={{
+              current: shownFocus,
+              max: player.focusMax,
+              projected: forecast.projectedFocus,
+              dangerHatch: burnoutThreat,
+            }}
+            debtRisk={debtThreat}
             pendingUpgrades={player.pendingUpgrades}
             instant={instant}
             onSettingsTap={handleSettingsTap}
@@ -185,7 +302,7 @@ const Header = () => {
                 <div
                   ref={moneyAnchorRef}
                   className={`flex items-center gap-1 text-right text-xl font-bold ${
-                    player.money < 0 ? "text-error" : "text-money"
+                    player.money < 0 || debtThreat ? "text-error" : "text-money"
                   }`}
                 >
                   <AnimatedNumber
@@ -195,8 +312,8 @@ const Header = () => {
                   />
                 </div>
                 <div className="flex items-center gap-1.5 text-xs font-medium">
-                  {weeklySalary > 0 && (
-                    <span className="text-money">+${weeklySalary}</span>
+                  {weeklyIncome > 0 && (
+                    <span className="text-money">+${weeklyIncome}</span>
                   )}
                   <span className="text-error">
                     -${totalWeeklyExpenses}/{t("common.weekShort")}
@@ -224,16 +341,40 @@ const Header = () => {
                     max={stat.max}
                     recovery={stat.recovery}
                     stress={stat.stress}
+                    projected={stat.projected}
+                    projectedDelta={stat.projectedDelta}
+                    dangerHatch={stat.dangerHatch}
+                    ariaLabel={stat.ariaLabel}
                     anchorId={stat.anchorId}
                     instant={instant}
                   />
                   <hr className="border-border" />
                 </div>
               ))}
+              {forecastWarnings.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 px-5 pb-2">
+                  {forecastWarnings.map((warning) => (
+                    <span
+                      key={warning.id}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${
+                        warning.severity === "error"
+                          ? "border-error/40 bg-error/15 text-error"
+                          : "border-warning/40 bg-warning/15 text-warning"
+                      }`}
+                    >
+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      {warning.label}
+                    </span>
+                  ))}
+                </div>
+              )}
             </section>
           </>
         )}
       </motion.div>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {srAnnouncements.join(" ")}
+      </div>
     </header>
   );
 };

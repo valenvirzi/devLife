@@ -34,7 +34,8 @@
       "debt": "Estás en deuda. Si sigues sin dinero demasiadas semanas, la partida termina. Gana más o recorta gastos.",
       "missedDeadline": "Perdiste una fecha límite. Tres faltas te cuestan el trabajo, así que termina las tareas a tiempo.",
       "promotionReady": "Estás listo para un ascenso. Pídelo desde la pestaña Trabajos para obtener un aumento.",
-      "focusedSession": "Las Sesiones de Enfoque son un minijuego rápido: mejor nota, más progreso."
+      "focusedSession": "Las Sesiones de Enfoque son un minijuego rápido: mejor nota, más progreso.",
+      "unspentEnergy": "La insignia de Energía en Avanzar Semana te avisa cuando todavía tienes Energía disponible para tareas o proyectos abiertos. Igual puedes avanzar cuando quieras."
     },
     "letsGo": "¡Vamos!"
   }

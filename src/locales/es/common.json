@@ -22,7 +22,26 @@
   "header": {
     "levelAria": "Nivel {{level}}, XP {{xp}} de {{needed}}",
     "energyAria": "Energía {{current}} de {{max}}",
-    "focusAria": "Cognición {{current}} de {{max}}"
+    "focusAria": "Cognición {{current}} de {{max}}",
+    "energyForecastAria": "Energía {{current}} de {{max}}, próxima semana {{projected}}",
+    "focusForecastAria": "Cognición {{current}} de {{max}}, próxima semana {{projected}}",
+    "focusBurnoutAria": "Cognición {{current}} de {{max}}, próxima semana 0, riesgo de Burnout",
+    "forecast": {
+      "burnoutWarning": "Riesgo de Burnout",
+      "burnoutDefeat": "Burnout prox. sem.",
+      "debtWarning": "Deuda prox. sem.",
+      "debtDefeat": "Bancarrota prox. sem.",
+      "taskExpiring": "Tarea por vencer",
+      "firingRisk": "Riesgo de despido",
+      "courseExpiring": "Curso por vencer",
+      "srBurnoutWarning": "Aviso: se proyecta que la Cognición llegue a cero la próxima semana, con riesgo de Burnout.",
+      "srBurnoutDefeat": "Peligro: se proyecta que la Cognición siga en cero la próxima semana, terminando la partida por Burnout.",
+      "srDebtWarning": "Aviso: se proyecta saldo negativo la próxima semana.",
+      "srDebtDefeat": "Peligro: se proyecta Bancarrota la próxima semana.",
+      "srTaskExpiring": "Aviso: la fecha límite de la Tarea activa vence la próxima semana.",
+      "srFiringRisk": "Peligro: perder la fecha límite de la Tarea la próxima semana causará tu despido.",
+      "srCourseExpiring": "Aviso: la fecha límite del Curso activo vence la próxima semana."
+    }
   },
   "stats": {
     "energy": "Energía",

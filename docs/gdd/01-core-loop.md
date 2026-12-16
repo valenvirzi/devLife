@@ -18,8 +18,8 @@ A Week is the turn. The player acts freely inside a Week, then presses **Advance
 **Changes:**
 
 - **Week transition [new]:** the Advance press plays a short, skippable sequence instead of an instant state swap: FAB spin, week counter flip, money and bars tween to new values, then the recap. Spec: [`05-feedback-and-juice.md`](05-feedback-and-juice.md#week-transition).
-- **Unspent-Energy nudge [new]:** if Energy ≥ 50% of max *and* there is an incomplete Job Task or Final Project, the FAB shows a small badge ("⚡ 64 unspent"). The first press while the badge shows is still a plain advance; it never blocks. An onboarding hint explains it once.
-- **Forecast [new]:** the header shows *next Week's* projected Focus and cash, so Burnout and debt are visible before they happen (pillar 4). When the projection is ≤ 0, the Focus bar gets a hatched "danger" segment.
+- **Unspent-Energy nudge [live]:** if Energy ≥ 50% of max *and* there is an incomplete Job Task or Final Project, the FAB shows a small badge ("⚡ 64 unspent"). The first press while the badge shows is still a plain advance; it never blocks. An onboarding hint explains it once.
+- **Forecast [live]:** the header shows *next Week's* projected Focus and cash, so Burnout and debt are visible before they happen (pillar 4). When the projection is ≤ 0, the Focus bar gets a hatched "danger" segment.
 
 ## Vitals [live]
 
