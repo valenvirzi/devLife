@@ -10,7 +10,9 @@
     "goalSectionHint": "Complete your goal early or reach the 520-Week Career Horizon for a graded Career Scorecard.",
     "baselineSummary": "Baseline: Age 18 · $250 cash · 100 Energy & Focus · $40/wk expenses",
     "startButton": "Start Career Run",
-    "selectedBadge": "Selected"
+    "selectedBadge": "Selected",
+    "goalPersonalBestWin": "Best: Grade {{grade}} · Fastest win: Week {{weeks}}",
+    "goalPersonalBestGrade": "Best: Grade {{grade}}"
   },
   "goals": {
     "climb_to_lead": {
@@ -73,6 +75,10 @@
       "tasksCompleted": "Tasks Completed",
       "coursesCompleted": "Courses Completed",
       "careerGoal": "Career Goal",
+      "background": "Background",
+      "modifiers": "Challenge Modifiers",
+      "minigames": "Focused Sessions",
+      "minigamesSummary": "{{rounds}} rounds · Best streak {{bestStreak}}",
       "perksTitle": "Active Perks",
       "noPerks": "No Perks acquired this run."
     },
@@ -90,6 +96,9 @@
     "victories": "Victories",
     "bestGrade": "Best Grade",
     "bestRunTitle": "Best Run Highlight",
+    "personalBestsTitle": "Personal Bests by Goal",
+    "fastestWinLabel": "Fastest win: Week {{weeks}}",
+    "noWinYet": "No goal win yet",
     "highestNetWorth": "Best Net Worth",
     "weeksLabel": "{{weeks}} wks",
     "tasksLabel": "{{count}} tasks",
@@ -99,6 +108,25 @@
       "career_horizon": "Career Horizon",
       "burnout": "Burnout",
       "bankruptcy": "Bankruptcy"
+    }
+  },
+  "runLog": {
+    "title": "Run Timeline",
+    "empty": "No key moments recorded for this run.",
+    "weekPrefix": "Week {{week}}",
+    "entries": {
+      "job_started": "Joined {{company}} as {{seniority}} ({{title}})",
+      "job_ended_quit": "Left {{company}}",
+      "job_ended_fired": "Fired from {{company}}",
+      "job_ended_contract": "Contract ended at {{company}}",
+      "promotion": "Promoted to {{seniority}} at {{company}}",
+      "promotion_conversion": "Converted to {{seniority}} at {{company}}",
+      "course_completed": "Completed course: {{course}}",
+      "event_choice": "{{event}} — chose \"{{choice}}\"",
+      "perk_taken": "Took Perk: {{perk}}",
+      "perk_taken_stacked": "Took Perk: {{perk}} (×{{stacks}})",
+      "warning_burnout": "Burnout warning (0 Focus)",
+      "warning_bankruptcy": "Debt grace warning (negative balance)"
     }
   },
   "seniorities": {

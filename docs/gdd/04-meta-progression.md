@@ -83,12 +83,10 @@ Optional toggles at setup that make the run harder for score.
 
 The first one is available from the start (Inflation); the rest unlock through achievements. Effects go through the same pure engine paths (a `runModifiers` read helper, unit-tested).
 
-## Career History [live → change]
+## Career History [live]
 
-Live: every finished run appends a Scorecard; Profile shows history, best grade and best run.
+Every finished run appends a Scorecard; Profile shows history, best grade, best run, and personal bests per Career Goal.
 
-Changes [new]:
-
-- **Run timeline:** the run state records key moments (`runLog`: job started or ended, promotion, course completed, event choice, perk taken, warnings, capped at ~60 entries). The Scorecard and history detail render it as a vertical timeline ("Week 34 · Promoted to Junior at Boogle").
-- **Personal bests** per goal (fastest win Week, best grade) shown on the setup screen when picking a goal.
-- History entries record Background, Modifiers and minigame stats.
+- **Run timeline:** the run state records key moments (`runLog`: job started or ended, promotion, course completed, event choice, perk taken, warnings, capped at 60 entries). The Scorecard and history detail render it as a vertical timeline ("Week 34 · Promoted to Junior at Boogle").
+- **Personal bests** per goal (fastest win Week, best grade) shown in Career History and on the setup screen when picking a goal.
+- History entries record Background, Modifiers, minigame stats, and `runLog` (old entries without these optional fields still render gracefully).

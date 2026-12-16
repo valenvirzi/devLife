@@ -12,6 +12,7 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   CAREER_GOALS,
+  getPersonalBestsByGoal,
   summarizeCareerHistory,
 } from "../../gameEngine/careerLifecycle";
 import type { CareerGoalId } from "../../gameEngine/interfaces/CareerGoal";
@@ -42,6 +43,7 @@ const NewCareerSetup = () => {
   const [nameError, setNameError] = useState<string | null>(null);
 
   const historySummary = summarizeCareerHistory(careerHistory);
+  const personalBests = getPersonalBestsByGoal(careerHistory);
 
   const handleToggleLanguage = () => {
     setLanguage(language === "en" ? "es" : "en");
@@ -146,6 +148,7 @@ const NewCareerSetup = () => {
             <div className="flex flex-col gap-2.5" role="radiogroup">
               {CAREER_GOALS.map((goal) => {
                 const isSelected = selectedGoal === goal.id;
+                const best = personalBests[goal.id];
                 return (
                   <button
                     key={goal.id}
@@ -186,6 +189,18 @@ const NewCareerSetup = () => {
                       <span className="text-xp text-[11px] font-semibold">
                         {t(goal.targetSummaryKey)}
                       </span>
+                      {best && (
+                        <span className="text-text-muted text-[11px]">
+                          {best.fastestWinWeeks !== null
+                            ? t("career:setup.goalPersonalBestWin", {
+                                grade: best.bestGrade,
+                                weeks: best.fastestWinWeeks,
+                              })
+                            : t("career:setup.goalPersonalBestGrade", {
+                                grade: best.bestGrade,
+                              })}
+                        </span>
+                      )}
                     </div>
                   </button>
                 );

@@ -446,4 +446,58 @@ describe("version 1 persistence round-trip", () => {
       version: PERSISTENCE_VERSION,
     });
   });
+
+  it("preserves both upgraded v2 scorecards and legacy scorecards without optional fields", () => {
+    expect(PERSISTENCE_VERSION).toBe(2);
+    const saved = createInitialPersistedState({ playerName: "Ada" });
+    saved.careerHistory = [
+      {
+        id: "v2-run",
+        playerName: "Ada",
+        completedAt: "2026-12-16T00:00:00.000Z",
+        outcome: "goal_achieved",
+        careerGoalId: "climb_to_lead",
+        grade: "S",
+        weeksPlayed: 130,
+        peakSeniority: "Lead",
+        netWorth: 42000,
+        highestLevel: 12,
+        tasksCompleted: 30,
+        coursesCompleted: 6,
+        backgroundId: "student_hustler",
+        activeModifiers: ["inflation"],
+        minigameStats: {
+          rounds: 10,
+          grades: { S: 4, A: 3, B: 2, C: 1, F: 0 },
+          bestStreak: 5,
+        },
+        runLog: [
+          { week: 10, type: "promotion", company: "Boogle", seniority: "Junior", salaryRaise: 100 },
+        ],
+      },
+      {
+        id: "legacy-run",
+        playerName: "LegacyDev",
+        completedAt: "2026-01-01T00:00:00.000Z",
+        outcome: "burnout",
+        grade: "C",
+        weeksPlayed: 40,
+        peakSeniority: "Intern",
+        netWorth: 500,
+        highestLevel: 2,
+        tasksCompleted: 5,
+        coursesCompleted: 1,
+      },
+    ];
+
+    const migrated = migratePersistedState(saved, PERSISTENCE_VERSION);
+    expect(migrated.careerHistory).toHaveLength(2);
+    expect(migrated.careerHistory[0].backgroundId).toBe("student_hustler");
+    expect(migrated.careerHistory[0].activeModifiers).toEqual(["inflation"]);
+    expect(migrated.careerHistory[0].minigameStats?.rounds).toBe(10);
+    expect(migrated.careerHistory[0].runLog).toHaveLength(1);
+    expect(migrated.careerHistory[1].id).toBe("legacy-run");
+    expect(migrated.careerHistory[1].runLog).toBeUndefined();
+    expect(migrated.careerHistory[1].backgroundId).toBeUndefined();
+  });
 });
