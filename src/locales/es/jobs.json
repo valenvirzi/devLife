@@ -43,11 +43,29 @@
     "leaveJobTitle": "¿Dejar Empleo Actual?",
     "leaveJobConfirm": "¿Estás seguro de que deseas dejar tu empleo actual por este nuevo puesto?",
     "quit": "Renunciaste a tu empleo",
-    "quitCancelled": "Decidiste quedarte en tu empleo"
+    "quitCancelled": "Decidiste quedarte en tu empleo",
+    "showDetails": "Mostrar detalles y requisitos del empleo",
+    "hideDetails": "Ocultar detalles y requisitos del empleo"
+  },
+  "comparison": {
+    "ariaLabel": "Comparación con tu empleo actual",
+    "stress": "estrés",
+    "taskEnergy": "tarea"
   },
   "application": {
     "skillMatch": "Coincidencia",
     "hireChance": "Prob. Contrato",
+    "hireChanceShort": "Prob.",
+    "hireChanceAria": "Probabilidad de contrato: {{percent}}%",
+    "sending": "Enviando…",
+    "rollingTitle": "Revisando Postulación…",
+    "rollingMessage": "{{company}} está evaluando tu perfil…",
+    "dialHired": "Contratado",
+    "dialRejected": "Rechazado",
+    "rejectedModalTitle": "Postulación Rechazada",
+    "rejectedModalMessage": "{{company}} decidió no avanzar esta vez.",
+    "biggestGapLabel": "Mayor brecha",
+    "findCourse": "Buscar un curso",
     "statusRejected": "Rechazado",
     "statusDeclined": "Rechazada",
     "statusOffered": "Oferta Recibida",
@@ -74,7 +92,8 @@
   "currentJob": {
     "tenure": "Antigüedad: {{weeks}} sem",
     "contractRemaining": "Contrato: {{weeks}} sem restantes",
-    "missedStrikes": "Faltas: {{strikes}}/{{max}}"
+    "missedStrikes": "Faltas: {{strikes}}/{{max}}",
+    "strikesLabel": "Faltas"
   },
   "promotion": {
     "title": "Preparación para Ascenso",

@@ -6,9 +6,10 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getUniqueValues } from "../../gameEngine/filterAndSortJobs";
 import type { Job } from "../../gameEngine/interfaces/Job";
+import { useReducedMotion } from "../motion/useReducedMotion";
 
 export type SortByOption =
   | "none"
@@ -46,38 +47,70 @@ const JobFilters = ({
   onSortChange,
 }: JobFiltersProps) => {
   const { t } = useTranslation();
+  const reducedMotion = useReducedMotion();
   const [showFilters, setShowFilters] = useState(false);
 
   const availableRoles = getUniqueValues(availableJobs, "title");
   const availableSeniorities = getUniqueValues(availableJobs, "seniorityLevel");
 
+  const activeCount =
+    (filters.role ? 1 : 0) +
+    (filters.seniority ? 1 : 0) +
+    (filters.remote !== null ? 1 : 0) +
+    (sort.by !== "none" ? 1 : 0);
+
+  useEffect(() => {
+    document.body.style.overflow = showFilters ? "hidden" : "";
+    if (!showFilters) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowFilters(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [showFilters]);
+
   const toggleShowFilters = () => {
-    const newState = !showFilters;
-    setShowFilters(newState);
-    document.body.style.overflow = newState ? "hidden" : "";
+    setShowFilters((prev) => !prev);
   };
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
-      toggleShowFilters();
+      setShowFilters(false);
     }
   };
 
   return (
     <>
       <button
-        className={`flex items-center gap-2 p-2 px-3 md:hidden ${showFilters ? "ui-button-primary" : "ui-button-secondary"}`}
+        className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 px-3 py-2 md:hidden ${showFilters || activeCount > 0 ? "ui-button-primary" : "ui-button-secondary"}`}
         onClick={toggleShowFilters}
         type="button"
+        aria-expanded={showFilters}
       >
-        <SlidersHorizontal />
-        <span className="font-semibold">
+        <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+        <span className="text-sm font-semibold">
           {t("jobs:filter.filtersAndSorting")}
         </span>
+        {activeCount > 0 && (
+          <span className="bg-background/20 rounded-full px-1.5 py-0.5 font-mono text-xs font-bold">
+            {activeCount}
+          </span>
+        )}
       </button>
-      {/* Mobile Filters Modal */}
+      {/* Mobile Filters Bottom Sheet */}
       <div
-        className={`fixed inset-0 z-30 flex flex-col justify-end bg-black/40 transition-opacity duration-300 md:hidden ${
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("jobs:filter.filtersAndSorting")}
+        className={`bg-background/70 fixed inset-0 z-30 flex flex-col justify-end backdrop-blur-xs md:hidden ${
+          reducedMotion ? "" : "transition-opacity duration-200"
+        } ${
           showFilters
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
@@ -86,24 +119,25 @@ const JobFilters = ({
         inert={!showFilters ? true : undefined}
       >
         <div
-          className={`ui-modal flex w-full flex-col gap-4 rounded-b-none px-5 py-4 transition-transform duration-300 ease-out ${
-            showFilters ? "translate-y-0" : "translate-y-full"
-          }`}
+          className={`ui-modal flex max-h-[85vh] w-full flex-col gap-4 overflow-y-auto rounded-b-none px-5 py-4 ${
+            reducedMotion ? "" : "transition-transform duration-200 ease-out"
+          } ${showFilters ? "translate-y-0" : "translate-y-full"}`}
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal />
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               <h4 className="font-semibold">
                 {t("jobs:filter.filtersAndSorting")}
               </h4>
             </div>
             <button
-              className="ui-button-secondary flex items-center justify-center"
+              className="ui-button-secondary flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
               onClick={toggleShowFilters}
               type="button"
+              aria-label={t("common.close")}
             >
-              <X />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
           <section className="flex flex-col gap-2">

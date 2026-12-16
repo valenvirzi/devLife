@@ -1,9 +1,7 @@
 import {
-  AlertTriangle,
   Award,
   Briefcase,
-  CheckCircle2,
-  Circle,
+  Check,
   Clock,
   MessageSquare,
   TrendingUp,
@@ -16,6 +14,7 @@ import {
 import { useGameStore } from "../../store/useGameStore";
 import RemoteTag from "../RemoteTag";
 import JobTask from "./JobTask";
+import ProgressRing from "./ProgressRing";
 
 const CurrentJob = () => {
   const { t } = useTranslation();
@@ -76,46 +75,60 @@ const CurrentJob = () => {
           </span>
         </div>
 
-        {/* Tenure, Contract, Strikes & Active Modifiers */}
-        <div className="ui-surface mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 text-xs">
+        {/* Tenure, Contract Countdown, Strikes Pips & Active Modifiers */}
+        <div className="ui-surface mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 text-xs">
           <span className="text-text-muted flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5" />
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             {t("jobs:currentJob.tenure", { weeks: tenure })}
           </span>
 
-          {contractRemaining !== null && (
-            <span className="text-warning flex items-center gap-1 font-semibold">
-              <Clock className="h-3.5 w-3.5" />
+          {contractRemaining !== null && currentJob.duration && (
+            <span className="border-warning/40 bg-warning/10 text-warning inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-semibold">
+              <Clock className="h-3 w-3" aria-hidden="true" />
               {t("jobs:currentJob.contractRemaining", {
                 weeks: contractRemaining,
               })}
             </span>
           )}
 
+          {/* 3-pip strikes indicator */}
           <span
-            className={`flex items-center gap-1 font-semibold ${
+            className={`inline-flex items-center gap-1.5 font-semibold ${
               currentJobMissedTasks > 0 ? "text-error" : "text-text-muted"
             }`}
-          >
-            {currentJobMissedTasks > 0 && (
-              <AlertTriangle className="h-3.5 w-3.5" />
-            )}
-            {t("jobs:currentJob.missedStrikes", {
+            aria-label={t("jobs:currentJob.missedStrikes", {
               strikes: currentJobMissedTasks,
               max: MAX_MISSED_TASK_STRIKES,
             })}
+          >
+            <span>{t("jobs:currentJob.strikesLabel")}</span>
+            <span className="inline-flex items-center gap-1" aria-hidden="true">
+              {Array.from({ length: MAX_MISSED_TASK_STRIKES }).map((_, idx) => {
+                const isStruck = idx < currentJobMissedTasks;
+                return (
+                  <span
+                    key={idx}
+                    className={`inline-block h-2.5 w-2.5 rounded-full border ${
+                      isStruck
+                        ? "border-error bg-error"
+                        : "border-border bg-surface-muted"
+                    }`}
+                  />
+                );
+              })}
+            </span>
           </span>
 
           {currentJob.statImpact.learningSkills ? (
             <span className="text-xp flex items-center gap-1 font-semibold">
-              <TrendingUp className="h-3.5 w-3.5" />
+              <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
               +{currentJob.statImpact.learningSkills}% {t("stats.xpBonus")}
             </span>
           ) : null}
 
           {currentJob.statImpact.softSkills ? (
             <span className="text-accent flex items-center gap-1 font-semibold">
-              <MessageSquare className="h-3.5 w-3.5" />
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
               +{currentJob.statImpact.softSkills} {t("stats.softSkills")}
             </span>
           ) : null}
@@ -148,14 +161,29 @@ const CurrentJob = () => {
             </span>
           </div>
 
-          <ul className="flex flex-col gap-1.5 text-xs">
-            <li className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                {promotionReadiness.tenureMet ? (
-                  <CheckCircle2 className="text-success h-3.5 w-3.5 shrink-0" />
-                ) : (
-                  <Circle className="text-text-muted h-3.5 w-3.5 shrink-0" />
-                )}
+          <ul className="flex flex-col gap-2 text-xs">
+            <li className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <ProgressRing
+                  percent={
+                    promotionReadiness.requiredTenure > 0
+                      ? (promotionReadiness.currentTenure /
+                          promotionReadiness.requiredTenure) *
+                        100
+                      : 100
+                  }
+                  size={24}
+                  strokeWidth={3}
+                  colorClass={
+                    promotionReadiness.tenureMet
+                      ? "text-success"
+                      : "text-primary"
+                  }
+                >
+                  {promotionReadiness.tenureMet && (
+                    <Check className="text-success h-3 w-3" aria-hidden="true" />
+                  )}
+                </ProgressRing>
                 <span>{t("jobs:promotion.tenureRequirement")}</span>
               </span>
               <span
@@ -170,13 +198,28 @@ const CurrentJob = () => {
               </span>
             </li>
 
-            <li className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                {promotionReadiness.tasksMet ? (
-                  <CheckCircle2 className="text-success h-3.5 w-3.5 shrink-0" />
-                ) : (
-                  <Circle className="text-text-muted h-3.5 w-3.5 shrink-0" />
-                )}
+            <li className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <ProgressRing
+                  percent={
+                    promotionReadiness.requiredCompletedTasks > 0
+                      ? (promotionReadiness.completedTasks /
+                          promotionReadiness.requiredCompletedTasks) *
+                        100
+                      : 100
+                  }
+                  size={24}
+                  strokeWidth={3}
+                  colorClass={
+                    promotionReadiness.tasksMet
+                      ? "text-success"
+                      : "text-primary"
+                  }
+                >
+                  {promotionReadiness.tasksMet && (
+                    <Check className="text-success h-3 w-3" aria-hidden="true" />
+                  )}
+                </ProgressRing>
                 <span>{t("jobs:promotion.tasksRequirement")}</span>
               </span>
               <span
@@ -191,13 +234,28 @@ const CurrentJob = () => {
               </span>
             </li>
 
-            <li className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                {promotionReadiness.skillsMet ? (
-                  <CheckCircle2 className="text-success h-3.5 w-3.5 shrink-0" />
-                ) : (
-                  <Circle className="text-text-muted h-3.5 w-3.5 shrink-0" />
-                )}
+            <li className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <ProgressRing
+                  percent={
+                    promotionReadiness.requiredSkillMatchPercent > 0
+                      ? (promotionReadiness.skillMatchPercent /
+                          promotionReadiness.requiredSkillMatchPercent) *
+                        100
+                      : 100
+                  }
+                  size={24}
+                  strokeWidth={3}
+                  colorClass={
+                    promotionReadiness.skillsMet
+                      ? "text-success"
+                      : "text-primary"
+                  }
+                >
+                  {promotionReadiness.skillsMet && (
+                    <Check className="text-success h-3 w-3" aria-hidden="true" />
+                  )}
+                </ProgressRing>
                 <span>{t("jobs:promotion.skillsRequirement")}</span>
               </span>
               <span

@@ -43,11 +43,29 @@
     "leaveJobTitle": "Leave Current Job?",
     "leaveJobConfirm": "Are you sure you want to leave your current job for this new role?",
     "quit": "You quit your job",
-    "quitCancelled": "You decided to stay at your job"
+    "quitCancelled": "You decided to stay at your job",
+    "showDetails": "Show job details and requirements",
+    "hideDetails": "Hide job details and requirements"
+  },
+  "comparison": {
+    "ariaLabel": "Comparison with current job",
+    "stress": "stress",
+    "taskEnergy": "task"
   },
   "application": {
     "skillMatch": "Skill Match",
     "hireChance": "Hire Chance",
+    "hireChanceShort": "Chance",
+    "hireChanceAria": "Hire chance: {{percent}}%",
+    "sending": "Sending…",
+    "rollingTitle": "Reviewing Application…",
+    "rollingMessage": "{{company}} is reviewing your profile…",
+    "dialHired": "Hired",
+    "dialRejected": "Rejected",
+    "rejectedModalTitle": "Application Rejected",
+    "rejectedModalMessage": "{{company}} decided not to move forward this time.",
+    "biggestGapLabel": "Biggest gap",
+    "findCourse": "Find a course",
     "statusRejected": "Rejected",
     "statusDeclined": "Declined",
     "statusOffered": "Offer Received",
@@ -74,7 +92,8 @@
   "currentJob": {
     "tenure": "Tenure: {{weeks}} wks",
     "contractRemaining": "Contract: {{weeks}} wks left",
-    "missedStrikes": "Strikes: {{strikes}}/{{max}}"
+    "missedStrikes": "Strikes: {{strikes}}/{{max}}",
+    "strikesLabel": "Strikes"
   },
   "promotion": {
     "title": "Promotion Readiness",
