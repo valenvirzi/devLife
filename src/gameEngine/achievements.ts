@@ -197,6 +197,7 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     category: "career",
     tier: "silver",
     progress: (s) => flag(getRunStat(s.stats, "quickRecoveries") >= 1),
+    reward: { kind: "modifier", id: "no-safety-net" },
   },
   // Wealth
   {

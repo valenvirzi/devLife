@@ -4,6 +4,7 @@ import type { CareerRunState } from "./initialRun";
 import type { Course } from "./interfaces/Course";
 import type { FinalProject } from "./interfaces/FinalProject";
 import { isCourseAvailable } from "./isCourseAvailable";
+import { getFreeCourseTier } from "./runSetup";
 import { isCourseCompleted } from "./isCourseCompleted";
 import {
   applyPerkXpBonus,
@@ -66,7 +67,13 @@ export function enrollInCourse<T extends CareerRunState>(
     return { ok: false, error: "courseAlreadyEnrolled" };
   }
 
-  if (!isCourseAvailable(state.player, course)) {
+  if (
+    !isCourseAvailable(
+      state.player,
+      course,
+      getFreeCourseTier(state.backgroundId),
+    )
+  ) {
     return { ok: false, error: "courseLocked" };
   }
 

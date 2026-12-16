@@ -57,7 +57,7 @@ UI: an Achievements screen reached from Profile (grid of badges by category, pro
 
 10 themes (2 default + 4 Dev Palettes + 4 UI-Style transformations) with design-token CSS (ADR-0004). Changes: unlock conditions migrate into Achievements (above). The Settings gallery shows the achievement that unlocks each locked theme. Themes also gain a **motion personality** token set ([`05`](05-feedback-and-juice.md#motion-tokens)).
 
-## Backgrounds [new]
+## Backgrounds [live]
 
 Chosen at New Career Setup. Each shifts the *start*, never adds permanent power. 2 available from the start, 4 unlocked by Achievements.
 
@@ -72,7 +72,9 @@ Chosen at New Career Setup. Each shifts the *start*, never adds permanent power.
 
 Engine: `BackgroundDefinition` applied by `createInitialRunState` options; timed upkeep needs a `timedUpkeeps` field (schema v2). The Scorecard shows the Background.
 
-## Challenge Modifiers [new]
+**As built (#38):** definitions live in `src/gameEngine/runSetup.ts` (`BACKGROUNDS`, `applyBackgroundToPlayer`), applied through the `backgroundId` option of `createInitialRunState`; `startNewCareer` rejects locked ones (falls back to Self-Taught). Student loans are `timedUpkeeps` entries charged inside Weekly Upkeep by `advanceWeek` and counted down each Week. *Student Hustler's* "free course tier" is read as: every Course of difficulty 2 starts available without its tier-1 prerequisite (`isCourseAvailable(player, course, freeTier)`). *Prodigy's* free Perk Draft is one pending upgrade at Week 0. *Career Switcher* is age 28 (1,456 Weeks). Runs started outside the setup (tests, old saves) keep `backgroundId` empty and behave as Self-Taught. The sim takes `--background <id>`.
+
+## Challenge Modifiers [live]
 
 Optional toggles at setup that make the run harder for score.
 
@@ -84,6 +86,12 @@ Optional toggles at setup that make the run harder for score.
 | No Safety Net | Bankruptcy grace 1 Week, floor −$300 | +10 |
 
 The first one is available from the start (Inflation); the rest unlock through achievements. Effects go through the same pure engine paths (a `runModifiers` read helper, unit-tested).
+
+**As built (#38):** `runModifiers(state | ids)` returns the effects (hire chance penalty, search-result penalty, stress multiplier, Inflation surcharge for a Week, Bankruptcy grace and floor, score bonus). Recession applies to application odds (not promotion or conversion checks) and the job search keeps at least 1 result; Crunch Culture rounds the multiplied stress; Inflation adds $2 per completed 13 Weeks to living expenses (shown in the Week recap and shop totals); No Safety Net uses 1 grace Week and a -$300 floor. Modifier bonuses are added to the Career Score (so they can lift the Grade). The Scorecard and history show the modifiers and their total bonus.
+
+**Balance check (#38, `npm run sim -- --background <id>`, competent bot, 300 runs, seed 1):** win rate averaged over the three Goals is Self-Taught 66.7%, Student Hustler 71.7%, Bootcamp Grad 74.7%, CS Graduate 71.3%, Career Switcher 66.3%, Prodigy 69.7%, all within ±15 points of Self-Taught. Per Goal, Bootcamp Grad is strong for Full-Stack Polyglot (69% vs 37%) because its front-end head start fits that Goal; watch it in the #53 balance pass.
+
+**Deviation:** the table above gave *No Safety Net* no unlock. It now unlocks through the *Survivor* achievement (get fired and land a new job within 4 Weeks), which had no reward.
 
 ## Career History [live]
 

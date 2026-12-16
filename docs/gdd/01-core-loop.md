@@ -45,7 +45,7 @@ Today one tap = one progress increment equal to a skill stat, so a task takes 8�
 
 ## Run arc [live → change]
 
-1. **New Career Setup** [change]: name, Career Goal, **Background** [new], optional **Challenge Modifiers** [new]. See [`04-meta-progression.md`](04-meta-progression.md).
+1. **New Career Setup** [change]: name, Career Goal, **Background** [live], optional **Challenge Modifiers** [live]. See [`04-meta-progression.md`](04-meta-progression.md).
 2. **Early game (Weeks 0–~30):** find a first job (Intern/Trainee), take free courses, survive cash. The design goal: the first offer is accepted by Week 6 with competent play, and a first-time player gets guided through it by onboarding.
 3. **Mid game (~30–~150):** Junior to Mid-Level, lifestyle upgrades, perk build takes shape, Random Events bite.
 4. **Late game (~150–250):** Senior/Lead, wealth or mastery, goal completion.

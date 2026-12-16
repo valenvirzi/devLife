@@ -3,6 +3,7 @@ import { ArrowBigUpDash, Clock, Zap } from "lucide-react";
 import type { Course } from "../../gameEngine/interfaces/Course";
 import DifficultyIndicator from "./DifficultyIndicator";
 import { isCourseAvailable } from "../../gameEngine/isCourseAvailable";
+import { getFreeCourseTier } from "../../gameEngine/runSetup";
 import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
@@ -10,10 +11,14 @@ import { ConfirmModal } from "../modals";
 import { Pressable } from "../motion/Pressable";
 
 const CourseCard = (course: Course) => {
-  const { player, currentCourse, enrollInCourse } = useGameStore();
+  const { player, currentCourse, enrollInCourse, backgroundId } = useGameStore();
   const { t } = useTranslation();
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  const available = isCourseAvailable(player, course);
+  const available = isCourseAvailable(
+    player,
+    course,
+    getFreeCourseTier(backgroundId),
+  );
   const completed = isCourseCompleted(player, course);
   const currentlyEnrolled = currentCourse?.id === course.id;
 
