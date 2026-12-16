@@ -80,3 +80,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 07:14 · #42 · issue/42-dashboard-agenda · — · dispatched · Wave 14 U2 via antigravity/claude-sonnet-5-5 (thought_level: low)
 2026-12-16 07:14 · #45 · issue/45-shop-ux · — · dispatched · Wave 14 U5 via opencode/deepseek-v4.1-flash-free (variant: low)
 2026-12-16 07:14 · #45 · issue/45-shop-ux · — · dispatched · OpenCode free tier limit reached; re-dispatched Wave 14 U5 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-16 07:21 · #42 · issue/42-dashboard-agenda · #92 · merged · Wave 14 U2 merged (AgendaCard + buildWeeklyAgenda + 13 tests); Vercel + checks green
+2026-12-16 07:21 · #48 · issue/48-onboarding · — · dispatched · Wave 17 U8 (unblocked by #42) via antigravity/claude-sonnet-5-5 (thought_level: low)
