@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { generateWordRainDecoy } from "../../../data/codeVocabulary";
 import { createSeededRng } from "../../../gameEngine/minigames/pool";
@@ -7,10 +7,10 @@ import { useReducedMotion } from "../../motion/useReducedMotion";
 import type { MinigameComponentProps } from "../types";
 import {
   applyTypeKeystroke,
-  getWordRainTierParams,
   matchPrefixCandidates,
   pickSpawnLane,
   pickWordForTier,
+  resolveWordRainParams,
   staggeredSpeedPerMs,
   WORD_RAIN_LANES,
   wordRainTapPerformance,
@@ -44,8 +44,12 @@ const WordRain = ({
   const reduceMotion = useReducedMotion();
   const modeSetting = useGameStore((s) => s.settings.wordRainInputMode);
 
-  const tier = Number(params.tier) || 1;
-  const tierParams = getWordRainTierParams(tier);
+  const tierParams = useMemo(() => resolveWordRainParams(params), [params]);
+  const tier = tierParams.tier;
+  const variantStyle =
+    typeof params.variantStyle === "string" ? params.variantStyle : null;
+  const isDownpour = variantStyle === "downpour";
+  const isPolyglotPack = variantStyle === "polyglotPack" || tierParams.polyglot;
 
   const [mode, setMode] = useState<WordRainMode>(() =>
     detectInitialMode(modeSetting),
@@ -129,10 +133,18 @@ const WordRain = ({
 
       let text: string;
       if (isDecoy) {
-        text = generateWordRainDecoy(techKey, tier, rng).text;
+        text = generateWordRainDecoy(techKey, tier, rng, {
+          polyglot: tierParams.polyglot,
+        }).text;
         statsRef.current.tapDecoySpawned += 1;
       } else {
-        text = pickWordForTier(techKey, tier, rng, activeTexts);
+        text = pickWordForTier(
+          techKey,
+          tier,
+          rng,
+          activeTexts,
+          tierParams.polyglot,
+        );
         if (currentMode === "type") {
           statsRef.current.typeSpawned += 1;
         } else {
@@ -311,10 +323,22 @@ const WordRain = ({
 
   return (
     <div className="flex w-full flex-col gap-3 select-none">
-      <div className="flex items-center justify-between text-xs font-semibold">
-        <span className="text-text-muted uppercase tracking-wider">
-          {mode === "type" ? t("wordRain.modeType") : t("wordRain.modeTap")}
-        </span>
+      <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+        <div className="flex items-center gap-2">
+          <span className="text-text-muted uppercase tracking-wider">
+            {mode === "type" ? t("wordRain.modeType") : t("wordRain.modeTap")}
+          </span>
+          {isDownpour && (
+            <span className="bg-error/20 text-error border-error rounded-[var(--radius-pill)] border px-2 py-0.5 text-[10px] font-bold uppercase">
+              {t("wordRain.variants.downpour")}
+            </span>
+          )}
+          {isPolyglotPack && (
+            <span className="bg-secondary/20 text-secondary border-secondary rounded-[var(--radius-pill)] border px-2 py-0.5 text-[10px] font-bold uppercase">
+              {t("wordRain.variants.polyglotPack")}
+            </span>
+          )}
+        </div>
         <span className="font-mono">
           {t("wordRain.cleared", { count: clearedCount })}
         </span>

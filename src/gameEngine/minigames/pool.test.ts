@@ -6,7 +6,8 @@ import {
   getPayoffMultiplier,
   type MinigameDefinition,
 } from "./pool";
-import { DEBUG_TAP, MINIGAME_DEFINITIONS } from "./registry";
+import { ACHIEVEMENTS } from "../achievements";
+import { BUG_SQUASH, DEBUG_TAP, MINIGAME_DEFINITIONS, WORD_RAIN } from "./registry";
 
 function def(
   id: string,
@@ -149,5 +150,82 @@ describe("getPayoffMultiplier", () => {
     expect(getPayoffMultiplier(withPayoff, null)).toBe(1.5);
     expect(getPayoffMultiplier(withPayoff, "k:v")).toBeCloseTo(1.875);
     expect(getPayoffMultiplier(def("p", ["jobTask"]), null)).toBe(1);
+  });
+});
+
+describe("registered achievement-unlocked variants", () => {
+  it("registers every achievement variant reward id in MINIGAME_DEFINITIONS", () => {
+    const registeredVariantIds = new Set(
+      MINIGAME_DEFINITIONS.flatMap((d) => (d.variants ?? []).map((v) => v.id)),
+    );
+    const achievementVariantIds = ACHIEVEMENTS.filter(
+      (a) => a.reward?.kind === "variant",
+    ).map((a) => a.reward!.id);
+
+    expect(achievementVariantIds).toEqual(
+      expect.arrayContaining([
+        "bugSquash:nightShift",
+        "bugSquash:prodOutage",
+        "wordRain:downpour",
+        "wordRain:polyglotPack",
+      ]),
+    );
+    for (const id of achievementVariantIds) {
+      expect(registeredVariantIds.has(id), `missing variant ${id}`).toBe(true);
+    }
+  });
+
+  it("gates Bug Squash and Word Rain variants strictly by unlockedVariants", () => {
+    const lockedJob = getEligibleDraws({
+      pool: "jobTask",
+      definitions: MINIGAME_DEFINITIONS,
+      unlockedVariants: [],
+    });
+    expect(lockedJob.some((d) => d.variantId !== null)).toBe(false);
+
+    const lockedFinal = getEligibleDraws({
+      pool: "finalProject",
+      definitions: MINIGAME_DEFINITIONS,
+      unlockedVariants: [],
+    });
+    expect(lockedFinal.some((d) => d.variantId !== null)).toBe(false);
+
+    const unlockedJob = getEligibleDraws({
+      pool: "jobTask",
+      definitions: MINIGAME_DEFINITIONS,
+      unlockedVariants: ["bugSquash:prodOutage", "bugSquash:nightShift"],
+    });
+    expect(unlockedJob).toContainEqual({
+      minigameId: "bugSquash",
+      variantId: "bugSquash:prodOutage",
+    });
+    expect(unlockedJob).toContainEqual({
+      minigameId: "bugSquash",
+      variantId: "bugSquash:nightShift",
+    });
+
+    const unlockedFinal = getEligibleDraws({
+      pool: "finalProject",
+      definitions: MINIGAME_DEFINITIONS,
+      unlockedVariants: ["wordRain:downpour", "wordRain:polyglotPack"],
+    });
+    expect(unlockedFinal).toContainEqual({
+      minigameId: "wordRain",
+      variantId: "wordRain:downpour",
+    });
+    expect(unlockedFinal).toContainEqual({
+      minigameId: "wordRain",
+      variantId: "wordRain:polyglotPack",
+    });
+  });
+
+  it("applies GDD payoff multipliers to Prod Outage (+25%) and Downpour (+25%)", () => {
+    expect(getPayoffMultiplier(BUG_SQUASH, null)).toBe(1);
+    expect(getPayoffMultiplier(BUG_SQUASH, "bugSquash:prodOutage")).toBe(1.25);
+    expect(getPayoffMultiplier(BUG_SQUASH, "bugSquash:nightShift")).toBe(1);
+
+    expect(getPayoffMultiplier(WORD_RAIN, null)).toBe(1);
+    expect(getPayoffMultiplier(WORD_RAIN, "wordRain:downpour")).toBe(1.25);
+    expect(getPayoffMultiplier(WORD_RAIN, "wordRain:polyglotPack")).toBe(1);
   });
 });

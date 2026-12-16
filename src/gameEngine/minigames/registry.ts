@@ -83,6 +83,27 @@ export const WORD_RAIN: MinigameDefinition = {
   difficultyParams: (difficulty) => ({
     tier: clampTier(difficulty),
   }),
+  variants: [
+    {
+      id: "wordRain:downpour",
+      titleKey: "minigames:wordRain.variants.downpour",
+      payoffMultiplier: 1.25,
+      params: {
+        speedMultiplier: 1.3,
+        spawnIntervalMultiplier: 0.72,
+        maxConcurrentBonus: 2,
+        variantStyle: "downpour",
+      },
+    },
+    {
+      id: "wordRain:polyglotPack",
+      titleKey: "minigames:wordRain.variants.polyglotPack",
+      params: {
+        polyglot: true,
+        variantStyle: "polyglotPack",
+      },
+    },
+  ],
 };
 
 /** Spot the Bug (Job Task + Final Project pools): find the one lookalike bug in a drifting crowd. */

@@ -143,6 +143,15 @@ export function getVocabulary(tech?: string): TechVocabulary {
   return tech && hasVocabulary(tech) ? CODE_VOCABULARY[tech] : CODE_VOCABULARY.javaScript;
 }
 
+const ALL_KEYWORDS: readonly string[] = Array.from(
+  new Set(VOCABULARY_TECHS.flatMap((tech) => CODE_VOCABULARY[tech].keywords)),
+);
+
+/** Deduplicated Word Rain keywords across every tech (used by Polyglot Pack). */
+export function getAllKeywords(): readonly string[] {
+  return ALL_KEYWORDS;
+}
+
 function isGuessable(word: string): boolean {
   return (
     word.length >= KEYWORD_GUESS_MIN_LENGTH &&
@@ -305,12 +314,15 @@ export function createCrossTechDecoy(
 export function createSymbolOrCaseTrap(
   tech: string | undefined,
   rng: () => number,
+  options?: { polyglot?: boolean },
 ): string {
-  const vocab = getVocabulary(tech);
-  const valid = new Set(vocab.keywords);
+  const keywords = options?.polyglot
+    ? ALL_KEYWORDS
+    : getVocabulary(tech).keywords;
+  const valid = new Set(keywords);
 
   const caseTraps: string[] = [];
-  for (const kw of vocab.keywords) {
+  for (const kw of keywords) {
     if (/^[a-z]/.test(kw)) {
       const capitalized = kw[0].toUpperCase() + kw.slice(1);
       if (!valid.has(capitalized)) caseTraps.push(capitalized);
@@ -337,36 +349,39 @@ export function createSymbolOrCaseTrap(
 /**
  * Pure decoy generator for Word Rain's Word Catch mode (GDD 03).
  * Produces typos, cross-tech keywords, and symbol/case traps, and guarantees
- * the returned string is never a valid keyword of the round's tech.
+ * the returned string is never a valid keyword of the round's tech (or of any
+ * tech when `options.polyglot` is true).
  */
 export function generateWordRainDecoy(
   tech: string | undefined,
   tier: number,
   rng: () => number,
+  options?: { polyglot?: boolean },
 ): WordRainDecoy {
-  const vocab = getVocabulary(tech);
-  const valid = new Set(vocab.keywords);
+  const polyglot = Boolean(options?.polyglot);
+  const keywords = polyglot ? ALL_KEYWORDS : getVocabulary(tech).keywords;
+  const valid = new Set(keywords);
   const roll = rng();
 
-  // Tier 4-5 leans slightly heavier on subtle typos & case traps.
-  const typoCutoff = tier >= 4 ? 0.5 : 0.45;
-  const crossTechCutoff = tier >= 4 ? 0.8 : 0.8;
+  // Polyglot Pack has no cross-tech decoys (all techs are valid), so lean on typos + symbol/case traps.
+  const typoCutoff = polyglot ? 0.65 : tier >= 4 ? 0.5 : 0.45;
+  const crossTechCutoff = polyglot ? typoCutoff : 0.8;
 
   if (roll < typoCutoff) {
-    const baseWord = pickFrom(vocab.keywords, rng);
+    const baseWord = pickFrom(keywords, rng);
     const typo = createTypoDecoy(baseWord, tier, rng, valid);
     if (typo && !valid.has(typo)) {
       return { text: typo, kind: "typo" };
     }
   }
 
-  if (roll < crossTechCutoff) {
+  if (!polyglot && roll < crossTechCutoff) {
     const cross = createCrossTechDecoy(tech, rng);
     if (!valid.has(cross)) {
       return { text: cross, kind: "crossTech" };
     }
   }
 
-  const trap = createSymbolOrCaseTrap(tech, rng);
+  const trap = createSymbolOrCaseTrap(tech, rng, { polyglot });
   return { text: valid.has(trap) ? "=<" : trap, kind: "symbolTrap" };
 }

@@ -20,6 +20,7 @@
     "timeLeft": "Time left",
     "extendedTime": "Extended time is on: +50% time, best grade A.",
     "tapAssist": "Tap assist is on: hold the button to auto-tap, best grade B.",
+    "variantPayoff": "Variant bonus: +{{percent}}% bonus progress.",
     "noMinigames": "No minigames are available yet.",
     "close": "Close",
     "error": "This session could not be completed.",
@@ -99,7 +100,11 @@
     "floorCracks": "Build errors: {{count}}",
     "locked": "Locked!",
     "typePlaceholder": "Type any falling keyword...",
-    "tapHint": "Tap real keywords for this tech. Avoid typos and decoys (or press any key to type)."
+    "tapHint": "Tap real keywords for this tech. Avoid typos and decoys (or press any key to type).",
+    "variants": {
+      "downpour": "Downpour",
+      "polyglotPack": "Polyglot Pack"
+    }
   },
   "spotTheBug": {
     "title": "Spot the Bug",

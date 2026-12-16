@@ -6,11 +6,18 @@ import {
 import { createSeededRng } from "../../../gameEngine/minigames/pool";
 import type { MinigameGrade } from "../../../gameEngine/interfaces/Persistence";
 import {
+  generateWordRainDecoy,
+  getAllKeywords,
+  getVocabulary,
+} from "../../../data/codeVocabulary";
+import { WORD_RAIN } from "../../../gameEngine/minigames/registry";
+import {
   applyTypeKeystroke,
   getWordRainTierParams,
   matchPrefixCandidates,
   pickSpawnLane,
   pickWordForTier,
+  resolveWordRainParams,
   wordRainDurationFor,
   wordRainTapPerformance,
   wordRainTypePerformance,
@@ -287,6 +294,63 @@ describe("Type vs Word Catch average-player parity check", () => {
       const typeShare = typeGrades[g] / roundsPerMode;
       const tapShare = tapGrades[g] / roundsPerMode;
       expect(Math.abs(tapShare - typeShare), `grade ${g}`).toBeLessThanOrEqual(0.25);
+    }
+  });
+});
+
+describe("wordRain variants (Downpour & Polyglot Pack)", () => {
+  it("Downpour makes rain faster and denser than base tier params", () => {
+    const base = resolveWordRainParams({ tier: 3 });
+    const downpourVariant = WORD_RAIN.variants?.find(
+      (v) => v.id === "wordRain:downpour",
+    );
+    expect(downpourVariant).toBeDefined();
+
+    const downpour = resolveWordRainParams({
+      tier: 3,
+      ...downpourVariant?.params,
+    });
+    expect(downpour.polyglot).toBe(false);
+    expect(downpour.typeFallDurationMs).toBeLessThan(base.typeFallDurationMs);
+    expect(downpour.tapFallDurationMs).toBeLessThan(base.tapFallDurationMs);
+    expect(downpour.typeSpawnIntervalMs).toBeLessThan(base.typeSpawnIntervalMs);
+    expect(downpour.tapSpawnIntervalMs).toBeLessThan(base.tapSpawnIntervalMs);
+    expect(downpour.typeMaxConcurrent).toBeGreaterThan(base.typeMaxConcurrent);
+    expect(downpour.tapMaxConcurrent).toBeGreaterThan(base.tapMaxConcurrent);
+  });
+
+  it("Polyglot Pack draws valid keywords from all techs", () => {
+    const polyglotVariant = WORD_RAIN.variants?.find(
+      (v) => v.id === "wordRain:polyglotPack",
+    );
+    expect(polyglotVariant).toBeDefined();
+    const resolved = resolveWordRainParams({
+      tier: 5,
+      ...polyglotVariant?.params,
+    });
+    expect(resolved.polyglot).toBe(true);
+
+    const reactKeywords = new Set(getVocabulary("react").keywords);
+    const allKeywords = new Set(getAllKeywords());
+    const rng = createSeededRng(1234);
+    const picked = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+      const word = pickWordForTier("react", 5, rng, new Set(), true);
+      expect(allKeywords.has(word)).toBe(true);
+      picked.add(word);
+    }
+    // Must include keywords outside of react
+    const outsideReact = [...picked].filter((w) => !reactKeywords.has(w));
+    expect(outsideReact.length).toBeGreaterThan(5);
+  });
+
+  it("Polyglot Pack decoys never match any tech keyword and never use crossTech", () => {
+    const allKeywords = new Set(getAllKeywords());
+    const rng = createSeededRng(9876);
+    for (let i = 0; i < 150; i++) {
+      const decoy = generateWordRainDecoy("react", 4, rng, { polyglot: true });
+      expect(decoy.kind).not.toBe("crossTech");
+      expect(allKeywords.has(decoy.text)).toBe(false);
     }
   });
 });
