@@ -79,3 +79,4 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 02:02 · pause · main · — · paused · Paused cleanly per owner request (30/41 agent issues merged; Waves 12 & 13 complete); next up: Wave 14 (#42 U2 + #45 U5), then Waves 15–19 (#43, #46, #47, #27, #48, #52, #50, #51, #53)
 2026-12-16 07:14 · #42 · issue/42-dashboard-agenda · — · dispatched · Wave 14 U2 via antigravity/claude-sonnet-5-5 (thought_level: low)
 2026-12-16 07:14 · #45 · issue/45-shop-ux · — · dispatched · Wave 14 U5 via opencode/deepseek-v4.1-flash-free (variant: low)
+2026-12-16 07:14 · #45 · issue/45-shop-ux · — · dispatched · OpenCode free tier limit reached; re-dispatched Wave 14 U5 via antigravity/gemini-4-neon (thought_level: low)
