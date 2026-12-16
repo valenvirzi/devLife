@@ -19,6 +19,7 @@ import {
 import { addExpToPlayer } from "./playerExpFunctions";
 import { clampStatValue } from "./playerStatsFunctions";
 import { generateTask } from "./taskGeneration";
+import { getJobTaskSessionProgress, getTaskSessionsLeft } from "./workSessions";
 
 export const MAX_MISSED_TASK_STRIKES = 3;
 export const MISSED_TASK_FOCUS_PENALTY = 15;
@@ -77,6 +78,8 @@ export type WorkOnJobTaskResult<T extends CareerRunState = CareerRunState> =
       critBonus: number;
       energySpent: number;
       isCompleted: boolean;
+      sessionsCompleted: number;
+      critSessions: number;
     }
   | {
       ok: false;
@@ -494,6 +497,7 @@ export function workOnJobTask<T extends CareerRunState>(
   state: T,
   bonusProgress = 0,
   rng: () => number = Math.random,
+  sessionCount = 1,
 ): WorkOnJobTaskResult<T> {
   if (!state.currentJob) {
     return { ok: false, error: "noActiveJob" };
@@ -516,42 +520,113 @@ export function workOnJobTask<T extends CareerRunState>(
     return { ok: false, error: "notEnoughEnergy" };
   }
 
-  const baseProgress = state.player.programmingSkills;
-  const { wasCritical, critBonus } = rollLuckyBreakCrit(
-    state.player,
-    baseProgress,
-    rng,
-  );
-  const safeBonus = Math.max(0, bonusProgress) + critBonus;
-  const totalAdded = baseProgress + safeBonus;
-  const rawNextProgress = task.currentProgress + totalAdded;
-  const isCompleted = rawNextProgress >= task.requiredProgress;
-  const nextProgress = isCompleted ? task.requiredProgress : rawNextProgress;
-  const nextEnergy = clampStatValue(
-    state.player.currentEnergy - effectiveEnergyCost,
-    state.player.energyMax,
-  );
+  const requestedSessions = Math.max(0, Math.floor(sessionCount));
+  const affordableSessions =
+    effectiveEnergyCost > 0
+      ? Math.floor(state.player.currentEnergy / effectiveEnergyCost)
+      : requestedSessions;
+  const sessionsToRun = Math.min(requestedSessions, affordableSessions);
 
-  return {
-    ok: true,
-    progressAdded: nextProgress - task.currentProgress,
-    bonusProgress: safeBonus,
-    wasCritical,
-    critBonus,
-    energySpent: state.player.currentEnergy - nextEnergy,
-    isCompleted,
-    state: {
-      ...state,
+  let nextState = state;
+  let totalProgressAdded = 0;
+  let totalBonusProgress = 0;
+  let totalCritBonus = 0;
+  let sessionsCompleted = 0;
+  let critSessions = 0;
+  let isCompleted = false;
+
+  for (let session = 0; session < sessionsToRun; session += 1) {
+    const currentTask = nextState.currentJobTask;
+    if (!currentTask || currentTask.currentProgress >= currentTask.requiredProgress) {
+      break;
+    }
+    if (
+      nextState.player.currentEnergy <
+      effectiveEnergyCost
+    ) {
+      break;
+    }
+
+    const baseProgress = getJobTaskSessionProgress(
+      nextState.player,
+      nextState.currentJob!,
+    );
+    const { wasCritical, critBonus } = rollLuckyBreakCrit(
+      nextState.player,
+      baseProgress,
+      rng,
+    );
+    const safeBonus = Math.max(0, bonusProgress) + critBonus;
+    const rawNextProgress = currentTask.currentProgress + baseProgress + safeBonus;
+    const nextProgress = Math.min(
+      currentTask.requiredProgress,
+      rawNextProgress,
+    );
+    const nextEnergy = clampStatValue(
+      nextState.player.currentEnergy - effectiveEnergyCost,
+      nextState.player.energyMax,
+    );
+
+    totalProgressAdded += nextProgress - currentTask.currentProgress;
+    totalBonusProgress += safeBonus;
+    totalCritBonus += critBonus;
+    sessionsCompleted += 1;
+    if (wasCritical) critSessions += 1;
+    isCompleted = nextProgress >= currentTask.requiredProgress;
+
+    nextState = {
+      ...nextState,
       player: {
-        ...state.player,
+        ...nextState.player,
         currentEnergy: nextEnergy,
       },
       currentJobTask: {
-        ...task,
+        ...currentTask,
         currentProgress: nextProgress,
       },
-    },
+    };
+    if (isCompleted) break;
+  }
+
+  return {
+    ok: true,
+    progressAdded: totalProgressAdded,
+    bonusProgress: totalBonusProgress,
+    wasCritical: critSessions > 0,
+    critBonus: totalCritBonus,
+    energySpent: state.player.currentEnergy - nextState.player.currentEnergy,
+    isCompleted,
+    sessionsCompleted,
+    critSessions,
+    state: nextState,
   };
+}
+
+export function crunchJobTask<T extends CareerRunState>(
+  state: T,
+  bonusProgress = 0,
+  rng: () => number = Math.random,
+): WorkOnJobTaskResult<T> {
+  if (!state.currentJob || !state.currentJobTask) {
+    return workOnJobTask(state, bonusProgress, rng, 1);
+  }
+  const cost = getEffectiveWorkEnergyCost(
+    state.player,
+    state.currentJobTask.costPerProgress,
+  );
+  const affordableSessions =
+    cost > 0 ? Math.floor(state.player.currentEnergy / cost) : 0;
+  const sessionsLeft = getTaskSessionsLeft(
+    state.player,
+    state.currentJob,
+    state.currentJobTask,
+  );
+  return workOnJobTask(
+    state,
+    bonusProgress,
+    rng,
+    Math.max(1, Math.min(affordableSessions, sessionsLeft)),
+  );
 }
 
 export function claimJobTaskReward<T extends CareerRunState>(

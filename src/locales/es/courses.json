@@ -51,6 +51,11 @@
     "buyFor": "Comprar por",
     "locked": "Bloqueado",
     "workOnProject": "Trabajar en Proyecto",
+    "crunch": "Crunch",
+    "sessionsLeft": "{{count}} sesiones restantes",
+    "sessionCost": "{{cost}} Energía / sesión",
+    "notEnoughEnergy": "Energía insuficiente",
+    "sessionSummary": "{{sessions}} sesiones · +{{progress}} progreso · −{{energy}}⚡",
     "finalProject": "Proyecto Final",
     "currentlyNotEnrolled": "Actualmente no estás inscrito en ningún curso.",
     "finalProjects": {

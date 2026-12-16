@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 import { getEffectiveWorkEnergyCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
 import { Zap } from "lucide-react";
+import { getFinalProjectSessionsLeft } from "../../gameEngine/workSessions";
 
 const CourseFinalProject = () => {
   const { t } = useTranslation(["common", "courses", "perks", "errors"]);
@@ -12,7 +14,9 @@ const CourseFinalProject = () => {
     currentCourseFinalProject,
     addProgressToCurrentCourseFinalProject,
     claimCompletedCourseRewards,
+    crunchCurrentCourseFinalProject,
   } = useGameStore();
+  const [workSummary, setWorkSummary] = useState("");
   const currentProgress = currentCourseFinalProject?.currentProgress ?? 0;
   const requiredProgress = currentCourseFinalProject?.requiredProgress ?? 1;
   const effectiveEnergyCost = getEffectiveWorkEnergyCost(
@@ -27,9 +31,36 @@ const CourseFinalProject = () => {
     ? currentCourseFinalProject.currentProgress >=
       currentCourseFinalProject.requiredProgress
     : false;
+  const sessionsLeft =
+    currentCourse && currentCourseFinalProject
+      ? getFinalProjectSessionsLeft(
+          player,
+          currentCourse,
+          currentCourseFinalProject,
+        )
+      : 0;
+  const canWork =
+    !isComplete &&
+    player.currentEnergy >= effectiveEnergyCost &&
+    Boolean(currentCourseFinalProject);
 
   const handleWorkOnFinalProject = () => {
+    if (!canWork) return;
     addProgressToCurrentCourseFinalProject(0);
+  };
+
+  const handleCrunchFinalProject = () => {
+    if (!canWork) return;
+    const result = crunchCurrentCourseFinalProject();
+    if (result.success) {
+      setWorkSummary(
+        t("courses:courses.sessionSummary", {
+          sessions: result.sessionsCompleted,
+          progress: result.progressAdded,
+          energy: result.energySpent,
+        }),
+      );
+    }
   };
 
   const handleClaimRewards = () => {
@@ -93,11 +124,23 @@ const CourseFinalProject = () => {
           />
         </div>
       </div>
+      {!isComplete && (
+        <div className="text-text-muted flex items-center justify-between text-xs">
+          <span>
+            {t("courses:courses.sessionsLeft", { count: sessionsLeft })}
+          </span>
+          <span>
+            {t("courses:courses.sessionCost", { cost: effectiveEnergyCost })}
+          </span>
+        </div>
+      )}
       <div className="flex items-center gap-1">
         <button
           className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
           type="button"
           onClick={isComplete ? handleClaimRewards : handleWorkOnFinalProject}
+          disabled={!isComplete && !canWork}
+          title={!isComplete && !canWork ? t("courses:courses.notEnoughEnergy") : undefined}
         >
           <span>
             {isComplete
@@ -113,7 +156,23 @@ const CourseFinalProject = () => {
             </div>
           )}
         </button>
+        {!isComplete && (
+          <button
+            className="ui-button-secondary flex h-10 w-full cursor-pointer items-center justify-center p-2 text-sm font-bold"
+            type="button"
+            onClick={handleCrunchFinalProject}
+            disabled={!canWork}
+            title={!canWork ? t("courses:courses.notEnoughEnergy") : undefined}
+          >
+            {t("courses:courses.crunch")}
+          </button>
+        )}
       </div>
+      {workSummary && (
+        <span className="text-text-muted text-xs" aria-live="polite">
+          {workSummary}
+        </span>
+      )}
     </div>
   );
 };

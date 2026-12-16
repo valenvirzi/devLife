@@ -22,6 +22,7 @@ import {
   evaluatePromotionReadiness,
   requestPromotion,
   workOnJobTask,
+  crunchJobTask,
 } from "./jobEngine";
 
 function makeJob(overrides: Partial<Job> = {}): Job {
@@ -63,6 +64,64 @@ function makeTask(overrides: Partial<Task> = {}): Task {
 }
 
 describe("workOnJobTask and claimJobTaskReward", () => {
+  it("supports aggregated sessions with completion and energy limits", () => {
+    const run = createInitialRunState();
+    run.currentJob = makeJob();
+    run.currentJobTask = makeTask({
+      requiredProgress: 100,
+      currentProgress: 0,
+      costPerProgress: 20,
+    });
+    run.player.programmingSkills = 20;
+    run.player.currentEnergy = 100;
+
+    const capped = workOnJobTask(run, 0, () => 0.9, 10);
+    expect(capped.ok).toBe(true);
+    if (!capped.ok) return;
+    expect(capped.sessionsCompleted).toBe(5);
+    expect(capped.progressAdded).toBe(100);
+    expect(capped.energySpent).toBe(100);
+    expect(capped.isCompleted).toBe(true);
+  });
+
+  it("stops a session request when Energy runs out", () => {
+    const run = createInitialRunState();
+    run.currentJob = makeJob();
+    run.currentJobTask = makeTask({
+      requiredProgress: 200,
+      currentProgress: 0,
+      costPerProgress: 20,
+    });
+    run.player.programmingSkills = 20;
+    run.player.currentEnergy = 45;
+
+    const result = workOnJobTask(run, 0, () => 0.9, 10);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.sessionsCompleted).toBe(2);
+    expect(result.energySpent).toBe(40);
+    expect(result.state.player.currentEnergy).toBe(5);
+  });
+
+  it("Crunch aggregates Lucky Break crits across sessions", () => {
+    const run = createInitialRunState();
+    run.currentJob = makeJob();
+    run.currentJobTask = makeTask({
+      requiredProgress: 100,
+      currentProgress: 0,
+      costPerProgress: 20,
+    });
+    run.player.programmingSkills = 20;
+    run.player.currentEnergy = 100;
+    run.player.acquiredPerks = ["lucky_break"];
+
+    const result = crunchJobTask(run, 0, () => 0.1);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.sessionsCompleted).toBeGreaterThan(0);
+    expect(result.critSessions).toBe(result.sessionsCompleted);
+    expect(result.wasCritical).toBe(true);
+  });
   it("preserves the bonusProgress seam (ADR-0001), deducts energy, and rejects when energy is insufficient", () => {
     const run = createInitialRunState();
     run.currentJob = makeJob();

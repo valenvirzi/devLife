@@ -5,11 +5,13 @@ import {
   Zap,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 import type { Task } from "../../gameEngine/interfaces/Task";
 import { calculateTaskRewardBreakdown } from "../../gameEngine/jobEngine";
 import { getEffectiveWorkEnergyCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import ProgressBar from "../ProgressBar";
+import { getTaskSessionsLeft } from "../../gameEngine/workSessions";
 
 interface JobTaskProps {
   task: Task;
@@ -22,7 +24,9 @@ const JobTask = ({ task }: JobTaskProps) => {
     currentJob,
     addProgressToCurrentJobTask,
     claimJobTaskRewards,
+    crunchCurrentJobTask,
   } = useGameStore();
+  const [workSummary, setWorkSummary] = useState("");
 
   const percentage = Math.min(
     100,
@@ -37,9 +41,28 @@ const JobTask = ({ task }: JobTaskProps) => {
   const rewardPreview = currentJob
     ? calculateTaskRewardBreakdown(currentJob, task, player)
     : null;
+  const sessionsLeft = currentJob
+    ? getTaskSessionsLeft(player, currentJob, task)
+    : 0;
+  const canWork = !isComplete && player.currentEnergy >= effectiveEnergyCost;
 
   const handleWorkOnTask = () => {
+    if (!canWork) return;
     addProgressToCurrentJobTask();
+  };
+
+  const handleCrunchTask = () => {
+    if (!canWork) return;
+    const result = crunchCurrentJobTask();
+    if (result.success) {
+      setWorkSummary(
+        t("jobs:jobs.sessionSummary", {
+          sessions: result.sessionsCompleted,
+          progress: result.progressAdded,
+          energy: result.energySpent,
+        }),
+      );
+    }
   };
 
   const handleClaimRewards = () => {
@@ -88,11 +111,23 @@ const JobTask = ({ task }: JobTaskProps) => {
         />
       </div>
       <div className="flex flex-col justify-between gap-4">
+        {!isComplete && (
+          <div className="text-text-muted flex items-center justify-between text-xs">
+            <span>
+              {t("jobs:jobs.sessionsLeft", { count: sessionsLeft })}
+            </span>
+            <span>
+              {t("jobs:jobs.sessionCost", { cost: effectiveEnergyCost })}
+            </span>
+          </div>
+        )}
         <div className="flex items-center gap-1">
           <button
             className={`flex h-10 w-full cursor-pointer items-center justify-center gap-2 p-2 text-sm font-bold ${isComplete ? "ui-button-success" : "ui-button-primary"}`}
             type="button"
             onClick={isComplete ? handleClaimRewards : handleWorkOnTask}
+            disabled={!isComplete && !canWork}
+            title={!isComplete && !canWork ? t("jobs:jobs.notEnoughEnergy") : undefined}
           >
             <span>
               {isComplete
@@ -108,7 +143,23 @@ const JobTask = ({ task }: JobTaskProps) => {
               </div>
             )}
           </button>
+          {!isComplete && (
+            <button
+              className="ui-button-secondary flex h-10 w-full cursor-pointer items-center justify-center p-2 text-sm font-bold"
+              type="button"
+              onClick={handleCrunchTask}
+              disabled={!canWork}
+              title={!canWork ? t("jobs:jobs.notEnoughEnergy") : undefined}
+            >
+              {t("jobs:jobs.crunch")}
+            </button>
+          )}
         </div>
+        {workSummary && (
+          <span className="text-text-muted text-xs" aria-live="polite">
+            {workSummary}
+          </span>
+        )}
         <div className="flex flex-col gap-1">
           <span className="text-text-muted text-xs font-bold tracking-wider uppercase">
             {t("common.rewards")}

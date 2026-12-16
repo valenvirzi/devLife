@@ -41,8 +41,7 @@ export function generateTask(
   const PLAYER_CAPABILITIES_TASK_THRESHOLD_NORMAL_HARD = 60;
 
   const TASK_BASE_DURATION = 2; // in weeks
-  const TASK_BASE_PROGRESS = 25;
-  const TASK_BASE_PROGRESS_MODIFIER = 3;
+  const TASK_PROGRESS_BY_DIFFICULTY = [100, 200, 300];
   const TASK_STARTING_PROGRESS = 0;
   const TASK_BASE_EXPERIENCE = 15;
   const TASK_EXPERIENCE_MODIFIER = 3;
@@ -70,8 +69,7 @@ export function generateTask(
     name: taskNameKey,
     nameKey: taskNameKey,
     duration: TASK_BASE_DURATION * taskDifficulty,
-    requiredProgress:
-      TASK_BASE_PROGRESS * TASK_BASE_PROGRESS_MODIFIER ** taskDifficulty,
+    requiredProgress: TASK_PROGRESS_BY_DIFFICULTY[taskDifficulty - 1],
     // TODO: Think about some minigames to add more progress to the tasks. (Possible results: 75, 225 & 675)
     currentProgress: TASK_STARTING_PROGRESS,
     costPerProgress: currentJob.statImpact.energy,

@@ -7,6 +7,7 @@ import {
   dropCurrentCourse,
   enrollInCourse,
   workOnCourseFinalProject,
+  crunchCourseFinalProject,
 } from "./courseEngine";
 import {
   COURSES,
@@ -260,6 +261,43 @@ describe("enrollInCourse and dropCurrentCourse", () => {
 });
 
 describe("workOnCourseFinalProject and claimCourseFinalProjectRewards", () => {
+  it("supports aggregated sessions, completion caps, and crit counts", () => {
+    const initial = createInitialRunState();
+    initial.player.learningSkills = 20;
+    initial.player.currentEnergy = 50;
+    const course = FREE_COURSES.languagesCourses.typeScript[0];
+    const enrolled = enrollInCourse(initial, course);
+    expect(enrolled.ok).toBe(true);
+    if (!enrolled.ok) return;
+
+    const result = workOnCourseFinalProject(
+      enrolled.state,
+      0,
+      () => 0.9,
+      10,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.sessionsCompleted).toBeGreaterThan(0);
+    expect(result.isCompleted).toBe(true);
+    expect(result.progressAdded).toBe(100);
+  });
+
+  it("Crunch never exceeds available Energy or project completion", () => {
+    const initial = createInitialRunState();
+    initial.player.learningSkills = 20;
+    initial.player.currentEnergy = 12;
+    const course = FREE_COURSES.languagesCourses.typeScript[0];
+    const enrolled = enrollInCourse(initial, course);
+    expect(enrolled.ok).toBe(true);
+    if (!enrolled.ok) return;
+
+    const result = crunchCourseFinalProject(enrolled.state, 0, () => 0.9);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.sessionsCompleted).toBe(2);
+    expect(result.energySpent).toBe(10);
+  });
   it("spends Energy, scales progress with learningSkills, and applies bonusProgress (ADR-0001)", () => {
     const initial = createInitialRunState();
     initial.player.learningSkills = 18;
