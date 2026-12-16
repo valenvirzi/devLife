@@ -205,17 +205,51 @@ describe("balance simulator contract", () => {
     expect(forcedGrades.counts.F).toBe(0);
   });
 
-  it.todo(
-    "competent median winning run lands in 150–250 Weeks (GDD target) — blocked by #21 skill growth, #22 Work Sessions and #23 rebalance",
-  );
-  it.todo(
-    "competent run failure rate lands in 10–25% (GDD target) — blocked by #22 and #23",
-  );
+  describe("GDD balance targets (C4, acceptance command: --runs 500 --seed 1)", () => {
+    let targetReport: SimReport;
+    beforeAll(() => {
+      targetReport = runSimulation({
+        runs: 500,
+        strategy: "competent",
+        goal: "all",
+        seed: 1,
+      });
+    }, 120_000);
+
+    it("competent median winning run lands in 150–250 Weeks for every goal", () => {
+      for (const goal of targetReport.meta.goals) {
+        const p50 = groupOf(targetReport, goal).weeksToWin.p50;
+        expect(p50).not.toBeNull();
+        expect(p50!).toBeGreaterThanOrEqual(GDD_TARGETS.winningRunWeeks.min);
+        expect(p50!).toBeLessThanOrEqual(GDD_TARGETS.winningRunWeeks.max);
+      }
+    });
+
+    it("competent run failure rate lands in 10–25% for every goal", () => {
+      for (const goal of targetReport.meta.goals) {
+        const rate = groupOf(targetReport, goal).failureRate;
+        expect(rate).toBeGreaterThanOrEqual(
+          GDD_TARGETS.competentFailureRate.min,
+        );
+        expect(rate).toBeLessThanOrEqual(GDD_TARGETS.competentFailureRate.max);
+      }
+    });
+
+    it("each Career Goal's median weeks to win is within ±20% of the others", () => {
+      const medians = targetReport.meta.goals.map(
+        (goal) => groupOf(targetReport, goal).weeksToWin.p50!,
+      );
+      const mean = medians.reduce((sum, value) => sum + value, 0) / medians.length;
+      for (const median of medians) {
+        expect(Math.abs(median - mean) / mean).toBeLessThanOrEqual(
+          GDD_TARGETS.goalMedianSpreadPercent,
+        );
+      }
+    });
+  });
+
   it.todo("first level-up lands in Week 2–4 (GDD target) — blocked by #21");
   it.todo("15–25 level-ups per winning run (GDD target) — blocked by #21");
-  it.todo(
-    "each Career Goal's median weeks to win is within ±20% of the others (GDD target) — blocked by #23",
-  );
   it.todo(
     "Job Task completion costs 3–6 Work Sessions for competent play (GDD target) — blocked by #21",
   );

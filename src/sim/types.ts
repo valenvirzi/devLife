@@ -46,6 +46,8 @@ export interface RunRecord {
   outcome: CareerOutcome | null;
   weeksPlayed: number;
   careerGrade: CareerGrade | null;
+  /** Raw Scorecard score, kept so grade thresholds can be tuned from the report. */
+  careerScore: number | null;
   firstJobWeek: number | null;
   firstJobSalary: number | null;
   firstJobSeniority: string | null;

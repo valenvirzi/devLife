@@ -33,11 +33,21 @@ import {
   appendScorecardToHistory,
   buildCareerScorecard,
   calculateCareerGrade,
+  calculateMinigameMasteryBonus,
+  calculateTempoBonus,
+  GRADE_A_MIN,
+  GRADE_B_MIN,
+  GRADE_C_MIN,
+  GRADE_S_MIN,
+  GRADE_THRESHOLDS,
+  gradeForScore,
   calculateNetWorth,
   checkImmediateCareerGoalVictory,
   continueEndlessMode,
   enterCareerSetup,
+  estimateGoalWeeksRemaining,
   evaluateCareerGoalProgress,
+  getCareerGoalMilestone,
   isCareerGoalAchieved,
   startNewCareer,
   summarizeCareerHistory,
@@ -167,46 +177,46 @@ describe("New Career Setup & Career Goal tracking", () => {
     });
   });
 
-  it("evaluates Financial Freedom ($50,000 cash) progress and achievement accurately", () => {
-    expect(FINANCIAL_FREEDOM_TARGET_MONEY).toBe(50000);
+  it("evaluates Financial Freedom ($95,000 cash) progress and achievement accurately", () => {
+    expect(FINANCIAL_FREEDOM_TARGET_MONEY).toBe(95000);
     const run = createInitialRunState({
       careerGoalId: "financial_freedom",
       startImmediately: true,
     });
-    run.player.money = 25000;
+    run.player.money = 47500;
 
     expect(isCareerGoalAchieved(run)).toBe(false);
     expect(evaluateCareerGoalProgress(run)).toMatchObject({
       goalId: "financial_freedom",
       isAchieved: false,
       progressPercent: 50,
-      currentValue: 25000,
-      targetValue: 50000,
+      currentValue: 47500,
+      targetValue: 95000,
     });
 
-    run.player.money = 50000;
+    run.player.money = 95000;
     expect(isCareerGoalAchieved(run)).toBe(true);
     expect(evaluateCareerGoalProgress(run).progressPercent).toBe(100);
   });
 
-  it("evaluates Full-Stack Polyglot (>=75 in both frontEnd and backEnd) progress and achievement accurately", () => {
-    expect(POLYGLOT_TARGET_SKILL).toBe(75);
+  it("evaluates Full-Stack Polyglot (>=95 in both frontEnd and backEnd) progress and achievement accurately", () => {
+    expect(POLYGLOT_TARGET_SKILL).toBe(95);
     const run = createInitialRunState({
       careerGoalId: "full_stack_polyglot",
       startImmediately: true,
     });
-    run.player.skills.specializations.frontEnd = 75;
-    run.player.skills.specializations.backEnd = 30;
+    run.player.skills.specializations.frontEnd = 95;
+    run.player.skills.specializations.backEnd = 38;
 
     // Only frontEnd reached target -> NOT achieved yet
     expect(isCareerGoalAchieved(run)).toBe(false);
     const partial = evaluateCareerGoalProgress(run);
     expect(partial.isAchieved).toBe(false);
-    expect(partial.frontEndSkill).toBe(75);
-    expect(partial.backEndSkill).toBe(30);
-    expect(partial.progressPercent).toBe(70); // (75 + 30) / 150 = 70%
+    expect(partial.frontEndSkill).toBe(95);
+    expect(partial.backEndSkill).toBe(38);
+    expect(partial.progressPercent).toBe(70); // (95 + 38) / 190 = 70%
 
-    run.player.skills.specializations.backEnd = 75;
+    run.player.skills.specializations.backEnd = 95;
     expect(isCareerGoalAchieved(run)).toBe(true);
     expect(evaluateCareerGoalProgress(run).progressPercent).toBe(100);
   });
@@ -235,75 +245,139 @@ describe("Career Scorecard grading (S-D), Endless Mode, and Career History", () 
     expect(calculateNetWorth(dRun, sampleCatalog)).toBe(50);
     expect(calculateCareerGrade(dRun, "burnout", sampleCatalog).grade).toBe("D");
 
-    // C grade: modest Junior career horizon
+    // D grade: modest Junior career horizon still scores below the C line
+    const lowRun = createInitialRunState({ startImmediately: true });
+    lowRun.currentWeek = 520;
+    lowRun.peakSeniority = "Junior";
+    lowRun.player.money = 4000;
+    lowRun.player.level = 5;
+    lowRun.totalTasksCompleted = 9;
+    lowRun.player.completedCoursesIds = ["html-1", "css-1"];
+    expect(calculateCareerGrade(lowRun, "career_horizon", sampleCatalog)).toEqual({
+      grade: "D",
+      score: 29,
+    });
+
+    // C grade: solid Mid-Level career horizon
     const cRun = createInitialRunState({ startImmediately: true });
     cRun.currentWeek = 520;
-    cRun.peakSeniority = "Junior";
-    cRun.player.money = 4000;
-    cRun.player.level = 5;
-    cRun.totalTasksCompleted = 9;
-    cRun.player.completedCoursesIds = ["html-1", "css-1"];
+    cRun.peakSeniority = "Mid-Level";
+    cRun.player.money = 12000;
+    cRun.player.level = 7;
+    cRun.totalTasksCompleted = 15;
+    cRun.player.completedCoursesIds = ["html-1", "css-1", "js-1", "react-1"];
     expect(calculateCareerGrade(cRun, "career_horizon", sampleCatalog).grade).toBe(
       "C",
     );
 
-    // B grade: solid Mid-Level career horizon
+    // B grade: Senior with healthy savings at the horizon
     const bRun = createInitialRunState({ startImmediately: true });
     bRun.currentWeek = 520;
-    bRun.peakSeniority = "Mid-Level";
-    bRun.player.money = 12000;
-    bRun.player.level = 7;
-    bRun.totalTasksCompleted = 15;
-    bRun.player.completedCoursesIds = ["html-1", "css-1", "js-1", "react-1"];
+    bRun.peakSeniority = "Senior";
+    bRun.player.money = 28000;
+    bRun.player.level = 10;
+    bRun.player.programmingSkills = 75;
+    bRun.player.softSkills = 60;
+    bRun.player.learningSkills = 50;
+    bRun.player.skills.specializations.frontEnd = 85;
+    bRun.totalTasksCompleted = 22;
+    bRun.player.completedCoursesIds = ["html-1", "css-1", "js-1", "ts-1", "react-1", "next-1"];
     expect(calculateCareerGrade(bRun, "career_horizon", sampleCatalog).grade).toBe(
       "B",
     );
 
-    // A grade: strong Senior career horizon
+    // A grade: maxed Lead career reaching the horizon without a goal victory
     const aRun = createInitialRunState({ startImmediately: true });
     aRun.currentWeek = 520;
-    aRun.peakSeniority = "Senior";
-    aRun.player.money = 28000;
-    aRun.player.level = 10;
-    aRun.player.programmingSkills = 75;
-    aRun.player.softSkills = 60;
-    aRun.player.learningSkills = 50;
-    aRun.player.skills.specializations.frontEnd = 85;
-    aRun.totalTasksCompleted = 22;
-    aRun.player.completedCoursesIds = [
-      "html-1",
-      "css-1",
-      "js-1",
-      "ts-1",
-      "react-1",
-      "next-1",
-    ];
+    aRun.peakSeniority = "Lead";
+    aRun.player.money = 95000;
+    aRun.player.level = 11;
+    aRun.player.programmingSkills = 100;
+    aRun.player.softSkills = 100;
+    aRun.player.learningSkills = 100;
+    aRun.player.skills.specializations.frontEnd = 100;
+    aRun.totalTasksCompleted = 30;
+    aRun.player.completedCoursesIds = Array.from({ length: 10 }, (_, i) => `c-${i}`);
     expect(calculateCareerGrade(aRun, "career_horizon", sampleCatalog).grade).toBe(
       "A",
     );
 
-    // S grade: elite Lead victory with passive assets
+    // S grade: a fast, maxed Lead victory (tempo bonus) with passive assets
     const sRun = createInitialRunState({ startImmediately: true });
-    sRun.currentWeek = 260;
+    sRun.currentWeek = 150;
     sRun.peakSeniority = "Lead";
     sRun.peakSalary = 1600;
-    sRun.player.money = 45000;
+    sRun.player.money = 95000;
     sRun.player.ownedPassiveItemsIds = ["desk-1"];
     sRun.player.level = 13;
-    sRun.player.programmingSkills = 95;
-    sRun.player.softSkills = 80;
-    sRun.player.learningSkills = 70;
-    sRun.player.skills.specializations.frontEnd = 95;
+    sRun.player.programmingSkills = 100;
+    sRun.player.softSkills = 100;
+    sRun.player.learningSkills = 100;
+    sRun.player.skills.specializations.frontEnd = 100;
     sRun.totalTasksCompleted = 30;
     sRun.player.completedCoursesIds = Array.from({ length: 10 }, (_, i) => `c-${i}`);
 
-    expect(calculateNetWorth(sRun, sampleCatalog)).toBe(45500);
+    expect(calculateNetWorth(sRun, sampleCatalog)).toBe(95500);
     expect(calculateCareerGrade(sRun, "goal_achieved", sampleCatalog).grade).toBe(
       "S",
     );
 
     // Defeat caps grade at B even with high stats
     expect(calculateCareerGrade(sRun, "burnout", sampleCatalog).grade).toBe("B");
+  });
+
+  it("maps scores to grades at the tuned thresholds", () => {
+    expect(GRADE_THRESHOLDS.map((entry) => entry.grade)).toEqual(["S", "A", "B", "C"]);
+    expect(gradeForScore(GRADE_S_MIN)).toBe("S");
+    expect(gradeForScore(GRADE_S_MIN - 1)).toBe("A");
+    expect(gradeForScore(GRADE_A_MIN)).toBe("A");
+    expect(gradeForScore(GRADE_A_MIN - 1)).toBe("B");
+    expect(gradeForScore(GRADE_B_MIN)).toBe("B");
+    expect(gradeForScore(GRADE_B_MIN - 1)).toBe("C");
+    expect(gradeForScore(GRADE_C_MIN)).toBe("C");
+    expect(gradeForScore(GRADE_C_MIN - 1)).toBe("D");
+  });
+
+  it("scales the tempo bonus linearly from Week 150 (+10) to Week 300 (0), goal victories only", () => {
+    expect(calculateTempoBonus("goal_achieved", 1)).toBe(10);
+    expect(calculateTempoBonus("goal_achieved", 150)).toBe(10);
+    expect(calculateTempoBonus("goal_achieved", 225)).toBe(5);
+    expect(calculateTempoBonus("goal_achieved", 300)).toBe(0);
+    expect(calculateTempoBonus("goal_achieved", 450)).toBe(0);
+    for (const outcome of ["career_horizon", "burnout", "bankruptcy"] as const) {
+      expect(calculateTempoBonus(outcome, 100)).toBe(0);
+    }
+    let previous = Infinity;
+    for (let week = 100; week <= 320; week += 10) {
+      const bonus = calculateTempoBonus("goal_achieved", week);
+      expect(bonus).toBeLessThanOrEqual(previous);
+      previous = bonus;
+    }
+  });
+
+  it("adds the tempo bonus to the score", () => {
+    const run = createInitialRunState({ startImmediately: true });
+    run.currentWeek = 150;
+    const fast = calculateCareerGrade(run, "goal_achieved", sampleCatalog).score;
+    run.currentWeek = 300;
+    const slow = calculateCareerGrade(run, "goal_achieved", sampleCatalog).score;
+    expect(fast - slow).toBe(10);
+  });
+
+  it("guards minigame mastery: no input, few rounds or a low average never cost score", () => {
+    expect(calculateMinigameMasteryBonus()).toBe(0);
+    expect(calculateMinigameMasteryBonus(null)).toBe(0);
+    expect(calculateMinigameMasteryBonus({ rounds: 9, averageGradeValue: 1 })).toBe(0);
+    expect(calculateMinigameMasteryBonus({ rounds: 20, averageGradeValue: 0.5 })).toBe(0);
+    expect(calculateMinigameMasteryBonus({ rounds: 10, averageGradeValue: 0.75 })).toBe(5);
+
+    const run = createInitialRunState({ startImmediately: true });
+    const base = calculateCareerGrade(run, "career_horizon", sampleCatalog).score;
+    const withMastery = calculateCareerGrade(run, "career_horizon", sampleCatalog, {
+      rounds: 12,
+      averageGradeValue: 0.9,
+    }).score;
+    expect(withMastery - base).toBe(5);
   });
 
   it("builds a complete CareerScorecard including peakSalary and acquiredPerks from player", () => {
@@ -451,7 +525,8 @@ describe("Career Scorecard grading (S-D), Endless Mode, and Career History", () 
     const summary = summarizeCareerHistory(history);
     expect(summary.totalRuns).toBe(2);
     expect(summary.victories).toBe(1);
-    expect(summary.bestGrade).toBe("S");
+    expect(sCard.grade).toBe("B");
+    expect(summary.bestGrade).toBe("B");
     expect(summary.bestRun?.id).toBe("run-2");
     expect(summary.highestNetWorth).toBe(60000);
     expect(summary.longestRunWeeks).toBe(300);
@@ -778,15 +853,15 @@ describe("Burnout, Bankruptcy, Career Horizon & Endless Mode in advanceWeek", ()
       careerGoalId: "financial_freedom",
       startImmediately: true,
     });
-    moneyRun.player.money = 49700;
+    moneyRun.player.money = 94700;
     moneyRun.currentJob = makeJob({
       seniorityLevel: "Senior",
-      salary: 400, // +400 - 40 = +360 -> 50060 >= 50000
+      salary: 400, // +400 - 40 = +360 -> 95060 >= 95000
       statImpact: { focus: 10, energy: 10 },
     });
 
     const moneyTick = advanceWeek(moneyRun, () => 0.9);
-    expect(moneyTick.state.player.money).toBe(50060);
+    expect(moneyTick.state.player.money).toBe(95060);
     expect(moneyTick.state.runStatus).toBe("completed");
     expect(moneyTick.state.activeScorecard?.outcome).toBe("goal_achieved");
     expect(moneyTick.state.activeScorecard?.careerGoalId).toBe(
@@ -794,14 +869,14 @@ describe("Burnout, Bankruptcy, Career Horizon & Endless Mode in advanceWeek", ()
     );
     expect(moneyTick.state.careerHistory).toHaveLength(1);
 
-    // 2. Full-Stack Polyglot achieved once both frontEnd and backEnd >= 75
+    // 2. Full-Stack Polyglot achieved once both frontEnd and backEnd >= 95
     const polyRun = createInitialPersistedState({
       playerName: "Polyglot",
       careerGoalId: "full_stack_polyglot",
       startImmediately: true,
     });
-    polyRun.player.skills.specializations.frontEnd = 75;
-    polyRun.player.skills.specializations.backEnd = 75;
+    polyRun.player.skills.specializations.frontEnd = 95;
+    polyRun.player.skills.specializations.backEnd = 95;
 
     const polyTick = advanceWeek(polyRun, () => 0.9);
     expect(polyTick.state.runStatus).toBe("completed");
@@ -834,5 +909,35 @@ describe("career i18n parity", () => {
     const esKeys = collectLeafKeys(esCareer as Record<string, unknown>);
     expect(enKeys).toEqual(esKeys);
     expect(enKeys.length).toBeGreaterThan(30);
+  });
+});
+
+describe("Career Goal milestone and pace", () => {
+  it("names the next milestone per goal and hides it once achieved", () => {
+    const lead = createInitialRunState({ careerGoalId: "climb_to_lead", startImmediately: true });
+    expect(getCareerGoalMilestone(lead)).toEqual({ kind: "seniority", nextSeniority: "Intern" });
+
+    const money = createInitialRunState({ careerGoalId: "financial_freedom", startImmediately: true });
+    money.player.money = 30000;
+    expect(getCareerGoalMilestone(money)).toEqual({ kind: "money", amount: 47500 });
+    money.player.money = FINANCIAL_FREEDOM_TARGET_MONEY;
+    expect(getCareerGoalMilestone(money)).toBeNull();
+
+    const poly = createInitialRunState({ careerGoalId: "full_stack_polyglot", startImmediately: true });
+    poly.player.skills.specializations.frontEnd = 40;
+    poly.player.skills.specializations.backEnd = 20;
+    expect(getCareerGoalMilestone(poly)).toEqual({ kind: "polyglot", track: "backEnd", target: POLYGLOT_TARGET_SKILL });
+  });
+
+  it("extrapolates pace linearly and stays silent early or without progress", () => {
+    const run = createInitialRunState({ careerGoalId: "financial_freedom", startImmediately: true });
+    run.currentWeek = 4;
+    run.player.money = 20000;
+    expect(estimateGoalWeeksRemaining(run)).toBeNull();
+    run.currentWeek = 50;
+    run.player.money = 0;
+    expect(estimateGoalWeeksRemaining(run)).toBeNull();
+    run.player.money = FINANCIAL_FREEDOM_TARGET_MONEY / 2;
+    expect(estimateGoalWeeksRemaining(run)).toBe(50);
   });
 });

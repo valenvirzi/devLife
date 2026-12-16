@@ -14,7 +14,7 @@ Fix these first; several make goals unreachable or force a single strategy.
 | B4 | **Languages/frameworks only grow from courses.** Jobs never train the stack you use daily. | `jobEngine.processWeeklyJobTick` | Completing tasks grants small gains to the job's required languages/frameworks. |
 | B5 | **Task tedium:** progress per tap = programmingSkills; required 75/225/675. A hard task at skill 60 = 12 taps; early easy task = 8 taps. | `taskGeneration.ts` | Work Sessions, 3–6 per task ([`01`](01-core-loop.md#work-sessions-change)). |
 | B6 | **Final Project tedium:** progress per tap = learningSkills (10) vs 100×difficulty. A tier-4 project = 40 taps at start. | `finalProjectGeneration.ts` | Work Sessions, 3–8 per project. |
-| B7 | **Market experience gates exceed run length.** Applying to Mid needs 156 Weeks of experience, Senior 261, Lead 365, while the target win is ~200 Weeks. Promotions ignore experience (tenure 8/13/26/39/52), so the market is useless late. | LEVELS `experienceWeeks` | Rescale (e.g. Junior 20, Mid 70, Senior 130, Lead 190) so job-hopping is a real alternative to loyalty. |
+| B7 | ✅ **(fixed in C4)** **Market experience gates exceed run length.** Applying to Mid needs 156 Weeks of experience, Senior 261, Lead 365, while the target win is ~200 Weeks. Promotions ignore experience (tenure 8/13/26/39/52), so the market is useless late. | LEVELS `experienceWeeks` | Rescaled to Junior 20, Mid 70, Senior 130, Lead 190. Experience is now a hard gate: below 95% of the required Weeks the hire chance is 0, above it the chance is scaled by `0.05 + 0.95 × ratio²`. |
 | B8 | **Big-tech stress spiral:** Senior focus stress = 25 × company modifier (up to 2.2) = 55/Week vs 15 recovery. | `companies.ts` `statImpactModifier` | Intended tension, but verify the sim shows a survivable path (lifestyle, perks, Decompress) and the UI forecasts it. |
 | B9 | **Random Event repetition:** a 14-event deck firing every 6–10 Weeks gives ~25 events per 200-Week run, so repeats dominate. | `randomEvents.ts` | Deck of ~36 with stage gating and chains ([below](#random-events-live--change)). |
 | B10 | **Final Project and task names are hardcoded English.** | `finalProjectGeneration.ts`, `taskGeneration.ts`, job template titles | Move to locale keys ([`06`](06-ux-screens.md#i18n)). |
@@ -51,6 +51,8 @@ Seniority: Intern → Trainee → Junior → Mid-Level → Senior → Lead. Fami
 | Mid-Level | 600 | 800 | — | 15 | 39 / 5 |
 | Senior | 900 | 1200 | — | 25 | 52 / 6 |
 | Lead | 1125 | 1500 | — | 35 | — |
+
+Promotion tenure/tasks table is now actually applied: it was keyed by display names (`Junior`) while jobs use level keys (`jr`), so every level silently used 26 Weeks / 4 tasks (C4 fix). Job Tasks now teach +1 programmingSkills regardless of difficulty (was +difficulty, which inflated skill past the ladder). B8: the sim shows 10–25% failures with lifestyle/perk/Decompress answers available; no change needed.
 
 Ways up: **Conversion Offer** (contract end, good performance), **Request Promotion** (readiness checklist + approval roll, 4-Week cooldown on denial), **job market** (apply with visible hire chance). The design wants all three viable; B7 currently kills the third.
 

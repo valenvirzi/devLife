@@ -1,5 +1,6 @@
 import { advanceWeek } from "../gameEngine/advanceWeek";
 import {
+  calculateCareerGrade,
   calculateNetWorth,
   CAREER_HORIZON_WEEKS,
   checkImmediateCareerGoalVictory,
@@ -420,6 +421,9 @@ export function runCareer(config: RunConfig): RunRecord {
     outcome: scorecard?.outcome ?? null,
     weeksPlayed: state.currentWeek,
     careerGrade: scorecard?.grade ?? null,
+    careerScore: scorecard
+      ? calculateCareerGrade(state, scorecard.outcome).score
+      : null,
     firstJobWeek: tracker.firstJobWeek,
     firstJobSalary: tracker.firstJobSalary,
     firstJobSeniority: tracker.firstJobSeniority,

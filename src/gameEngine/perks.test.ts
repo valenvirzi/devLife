@@ -420,6 +420,9 @@ describe("Perk mechanical effects across game systems", () => {
   it("applies Negotiator bonus to Job Offer hire chance and Promotion approval odds", () => {
     const baseRun = createInitialRunState();
     const negotiatorRun = createInitialRunState();
+    // Experience gates the market (C4): enough to be a real candidate.
+    baseRun.player.experience = 26;
+    negotiatorRun.player.experience = 26;
     negotiatorRun.player.acquiredPerks = ["negotiator"];
 
     const harderJob: Job = {

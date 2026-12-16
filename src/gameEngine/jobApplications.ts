@@ -87,6 +87,12 @@ interface GapCandidate extends ApplicationGap {
   absoluteDeficit: number;
 }
 
+/** Share of the skill score kept with zero experience: experience gates the market (B7). */
+export const EXPERIENCE_GATE_FLOOR = 0.05;
+export const EXPERIENCE_GATE_EXPONENT = 2;
+/** Below this share of the required experience an application cannot succeed. */
+export const EXPERIENCE_HARD_GATE_RATIO = 0.95;
+
 export function calculateJobApplicationOdds(
   player: Player,
   job: Job,
@@ -155,7 +161,7 @@ export function calculateJobApplicationOdds(
 
   const requirementsScore =
     minExperience > 0
-      ? skillMatchRatio * 0.7 + experienceRatio * 0.3
+      ? skillMatchRatio * (EXPERIENCE_GATE_FLOOR + (1 - EXPERIENCE_GATE_FLOOR) * experienceRatio)
       : skillMatchRatio;
 
   const baseChance = 0.05 + requirementsScore * 0.75;
@@ -169,15 +175,23 @@ export function calculateJobApplicationOdds(
 
   const perkInterviewBonus =
     getAggregatedPerkEffects(player).interviewOddsBonusPercent;
+  const unscaledChance =
+    baseChance + softSkillsBonus + excessExperienceBonus - competitionPenalty;
+  const experienceGateFactor =
+    minExperience > 0
+      ? EXPERIENCE_GATE_FLOOR +
+        (1 - EXPERIENCE_GATE_FLOOR) * experienceRatio ** EXPERIENCE_GATE_EXPONENT
+      : 1;
   const rawHireChancePercent =
-    Math.round(
-      (baseChance + softSkillsBonus + excessExperienceBonus - competitionPenalty) *
-        100,
-    ) + perkInterviewBonus;
-  const hireChancePercent = Math.max(
-    MIN_HIRE_CHANCE_PERCENT,
-    Math.min(MAX_HIRE_CHANCE_PERCENT, rawHireChancePercent),
-  );
+    Math.round(unscaledChance * experienceGateFactor * 100) +
+    perkInterviewBonus;
+  const hireChancePercent =
+    minExperience > 0 && experienceRatio < EXPERIENCE_HARD_GATE_RATIO
+      ? 0
+      : Math.max(
+          MIN_HIRE_CHANCE_PERCENT,
+          Math.min(MAX_HIRE_CHANCE_PERCENT, rawHireChancePercent),
+        );
 
   let biggestGap: ApplicationGap;
   if (gaps.length > 0) {

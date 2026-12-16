@@ -20,13 +20,13 @@
     },
     "financial_freedom": {
       "title": "Financial Freedom",
-      "description": "Grow your income, manage Weekly Upkeep, and save $50,000 in cash.",
-      "target": "Reach $50,000 cash"
+      "description": "Grow your income, manage Weekly Upkeep, and save $95,000 in cash.",
+      "target": "Reach $95,000 cash"
     },
     "full_stack_polyglot": {
       "title": "Full-Stack Polyglot",
-      "description": "Master both sides of the stack by reaching 75 in Front-end and Back-end specializations.",
-      "target": "Front-end 75 & Back-end 75"
+      "description": "Master both sides of the stack by reaching 95 in Front-end and Back-end specializations.",
+      "target": "Front-end 95 & Back-end 95"
     }
   },
   "goalCard": {
@@ -38,7 +38,14 @@
     "moneyProgress": "${{current}} / ${{target}} cash",
     "polyglotProgress": "Front-end {{frontEnd}}/{{target}} · Back-end {{backEnd}}/{{target}}",
     "burnoutRisk": "Burnout Warning: {{streak}}/{{limit}} wk at 0 Focus",
-    "debtWarning": "Debt Grace: {{weeks}}/{{limit}} wk in debt"
+    "debtWarning": "Debt Grace: {{weeks}}/{{limit}} wk in debt",
+    "nextSeniority": "Next: {{next}}",
+    "nextMoney": "Next milestone: ${{amount}}",
+    "nextPolyglot": "Next: raise {{track}} to {{target}}",
+    "pace": "On pace for ~Week {{week}}",
+    "paceUnknown": "Pace: not enough data yet",
+    "trackFrontEnd": "Front-end",
+    "trackBackEnd": "Back-end"
   },
   "scorecard": {
     "titleVictory": "Career Goal Achieved!",
