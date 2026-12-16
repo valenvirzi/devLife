@@ -1,3 +1,4 @@
+import AgendaCard from "../components/index/AgendaCard";
 import IndexJobSection from "../components/index/IndexJobSection";
 import { createFileRoute } from "@tanstack/react-router";
 import CareerGoalCard from "../components/career/CareerGoalCard";
@@ -13,6 +14,7 @@ function RouteComponent() {
   return (
     <main>
       <section className="flex flex-col gap-5 px-5 py-4">
+        <AgendaCard />
         <CareerGoalCard />
         <WeeklyOutlookCard />
         <ConsumablesInventoryStrip context="dashboard" />
