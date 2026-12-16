@@ -82,5 +82,17 @@
       "prodOutage": "Prod Outage",
       "nightShift": "Night Shift"
     }
+  },
+  "spotTheBug": {
+    "title": "Spot the Bug",
+    "rules": "Find and tap the one lookalike bug hidden in the drifting crowd. Each bug starts a harder round; a wrong tap costs 1 s.",
+    "boardLabel": "Spot the Bug icon crowd",
+    "round": "Round {{count}}",
+    "found": "Found: {{count}} / {{target}}",
+    "penalty": "-1s",
+    "bugItemLabel": "Lookalike bug icon",
+    "normalItemLabel": "Code icon",
+    "demoFindHint": "Tap the odd icon",
+    "demoPenaltyHint": "Wrong tap costs 1 s"
   }
 }

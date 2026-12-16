@@ -82,5 +82,17 @@
       "prodOutage": "Caída en Prod",
       "nightShift": "Turno Noche"
     }
+  },
+  "spotTheBug": {
+    "title": "Encuentra el Bug",
+    "rules": "Encuentra y toca el único bug parecido oculto entre los iconos en movimiento. Cada bug inicia una ronda más difícil; un toque fallido cuesta 1 s.",
+    "boardLabel": "Multitud de iconos de Encuentra el Bug",
+    "round": "Ronda {{count}}",
+    "found": "Encontrados: {{count}} / {{target}}",
+    "penalty": "-1s",
+    "bugItemLabel": "Icono de bug parecido",
+    "normalItemLabel": "Icono de código",
+    "demoFindHint": "Toca el icono distinto",
+    "demoPenaltyHint": "Un error cuesta 1 s"
   }
 }
