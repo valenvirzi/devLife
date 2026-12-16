@@ -17,7 +17,6 @@ import {
   Zap,
 } from "lucide-react";
 import { useRef, useState } from "react";
-import { toast } from "../../store/useToastStore";
 import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
@@ -50,7 +49,6 @@ const Header = () => {
     if (taps.count >= 4) {
       taps.count = 0;
       unlockAllThemes();
-      toast.success(t("common:themes.allUnlockedToast"));
     }
     return true; // keep the user on the current page during the tap streak
   };

@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import type { ConsumableItem } from "../../gameEngine/interfaces/Item";
 import { CONSUMABLE_ITEMS } from "../../gameEngine/itemsGeneration";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import ShopItemVisual from "./ShopItemVisual";
 
 interface ConsumablesInventoryStripProps {
@@ -61,32 +60,7 @@ const ConsumablesInventoryStrip = ({
   const totalCount = ownedEntries.reduce((sum, entry) => sum + entry.quantity, 0);
 
   const handleUseConsumable = (item: ConsumableItem) => {
-    const itemName = t(`shop:items.${item.id}.name`, {
-      defaultValue: item.name,
-    });
-    const result = consumeItem(item);
-    if (!result.success) {
-      toast.error(t(`errors:${result.error}`));
-      return;
-    }
-
-    const deltasText = formatConsumeDeltas(
-      result.energyDelta,
-      result.focusDelta,
-      t("stats.energy"),
-      t("stats.focus"),
-    );
-
-    toast.success(
-      deltasText
-        ? t("shop:shop.consumableUsedWithDelta", {
-            name: itemName,
-            deltas: deltasText,
-          })
-        : t("shop:shop.consumableUsedNoChange", {
-            name: itemName,
-          }),
-    );
+    consumeItem(item);
   };
 
   return (

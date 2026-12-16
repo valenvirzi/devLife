@@ -20,7 +20,6 @@ import {
 import type { CareerGrade } from "../../gameEngine/interfaces/CareerScorecard";
 import { getPerkById } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { Modal } from "../modals";
 
 function getGradeBadgeClasses(grade: CareerGrade): string {
@@ -101,12 +100,7 @@ const CareerScorecardModal = () => {
   };
 
   const handleContinueEndless = () => {
-    const result = continueEndlessMode();
-    if (!result.success) {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-      return;
-    }
-    toast.success(t("career:scorecard.endlessToast"));
+    continueEndlessMode();
   };
 
   const handleStartNewCareer = () => {

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Ban } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { ConfirmModal } from "../modals";
 
 const QuitJobBtn = () => {
@@ -12,17 +11,11 @@ const QuitJobBtn = () => {
 
   const handleConfirmQuit = () => {
     setIsConfirmOpen(false);
-    const result = quitJob();
-    if (result.success) {
-      toast.success(t("jobs:jobs.quit"));
-    } else {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-    }
+    quitJob();
   };
 
   const handleCancelQuit = () => {
     setIsConfirmOpen(false);
-    toast.info(t("jobs:jobs.quitCancelled"));
   };
 
   return (

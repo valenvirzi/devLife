@@ -1,7 +1,6 @@
 import { Award, Briefcase, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { Modal } from "../modals";
 
 const ConversionOfferModal = () => {
@@ -37,30 +36,11 @@ const ConversionOfferModal = () => {
     pendingConversionOffer;
 
   const handleAccept = () => {
-    const result = acceptConversionOffer();
-    if (result.success) {
-      toast.success(
-        t("jobs:conversion.acceptedToast", {
-          seniority: t(`jobs:templates.levels.${offeredJob.seniorityLevel}`, {
-            defaultValue: offeredJob.seniorityLevel,
-          }),
-          title: offeredJob.titleKey
-            ? t(offeredJob.titleKey, {
-                ...offeredJob.titleParams,
-                defaultValue: offeredJob.title,
-              })
-            : offeredJob.title,
-          company,
-        }),
-      );
-    }
+    acceptConversionOffer();
   };
 
   const handleDecline = () => {
-    const result = declineConversionOffer();
-    if (result.success) {
-      toast.info(t("jobs:conversion.declinedToast", { company }));
-    }
+    declineConversionOffer();
   };
 
   return (

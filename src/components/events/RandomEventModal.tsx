@@ -14,7 +14,6 @@ import type {
 } from "../../gameEngine/interfaces/RandomEvent";
 import { getRandomEventById } from "../../gameEngine/randomEvents";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { Modal } from "../modals";
 
 function getCategoryIcon(category: RandomEventCategory) {
@@ -140,30 +139,7 @@ const RandomEventModal = () => {
   };
 
   const handleSelectChoice = (choiceId: RandomEventChoiceId) => {
-    const result = resolveRandomEvent(choiceId);
-    if (!result.success) {
-      toast.error(t("errors:unknown"));
-      return;
-    }
-
-    const { summary } = result;
-    const narrative = t(summary.outcomeKey);
-    const deltaText = buildDeltaSummary(summary);
-    const message = deltaText ? `${narrative} (${deltaText})` : narrative;
-
-    const hasPositiveGain =
-      summary.moneyDelta > 0 ||
-      summary.expGained > 0 ||
-      summary.focusDelta > 0 ||
-      summary.energyDelta > 0 ||
-      summary.bonusJobOffersAdded > 0 ||
-      summary.salaryRaiseAmount > 0;
-
-    if (hasPositiveGain) {
-      toast.success(message);
-    } else {
-      toast.info(message);
-    }
+    resolveRandomEvent(choiceId);
   };
 
   return (
