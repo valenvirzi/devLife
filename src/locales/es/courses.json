@@ -61,6 +61,18 @@
     "sessionSummary": "{{sessions}} sesiones · +{{progress}} progreso · −{{energy}}⚡",
     "finalProject": "Proyecto Final",
     "currentlyNotEnrolled": "Actualmente no estás inscrito en ningún curso.",
+    "trackView": "Rutas de cursos",
+    "allFamilies": "Todos",
+    "available": "Disponible",
+    "recommended": "Recomendado",
+    "recommendedForPromotion": "Próximo ascenso",
+    "recommendedForGoal": "Meta profesional",
+    "tierLabel": "Nivel {{tier}}",
+    "tierShort": "N{{tier}}",
+    "paidShort": "Pago",
+    "freeShort": "Gratis",
+    "activeShort": "Activo",
+    "courseMode": "Modalidad del curso",
     "finalProjects": {
       "languages": {
         "html": {
