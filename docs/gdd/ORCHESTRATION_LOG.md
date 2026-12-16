@@ -52,4 +52,9 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 00:34 · #56 · issue/56-commit-match · #80 · merged · Wave 9b M5 merged; tests (694+4 todo)+lint+build green
 2026-12-16 00:34 · #57 · issue/57-keyword-guess · — · dispatched · Wave 9c M6 via antigravity/gemini-4-neon (thought_level: low) mini-orchestrator
 2026-12-16 00:34 · #58 · issue/58-deploy-mash · — · dispatched · Wave 9c M7 via antigravity/gemini-4-neon (thought_level: low) mini-orchestrator
+2026-12-16 00:43 · #57 · issue/57-keyword-guess · #82 · merged · Wave 9c M6 merged; tests (708+4 todo)+lint+build green
+2026-12-16 00:46 · #58 · issue/58-deploy-mash · #83 · merged · Wave 9c M7 merged; all 6 v1 minigames live; tests (716+4 todo)+lint+build green
+2026-12-16 00:46 · sim · main · — · checkpoint · Post-Wave-9 sim (498 runs): lead 83.1%/186w (fail 16.3%), fin 84.3%/179w (fail 15.7%), poly 44.0%/165w (fail 23.5%); medians & fail rates in target (poly win% flagged for #53)
+2026-12-16 00:46 · #30 · issue/30-week-transition-recap · — · dispatched · Wave 10 J3 via claudeAgent/claude-haiku-5-5 (effort: high)
+2026-12-16 00:46 · #32 · issue/32-sound-haptics · — · dispatched · Wave 10 J5 via claudeAgent/claude-haiku-5-5 (effort: high)
 
