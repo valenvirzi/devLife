@@ -86,3 +86,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 07:23 · #43 · issue/43-jobs-screen-ux · — · dispatched · Wave 15 U3 via antigravity/gemini-4-neon (thought_level: low)
 2026-12-16 07:28 · #48 · issue/48-onboarding · #94 · merged · Wave 17 U8 merged (CoachMarkLayer + nextOnboardingStep + 20 tests + tutorial.json en/es); Vercel + checks green
 2026-12-16 07:28 · #46 · issue/46-profile-redesign · — · dispatched · Wave 15 U6 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-16 07:32 · #43 · issue/43-jobs-screen-ux · #95 · merged · Wave 15 U3 merged (Jobs UX + jobComparison + ApplyRevealModal + 166L tests; preserved data-tour); Vercel + checks green
+2026-12-16 07:32 · #47 · issue/47-settings-overhaul · — · dispatched · Wave 16 U7 via antigravity/gemini-4-neon (thought_level: low)
