@@ -6,7 +6,6 @@ import { isCourseAvailable } from "../../gameEngine/isCourseAvailable";
 import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
 import { isCourseCompleted } from "../../gameEngine/isCourseCompleted";
-import { toast } from "../../store/useToastStore";
 import { ConfirmModal } from "../modals";
 
 const CourseCard = (course: Course) => {
@@ -28,14 +27,7 @@ const CourseCard = (course: Course) => {
   };
 
   const executeEnrollment = () => {
-    const result = enrollInCourse(course);
-    if (result.success) {
-      toast.success(t("courses:courses.enrolled"));
-    } else {
-      toast.error(
-        result.error ? t(`errors:${result.error}`) : t("errors:unknown"),
-      );
-    }
+    enrollInCourse(course);
   };
 
   const handleStartCourse = () => {
@@ -57,7 +49,6 @@ const CourseCard = (course: Course) => {
 
   const handleCancelReplace = () => {
     setIsConfirmOpen(false);
-    toast.info(t("courses:courses.enrollmentCancelled"));
   };
 
   return (

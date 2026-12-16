@@ -5,7 +5,6 @@ import {
   DECOMPRESS_FOCUS_GAIN,
 } from "../gameEngine/decompress";
 import { useGameStore } from "../store/useGameStore";
-import { toast } from "../store/useToastStore";
 
 interface DecompressButtonProps {
   compact?: boolean;
@@ -21,18 +20,7 @@ const DecompressButton = ({ compact = false }: DecompressButtonProps) => {
     player.currentFocus < player.focusMax;
 
   const handleDecompress = () => {
-    const result = decompress();
-    if (!result.success) {
-      toast.error(t(`errors:${result.error}`));
-      return;
-    }
-
-    toast.success(
-      t("decompress.success", {
-        energy: result.energySpent,
-        focus: result.focusGained,
-      }),
-    );
+    decompress();
   };
 
   return (

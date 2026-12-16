@@ -35,6 +35,7 @@ import {
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
+import { emitFeedback } from "../../feedback/feedbackBus";
 
 /** Run & week actions: the weekly loop, career lifecycle and perk drafts. */
 export interface RunSlice {
@@ -62,7 +63,10 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
   ...createInitialRunState(),
 
   changePlayerName: (name) =>
-    set((state) => ({ player: { ...state.player, name } })),
+    set((state) => {
+      emitFeedback([{ type: "playerNameUpdated" }]);
+      return { player: { ...state.player, name } };
+    }),
 
   advanceWeek: () => {
     const { state: nextState, recap } = advanceWeekTransition(get());
@@ -77,6 +81,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       isPerkDraftModalOpen: runEnded ? false : get().isPerkDraftModalOpen,
     });
     notifyThemeUnlocks(newlyUnlocked);
+    emitFeedback([{ type: "weekAdvanced", week: recap.week }]);
     notifySkillGains(recap.skillsGained);
     return recap;
   },
@@ -84,6 +89,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
   openPerkDraftModal: (): OpenPerkDraftActionResult => {
     const result = openPerkDraftTransition(get());
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     set({
@@ -96,11 +102,13 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
   selectPerk: (perkId: string): SelectPerkActionResult => {
     const result = selectPerkTransition(get(), perkId);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
     set({ ...patch, isPerkDraftModalOpen: false });
     notifyThemeUnlocks(newlyUnlocked);
+    emitFeedback([{ type: "perkChosen", perkName: result.perk.nameKey }]);
     return {
       success: true,
       perk: result.perk,
@@ -119,6 +127,9 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
+    if (result.summary.expGained > 0) {
+      emitFeedback([{ type: "xpGain", amount: result.summary.expGained }]);
+    }
     return {
       success: true,
       summary: result.summary,
@@ -128,9 +139,13 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
   decompress: (): DecompressActionResult => {
     const result = decompressTransition(get());
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     set({ player: result.state.player });
+    emitFeedback([
+      { type: "decompress", energySpent: result.energySpent, focusGained: result.focusGained },
+    ]);
     return {
       success: true,
       energySpent: result.energySpent,
@@ -139,11 +154,14 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
   },
 
   resetGame: (options?: InitialRunOptions) =>
-    set((state) => ({
-      ...resetCareerRunState(state, options),
-      lastWeekRecap: null,
-      isPerkDraftModalOpen: false,
-    })),
+    set((state) => {
+      emitFeedback([{ type: "resetGame" }]);
+      return {
+        ...resetCareerRunState(state, options),
+        lastWeekRecap: null,
+        isPerkDraftModalOpen: false,
+      };
+    }),
 
   startNewCareer: (options: {
     playerName: string;
@@ -172,6 +190,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       runStatus: result.state.runStatus,
       activeScorecard: result.state.activeScorecard,
     });
+    emitFeedback([{ type: "endlessMode" }]);
     return { success: true };
   },
 });

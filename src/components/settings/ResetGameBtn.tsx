@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Power } from "lucide-react";
 import { useGameStore } from "../../store/useGameStore";
 import { useTranslation } from "react-i18next";
-import { toast } from "../../store/useToastStore";
 import { ConfirmModal } from "../modals";
 
 const ResetGameBtn = () => {
@@ -13,7 +12,6 @@ const ResetGameBtn = () => {
   const handleConfirmReset = () => {
     setIsConfirmOpen(false);
     resetGame();
-    toast.success(t("common.resetGameSuccess"));
   };
 
   return (

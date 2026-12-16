@@ -29,6 +29,7 @@ import {
   toThemeUnlockPatch,
   type GameSliceCreator,
 } from "./shared";
+import { emitFeedback } from "../../feedback/feedbackBus";
 
 /** Career & job actions: job market, job tasks, promotions and conversion offers. */
 export interface CareerSlice {
@@ -49,6 +50,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
   applyToJob: (jobId: string): ApplyJobActionResult => {
     const result = applyToJobOfferTransition(get(), jobId);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     set({
@@ -56,6 +58,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       availableJobs: result.state.availableJobs,
     });
     if (result.accepted) {
+      emitFeedback([{ type: "jobOffer", company: result.job.company }]);
       return {
         success: true,
         accepted: true,
@@ -63,6 +66,14 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
         odds: result.odds,
       };
     }
+    emitFeedback([
+      {
+        type: "jobRejected",
+        company: result.job.company,
+        focusLoss: result.focusPenalty,
+        gap: result.biggestGap.kind,
+      },
+    ]);
     return {
       success: true,
       accepted: false,
@@ -76,27 +87,38 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
   acceptJobOffer: (jobId: string): ActionResult => {
     const result = acceptJobOfferTransition(get(), jobId);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
+    const acceptedJob = get().availableJobs.find((job) => job.id === jobId);
+    emitFeedback([{
+      type: "hired",
+      company: acceptedJob?.company ?? "",
+      seniority: acceptedJob?.seniorityLevel ?? "",
+      title: acceptedJob?.title ?? "",
+    }]);
     return { success: true };
   },
 
   declineJobOffer: (jobId: string): ActionResult => {
     const result = declineJobOfferTransition(get(), jobId);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     set({ availableJobs: result.state.availableJobs });
+    emitFeedback([{ type: "jobDeclined", company: get().availableJobs.find((job) => job.id === jobId)?.company ?? "" }]);
     return { success: true };
   },
 
   updateJobSearchResults: (player: Player): ActionResult => {
     const state = get();
     if (state.currentJobSearchTries >= player.maxJobSearchTries) {
+      emitFeedback([{ type: "error", code: "maxSearchTriesReached" }]);
       return { success: false, error: "maxSearchTriesReached" };
     }
     if (state.availableJobs.length >= getMaxAvailableJobsAmountPossible()) {
@@ -127,6 +149,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       bookmarkedCount >= state.player.bookmarkedJobsLimit &&
       !targetJob?.isBookmarked
     ) {
+      emitFeedback([{ type: "error", code: "bookmarkedJobsLimitReached" }]);
       return { success: false, error: "bookmarkedJobsLimitReached" };
     }
     set({
@@ -140,6 +163,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
   quitJob: (): ActionResult => {
     const state = get();
     if (!state.currentJob) {
+      emitFeedback([{ type: "error", code: "noActiveJob" }]);
       return { success: false, error: "noActiveJob" };
     }
     set({
@@ -154,18 +178,26 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
         currentJobTenure: undefined,
       },
     });
+    emitFeedback([{ type: "jobQuit" }]);
     return { success: true };
   },
 
   addProgressToCurrentJobTask: (bonusProgress = 0): WorkTaskActionResult => {
     const result = workOnJobTaskTransition(get(), bonusProgress);
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     set({
       player: result.state.player,
       currentJobTask: result.state.currentJobTask,
     });
+    if (result.wasCritical) {
+      emitFeedback([{ type: "crit", amount: result.critBonus, anchor: "current-job-task" }]);
+    }
+    if (result.isCompleted) {
+      emitFeedback([{ type: "taskComplete" }]);
+    }
     return {
       success: true,
       progressAdded: result.progressAdded,
@@ -180,12 +212,24 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
   claimJobTaskRewards: (): ClaimTaskActionResult => {
     const result = claimJobTaskRewardTransition(get());
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
+    emitFeedback([{
+      type: "taskClaimed",
+      xp: result.totalXp,
+      bonusXp: result.bonusXp,
+      learningBonusPercent: result.learningBonusPercent,
+      softSkills: result.softSkillsGained,
+      learningSkills: result.learningSkillsGained,
+    }]);
     notifySkillGains(result.skillsGained);
+    if (result.leveledUp) {
+      emitFeedback([{ type: "levelUp", level: result.state.player.level }]);
+    }
     return {
       success: true,
       baseXp: result.baseXp,
@@ -203,6 +247,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
   requestPromotion: (): RequestPromotionActionResult => {
     const result = requestPromotionTransition(get());
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     const checked = result.approved
@@ -212,6 +257,11 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
     if (result.approved) {
+      emitFeedback([{
+        type: "promoted",
+        company: result.promotedJob.company,
+        salaryRaise: result.salaryRaise,
+      }]);
       return {
         success: true,
         approved: true,
@@ -220,6 +270,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
         approvalChancePercent: result.approvalChancePercent,
       };
     }
+    emitFeedback([{ type: "promotionDenied", cooldownWeeks: result.cooldownWeeks }]);
     return {
       success: true,
       approved: false,
@@ -231,12 +282,18 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
   acceptConversionOffer: (): ConversionActionResult => {
     const result = acceptConversionOfferTransition(get());
     if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
     const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
+    emitFeedback([{
+      type: "promoted",
+      company: result.offer.company,
+      salaryRaise: result.offer.salaryRaise,
+    }]);
     return { success: true, offer: result.offer };
   },
 

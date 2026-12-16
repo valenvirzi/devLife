@@ -9,7 +9,6 @@ import type { Task } from "../../gameEngine/interfaces/Task";
 import { calculateTaskRewardBreakdown } from "../../gameEngine/jobEngine";
 import { getEffectiveWorkEnergyCost } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import ProgressBar from "../ProgressBar";
 
 interface JobTaskProps {
@@ -40,64 +39,11 @@ const JobTask = ({ task }: JobTaskProps) => {
     : null;
 
   const handleWorkOnTask = () => {
-    const result = addProgressToCurrentJobTask();
-    if (!result.success) {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-      return;
-    }
-
-    if (result.wasCritical) {
-      toast.success(
-        t("perks:notifications.luckyBreakCrit", { bonus: result.critBonus }),
-      );
-    }
-
-    if (result.isCompleted) {
-      toast.info(t("jobs:task.completedReadyToClaim"));
-    }
+    addProgressToCurrentJobTask();
   };
 
   const handleClaimRewards = () => {
-    const result = claimJobTaskRewards();
-    if (!result.success) {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-      return;
-    }
-
-    const extraParts: string[] = [];
-    if (result.bonusXp > 0) {
-      if (result.learningBonusPercent > 0) {
-        extraParts.push(
-          t("jobs:task.bonusXpNote", {
-            bonusXp: result.bonusXp,
-            percent: result.learningBonusPercent,
-          }),
-        );
-      } else {
-        extraParts.push(
-          `+${result.bonusXp} ${t("perks:notifications.perkXpNote")}`,
-        );
-      }
-    }
-    if (result.softSkillsGained > 0) {
-      extraParts.push(
-        `+${result.softSkillsGained} ${t("stats.softSkills")}`,
-      );
-    }
-    if (result.learningSkillsGained > 0) {
-      extraParts.push(
-        `+${result.learningSkillsGained} ${t("stats.learningSkills")}`,
-      );
-    }
-
-    const baseMessage = t("jobs:task.rewardsClaimed", {
-      xp: result.totalXp,
-    });
-    toast.success(
-      extraParts.length > 0
-        ? `${baseMessage} (${extraParts.join(", ")})`
-        : baseMessage,
-    );
+    claimJobTaskRewards();
   };
 
   return (

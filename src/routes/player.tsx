@@ -15,7 +15,6 @@ import { getXpForNextLevel } from "../gameEngine/xpFormulas";
 import PlayerSkillsSection from "../components/player/PlayerSkillsSection";
 import { InputModal } from "../components/modals";
 import ActivePerksSection from "../components/perks/ActivePerksSection";
-import { toast } from "../store/useToastStore";
 import DecompressButton from "../components/DecompressButton";
 import CareerGoalCard from "../components/career/CareerGoalCard";
 import CareerHistorySection from "../components/career/CareerHistorySection";
@@ -30,18 +29,12 @@ function RouteComponent() {
   const [isEditNameOpen, setIsEditNameOpen] = useState(false);
 
   const handleOpenPerkDraft = () => {
-    const result = openPerkDraftModal();
-    if (!result.success) {
-      toast.error(
-        t(`errors:${result.error}`, { defaultValue: t("errors:unknown") }),
-      );
-    }
+    openPerkDraftModal();
   };
 
   const handleSubmitName = (newName: string) => {
     setIsEditNameOpen(false);
     changePlayerName(newName);
-    toast.success(t("common.playerNameUpdated"));
   };
 
   const xp = {

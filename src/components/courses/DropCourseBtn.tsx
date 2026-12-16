@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Ban } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../store/useGameStore";
-import { toast } from "../../store/useToastStore";
 import { ConfirmModal } from "../modals";
 
 const DropCourseBtn = () => {
@@ -12,17 +11,11 @@ const DropCourseBtn = () => {
 
   const handleConfirmDrop = () => {
     setIsConfirmOpen(false);
-    const result = dropCurrentCourse();
-    if (result.success) {
-      toast.success(t("courses:courses.dropped"));
-    } else {
-      toast.error(t(`errors:${result.error ?? "unknown"}`));
-    }
+    dropCurrentCourse();
   };
 
   const handleCancelDrop = () => {
     setIsConfirmOpen(false);
-    toast.info(t("courses:courses.dropCancelled"));
   };
 
   return (
