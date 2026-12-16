@@ -71,3 +71,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 01:31 · #44 · issue/44-courses-track-view · — · dispatched · Wave 13 U4 via antigravity/gemini-4-neon (thought_level: low)
 2026-12-16 01:42 · #44 · issue/44-courses-track-view · #89 · merged · Wave 13 U4 merged (CourseTrackView + recommendCourses); main tests (47 files, 892+4 todo)+lint+build green
 2026-12-16 01:42 · #41 · issue/41-header-nav-polish · — · dispatched · Wave 13 U1 via antigravity/claude-sonnet-5-5 (thought_level: low)
+2026-12-16 01:44 · pool · main · — · fallback · Antigravity 3rd-party 5h quota exhausted (resets ~4h47m); switching Claude slots to claudeAgent per owner fallback (Sonnet low for #38/#53, Haiku high for UI, keeping antigravity/gemini-4-neon low for #27/#52/#51)
+2026-12-16 01:44 · #41 · issue/41-header-nav-polish · — · dispatched · Wave 13 U1 re-dispatched via claudeAgent/claude-haiku-5-5 (effort: high)
