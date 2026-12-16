@@ -8,6 +8,15 @@ import {
 import { isValidThemeId } from "../../gameEngine/achievements";
 import type { GameSliceCreator } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
+import {
+  completeOnboardingStep,
+  dismissOnboardingHint,
+  getAutoCompletedSteps,
+  replayOnboarding,
+  skipOnboarding,
+  type OnboardingHintId,
+  type OnboardingStepId,
+} from "../../gameEngine/onboarding";
 
 /** Settings & cross-run meta actions: language, themes and the storage warning. */
 export interface MetaSlice {
@@ -24,6 +33,12 @@ export interface MetaSlice {
   setMinigameExtendedTime: (enabled: boolean) => void;
   setMinigameTapAssist: (enabled: boolean) => void;
   setWordRainInputMode: (mode: WordRainInputMode) => void;
+  /** Records the steps the state already shows as done (idempotent). */
+  syncOnboarding: () => void;
+  completeOnboardingStep: (id: OnboardingStepId) => void;
+  dismissOnboardingHint: (id: OnboardingHintId) => void;
+  skipOnboarding: () => void;
+  replayOnboarding: () => void;
 }
 
 function sanitizeVolume(value: number): number {
@@ -89,4 +104,24 @@ export const createMetaSlice: GameSliceCreator<
     set((state) => ({
       settings: { ...state.settings, wordRainInputMode: mode },
     })),
+
+  syncOnboarding: () =>
+    set((state) => {
+      const done = getAutoCompletedSteps(state, state.onboarding);
+      if (done.length === 0) return state;
+      return {
+        onboarding: done.reduce(completeOnboardingStep, state.onboarding),
+      };
+    }),
+  completeOnboardingStep: (id) =>
+    set((state) => ({
+      onboarding: completeOnboardingStep(state.onboarding, id),
+    })),
+  dismissOnboardingHint: (id) =>
+    set((state) => ({
+      onboarding: dismissOnboardingHint(state.onboarding, id),
+    })),
+  skipOnboarding: () =>
+    set((state) => ({ onboarding: skipOnboarding(state.onboarding) })),
+  replayOnboarding: () => set({ onboarding: replayOnboarding() }),
 });
