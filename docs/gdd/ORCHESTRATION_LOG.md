@@ -96,3 +96,6 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 07:46 · #52 · issue/52-pwa-meta · #99 · merged · Wave 17 Q2 merged (vite-plugin-pwa, icons/OG image, meta tags, in-app update notification + tests)
 2026-12-16 07:46 · #50 · issue/50-accessibility-pass · — · dispatched · Wave 18 U10 via antigravity/claude-sonnet-5-5 (thought_level: low)
 2026-12-16 07:46 · #51 · issue/51-docs-consolidation · — · dispatched · Wave 18 Q1 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-16 07:53 · #50 · issue/50-accessibility-pass · #100 · merged · Wave 18 U10 merged (useFocusTrap + focusTrap tests + >=44px targets + contrast tests for notifications/reveals; 1167 tests)
+2026-12-16 07:53 · #51 · issue/51-docs-consolidation · #101 · merged · Wave 18 Q1 merged (archived 8 stale docs, updated README/docs/README/copilot-instructions/DEVELOPMENT_GUIDE/AGENTS)
+2026-12-16 07:53 · #53 · issue/53-final-balance-signoff · — · dispatched · Wave 19 Q3 (final agent issue, alone) via claudeAgent/claude-sonnet-5-5 (effort: low) fallback after Antigravity 3rd-party weekly quota reached
