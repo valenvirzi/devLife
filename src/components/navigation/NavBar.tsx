@@ -7,20 +7,15 @@ import {
   House,
   ShoppingCart,
 } from "lucide-react";
-import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { THEMES } from "../../data/themes";
 import { useGameStore } from "../../store/useGameStore";
 import { useReducedMotion } from "../motion/useReducedMotion";
-import { useAdvanceBlocked } from "../../week/useWeekGates";
-import {
-  FAST_ADVANCE_HOLD_MS,
-} from "../../week/weekPresentation";
-import {
-  runAdvanceWeek,
-  skipWeekSequence,
-} from "../../week/weekSequence";
+import { useFabState } from "../../week/useWeekGates";
+import type { FabBlockReason } from "../../week/fabState";
+import { FAST_ADVANCE_HOLD_MS } from "../../week/weekPresentation";
+import { runAdvanceWeek, skipWeekSequence } from "../../week/weekSequence";
 
 const NAV_ITEMS = [
   { to: "/", label: "home", icon: House },
@@ -38,6 +33,18 @@ const NAV_ITEMS = [
 const SPIN_DEGREES = 180;
 const SPIN_SECONDS = 0.15;
 const EASE_OUT = [0.2, 0.8, 0.2, 1] as const;
+/** The active pill glides to its new tab in this long (reduced motion: no glide). */
+const INDICATOR_SECONDS = 0.28;
+
+/** Copy for each reason the FAB refuses to advance. */
+const FAB_REASON_KEYS: Record<FabBlockReason, string> = {
+  runEnded: "common:navigation.fab.reason.runEnded",
+  scorecard: "common:navigation.fab.reason.scorecard",
+  weekWarning: "common:navigation.fab.reason.weekWarning",
+  randomEvent: "events:events.resolveRequiredHint",
+  conversionOffer: "common:navigation.fab.reason.conversionOffer",
+  perkDraft: "common:navigation.fab.reason.perkDraft",
+};
 
 const NavItem = ({
   to,
@@ -51,18 +58,41 @@ const NavItem = ({
   wrapperClass?: string;
 }) => {
   const { t } = useTranslation();
-  const { theme } = useGameStore();
-  const colors = THEMES[theme].colors;
+  const reduceMotion = useReducedMotion();
 
   return (
     <li className={wrapperClass}>
       <Link
         to={to}
-        activeProps={{ style: { color: colors.accent } }}
-        className="flex min-w-[7ch] flex-col items-center transition-colors"
+        className="relative isolate flex min-w-[7ch] flex-col items-center rounded-2xl px-2 py-1"
       >
-        <Icon className="h-6 w-6" />
-        <span>{t(`navigation.${label}`)}</span>
+        {({ isActive }) => (
+          <>
+            <AnimatePresence initial={false}>
+              {isActive && (
+                // One pill per active tab, shared by layoutId, so it glides between tabs.
+                <motion.span
+                  key="indicator"
+                  layoutId="nav-active-indicator"
+                  aria-hidden="true"
+                  className="bg-accent/15 absolute inset-0 -z-10 rounded-2xl"
+                  transition={{
+                    duration: reduceMotion ? 0 : INDICATOR_SECONDS,
+                    ease: EASE_OUT,
+                  }}
+                />
+              )}
+            </AnimatePresence>
+            <span
+              className={`flex flex-col items-center transition-colors ${
+                isActive ? "text-accent" : ""
+              }`}
+            >
+              <Icon className="h-6 w-6" />
+              <span>{t(`navigation.${label}`)}</span>
+            </span>
+          </>
+        )}
       </Link>
     </li>
   );
@@ -81,11 +111,9 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 const NavBar = () => {
   const { t } = useTranslation(["common", "events"]);
-  const hasPendingEvent = useGameStore(
-    (state) => state.randomEvents.pendingEvent !== null,
-  );
-  const isAdvanceDisabled = useAdvanceBlocked();
+  const fab = useFabState();
   const reduceMotion = useReducedMotion();
+  const reasonId = useId();
   const [spinCount, setSpinCount] = useState(0);
 
   // Pointer hold: 600 ms fast-advances; a short press runs the normal sequence.
@@ -120,9 +148,20 @@ const NavBar = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const advanceWeekLabel = hasPendingEvent
-    ? t("events:events.resolveRequiredHint")
-    : t("common:navigation.advanceWeek");
+  const isDisabled = fab.kind === "disabled";
+  const reasonText =
+    fab.kind === "disabled"
+      ? t(FAB_REASON_KEYS[fab.reason])
+      : null;
+  const advanceWeekLabel = t("common:navigation.advanceWeek");
+  const ariaLabel =
+    fab.kind === "badge"
+      ? `${advanceWeekLabel}. ${t("common:navigation.fab.unspentAria", {
+          count: fab.unspentEnergy,
+        })}`
+      : advanceWeekLabel;
+  const title =
+    reasonText ?? `${advanceWeekLabel}. ${t("common:navigation.fastAdvanceHint")}`;
 
   const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
@@ -168,21 +207,32 @@ const NavBar = () => {
         ))}
         <button
           className={`ui-fab absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full p-3 transition-all select-none ${
-            isAdvanceDisabled
+            isDisabled
               ? "cursor-not-allowed opacity-50"
               : "cursor-pointer hover:brightness-110 active:scale-95"
           }`}
           type="button"
-          disabled={isAdvanceDisabled}
-          aria-disabled={isAdvanceDisabled}
+          disabled={isDisabled}
+          aria-busy={fab.kind === "advancing"}
+          aria-label={ariaLabel}
+          aria-describedby={reasonText ? reasonId : undefined}
+          title={title}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
           onContextMenu={(event) => event.preventDefault()}
           onClick={handleClick}
-          aria-label={advanceWeekLabel}
-          title={`${advanceWeekLabel}. ${t("common:navigation.fastAdvanceHint")}`}
         >
+          {fab.kind === "badge" && (
+            <span
+              aria-hidden="true"
+              className="bg-xp text-background pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap shadow-sm"
+            >
+              {t("common:navigation.fab.unspentBadge", {
+                count: fab.unspentEnergy,
+              })}
+            </span>
+          )}
           <motion.span
             className="flex"
             animate={{ rotate: spinCount * SPIN_DEGREES }}
@@ -195,6 +245,11 @@ const NavBar = () => {
           </motion.span>
         </button>
       </ul>
+      {reasonText && (
+        <span id={reasonId} className="sr-only">
+          {reasonText}
+        </span>
+      )}
     </nav>
   );
 };

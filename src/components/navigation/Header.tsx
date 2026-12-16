@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { motion } from "motion/react";
 import { useGameStore } from "../../store/useGameStore";
 import { getXpForNextLevel } from "../../gameEngine/xpFormulas";
 import { calculateWeeklyExpenses } from "../../gameEngine/advanceWeek";
@@ -8,38 +10,37 @@ import {
 import ProgressBar from "../ProgressBar";
 import ToggleIndexLink from "./ToggleIndexLink";
 import {
-  ArrowBigUpDash,
   Brain,
   CalendarClock,
   ChevronRight,
   Settings2,
-  TriangleAlert,
   Zap,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
 import WeekNumber from "../week/WeekNumber";
-import StorageWarning from "./StorageWarning";
 import { useTranslation } from "react-i18next";
 import MainStatHeader from "./MainStatHeader";
+import CompactHeaderRow from "./CompactHeaderRow";
+import PendingUpgradeBadge from "./PendingUpgradeBadge";
+import { useCompactHeader } from "./useCompactHeader";
+import { formatCash, nextTesterTap, type TesterTapState } from "./headerBehavior";
 import { AnimatedNumber } from "../motion/AnimatedNumber";
+import { useReducedMotion } from "../motion/useReducedMotion";
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
-import { useFeedbackAnchor } from "../../feedback/useFeedbackAnchor";
-import { registerFeedbackAnchor } from "../../feedback/feedbackAnchors";
+import { useFeedbackAnchorRef } from "../../feedback/useFeedbackAnchor";
 
 const Header = () => {
   const { t } = useTranslation(["common", "perks", "errors"]);
-  const [showAlert, setShowAlert] = useState<boolean>(false);
   const {
     player,
     currentWeek,
     currentJob,
-    hasReadStorageWarning,
-    setHasReadStorageWarning,
     openPerkDraftModal,
     unlockAllThemes,
     weekPresentation,
     setWeekPresentation,
   } = useGameStore();
+  const compact = useCompactHeader();
+  const reduceMotion = useReducedMotion();
   // While the Advance Week sequence runs, the header keeps the values from
   // before the advance until the reveal (GDD 05 · Week transition).
   const holdingPrevious =
@@ -56,43 +57,25 @@ const Header = () => {
   useEffect(() => {
     if (instant) setWeekPresentation({ instant: false });
   }, [instant, setWeekPresentation]);
-  const settingsTapsRef = useRef({ count: 0, last: 0 });
-  const xpAnchorRef = useFeedbackAnchor<HTMLSpanElement>(FEEDBACK_ANCHORS.xp);
-  const moneyAnchorRef = useFeedbackAnchor<HTMLDivElement>(FEEDBACK_ANCHORS.money);
-  // The badge is conditional, so register it by callback ref: the anchor
-  // appears with the badge and goes away with it.
-  const registerPerkBadgeAnchor = useCallback(
-    (element: HTMLElement | null) =>
-      registerFeedbackAnchor(FEEDBACK_ANCHORS.perkBadge, element),
-    [],
-  );
+  const testerTapRef = useRef<TesterTapState>({ count: 0, last: 0 });
+  const xpAnchorRef = useFeedbackAnchorRef<HTMLSpanElement>(FEEDBACK_ANCHORS.xp);
+  const moneyAnchorRef = useFeedbackAnchorRef<HTMLDivElement>(FEEDBACK_ANCHORS.money);
 
   const totalWeeklyExpenses = calculateWeeklyExpenses(player);
   const weeklySalary = getEffectiveWeeklySalary(player, currentJob);
   const jobFocusStress = getEffectiveJobFocusStress(player, currentJob);
+  const xpForNextLevel = getXpForNextLevel(player.level);
 
-  // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every theme.
+  // TEMPORARY tester shortcut: 4 rapid taps on the settings button unlock every
+  // theme. The rule lives in headerBehavior.ts; both header modes use this handler.
   const handleSettingsTap = () => {
-    const now = Date.now();
-    const taps = settingsTapsRef.current;
-    taps.count = now - taps.last < 1500 ? taps.count + 1 : 1;
-    taps.last = now;
-    if (taps.count < 2) return false;
-    if (taps.count >= 4) {
-      taps.count = 0;
-      unlockAllThemes();
-    }
-    return true; // keep the user on the current page during the tap streak
+    const result = nextTesterTap(testerTapRef.current, Date.now());
+    testerTapRef.current = result.next;
+    if (result.unlock) unlockAllThemes();
+    return result.suppressNavigation;
   };
 
-  const handleOpenAlert = () => {
-    setShowAlert(true);
-  };
-
-  const handleReadAlert = () => {
-    setShowAlert(false);
-    setHasReadStorageWarning(true);
-  };
+  const handleOpenPerks = () => openPerkDraftModal();
 
   const mainStats = [
     {
@@ -122,125 +105,130 @@ const Header = () => {
   ];
 
   return (
-    <header className="ui-header sticky top-0 z-20 flex flex-col gap-2 pt-4">
-      <section className="flex items-stretch justify-between px-5">
-        <div className="flex flex-col gap-0.5">
-          <div className="flex items-center gap-2">
-            <ToggleIndexLink
-              pathTo="/settings"
-              className="self-center"
-              onTap={handleSettingsTap}
-            >
-              <Settings2 className="h-6 w-6" />
-            </ToggleIndexLink>
-            <ToggleIndexLink
-              pathTo="/player"
-              className="flex items-center hover:cursor-pointer"
-            >
-              <h1 className="text-xl font-bold tracking-tight">
-                {player.name}
-              </h1>
-              <ChevronRight strokeWidth={3} className="h-5 w-5" />
-            </ToggleIndexLink>
-            {player.pendingUpgrades > 0 && (
-              <button
-                type="button"
-                ref={registerPerkBadgeAnchor}
-                onClick={() => openPerkDraftModal()}
-                aria-label={t("perks:header.claimUpgradeAria", {
-                  count: player.pendingUpgrades,
-                })}
-                title={t("perks:header.claimUpgradeTooltip")}
-                className="bg-xp/15 border-xp text-xp hover:bg-xp/15 inline-flex animate-pulse cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold transition-transform active:scale-95"
-              >
-                <ArrowBigUpDash className="h-4 w-4 shrink-0" />
-                <span>{player.pendingUpgrades}</span>
-              </button>
-            )}
-          </div>
-
-          <div className="text-xp flex items-center justify-between gap-2 text-sm font-semibold">
-            <span>
-              {t("common.lv")}.<AnimatedNumber value={player.level} />
-            </span>
-            <span>
-              XP <span ref={xpAnchorRef}><AnimatedNumber value={player.currentXp} /></span>
-              <span className="text-xp">/{getXpForNextLevel(player.level)}</span>
-            </span>
-          </div>
-          <ProgressBar
-            color="bg-xp"
-            height="h-3"
-            current={player.currentXp}
-            max={getXpForNextLevel(player.level)}
+    <header
+      className={`ui-header sticky top-0 z-20 flex flex-col ${compact ? "" : "gap-2 pt-4"}`}
+    >
+      <motion.div
+        key={compact ? "compact" : "full"}
+        className={compact ? "" : "flex flex-col gap-2"}
+        initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
+      >
+        {compact ? (
+          <CompactHeaderRow
+            level={player.level}
+            currentXp={player.currentXp}
+            xpForNextLevel={xpForNextLevel}
+            money={shownMoney}
+            week={shownWeek}
+            energy={{ current: shownEnergy, max: player.energyMax }}
+            focus={{ current: shownFocus, max: player.focusMax }}
+            pendingUpgrades={player.pendingUpgrades}
+            instant={instant}
+            onSettingsTap={handleSettingsTap}
+            onOpenPerks={handleOpenPerks}
           />
-        </div>
-        {!hasReadStorageWarning && (
-          <button
-            type="button"
-            onClick={handleOpenAlert}
-            className="text-warning flex animate-pulse cursor-pointer flex-col items-center justify-center"
-          >
-            <TriangleAlert className="h-8 w-8" />
-            <span className="text-sm">{t("common.clickHere")}</span>
-          </button>
-        )}
-        {showAlert && <StorageWarning handleReadAlert={handleReadAlert} />}
+        ) : (
+          <>
+            <section className="flex items-stretch justify-between px-5">
+              <div className="flex flex-col gap-0.5">
+                <div className="flex items-center gap-2">
+                  <ToggleIndexLink
+                    pathTo="/settings"
+                    className="self-center"
+                    ariaLabel={t("settings.settings")}
+                    onTap={handleSettingsTap}
+                  >
+                    <Settings2 className="h-6 w-6" />
+                  </ToggleIndexLink>
+                  <ToggleIndexLink
+                    pathTo="/player"
+                    className="flex items-center hover:cursor-pointer"
+                  >
+                    <h1 className="text-xl font-bold tracking-tight">
+                      {player.name}
+                    </h1>
+                    <ChevronRight strokeWidth={3} className="h-5 w-5" />
+                  </ToggleIndexLink>
+                  {player.pendingUpgrades > 0 && (
+                    <PendingUpgradeBadge
+                      count={player.pendingUpgrades}
+                      onOpen={handleOpenPerks}
+                    />
+                  )}
+                </div>
 
-        <div className="flex flex-col items-end justify-around">
-          <div
-            ref={moneyAnchorRef}
-            className={`flex items-center gap-1 text-right text-xl font-bold ${
-              player.money < 0 ? "text-error" : "text-money"
-            }`}
-          >
-            <AnimatedNumber
-              value={shownMoney}
-              instant={instant}
-              formatter={(value) =>
-                value < 0
-                  ? `-$${Math.abs(Math.round(value)).toLocaleString()}`
-                  : `$${Math.round(value).toLocaleString()}`
-              }
-            />
-          </div>
-          <div className="flex items-center gap-1.5 text-xs font-medium">
-            {weeklySalary > 0 && (
-              <span className="text-money">+${weeklySalary}</span>
-            )}
-            <span className="text-error">
-              -${totalWeeklyExpenses}/{t("common.weekShort")}
-            </span>
-          </div>
-          <div className="text-text-muted flex items-center gap-1 text-sm">
-            <CalendarClock className="h-4 w-4" />
-            <span>
-              {t("common.week")}{" "}
-              <WeekNumber value={shownWeek} instant={instant} />
-            </span>
-          </div>
-        </div>
-      </section>
-      <hr className="border-border" />
-      <section className="flex flex-col items-stretch gap-2">
-        {mainStats.map((stat) => (
-          <div className="flex flex-col gap-2" key={stat.title}>
-            <MainStatHeader
-              border={stat.border}
-              bg={stat.bg}
-              text={stat.text}
-              icon={stat.icon}
-              current={stat.current}
-              max={stat.max}
-              recovery={stat.recovery}
-              stress={stat.stress}
-              anchorId={stat.anchorId}
-              instant={instant}
-            />
+                <div className="text-xp flex items-center justify-between gap-2 text-sm font-semibold">
+                  <span>
+                    {t("common.lv")}.<AnimatedNumber value={player.level} />
+                  </span>
+                  <span>
+                    XP <span ref={xpAnchorRef}><AnimatedNumber value={player.currentXp} /></span>
+                    <span className="text-xp">/{xpForNextLevel}</span>
+                  </span>
+                </div>
+                <ProgressBar
+                  color="bg-xp"
+                  height="h-3"
+                  current={player.currentXp}
+                  max={xpForNextLevel}
+                />
+              </div>
+
+              <div className="flex flex-col items-end justify-around">
+                <div
+                  ref={moneyAnchorRef}
+                  className={`flex items-center gap-1 text-right text-xl font-bold ${
+                    player.money < 0 ? "text-error" : "text-money"
+                  }`}
+                >
+                  <AnimatedNumber
+                    value={shownMoney}
+                    instant={instant}
+                    formatter={formatCash}
+                  />
+                </div>
+                <div className="flex items-center gap-1.5 text-xs font-medium">
+                  {weeklySalary > 0 && (
+                    <span className="text-money">+${weeklySalary}</span>
+                  )}
+                  <span className="text-error">
+                    -${totalWeeklyExpenses}/{t("common.weekShort")}
+                  </span>
+                </div>
+                <div className="text-text-muted flex items-center gap-1 text-sm">
+                  <CalendarClock className="h-4 w-4" />
+                  <span>
+                    {t("common.week")}{" "}
+                    <WeekNumber value={shownWeek} instant={instant} />
+                  </span>
+                </div>
+              </div>
+            </section>
             <hr className="border-border" />
-          </div>
-        ))}
-      </section>
+            <section className="flex flex-col items-stretch gap-2">
+              {mainStats.map((stat) => (
+                <div className="flex flex-col gap-2" key={stat.title}>
+                  <MainStatHeader
+                    border={stat.border}
+                    bg={stat.bg}
+                    text={stat.text}
+                    icon={stat.icon}
+                    current={stat.current}
+                    max={stat.max}
+                    recovery={stat.recovery}
+                    stress={stat.stress}
+                    anchorId={stat.anchorId}
+                    instant={instant}
+                  />
+                  <hr className="border-border" />
+                </div>
+              ))}
+            </section>
+          </>
+        )}
+      </motion.div>
     </header>
   );
 };

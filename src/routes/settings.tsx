@@ -6,6 +6,7 @@ import LanguageSwitcher from "../components/settings/LanguageSwitcher";
 import ClearLocalStorageBtn from "../components/settings/ClearLocalStorageBtn";
 import { MinigameSettings } from "../components/minigames/MinigameSettings";
 import { SoundHapticsSettings } from "../components/settings/SoundHapticsSettings";
+import StorageNotice from "../components/settings/StorageNotice";
 
 export const Route = createFileRoute("/settings")({
   component: RouteComponent,
@@ -23,6 +24,8 @@ function RouteComponent() {
       <MinigameSettings />
       <hr className="border-border" />
       <SoundHapticsSettings />
+      <hr className="border-border" />
+      <StorageNotice />
       <hr className="border-border" />
       <ResetGameBtn />
       <ClearLocalStorageBtn />

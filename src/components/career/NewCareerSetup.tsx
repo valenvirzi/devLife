@@ -17,6 +17,7 @@ import {
 } from "../../gameEngine/careerLifecycle";
 import type { CareerGoalId } from "../../gameEngine/interfaces/CareerGoal";
 import { useGameStore } from "../../store/useGameStore";
+import StorageWarning from "../navigation/StorageWarning";
 
 function getGoalIcon(goalId: CareerGoalId) {
   switch (goalId) {
@@ -36,6 +37,12 @@ const NewCareerSetup = () => {
   const careerHistory = useGameStore((state) => state.careerHistory);
   const language = useGameStore((state) => state.language);
   const setLanguage = useGameStore((state) => state.setLanguage);
+  const hasReadStorageWarning = useGameStore(
+    (state) => state.hasReadStorageWarning,
+  );
+  const setHasReadStorageWarning = useGameStore(
+    (state) => state.setHasReadStorageWarning,
+  );
 
   const [playerName, setPlayerName] = useState("");
   const [selectedGoal, setSelectedGoal] =
@@ -223,6 +230,12 @@ const NewCareerSetup = () => {
           </div>
         </form>
       </div>
+      {/* Shown once at setup (GDD 06 · Onboarding); Settings keeps the text. */}
+      {!hasReadStorageWarning && (
+        <StorageWarning
+          handleReadAlert={() => setHasReadStorageWarning(true)}
+        />
+      )}
     </main>
   );
 };

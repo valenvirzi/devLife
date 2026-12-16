@@ -4,14 +4,19 @@ Shell: sticky Header (name, level/XP, cash, week, Energy and Focus bars), routed
 
 Every screen redesign uses the shared surface primitives (`.ui-card`, `.ui-surface`, `.ui-button-*`; ADR-0004) and is checked in all 10 themes at 375 px and 1280 px.
 
-## Header & navigation [change]
+## Header & navigation [live]
 
-- **Compact on scroll:** after 48 px of scroll the header collapses to one row (cash · week · mini Energy/Focus bars · level ring). Today it eats ~40% of a phone screen.
-- **Forecast** markers on the vitals bars ([`01`](01-core-loop.md#the-week-live--change)).
-- **Pending upgrade badge:** keep it, but swap the infinite `animate-pulse` for a periodic shimmer, so it is less noisy.
-- **Storage warning:** the pulsing "click here" warning icon moves into onboarding and Settings (shown once at setup).
-- **NavBar:** an animated active indicator (sliding pill) that uses theme tokens instead of reading `THEMES[theme].colors` inline. FAB states: idle · has-unspent-energy badge · disabled (with the reason in a tooltip/aria) · advancing (spin).
-- **Settings gear** keeps the tester shortcut until the owner removes it (pre-launch checklist).
+- **Compact on scroll:** after 48 px of scroll the header collapses to one row (settings gear · level ring · cash · week · upgrade badge when pending · mini Energy and Focus bars). It returns to the full header only at 24 px or less, so it does not flicker at the threshold. At 375 px the compact header is at most 72 px tall. Switching fades in 180 ms, and is instant with reduced motion. Today the full header eats ~40% of a phone screen.
+- **Forecast** markers on the vitals bars ([`01`](01-core-loop.md#the-week-live--change)): **[new]**, built with the forecast issue (#27), not here.
+- **Pending upgrade badge:** keeps its place and count. The infinite `animate-pulse` is replaced by a shimmer: a light sweep every 3.6 s, resting for the rest of the cycle. It is off with reduced motion.
+- **Storage warning:** the pulsing "click here" icon is gone from the header. The text stays in **Settings** (a card above Reset, always shown). Until the player acknowledges it, the card is styled as a warning. It is also shown once at the first career setup, a stand-in for onboarding until that is built (acknowledgement is device-wide, meta state).
+- **NavBar:** a sliding active pill (280 ms glide, none with reduced motion) styled only with theme tokens. The inline `THEMES[theme].colors` read is removed.
+- **FAB states:** one state at a time (pure rules in `src/week/fabState.ts`):
+  - **idle:** Advance Week.
+  - **badge:** `⚡ N unspent` above the FAB when Energy is at least 50% of max and an incomplete Job Task or Final Project is open ([`01`](01-core-loop.md#the-week-live--change)). It is still a plain advance and never blocks. The badge is built here (#41); the one-time onboarding hint for it stays with #27.
+  - **disabled:** the FAB cannot advance; the reason is in the tooltip and in `aria-describedby` (run ended, scorecard, week warning, Random Event, Conversion Offer, Perk Draft). No badge is shown while disabled.
+  - **advancing:** the sequence is playing (`aria-busy`). A tap skips it, and the icon spins 180° per advance.
+- **Settings gear** keeps the tester shortcut until the owner removes it (pre-launch checklist). Both header modes use the same handler, and the rule lives in `headerBehavior.ts` with tests.
 
 ## Dashboard [change]
 

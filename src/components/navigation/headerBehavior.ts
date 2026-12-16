@@ -51,3 +51,16 @@ export function nextTesterTap(state: TesterTapState, now: number): TesterTapResu
   }
   return { next: { count, last: now }, unlock: false, suppressNavigation: true };
 }
+
+/** Cash as the header shows it: whole dollars, a leading minus for debt. */
+export function formatCash(value: number): string {
+  return value < 0
+    ? `-$${Math.abs(Math.round(value)).toLocaleString()}`
+    : `$${Math.round(value).toLocaleString()}`;
+}
+
+/** Share of the way to the next level, clamped for the level ring. */
+export function levelRingPercent(currentXp: number, xpForNextLevel: number): number {
+  if (xpForNextLevel <= 0) return 0;
+  return Math.min(100, Math.max(0, (currentXp / xpForNextLevel) * 100));
+}

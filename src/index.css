@@ -1162,3 +1162,37 @@ select option {
 @media (prefers-reduced-motion: reduce) {
   .notif-shimmer::after { animation: none; transform: translateX(100%); }
 }
+
+/* Pending-upgrade badge (GDD 06): a light sweep every 3.6 s in place of a pulse.
+   The sweep runs in the first 45 % of the cycle and rests off the badge after it.
+   Components add `ui-shimmer` only when motion is allowed. */
+@layer components {
+  .ui-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ui-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      color-mix(in srgb, var(--color-xp) 28%, transparent) 50%,
+      transparent 60%
+    );
+    transform: translateX(-100%);
+    animation: ui-shimmer-sweep 3.6s linear infinite;
+  }
+}
+
+@keyframes ui-shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  45%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-shimmer::after { animation: none; display: none; }
+}

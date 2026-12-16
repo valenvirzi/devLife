@@ -6,7 +6,23 @@
     "advanceWeek": "Advance Week",
     "fastAdvanceHint": "Hold for 0.6 s or press Shift+Enter to fast advance",
     "shop": "Shop",
-    "profile": "Profile"
+    "profile": "Profile",
+    "fab": {
+      "unspentBadge": "⚡ {{count}} unspent",
+      "unspentAria": "{{count}} Energy unspent",
+      "reason": {
+        "runEnded": "This run has ended",
+        "scorecard": "Read your Career Scorecard first",
+        "weekWarning": "Read this week's warning first",
+        "conversionOffer": "Answer the Conversion Offer first",
+        "perkDraft": "Pick your upgrade first"
+      }
+    }
+  },
+  "header": {
+    "levelAria": "Level {{level}}, XP {{xp}} of {{needed}}",
+    "energyAria": "Energy {{current}} of {{max}}",
+    "focusAria": "Focus {{current}} of {{max}}"
   },
   "stats": {
     "energy": "Energy",
