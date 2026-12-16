@@ -4,6 +4,198 @@
     "locked": "Locked",
     "unlocked": "Unlocked",
     "progress": "Progress",
-    "congratulations": "Congratulations!"
+    "congratulations": "Congratulations!",
+    "items": {
+      "firstPaycheck": {
+        "name": "First Paycheck",
+        "description": "Accept your first paid job."
+      },
+      "converted": {
+        "name": "Converted",
+        "description": "Accept a Conversion Offer."
+      },
+      "climber": {
+        "name": "Climber",
+        "description": "Earn your first promotion."
+      },
+      "midLife": {
+        "name": "Mid-Life",
+        "description": "Reach Mid-Level seniority."
+      },
+      "leadByExample": {
+        "name": "Lead by Example",
+        "description": "Reach Lead seniority."
+      },
+      "jobHopper": {
+        "name": "Job Hopper",
+        "description": "Work at 4 different companies in one run."
+      },
+      "survivor": {
+        "name": "Survivor",
+        "description": "Get fired and land a new job within 4 Weeks."
+      },
+      "rainyDayFund": {
+        "name": "Rainy Day Fund",
+        "description": "Hold $5,000 in cash."
+      },
+      "synthwaveMoney": {
+        "name": "Synthwave Money",
+        "description": "Hold $25,000 in cash."
+      },
+      "collector": {
+        "name": "Collector",
+        "description": "Own 5 Passive Items at once."
+      },
+      "penthouse": {
+        "name": "Penthouse",
+        "description": "Own the top Housing tier."
+      },
+      "backFromTheBrink": {
+        "name": "Back from the Brink",
+        "description": "Recover after 2 Weeks in debt."
+      },
+      "student": {
+        "name": "Student",
+        "description": "Complete 3 Courses."
+      },
+      "scholar": {
+        "name": "Scholar",
+        "description": "Complete 12 Courses in one run."
+      },
+      "polyglot": {
+        "name": "Polyglot",
+        "description": "Reach 75 in 3 languages."
+      },
+      "ticketMachine": {
+        "name": "Ticket Machine",
+        "description": "Complete 10 Job Tasks."
+      },
+      "crunchLord": {
+        "name": "Crunch Lord",
+        "description": "Complete a task in its final Week 5 times."
+      },
+      "oneYearIn": {
+        "name": "One Year In",
+        "description": "Reach Week 52."
+      },
+      "closeCall": {
+        "name": "Close Call",
+        "description": "Clear a Burnout warning."
+      },
+      "zen": {
+        "name": "Zen",
+        "description": "Finish a run without a Burnout warning."
+      },
+      "exterminator": {
+        "name": "Exterminator",
+        "description": "Squash 200 bugs in total."
+      },
+      "zeroDowntime": {
+        "name": "Zero Downtime",
+        "description": "Earn an S grade in Bug Squash at difficulty 3."
+      },
+      "stormChaser": {
+        "name": "Storm Chaser",
+        "description": "Earn an S grade in Word Rain at tier 5."
+      },
+      "fullStackFingers": {
+        "name": "Full Stack Fingers",
+        "description": "Play Word Rain in 6 different technologies."
+      },
+      "needleInAHaystack": {
+        "name": "Needle in a Haystack",
+        "description": "Find 7 bugs in one Spot the Bug round."
+      },
+      "photographicMemory": {
+        "name": "Photographic Memory",
+        "description": "Reach a combo of 20 in Commit Match."
+      },
+      "lexicon": {
+        "name": "Lexicon",
+        "description": "Solve Keyword Guess in 2 guesses."
+      },
+      "shipIt": {
+        "name": "Ship It",
+        "description": "Earn an S grade in Deploy Mash."
+      },
+      "onFire": {
+        "name": "On Fire",
+        "description": "Reach a Focus streak of 10."
+      },
+      "victory": {
+        "name": "Victory",
+        "description": "Win any career goal."
+      },
+      "hatTrick": {
+        "name": "Hat Trick",
+        "description": "Win all three career goals."
+      },
+      "sTier": {
+        "name": "S-Tier",
+        "description": "Earn an S grade on a run."
+      },
+      "againstTheOdds": {
+        "name": "Against the Odds",
+        "description": "Win with 2 or more Challenge Modifiers."
+      },
+      "rubberDuckDebugging": {
+        "name": "Rubber Duck Debugging",
+        "description": "Own the Rubber Duck and complete 20 tasks."
+      },
+      "touchGrass": {
+        "name": "Touch Grass",
+        "description": "Decompress 30 times in one run."
+      },
+      "internForever": {
+        "name": "Intern Forever",
+        "description": "Spend 26 Weeks as an Intern."
+      }
+    },
+    "categories": {
+      "career": "Career",
+      "wealth": "Wealth",
+      "learning": "Learning",
+      "work": "Work",
+      "survival": "Survival",
+      "minigame": "Minigames",
+      "runs": "Runs",
+      "hidden": "Hidden"
+    },
+    "back": "Back to Profile",
+    "open": "Achievements",
+    "summary": "{{unlocked}} of {{total}} unlocked",
+    "hiddenName": "???",
+    "hiddenHint": "A hidden achievement. Keep playing to find out.",
+    "progressLabel": "{{current}} / {{target}}",
+    "ringLabel": "{{name}}: {{percent}}% complete",
+    "statusUnlocked": "Unlocked",
+    "statusLocked": "Locked",
+    "tiers": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold"
+    },
+    "reveal": {
+      "title": "Achievement unlocked: {{name}}"
+    },
+    "rewards": {
+      "theme": "Reward: theme {{name}}",
+      "background": "Reward: background {{name}}",
+      "modifier": "Reward: challenge {{name}}",
+      "variant": "Reward: minigame variant {{name}}"
+    },
+    "rewardNames": {
+      "bootcamp-grad": "Bootcamp Grad",
+      "cs-graduate": "CS Graduate",
+      "career-switcher": "Career Switcher",
+      "prodigy": "Prodigy",
+      "recession": "Recession",
+      "crunch-culture": "Crunch Culture",
+      "bugSquash:nightShift": "Bug Squash: Night Shift",
+      "bugSquash:prodOutage": "Bug Squash: Prod Outage",
+      "wordRain:downpour": "Word Rain: Downpour",
+      "wordRain:polyglotPack": "Word Rain: Polyglot Pack"
+    },
+    "themeHint": "{{name}}: {{description}}"
   }
 }

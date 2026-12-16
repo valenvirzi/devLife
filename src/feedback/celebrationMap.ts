@@ -1,10 +1,15 @@
 import i18n from "../i18n/config";
+import { THEMES } from "../data/themes";
+import {
+  getAchievementDefinition,
+  type AchievementReward,
+} from "../gameEngine/achievements";
 import type { ThemeId } from "../gameEngine/interfaces/Theme";
 import { FEEDBACK_ANCHORS } from "./feedbackAnchors";
 import type { FeedbackEvent } from "./feedbackEvents";
 
 /** Icons a reveal can show. The overlay maps each one to a Lucide icon. */
-export type RevealIcon = "hired" | "promoted" | "theme";
+export type RevealIcon = "hired" | "promoted" | "theme" | "achievement";
 
 export interface RevealAction {
   label: string;
@@ -91,9 +96,51 @@ export function feedbackToReveal(
           },
         ],
       };
+    case "achievementUnlocked": {
+      const def = getAchievementDefinition(event.achievementId);
+      if (!def) return null;
+      const details = [
+        i18n.t(`achievements:items.${def.id}.description`),
+        ...(def.reward ? [describeReward(def.reward)] : []),
+      ];
+      const themeReward = def.reward?.kind === "theme" ? def.reward.id : null;
+      return {
+        icon: "achievement",
+        title: i18n.t("achievements:reveal.title", {
+          name: i18n.t(`achievements:items.${def.id}.name`),
+        }),
+        details,
+        confetti: def.tier !== "bronze",
+        actions: themeReward
+          ? [
+              {
+                label: i18n.t("common:reveal.theme.equipNow"),
+                variant: "primary",
+                onClick: () => actions.equipTheme(themeReward),
+              },
+              {
+                label: i18n.t("common:reveal.theme.later"),
+                variant: "secondary",
+                onClick: () => {},
+              },
+            ]
+          : [continueAction()],
+      };
+    }
     default:
       return null;
   }
+}
+
+/** One line naming what an achievement reward unlocks. */
+export function describeReward(reward: AchievementReward): string {
+  const name =
+    reward.kind === "theme"
+      ? i18n.t(THEMES[reward.id].nameKey, { defaultValue: THEMES[reward.id].name })
+      : i18n.t(`achievements:rewardNames.${reward.id}`, {
+          defaultValue: reward.id,
+        });
+  return i18n.t(`achievements:rewards.${reward.kind}`, { name });
 }
 
 /** Banner bursts for moments in the Tier 2 band. */

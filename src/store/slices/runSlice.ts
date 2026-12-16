@@ -32,9 +32,9 @@ import type {
   SelectPerkActionResult,
 } from "../actionResults";
 import {
-  notifyThemeUnlocks,
+  notifyAchievementUnlocks,
   notifySkillGains,
-  toThemeUnlockPatch,
+  toAchievementPatch,
   type GameSliceCreator,
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
@@ -76,14 +76,14 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     if (recap.blockedByPendingEvent || recap.blockedByRunEnd) {
       return recap;
     }
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(nextState);
+    const { patch, newlyUnlocked } = toAchievementPatch(nextState);
     const runEnded = patch.activeScorecard !== null;
     set({
       ...patch,
       lastWeekRecap: runEnded ? null : recap,
       isPerkDraftModalOpen: runEnded ? false : get().isPerkDraftModalOpen,
     });
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([{ type: "weekAdvanced", week: recap.week }]);
     notifySkillGains(recap.skillsGained);
     return recap;
@@ -129,9 +129,9 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       emitFeedback([{ type: "error", code: result.error }]);
       return { success: false, error: result.error };
     }
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(result.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(result.state);
     set({ ...patch, isPerkDraftModalOpen: false });
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     emitFeedback([{ type: "perkChosen", perkName: result.perk.nameKey }]);
     return {
       success: true,
@@ -148,9 +148,9 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       return { success: false, error: result.error };
     }
     const checked = checkImmediateCareerGoalVictory(result.state);
-    const { patch, newlyUnlocked } = toThemeUnlockPatch(checked.state);
+    const { patch, newlyUnlocked } = toAchievementPatch(checked.state);
     set(patch);
-    notifyThemeUnlocks(newlyUnlocked);
+    notifyAchievementUnlocks(newlyUnlocked);
     if (result.summary.expGained > 0) {
       emitFeedback([{ type: "xpGain", amount: result.summary.expGained }]);
     }

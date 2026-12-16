@@ -2,7 +2,7 @@
 
 Cross-run state lives in `CrossRunMetaState` and survives resets (ADR-0003). Meta progression gives every run a reason to exist, even a failed one, without permanent stat power creep. Unlocks are **sideways**: new options, looks and challenges, never raw stats.
 
-## Achievements [new]
+## Achievements [live]
 
 A single engine (`src/gameEngine/achievements.ts`, pure, modelled on `themeUnlocks.ts`) evaluates definitions against run + meta state after every action and Week. Each definition has: `id`, `category`, `tier` (bronze/silver/gold), `hidden?`, `progress(state) → {current, target}`, `reward?`.
 
@@ -49,9 +49,11 @@ Rewards: theme, minigame variant, Background, Challenge Modifier, or none (bragg
 | Hidden | Touch Grass | Use Decompress 30 times in one run | — |
 | Hidden | Intern Forever | Spend 26 Weeks as an Intern | — |
 
+**As built (#37):** `evaluateThemeUnlocks` is gone (no adapter); `evaluateAchievements` runs in the shared patch pipeline after every action and Week. A theme the player already owns marks its achievement unlocked silently (no reveal), so existing unlocks are kept. Run-scoped tracking lives in `RunStats` (`finalWeekTasks`, `duckTasks`, `conversions`, `internWeeks`, `quickRecoveries`, `debtRecoveries`, `burnoutWarnings`, `closeCalls`); minigame achievements read cross-run counters (`gradeS:<minigame>[:d<difficulty>]`, `spotBugsBigRound`, `commitCombo20`, `keywordIn2`). Reward ids: Backgrounds `bootcamp-grad`, `cs-graduate`, `career-switcher`, `prodigy`; Modifiers `recession`, `crunch-culture`; Variants `bugSquash:nightShift`, `bugSquash:prodOutage`, `wordRain:downpour`, `wordRain:polyglotPack` (Word Rain variants and the Backgrounds and Modifiers themselves are not built yet, so those rewards only fill the unlock lists for now). Back from the Brink is checked as "2+ consecutive debt Weeks, then back in the black" and counts once per recovery. The Achievements screen is a modal opened from Profile (no new route).
+
 UI: an Achievements screen reached from Profile (grid of badges by category, progress rings on locked ones, hidden ones shown as "???"), plus the unlock reveal ([`05`](05-feedback-and-juice.md#reward-ladder)). Achievements unlock mid-run and stay unlocked whatever the run outcome.
 
-## Unlockable Themes [live → change]
+## Unlockable Themes [live]
 
 10 themes (2 default + 4 Dev Palettes + 4 UI-Style transformations) with design-token CSS (ADR-0004). Changes: unlock conditions migrate into Achievements (above). The Settings gallery shows the achievement that unlocks each locked theme. Themes also gain a **motion personality** token set ([`05`](05-feedback-and-juice.md#motion-tokens)).
 

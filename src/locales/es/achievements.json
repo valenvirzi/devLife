@@ -4,6 +4,198 @@
     "locked": "Bloqueado",
     "unlocked": "Desbloqueado",
     "progress": "Progreso",
-    "congratulations": "¡Felicitaciones!"
+    "congratulations": "¡Felicitaciones!",
+    "items": {
+      "firstPaycheck": {
+        "name": "Primer sueldo",
+        "description": "Acepta tu primer trabajo remunerado."
+      },
+      "converted": {
+        "name": "Contratado",
+        "description": "Acepta una oferta de conversión."
+      },
+      "climber": {
+        "name": "Escalador",
+        "description": "Consigue tu primer ascenso."
+      },
+      "midLife": {
+        "name": "Nivel medio",
+        "description": "Alcanza el nivel Mid-Level."
+      },
+      "leadByExample": {
+        "name": "Liderar con el ejemplo",
+        "description": "Alcanza el nivel Lead."
+      },
+      "jobHopper": {
+        "name": "Saltador de empleos",
+        "description": "Trabaja en 4 empresas distintas en una partida."
+      },
+      "survivor": {
+        "name": "Sobreviviente",
+        "description": "Sé despedido y consigue un nuevo trabajo en 4 semanas."
+      },
+      "rainyDayFund": {
+        "name": "Fondo de emergencia",
+        "description": "Ten $5,000 en efectivo."
+      },
+      "synthwaveMoney": {
+        "name": "Dinero synthwave",
+        "description": "Ten $25,000 en efectivo."
+      },
+      "collector": {
+        "name": "Coleccionista",
+        "description": "Posee 5 objetos pasivos a la vez."
+      },
+      "penthouse": {
+        "name": "Penthouse",
+        "description": "Posee el nivel más alto de vivienda."
+      },
+      "backFromTheBrink": {
+        "name": "Del borde al regreso",
+        "description": "Recupérate tras 2 semanas en deuda."
+      },
+      "student": {
+        "name": "Estudiante",
+        "description": "Completa 3 cursos."
+      },
+      "scholar": {
+        "name": "Erudito",
+        "description": "Completa 12 cursos en una partida."
+      },
+      "polyglot": {
+        "name": "Políglota",
+        "description": "Alcanza 75 en 3 lenguajes."
+      },
+      "ticketMachine": {
+        "name": "Máquina de tickets",
+        "description": "Completa 10 tareas de trabajo."
+      },
+      "crunchLord": {
+        "name": "Señor del crunch",
+        "description": "Completa una tarea en su última semana 5 veces."
+      },
+      "oneYearIn": {
+        "name": "Un año adentro",
+        "description": "Llega a la semana 52."
+      },
+      "closeCall": {
+        "name": "Por los pelos",
+        "description": "Supera una advertencia de burnout."
+      },
+      "zen": {
+        "name": "Zen",
+        "description": "Termina una partida sin advertencias de burnout."
+      },
+      "exterminator": {
+        "name": "Exterminador",
+        "description": "Aplasta 200 bugs en total."
+      },
+      "zeroDowntime": {
+        "name": "Cero caídas",
+        "description": "Obtén una nota S en Bug Squash en dificultad 3."
+      },
+      "stormChaser": {
+        "name": "Cazador de tormentas",
+        "description": "Obtén una nota S en Word Rain en el nivel 5."
+      },
+      "fullStackFingers": {
+        "name": "Dedos full stack",
+        "description": "Juega Word Rain en 6 tecnologías distintas."
+      },
+      "needleInAHaystack": {
+        "name": "Aguja en un pajar",
+        "description": "Encuentra 7 bugs en una ronda de Spot the Bug."
+      },
+      "photographicMemory": {
+        "name": "Memoria fotográfica",
+        "description": "Alcanza un combo de 20 en Commit Match."
+      },
+      "lexicon": {
+        "name": "Léxico",
+        "description": "Resuelve Keyword Guess en 2 intentos."
+      },
+      "shipIt": {
+        "name": "Súbelo ya",
+        "description": "Obtén una nota S en Deploy Mash."
+      },
+      "onFire": {
+        "name": "En llamas",
+        "description": "Alcanza una racha de enfoque de 10."
+      },
+      "victory": {
+        "name": "Victoria",
+        "description": "Gana cualquier meta de carrera."
+      },
+      "hatTrick": {
+        "name": "Triplete",
+        "description": "Gana las tres metas de carrera."
+      },
+      "sTier": {
+        "name": "Nivel S",
+        "description": "Obtén una nota S en una partida."
+      },
+      "againstTheOdds": {
+        "name": "Contra todo pronóstico",
+        "description": "Gana con 2 o más modificadores de desafío."
+      },
+      "rubberDuckDebugging": {
+        "name": "Depuración con patito",
+        "description": "Ten el patito de goma y completa 20 tareas."
+      },
+      "touchGrass": {
+        "name": "Toca pasto",
+        "description": "Descomprime 30 veces en una partida."
+      },
+      "internForever": {
+        "name": "Pasante eterno",
+        "description": "Pasa 26 semanas como pasante."
+      }
+    },
+    "categories": {
+      "career": "Carrera",
+      "wealth": "Riqueza",
+      "learning": "Aprendizaje",
+      "work": "Trabajo",
+      "survival": "Supervivencia",
+      "minigame": "Minijuegos",
+      "runs": "Partidas",
+      "hidden": "Ocultos"
+    },
+    "back": "Volver al perfil",
+    "open": "Logros",
+    "summary": "{{unlocked}} de {{total}} desbloqueados",
+    "hiddenName": "???",
+    "hiddenHint": "Un logro oculto. Sigue jugando para descubrirlo.",
+    "progressLabel": "{{current}} / {{target}}",
+    "ringLabel": "{{name}}: {{percent}}% completado",
+    "statusUnlocked": "Desbloqueado",
+    "statusLocked": "Bloqueado",
+    "tiers": {
+      "bronze": "Bronce",
+      "silver": "Plata",
+      "gold": "Oro"
+    },
+    "reveal": {
+      "title": "Logro desbloqueado: {{name}}"
+    },
+    "rewards": {
+      "theme": "Recompensa: tema {{name}}",
+      "background": "Recompensa: trasfondo {{name}}",
+      "modifier": "Recompensa: desafío {{name}}",
+      "variant": "Recompensa: variante de minijuego {{name}}"
+    },
+    "rewardNames": {
+      "bootcamp-grad": "Egresado de bootcamp",
+      "cs-graduate": "Graduado en informática",
+      "career-switcher": "Cambio de carrera",
+      "prodigy": "Prodigio",
+      "recession": "Recesión",
+      "crunch-culture": "Cultura del crunch",
+      "bugSquash:nightShift": "Bug Squash: Turno de noche",
+      "bugSquash:prodOutage": "Bug Squash: Caída en producción",
+      "wordRain:downpour": "Word Rain: Aguacero",
+      "wordRain:polyglotPack": "Word Rain: Pack políglota"
+    },
+    "themeHint": "{{name}}: {{description}}"
   }
 }

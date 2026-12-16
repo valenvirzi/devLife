@@ -1,3 +1,4 @@
+import { bumpRunStat } from "./runStats";
 import type { CareerRunState } from "./initialRun";
 import { getEffectiveDecompressFocusGain } from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
@@ -51,6 +52,7 @@ export function decompress<T extends CareerRunState>(
     ok: true,
     state: {
       ...state,
+      stats: bumpRunStat(state.stats, "decompressCount"),
       player: {
         ...player,
         currentEnergy: nextEnergy,

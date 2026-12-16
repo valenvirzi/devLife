@@ -5,7 +5,7 @@ import {
   type CrossRunMetaState,
   type SupportedLanguage,
 } from "../../gameEngine/initialRun";
-import { isValidThemeId } from "../../gameEngine/themeUnlocks";
+import { isValidThemeId } from "../../gameEngine/achievements";
 import type { GameSliceCreator } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
 

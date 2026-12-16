@@ -112,7 +112,10 @@ const KeywordGuess = ({
       });
       const finishNow = () => {
         onFinish(performance, {
-          counters: { keywordsGuessed: solved ? 1 : 0 },
+          counters: {
+            keywordsGuessed: solved ? 1 : 0,
+            ...(solved && guessesUsed <= 2 ? { keywordIn2: 1 } : {}),
+          },
         });
       };
       if (delayMs <= 0) {

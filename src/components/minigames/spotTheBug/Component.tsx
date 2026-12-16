@@ -79,7 +79,12 @@ const SpotTheBug = ({
           bugsFound: next.bugsFound,
           targetBugs: next.config.targetBugs,
         });
-        onFinish(performanceScore, { counters: { bugsSpotted: next.bugsFound } });
+        onFinish(performanceScore, {
+          counters: {
+            bugsSpotted: next.bugsFound,
+            ...(next.bugsFound >= 7 ? { spotBugsBigRound: 1 } : {}),
+          },
+        });
         return;
       }
 
@@ -107,7 +112,12 @@ const SpotTheBug = ({
         bugsFound: next.bugsFound,
         targetBugs: next.config.targetBugs,
       });
-      onFinish(performanceScore, { counters: { bugsSpotted: next.bugsFound } });
+      onFinish(performanceScore, {
+          counters: {
+            bugsSpotted: next.bugsFound,
+            ...(next.bugsFound >= 7 ? { spotBugsBigRound: 1 } : {}),
+          },
+        });
     }
   };
 

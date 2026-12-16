@@ -8,6 +8,7 @@ import {
   Keyboard,
   Pencil,
   Speech,
+  Trophy,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ProgressBarStatSection from "../components/player/ProgressBarStatSection";
@@ -18,6 +19,7 @@ import ActivePerksSection from "../components/perks/ActivePerksSection";
 import DecompressButton from "../components/DecompressButton";
 import CareerGoalCard from "../components/career/CareerGoalCard";
 import CareerHistorySection from "../components/career/CareerHistorySection";
+import AchievementsModal from "../components/achievements/AchievementsModal";
 
 export const Route = createFileRoute("/player")({
   component: RouteComponent,
@@ -26,7 +28,9 @@ export const Route = createFileRoute("/player")({
 function RouteComponent() {
   const { player, changePlayerName, openPerkDraftModal } = useGameStore();
   const { t } = useTranslation(["common", "perks", "errors"]);
+  const { t: tAch } = useTranslation("achievements");
   const [isEditNameOpen, setIsEditNameOpen] = useState(false);
+  const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
 
   const handleOpenPerkDraft = () => {
     openPerkDraftModal();
@@ -156,7 +160,22 @@ function RouteComponent() {
       <hr className="border-border" />
       <PlayerSkillsSection />
       <hr className="border-border" />
+      <section className="flex flex-col gap-2">
+        <button
+          type="button"
+          onClick={() => setIsAchievementsOpen(true)}
+          className="ui-button-secondary flex cursor-pointer items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold"
+        >
+          <Trophy className="h-4 w-4" aria-hidden="true" />
+          {tAch("achievements.open")}
+        </button>
+      </section>
+      <hr className="border-border" />
       <CareerHistorySection />
+      <AchievementsModal
+        isOpen={isAchievementsOpen}
+        onClose={() => setIsAchievementsOpen(false)}
+      />
     </main>
   );
 }
