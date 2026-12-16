@@ -89,6 +89,18 @@ How loud a moment is depends on how rare and important it is. Never escalate rou
 
 **Perk Draft reveal:** the three cards deal in face-down, flip in sequence (120 ms stagger), and Rares get a rim glow. On pick, the chosen card flies to the Perks section/header badge while the others fall away.
 
+**Implementation decisions (#31, the design as built):**
+
+- **Reveal queue.** Tier 3 moments are FeedbackEvents. `celebrationMap.ts` turns them into `RevealInput`s, which go into a queue in `celebrationStore.ts`. `RevealOverlay` shows the head of the queue. It is reusable: P1 (Achievements) enqueues `achievementUnlocked` reveals the same way. `hired`, `promoted` (conversions included) and `themeUnlocked` are reveals now, so they no longer raise a notification pill.
+- **Staging.** The overlay is built on `Modal` (focus trap, Escape, backdrop). The title shows at once, the icon pops at 160 ms, and the details and actions appear at 420 ms. A click or tap during the stages skips to the end. The close button and Escape dismiss. Reveals wait while a Career Scorecard is open, so the finale comes first.
+- **Confetti.** 36 pieces in the theme colour tokens, so they follow the active theme. Used for hired, promoted and the Scorecard finale only.
+- **Theme reveal.** "Equip now" (primary) calls `setTheme`, and "Later" dismisses. No confetti.
+- **Level-up burst.** Fourteen particles spill from the `header-xp` anchor. `levelUp` now fires from every path that can level the player: task claims, course completion and Random Events. Before this, only task claims emitted it.
+- **Perk Draft.** Cards deal in face-down, 120 ms apart (300 ms each), then flip (450 ms). A Rare's rim glows once after its flip and settles at 35%. A pick sends a chip to the header badge (`header-perks` anchor, registered by callback ref because the badge is conditional). The other cards fall away, and the pick commits after 340 ms so the modal stays up for the animation.
+- **Scorecard finale.** The grade slams in (spring from 2.4×). The rows then fade up 80 ms apart, and each number counts up as its row lands. Victory and the 520-Week horizon get themed confetti. Burnout and Bankruptcy desaturate over 1.6 s and get no confetti.
+- **Reduced motion.** Fades only. No confetti, flips, particles, flights, slams or count-ups (values show at once).
+- **Not in #31:** the Defeat timeline of what happened (copy and layout were not in this slice), the quiet defeat sting (#32, sound) and the achievement reveal wiring (#37).
+
 ## Week transition
 
 Press Advance:

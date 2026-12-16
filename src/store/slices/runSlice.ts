@@ -130,6 +130,9 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     if (result.summary.expGained > 0) {
       emitFeedback([{ type: "xpGain", amount: result.summary.expGained }]);
     }
+    if (result.summary.levelsGained > 0) {
+      emitFeedback([{ type: "levelUp", level: checked.state.player.level }]);
+    }
     return {
       success: true,
       summary: result.summary,

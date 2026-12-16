@@ -142,6 +142,7 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
 
   claimCompletedCourseRewards: (): ClaimCourseActionResult => {
     const completedCourseName = get().currentCourse?.titlePrefix;
+    const levelBefore = get().player.level;
     const result = claimCourseFinalProjectRewardsTransition(get());
     if (!result.ok) {
       emitFeedback([{ type: "error", code: result.error }]);
@@ -152,6 +153,9 @@ export const createLearningSlice: GameSliceCreator<LearningSlice> = (
     set(patch);
     notifyThemeUnlocks(newlyUnlocked);
     emitFeedback([{ type: "courseComplete", courseName: completedCourseName, xp: result.rewardExp }]);
+    if (checked.state.player.level > levelBefore) {
+      emitFeedback([{ type: "levelUp", level: checked.state.player.level }]);
+    }
     notifySkillGains(result.skillsGained);
     return {
       success: true,

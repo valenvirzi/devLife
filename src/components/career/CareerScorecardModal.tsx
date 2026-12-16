@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import {
   AlertOctagon,
   Award,
@@ -12,6 +13,7 @@ import {
   TrendingUp,
   Trophy,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   getCareerGoalById,
@@ -21,6 +23,85 @@ import type { CareerGrade } from "../../gameEngine/interfaces/CareerScorecard";
 import { getPerkById } from "../../gameEngine/perks";
 import { useGameStore } from "../../store/useGameStore";
 import { Modal } from "../modals";
+import { AnimatedNumber } from "../motion/AnimatedNumber";
+import { useReducedMotion } from "../motion/useReducedMotion";
+import { Confetti } from "../reveal/Confetti";
+
+/** GDD 05 · Tier 4 finale: the grade slams in, then the rows count up one by one. */
+const GRADE_DELAY_S = 0.1;
+const ROW_DELAY_S = 0.42;
+const ROW_STAGGER_S = 0.08;
+const COUNT_LEAD_MS = 150;
+/** Defeat desaturates slowly. It never gets confetti. */
+const DEFEAT_FADE_S = 1.6;
+
+/** Starts true once `delayMs` has passed (immediately under reduced motion). */
+function useStarted(delayMs: number): boolean {
+  const reduceMotion = useReducedMotion();
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const timer = window.setTimeout(() => setStarted(true), delayMs);
+    return () => window.clearTimeout(timer);
+  }, [delayMs, reduceMotion]);
+
+  return reduceMotion || started;
+}
+
+/** A number that counts up from 0 once its row has appeared. */
+function CountValue({
+  value,
+  delayMs,
+  formatter,
+  className,
+}: {
+  value: number;
+  delayMs: number;
+  formatter?: (value: number) => string;
+  className?: string;
+}) {
+  const started = useStarted(delayMs);
+  return (
+    <AnimatedNumber
+      value={started ? value : 0}
+      formatter={formatter}
+      className={className}
+    />
+  );
+}
+
+/** One row of the breakdown. Rows fade up in sequence after the grade slams. */
+function MetricCell({
+  index,
+  className,
+  children,
+}: {
+  index: number;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.25,
+        delay: ROW_DELAY_S + index * ROW_STAGGER_S,
+        ease: "easeOut",
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** The count for row `index` starts as its row lands. */
+function rowCountDelayMs(index: number): number {
+  return (ROW_DELAY_S + index * ROW_STAGGER_S) * 1000 + COUNT_LEAD_MS;
+}
 
 function getGradeBadgeClasses(grade: CareerGrade): string {
   switch (grade) {
@@ -57,12 +138,15 @@ const CareerScorecardModal = () => {
     (state) => state.continueEndlessMode,
   );
   const enterCareerSetup = useGameStore((state) => state.enterCareerSetup);
+  const reduceMotion = useReducedMotion();
 
   if (!activeScorecard) {
     return null;
   }
 
   const isVictory = isVictoryOutcome(activeScorecard.outcome);
+  // Goal achieved and the 520-Week horizon are finales. Burnout and bankruptcy are not.
+  const isFinale = isVictory;
   const goalDef = activeScorecard.careerGoalId
     ? getCareerGoalById(activeScorecard.careerGoalId)
     : null;
@@ -132,7 +216,18 @@ const CareerScorecardModal = () => {
       size="md"
       title={getTitle()}
     >
-      <div className="flex flex-col gap-4">
+      <motion.div
+        className="relative flex flex-col gap-4"
+        initial={{ filter: "grayscale(0)", opacity: 1 }}
+        animate={
+          isFinale
+            ? { filter: "grayscale(0)", opacity: 1 }
+            : { filter: "grayscale(1)", opacity: 0.9 }
+        }
+        transition={{ duration: reduceMotion ? 0 : DEFEAT_FADE_S, ease: "easeOut" }}
+      >
+        {isFinale && <Confetti />}
+
         {/* Grade & Outcome Banner */}
         <div
           className={`flex items-center gap-3.5 rounded-lg border p-3.5 ${
@@ -141,13 +236,21 @@ const CareerScorecardModal = () => {
               : "border-error/50 bg-error/10"
           }`}
         >
-          <div
+          <motion.div
             className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg border-2 ${getGradeBadgeClasses(activeScorecard.grade)}`}
+            initial={{ opacity: 0, scale: reduceMotion ? 1 : 2.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              opacity: { duration: 0.2, delay: GRADE_DELAY_S },
+              scale: reduceMotion
+                ? { duration: 0 }
+                : { type: "spring", stiffness: 300, damping: 16, delay: GRADE_DELAY_S },
+            }}
           >
             <span className="text-3xl leading-none font-black">
               {activeScorecard.grade}
             </span>
-          </div>
+          </motion.div>
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase">
               {isVictory ? (
@@ -178,17 +281,25 @@ const CareerScorecardModal = () => {
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
+          <MetricCell
+            index={0}
+            className="ui-surface flex flex-col gap-0.5 p-2.5"
+          >
             <span className="text-text-muted flex items-center gap-1">
               <CalendarClock className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.weeksPlayed")}
             </span>
-            <span className="text-text text-sm font-bold">
-              {activeScorecard.weeksPlayed}
-            </span>
-          </div>
+            <CountValue
+              className="text-text text-sm font-bold"
+              value={activeScorecard.weeksPlayed}
+              delayMs={rowCountDelayMs(0)}
+            />
+          </MetricCell>
 
-          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
+          <MetricCell
+            index={1}
+            className="ui-surface flex flex-col gap-0.5 p-2.5"
+          >
             <span className="text-text-muted flex items-center gap-1">
               <Briefcase className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.peakSeniority")}
@@ -198,20 +309,30 @@ const CareerScorecardModal = () => {
                 defaultValue: activeScorecard.peakSeniority,
               })}
             </span>
-          </div>
+          </MetricCell>
 
-          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
+          <MetricCell
+            index={2}
+            className="ui-surface flex flex-col gap-0.5 p-2.5"
+          >
             <span className="text-text-muted flex items-center gap-1">
               <TrendingUp className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.peakSalary")}
             </span>
             <span className="text-money text-sm font-bold">
-              ${(activeScorecard.peakSalary ?? 0).toLocaleString()}/
-              {t("common:common.weekShort")}
+              <CountValue
+                value={activeScorecard.peakSalary ?? 0}
+                delayMs={rowCountDelayMs(2)}
+                formatter={(value) => `$${Math.round(value).toLocaleString()}`}
+              />
+              /{t("common:common.weekShort")}
             </span>
-          </div>
+          </MetricCell>
 
-          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
+          <MetricCell
+            index={3}
+            className="ui-surface flex flex-col gap-0.5 p-2.5"
+          >
             <span className="text-text-muted flex items-center gap-1">
               <DollarSign className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.netWorth")}
@@ -221,43 +342,67 @@ const CareerScorecardModal = () => {
                 activeScorecard.netWorth >= 0 ? "text-money" : "text-error"
               }`}
             >
-              {formatCurrency(activeScorecard.netWorth)}
+              <CountValue
+                value={activeScorecard.netWorth}
+                delayMs={rowCountDelayMs(3)}
+                formatter={(value) => formatCurrency(Math.round(value))}
+              />
             </span>
-          </div>
+          </MetricCell>
 
-          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
+          <MetricCell
+            index={4}
+            className="ui-surface flex flex-col gap-0.5 p-2.5"
+          >
             <span className="text-text-muted flex items-center gap-1">
               <Award className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.highestLevel")}
             </span>
             <span className="text-xp text-sm font-bold">
-              {t("common:common.lv")}.{activeScorecard.highestLevel}
+              {t("common:common.lv")}.
+              <CountValue
+                value={activeScorecard.highestLevel}
+                delayMs={rowCountDelayMs(4)}
+              />
             </span>
-          </div>
+          </MetricCell>
 
-          <div className="ui-surface flex flex-col gap-0.5 p-2.5">
+          <MetricCell
+            index={5}
+            className="ui-surface flex flex-col gap-0.5 p-2.5"
+          >
             <span className="text-text-muted flex items-center gap-1">
               <CheckSquare className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.tasksCompleted")}
             </span>
-            <span className="text-text text-sm font-bold">
-              {activeScorecard.tasksCompleted}
-            </span>
-          </div>
+            <CountValue
+              className="text-text text-sm font-bold"
+              value={activeScorecard.tasksCompleted}
+              delayMs={rowCountDelayMs(5)}
+            />
+          </MetricCell>
 
-          <div className="ui-surface col-span-2 flex items-center justify-between px-2.5 py-2">
+          <MetricCell
+            index={6}
+            className="ui-surface col-span-2 flex items-center justify-between px-2.5 py-2"
+          >
             <span className="text-text-muted flex items-center gap-1">
               <GraduationCap className="h-3.5 w-3.5" />
               {t("career:scorecard.metrics.coursesCompleted")}
             </span>
-            <span className="text-text text-sm font-bold">
-              {activeScorecard.coursesCompleted}
-            </span>
-          </div>
+            <CountValue
+              className="text-text text-sm font-bold"
+              value={activeScorecard.coursesCompleted}
+              delayMs={rowCountDelayMs(6)}
+            />
+          </MetricCell>
         </div>
 
         {/* Active Perks */}
-        <div className="ui-surface flex flex-col gap-1.5 p-3 text-xs">
+        <MetricCell
+          index={7}
+          className="ui-surface flex flex-col gap-1.5 p-3 text-xs"
+        >
           <span className="text-text-muted flex items-center gap-1 font-semibold uppercase">
             <Sparkles className="text-xp h-3.5 w-3.5" />
             {t("career:scorecard.metrics.perksTitle")} ({perks.length})
@@ -283,7 +428,7 @@ const CareerScorecardModal = () => {
               {t("career:scorecard.metrics.noPerks")}
             </span>
           )}
-        </div>
+        </MetricCell>
 
         {/* Actions */}
         <div className="flex flex-col gap-2 pt-1 sm:flex-row">
@@ -306,7 +451,7 @@ const CareerScorecardModal = () => {
             <span>{t("career:scorecard.actions.startNewCareer")}</span>
           </button>
         </div>
-      </div>
+      </motion.div>
     </Modal>
   );
 };

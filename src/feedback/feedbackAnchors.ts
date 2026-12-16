@@ -11,6 +11,7 @@ export const FEEDBACK_ANCHORS = {
   xp: "header-xp",
   currentJobTask: "current-job-task",
   courseFinalProject: "course-final-project",
+  perkBadge: "header-perks",
 } as const;
 
 export function registerFeedbackAnchor(id: string, element: HTMLElement | null): void {

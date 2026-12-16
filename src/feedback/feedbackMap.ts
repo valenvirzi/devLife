@@ -53,6 +53,12 @@ export function feedbackToNotification(
     case "runEnded":
     case "progressGained":
       return null;
+    // Tier 3 reveals (hired, promoted, theme unlocked) go to the reveal
+    // overlay instead of a pill; see celebrationMap.ts.
+    case "hired":
+    case "promoted":
+    case "themeUnlocked":
+      return null;
     case "crit":
       return notification("reward", i18n.t("common:notifications.luckyBreak"), {
         chips: [{ type: "progress", amount: event.amount }],
@@ -105,16 +111,6 @@ export function feedbackToNotification(
       }), {
         chips: [{ type: "focus", amount: -event.focusLoss }],
       });
-    case "hired":
-      return notification("success", i18n.t("jobs:application.acceptedToast", {
-        company: event.company,
-        seniority: event.seniority,
-        title: event.title,
-      }));
-    case "promoted":
-      return notification("success", i18n.t("jobs:conversion.acceptedToast", {
-        company: event.company,
-      }));
     case "jobDeclined":
       return notification("info", i18n.t("jobs:application.declinedToast", {
         company: event.company,
@@ -143,10 +139,6 @@ export function feedbackToNotification(
     case "perkChosen":
       return notification("reward", i18n.t("perks:notifications.perkAcquired", {
         name: i18n.t(event.perkName),
-      }));
-    case "themeUnlocked":
-      return notification("reward", i18n.t("common:themes.unlockedToast", {
-        theme: event.themeName,
       }));
     case "skillGained":
       return notification("success", i18n.t("common:notifications.skillUp"), {
