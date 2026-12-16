@@ -48,11 +48,11 @@ function multiplyRecord(base: Record<string, number>, factor: number) {
 const LEVELS = [
   {
     key: "intern",
-    salaryFactor: 0,
+    salaryFactor: 0.5,
     experienceWeeks: 0,
     progSkill: 0,
     specializationFactor: 0.05,
-    applicantsFactor: 10,
+    applicantsFactor: 0.5,
     duration: 13,
     statImpact: { focus: 2, energy: 2, learningSkills: 5 },
     next: "trainee",

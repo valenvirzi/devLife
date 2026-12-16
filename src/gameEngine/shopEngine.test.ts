@@ -375,7 +375,7 @@ describe("shopEngine", () => {
       state.player.currentEnergy = 50;
       state.player.currentFocus = 40;
 
-      // Buy 2 Espresso Shots ($25 each)
+      // Buy 2 Espresso Shots ($35 each)
       const buy1 = buyShopItem(state, espresso);
       expect(buy1.ok).toBe(true);
       if (!buy1.ok) return;
@@ -383,7 +383,7 @@ describe("shopEngine", () => {
       expect(buy2.ok).toBe(true);
       if (!buy2.ok) return;
 
-      expect(buy2.state.player.money).toBe(450);
+      expect(buy2.state.player.money).toBe(430);
       expect(buy2.state.player.ownedConsumableItems[espresso.id]).toBe(2);
       expect(buy2.state.weeklyExpenses).toBe(40); // consumables add no upkeep
 

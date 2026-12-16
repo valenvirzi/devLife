@@ -51,9 +51,7 @@ describe("balance simulator contract", () => {
         GDD_TARGETS.careerHorizonWeeks,
       );
     }
-    expect(
-      report.runs.filter((run) => run.outcome === null),
-    ).toHaveLength(0);
+    expect(report.runs.filter((run) => run.outcome === null)).toHaveLength(0);
   });
 
   it("keeps competent play winnable and random play mostly failing", () => {
@@ -107,17 +105,25 @@ describe("balance simulator contract", () => {
     }
   });
 
+  it("lands the first job by the GDD Week and avoids early bankruptcy (#23)", () => {
+    for (const goal of report.meta.goals) {
+      const median = groupOf(report, goal).firstJobWeek.median;
+      expect(median).not.toBeNull();
+      expect(median!).toBeLessThanOrEqual(GDD_TARGETS.firstJobWeekMax);
+    }
+    const early = report.runs.filter(
+      (run) => run.outcome === "bankruptcy" && run.weeksPlayed <= 50,
+    );
+    expect(early.length / report.runs.length).toBeLessThan(0.1);
+  });
+
   it("keeps level growth and Work Session counts in range", () => {
     for (const goal of report.meta.goals) {
       const group = groupOf(report, goal);
       const levels = group.levelsPerRun.p50;
       if (levels !== null) {
-        expect(levels).toBeGreaterThanOrEqual(
-          CONTRACT_GUARDS.levelsPerRun.min,
-        );
-        expect(levels).toBeLessThanOrEqual(
-          CONTRACT_GUARDS.levelsPerRun.max,
-        );
+        expect(levels).toBeGreaterThanOrEqual(CONTRACT_GUARDS.levelsPerRun.min);
+        expect(levels).toBeLessThanOrEqual(CONTRACT_GUARDS.levelsPerRun.max);
       }
       if (group.tasks.sessionsPerTaskMean !== null) {
         expect(group.tasks.sessionsPerTaskMean).toBeGreaterThanOrEqual(
@@ -144,9 +150,7 @@ describe("balance simulator contract", () => {
       .filter((median): median is number => median !== null && median > 0);
     expect(medians.length).toBeGreaterThan(1);
     const ratio = Math.max(...medians) / Math.min(...medians);
-    expect(ratio).toBeLessThanOrEqual(
-      CONTRACT_GUARDS.goalMedianSpreadRatioMax,
-    );
+    expect(ratio).toBeLessThanOrEqual(CONTRACT_GUARDS.goalMedianSpreadRatioMax);
   });
 
   it("spends every level-up on a Perk pick", () => {
@@ -207,12 +211,8 @@ describe("balance simulator contract", () => {
   it.todo(
     "competent run failure rate lands in 10–25% (GDD target) — blocked by #22 and #23",
   );
-  it.todo(
-    "first level-up lands in Week 2–4 (GDD target) — blocked by #21",
-  );
-  it.todo(
-    "15–25 level-ups per winning run (GDD target) — blocked by #21",
-  );
+  it.todo("first level-up lands in Week 2–4 (GDD target) — blocked by #21");
+  it.todo("15–25 level-ups per winning run (GDD target) — blocked by #21");
   it.todo(
     "each Career Goal's median weeks to win is within ±20% of the others (GDD target) — blocked by #23",
   );
