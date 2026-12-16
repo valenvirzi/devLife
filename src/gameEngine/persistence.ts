@@ -13,6 +13,7 @@ import {
   type SupportedLanguage,
 } from "./initialRun";
 import { TRACKED_RUN_STAT_KEYS } from "./runStats";
+import { isValidSkillSnapshot } from "./profileSummary";
 import type { CareerGoalId, CareerRunStatus } from "./interfaces/CareerGoal";
 import type { CareerScorecard } from "./interfaces/CareerScorecard";
 import type { Course } from "./interfaces/Course";
@@ -552,6 +553,18 @@ function sanitizeRunStats(value: unknown): RunStats {
     decompressCount: sanitizeNonNegativeInteger(value.decompressCount),
     consumablesUsed: sanitizeNonNegativeInteger(value.consumablesUsed),
     companiesWorked: sanitizeStringArray(value.companiesWorked),
+    ...(isValidSkillSnapshot(value.startingSkills)
+      ? {
+          startingSkills: {
+            programmingSkills: value.startingSkills.programmingSkills,
+            softSkills: value.startingSkills.softSkills,
+            learningSkills: value.startingSkills.learningSkills,
+            specializations: { ...value.startingSkills.specializations },
+            languages: { ...value.startingSkills.languages },
+            frameworks: { ...value.startingSkills.frameworks },
+          },
+        }
+      : {}),
     ...Object.fromEntries(
       TRACKED_RUN_STAT_KEYS.filter((key) => value[key] !== undefined).map(
         (key) => [key, sanitizeNonNegativeInteger(value[key])],

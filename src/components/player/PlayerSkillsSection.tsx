@@ -1,71 +1,99 @@
-import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  buildSkillGroups,
+  getStartingSkillsSnapshot,
+} from "../../gameEngine/profileSummary";
 import { useGameStore } from "../../store/useGameStore";
-import SkillsCategorySelector from "../SkillsCategorySelector";
-import ProgressBarStatSection from "./ProgressBarStatSection";
+
+const TIER_MARKS = [25, 50, 75, 100] as const;
 
 const PlayerSkillsSection = () => {
-  const [shownCategory, setShownCategory] = useState<
-    "languages" | "frameworks" | "specializations"
-  >("languages");
-  const { player } = useGameStore();
+  const { t } = useTranslation("common");
+  const player = useGameStore((state) => state.player);
+  const stats = useGameStore((state) => state.stats);
+  const backgroundId = useGameStore((state) => state.backgroundId);
+
+  const startingSkills = getStartingSkillsSnapshot({ stats, backgroundId });
+  const groups = buildSkillGroups(player, startingSkills);
 
   return (
-    <section className="flex flex-col gap-2">
-      <h2 className="text-lg font-semibold">Skills</h2>
-      <SkillsCategorySelector
-        shownCategory={shownCategory}
-        setShownCategory={setShownCategory}
-      />
-      {shownCategory === "languages" && (
-        <ul className="flex flex-col gap-2 py-2">
-          {Object.entries(player.skills.languages).map(([lang, level]) => (
-            <li key={lang}>
-              <ProgressBarStatSection
-                title={`skills.${lang}`}
-                border="border-secondary"
-                bg="bg-secondary"
-                height="h-2"
-                current={level}
-                max={100}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-      {shownCategory === "frameworks" && (
-        <ul className="flex flex-col gap-2 py-2">
-          {Object.entries(player.skills.frameworks).map(([frame, level]) => (
-            <li key={frame}>
-              <ProgressBarStatSection
-                title={`skills.${frame}`}
-                border="border-secondary"
-                bg="bg-secondary"
-                height="h-2"
-                current={level}
-                max={100}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-      {shownCategory === "specializations" && (
-        <ul className="flex flex-col gap-2 py-2">
-          {Object.entries(player.skills.specializations).map(
-            ([spec, level]) => (
-              <li key={spec}>
-                <ProgressBarStatSection
-                  title={`skills.${spec}`}
-                  border="border-secondary"
-                  bg="bg-secondary"
-                  height="h-2"
-                  current={level}
-                  max={100}
-                />
-              </li>
-            ),
-          )}
-        </ul>
-      )}
+    <section className="flex flex-col gap-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="text-lg font-semibold">{t("profile.skillsHeading")}</h2>
+        <span className="text-text-muted font-mono text-[11px]">
+          {TIER_MARKS.join(" · ")}
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        {groups.map(({ groupId, entries }) => (
+          <div key={groupId} className="ui-card flex flex-col gap-2.5 p-3.5">
+            <h3 className="text-text-muted text-xs font-bold tracking-wide uppercase">
+              {t(`profile.skillGroups.${groupId}`)}
+            </h3>
+
+            <ul className="flex flex-col gap-2.5">
+              {entries.map((entry) => {
+                const clampedPercent = Math.max(0, Math.min(100, entry.level));
+                return (
+                  <li key={entry.id} className="flex flex-col gap-1">
+                    <div className="flex items-baseline justify-between gap-2 text-xs">
+                      <span className="text-text font-semibold">
+                        {t(`skills.${entry.id}`)}
+                      </span>
+                      <div className="flex items-baseline gap-2">
+                        {entry.delta !== 0 && (
+                          <span
+                            className={`font-mono text-[11px] font-semibold ${
+                              entry.delta > 0 ? "text-success" : "text-error"
+                            }`}
+                          >
+                            {entry.delta > 0
+                              ? t("profile.skillDeltaThisRun", {
+                                  delta: entry.delta,
+                                })
+                              : t("profile.skillDeltaNegative", {
+                                  delta: entry.delta,
+                                })}
+                          </span>
+                        )}
+                        <span className="text-text font-mono font-bold">
+                          {entry.level}
+                          <span className="text-text-muted font-normal">
+                            /100
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className="bg-surface border-border relative h-2.5 w-full overflow-hidden rounded-full border"
+                      role="progressbar"
+                      aria-valuenow={clampedPercent}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={t(`skills.${entry.id}`)}
+                    >
+                      <div
+                        className="bg-secondary h-full rounded-full transition-all duration-300"
+                        style={{ width: `${clampedPercent}%` }}
+                      />
+                      {TIER_MARKS.slice(0, 3).map((mark) => (
+                        <span
+                          key={mark}
+                          aria-hidden="true"
+                          className="bg-border/80 pointer-events-none absolute top-0 bottom-0 w-px"
+                          style={{ left: `${mark}%` }}
+                        />
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   );
 };

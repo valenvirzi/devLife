@@ -49,7 +49,7 @@ Redesign: **"This Week" agenda first.**
 - Item card: art, tier pips, stat chips. **Purchase preview** in the confirm modal: stat bars before → after, weekly net cash before → after, and "replaces Studio Apartment" for Lifestyle items.
 - Sell: shows the refund and the stats lost. The "Undo" notification is available for 5 s.
 
-## Profile
+## Profile [live]
 
 - Identity header (name, Background, goal, week, level ring).
 - **Skills visualization:** core stats as big numbers; specializations, languages and frameworks as grouped bars with tier marks at 25/50/75/100 and "+N this run" deltas.
