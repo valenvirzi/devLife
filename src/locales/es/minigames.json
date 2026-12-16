@@ -123,5 +123,24 @@
     "different": "Distinta",
     "memoriseHint": "Memoriza este commit...",
     "compareHint": "¿Igual a la anterior?"
+  },
+  "deployMash": {
+    "title": "Despliegue Rápido",
+    "rules": "Pulsa el botón Desplegar lo más rápido que puedas para lanzar la build antes de que baje la barra.",
+    "boardLabel": "Consola de lanzamiento de Despliegue Rápido",
+    "deployButton": "DESPLEGAR",
+    "holdButton": "MANTÉN PARA DESPLEGAR",
+    "shipped": "¡LANZADO!",
+    "shippedSub": "La versión {{version}} está en producción",
+    "progressLabel": "Progreso de despliegue",
+    "peakLabel": "Pico {{percent}}%",
+    "tapsLabel": "{{count}} toques",
+    "tapHint": "Toca rápido o pulsa Espacio / Enter",
+    "assistHint": "Mantén el botón o Espacio / Enter para tocar solo (nota máx. B)",
+    "stageBuild": "Compilar",
+    "stageTest": "Probar",
+    "stageBundle": "Empaquetar",
+    "stageShip": "Lanzar",
+    "demoHint": "¡Pulsa rápido para llenar la barra y lanzar!"
   }
 }

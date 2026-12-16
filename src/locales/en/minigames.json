@@ -123,5 +123,24 @@
     "different": "Different",
     "memoriseHint": "Memorise this commit...",
     "compareHint": "Same as previous?"
+  },
+  "deployMash": {
+    "title": "Deploy Mash",
+    "rules": "Mash the Deploy button as fast as you can to push the build live before the bar drains.",
+    "boardLabel": "Deploy Mash release console",
+    "deployButton": "DEPLOY",
+    "holdButton": "HOLD TO DEPLOY",
+    "shipped": "SHIPPED!",
+    "shippedSub": "Release {{version}} is live",
+    "progressLabel": "Deploy progress",
+    "peakLabel": "Peak {{percent}}%",
+    "tapsLabel": "{{count}} taps",
+    "tapHint": "Tap fast or press Space / Enter",
+    "assistHint": "Hold button or Space / Enter to auto-tap (max grade B)",
+    "stageBuild": "Build",
+    "stageTest": "Test",
+    "stageBundle": "Bundle",
+    "stageShip": "Ship",
+    "demoHint": "Mash to fill the bar and ship!"
   }
 }

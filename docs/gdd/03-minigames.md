@@ -13,7 +13,7 @@ Decision record: [ADR-0005](../adr/0005-minigames-as-optional-focused-sessions.m
 | [Spot the Bug](#spot-the-bug) | "Find Luigi" | Find the one bug in a crowd of moving lookalike icons | Job Task, Final Project | 15 s | **v1** |
 | [Commit Match](#commit-match) | Lumosity-style swipe | Swipe right if the card matches the previous one, left if not | Job Task, Final Project | 20 s | **v1** `[live]` |
 | [Keyword Guess](#keyword-guess) | Wordle | Guess the course-tech keyword with letter hints | Final Project | ≤ 60 s | **v1** |
-| [Deploy Mash](#deploy-mash) | Click Spammer | Mash to fill the deploy bar | Job Task | 8–10 s | **v1** |
+| [Deploy Mash](#deploy-mash) | Click Spammer | Mash to fill the deploy bar | Job Task | 8–10 s | **v1** `[live]` |
 | Precision Bar | Precision Bar | Tap when a sweeping marker is in the target zone; several hits, speeding up, centre = bonus | — | 10–15 s | [backlog](#post-launch-backlog) |
 | Hold & Release | Hold and Release | Hold to charge a gauge that may overshoot; release inside the green zone; the zone shrinks and moves | — | 10–15 s | [backlog](#post-launch-backlog) |
 | Whack-a-Bug | Whack-a-mole | Bugs pop out of a grid of files/server racks; possible Bug Squash variant | — | 15 s | [backlog](#post-launch-backlog) |
@@ -143,7 +143,7 @@ src/data/codeVocabulary.ts // keywords, answers, valid guesses and symbols per c
 - `performance`: solved in 1–2 guesses = 1.0, 3 = 0.85, 4 = 0.7, 5 = 0.55, unsolved = 0.2 (it still teaches the word). The final 10 s add a slight time pressure: solving with < 5 s left −0.05.
 - Word lists per tech in `codeVocabulary.ts` (answers ⊂ valid guesses). An on-screen keyboard is always shown (mobile-first); a physical keyboard also works.
 
-## Deploy Mash
+## Deploy Mash `[live]`
 
 *Job Task pool.* A "Deploy" bar and a big button. Tap as fast as possible for **8 s** (10 s at difficulty 3); each tap pushes the bar, which drains slowly. The deploy happens at the bar's end, with a ship-it animation. Taps per second set the score.
 

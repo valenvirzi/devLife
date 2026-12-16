@@ -8,6 +8,8 @@ import SpotTheBug from "./spotTheBug/Component";
 import SpotTheBugDemo from "./spotTheBug/Demo";
 import CommitMatch from "./commitMatch/Component";
 import CommitMatchDemo from "./commitMatch/Demo";
+import DeployMash from "./deployMash/Component";
+import DeployMashDemo from "./deployMash/Demo";
 
 /**
  * Component half of the registry. To add a minigame: add its definition to
@@ -19,4 +21,5 @@ export const MINIGAME_COMPONENTS: Readonly<Record<string, MinigameRegistration>>
   wordRain: { Component: WordRain, Demo: WordRainDemo },
   spotTheBug: { Component: SpotTheBug, Demo: SpotTheBugDemo },
   commitMatch: { Component: CommitMatch, Demo: CommitMatchDemo },
+  deployMash: { Component: DeployMash, Demo: DeployMashDemo },
 };

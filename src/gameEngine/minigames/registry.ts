@@ -9,6 +9,10 @@ import {
   COMMIT_MATCH_DURATION_MS,
   getCommitMatchParams,
 } from "../../components/minigames/commitMatch/score";
+import {
+  deployMashDurationFor,
+  getDeployMashParams,
+} from "../../components/minigames/deployMash/score";
 
 /**
  * The minigame registry. Adding a minigame is one definition here plus one
@@ -112,10 +116,29 @@ export const COMMIT_MATCH: MinigameDefinition = {
   },
 };
 
+/** Deploy Mash (Job Task pool): mash Deploy to push a draining bar; supports Tap assist. */
+export const DEPLOY_MASH: MinigameDefinition = {
+  id: "deployMash",
+  titleKey: "minigames:deployMash.title",
+  rulesKey: "minigames:deployMash.rules",
+  pools: ["jobTask"],
+  durationFor: deployMashDurationFor,
+  difficultyParams: (difficulty) => {
+    const p = getDeployMashParams(difficulty);
+    return {
+      difficulty: p.difficulty,
+      target: p.target,
+      drainPerSecond: p.drainPerSecond,
+    };
+  },
+  assist: "tapAssist",
+};
+
 export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   DEBUG_TAP,
   BUG_SQUASH,
   WORD_RAIN,
   SPOT_THE_BUG,
   COMMIT_MATCH,
+  DEPLOY_MASH,
 ];
