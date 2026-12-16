@@ -63,7 +63,27 @@
     "useConsumableAria": "Usar {{name}} ({{count}} disponibles): {{effect}}",
     "consumableUsedWithDelta": "Usaste {{name}}: {{deltas}}.",
     "consumableUsedNoChange": "Usaste {{name}} (vitales ya al límite).",
-    "saleUndone": "Venta deshecha: {{name}} volvió a tu inventario."
+    "saleUndone": "Venta deshecha: {{name}} volvió a tu inventario.",
+    "tabAll": "Todos",
+    "summaryBarAria": "Resumen de la tienda",
+    "summaryUpkeep": "Mant.",
+    "summaryOwned": "Propios",
+    "summaryNetCash": "Neto / sem",
+    "categoryTabsAria": "Categorías de la tienda",
+    "ownedFilterLabel": "Propios ({{count}})",
+    "ownedFilterEmpty": "Aún no tienes objetos en esta categoría.",
+    "showAllItems": "Ver todos los objetos",
+    "tierOfMax": "Nivel {{tier}} de {{max}}",
+    "replacesItem": "Reemplaza a {{name}}",
+    "previewStatsTitle": "Impacto en atributos",
+    "previewConsumableEffect": "Si se usa ahora",
+    "previewCashLabel": "Dinero",
+    "previewWeeklyNetCash": "Flujo semanal neto",
+    "previewWeeklyUpkeep": "Mantenimiento semanal",
+    "resaleRateHint": "50% valor de reventa",
+    "downgradeFocusWarning": "Vuelve al nivel básico gratuito y aplica una penalización única de -{{focusPenalty}} de Cognición.",
+    "previewLostStatsTitle": "Atributos perdidos",
+    "sellUndoHint": "¿Cambiaste de opinión? Puedes deshacer la venta desde la notificación durante 5 segundos."
   },
   "items": {
     "lifestyle-housing-1-shared-room": {

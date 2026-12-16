@@ -43,7 +43,7 @@ Redesign: **"This Week" agenda first.**
 - **Recommended** badges on courses that close the biggest gap for the next promotion or the Career Goal.
 - Final Project card: same Work / Focus / Crunch controls as Job Tasks, deadline ring, reward preview chips.
 
-## Shop
+## Shop [live]
 
 - Category tabs with icons. An "Owned" filter. A summary bar: total upkeep/week and items owned.
 - Item card: art, tier pips, stat chips. **Purchase preview** in the confirm modal: stat bars before → after, weekly net cash before → after, and "replaces Studio Apartment" for Lifestyle items.
