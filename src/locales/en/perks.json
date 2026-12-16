@@ -5,7 +5,13 @@
     "pendingCount_one": "{{count}} upgrade ready",
     "pendingCount_other": "{{count}} upgrades ready",
     "chooseOneHint": "Select 1 of 3",
-    "selectButton": "Choose Perk"
+    "selectButton": "Choose Perk",
+    "rerollButton": "Reroll (-{{cost}} Focus)",
+    "rerollUsed": "Reroll used",
+    "rerollNotEnoughFocus": "Need {{cost}} Focus to reroll",
+    "tradeOffBadge": "Trade-off",
+    "buildSummaryTitle": "Current build ({{count}})",
+    "buildSummaryEmpty": "No Perks yet — this pick starts your build."
   },
   "header": {
     "claimUpgradeAria": "Open Perk Draft ({{count}} pending upgrades)",
@@ -57,10 +63,30 @@
       "description": "Sharpen both your engineering execution and team communication permanently.",
       "effectSummary": "+4 Programming, +2 Soft Skills"
     },
+    "workaholic": {
+      "name": "Workaholic",
+      "description": "Push your weekly Energy recovery higher, even though every job weighs heavier on your Focus.",
+      "effectSummary": "+6 Energy Recovery/wk, +4 Job Stress"
+    },
+    "tunnel_vision": {
+      "name": "Tunnel Vision",
+      "description": "Hyper-focus on deep code mastery at the expense of day-to-day team polish.",
+      "effectSummary": "+6 Programming, -2 Soft Skills"
+    },
     "polymath_mind": {
       "name": "Polymath Mind",
       "description": "Accelerate Final Project progress and earn extra XP from every Job Task, Course, and Random Event.",
       "effectSummary": "+4 Learning, +15% XP Gain"
+    },
+    "mentor": {
+      "name": "Mentor",
+      "description": "Coach teammates and lead design reviews, doubling Team Lead growth from Senior+ tenure.",
+      "effectSummary": "+3 Soft Skills, 2× Team Lead Tenure Growth"
+    },
+    "deep_decompress": {
+      "name": "Deep Decompress",
+      "description": "Turn every Decompress session into a true mental reset that restores much more Focus.",
+      "effectSummary": "+10 Bonus Focus on Decompress"
     },
     "relentless_hunter": {
       "name": "Relentless Hunter",
@@ -77,20 +103,25 @@
       "description": "Tune your job alerts so searches surface roles aligned with your skills and experience.",
       "effectSummary": "+15% Good-Fit Job Chance"
     },
-    "organized_tracker": {
-      "name": "Organized Tracker",
-      "description": "Track more open Job Offers side by side while preparing for interviews.",
-      "effectSummary": "+3 Bookmarked Job Slots"
+    "pipeline_pro": {
+      "name": "Pipeline Pro",
+      "description": "Keep more Job Offers bookmarked and keep recruiters warm so saved roles expire less often.",
+      "effectSummary": "+3 Bookmarks, +10% Offer Retention"
     },
-    "recruiter_rapport": {
-      "name": "Recruiter Rapport",
-      "description": "Keep recruiters warm so your bookmarked Job Offers are much less likely to expire each Week.",
-      "effectSummary": "+10% Bookmarked Retention"
+    "referral_network": {
+      "name": "Referral Network",
+      "description": "Lean on trusted peers to land more interviews and negotiate slightly stronger offers.",
+      "effectSummary": "+6% Hire Odds, +4% Weekly Salary"
     },
     "headhunter_magnet": {
       "name": "Headhunter Magnet",
       "description": "Top recruiters seek you out—boosting search volume, batch size, and role fit all at once.",
       "effectSummary": "+1 Search Try, +1 Result, +15% Fit"
+    },
+    "scholarship_grant": {
+      "name": "Scholarship Grant",
+      "description": "Tap into learning stipends that cut paid Course tuition and sharpen your study habits.",
+      "effectSummary": "+2 Learning, -25% Paid Course Cost"
     },
     "lucky_break": {
       "name": "Lucky Break",
@@ -107,6 +138,11 @@
       "description": "Slip into deep focus effortlessly, reducing the Energy cost of Job Tasks and Final Projects.",
       "effectSummary": "-4 Energy per Work Session"
     },
+    "side_hustle": {
+      "name": "Side Hustle",
+      "description": "Monetize spare bandwidth: earn bonus cash at Week end whenever you finish with ≥25 Energy.",
+      "effectSummary": "+$75/wk if ≥25 Energy Left"
+    },
     "stress_buffer": {
       "name": "Stress Buffer",
       "description": "Healthy boundaries blunt the weekly Focus drain of demanding engineering roles.",
@@ -121,6 +157,16 @@
       "name": "Salary Savvy",
       "description": "Optimize compensation reviews and perks to boost your weekly paycheck.",
       "effectSummary": "+8% Weekly Salary"
+    },
+    "frugal_living": {
+      "name": "Frugal Living",
+      "description": "Trim recurring Weekly Upkeep on your lifestyle and subscriptions, at a small cost to Focus recovery.",
+      "effectSummary": "-25% Weekly Upkeep, -2 Focus Recovery/wk"
+    },
+    "crunch_habit": {
+      "name": "Crunch Habit",
+      "description": "Stretch your weekly Energy tank for heavy sprints while trading away some mental headroom.",
+      "effectSummary": "+20 Max Energy, -10 Max Focus"
     }
   }
 }

@@ -2,6 +2,7 @@ import { BASE_WEEKLY_LIVING_EXPENSES } from "./initialRun";
 import type { PassiveItem } from "./interfaces/Item";
 import type { Player } from "./interfaces/Player";
 import { ALL_ITEMS } from "./itemsGeneration";
+import { getEffectiveWeeklyUpkeep } from "./perks";
 
 export interface WeeklyExpenseBreakdown {
   baseExpenses: number;
@@ -10,7 +11,8 @@ export interface WeeklyExpenseBreakdown {
 }
 
 export function calculateWeeklyUpkeep(
-  player: Pick<Player, "ownedPassiveItemsIds">,
+  player: Pick<Player, "ownedPassiveItemsIds"> &
+    Partial<Pick<Player, "acquiredPerks">>,
   catalog: readonly PassiveItem[] = ALL_ITEMS,
 ): number {
   if (player.ownedPassiveItemsIds.length === 0) {
@@ -39,11 +41,15 @@ export function calculateWeeklyUpkeep(
     }
   }
 
-  return upkeep;
+  return getEffectiveWeeklyUpkeep(
+    { acquiredPerks: player.acquiredPerks ?? [] },
+    upkeep,
+  );
 }
 
 export function calculateWeeklyExpenseBreakdown(
-  player: Pick<Player, "ownedPassiveItemsIds">,
+  player: Pick<Player, "ownedPassiveItemsIds"> &
+    Partial<Pick<Player, "acquiredPerks">>,
   catalog: readonly PassiveItem[] = ALL_ITEMS,
 ): WeeklyExpenseBreakdown {
   const baseExpenses = BASE_WEEKLY_LIVING_EXPENSES;
@@ -56,7 +62,8 @@ export function calculateWeeklyExpenseBreakdown(
 }
 
 export function calculateWeeklyExpenses(
-  player: Pick<Player, "ownedPassiveItemsIds">,
+  player: Pick<Player, "ownedPassiveItemsIds"> &
+    Partial<Pick<Player, "acquiredPerks">>,
   catalog: readonly PassiveItem[] = ALL_ITEMS,
 ): number {
   return calculateWeeklyExpenseBreakdown(player, catalog).totalExpenses;

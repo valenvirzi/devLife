@@ -16,6 +16,7 @@ import type { RandomEventDefinition } from "./interfaces/RandomEvent";
 import { processWeeklyJobTick } from "./jobEngine";
 import {
   getEffectiveJobFocusStress,
+  getEffectiveSideHustleIncome,
   getEffectiveWeeklySalary,
 } from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
@@ -47,6 +48,7 @@ export interface WeekRecapAlert {
 export interface WeekRecap {
   week: number;
   salary: number;
+  sideHustleIncome?: number;
   baseExpenses: number;
   weeklyUpkeep: number;
   totalExpenses: number;
@@ -130,7 +132,8 @@ export function advanceWeek<T extends CareerRunState>(
   const { baseExpenses, weeklyUpkeep, totalExpenses } =
     calculateWeeklyExpenseBreakdown(player, options?.itemsCatalog);
   const salary = getEffectiveWeeklySalary(player, currentJob);
-  const netCashChange = salary - totalExpenses;
+  const sideHustleIncome = getEffectiveSideHustleIncome(player);
+  const netCashChange = salary + sideHustleIncome - totalExpenses;
   const nextMoney = player.money + netCashChange;
 
   const nextEnergy = clampStatValue(
@@ -254,6 +257,7 @@ export function advanceWeek<T extends CareerRunState>(
     const recap: WeekRecap = {
       week: nextWeek,
       salary,
+      ...(sideHustleIncome > 0 ? { sideHustleIncome } : {}),
       baseExpenses,
       weeklyUpkeep,
       totalExpenses,
@@ -286,6 +290,7 @@ export function advanceWeek<T extends CareerRunState>(
   const recap: WeekRecap = {
     week: nextWeek,
     salary,
+    ...(sideHustleIncome > 0 ? { sideHustleIncome } : {}),
     baseExpenses,
     weeklyUpkeep,
     totalExpenses,

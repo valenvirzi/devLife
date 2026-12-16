@@ -36,6 +36,9 @@
   "unknownPerk": "That Perk could not be found.",
   "perkNotInDraft": "That Perk is not part of the current Perk Draft.",
   "perkMaxStacksReached": "You have already reached the maximum stacks for this Perk.",
+  "noActiveDraft": "There is no active Perk Draft to reroll.",
+  "alreadyRerolled": "You have already rerolled this Perk Draft.",
+  "notEnoughFocus": "Not enough Focus to reroll this Perk Draft.",
   "cannotContinueEndless": "Only victorious or completed runs can continue in Endless Mode.",
   "unknown": "Something went wrong.",
   "itemNotFound": "That item is no longer available."

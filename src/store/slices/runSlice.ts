@@ -7,6 +7,7 @@ import {
 import { decompress as decompressTransition } from "../../gameEngine/decompress";
 import {
   openPerkDraft as openPerkDraftTransition,
+  rerollPerkDraft as rerollPerkDraftTransition,
   selectPerk as selectPerkTransition,
 } from "../../gameEngine/perks";
 import { resolveRandomEventChoice } from "../../gameEngine/randomEvents";
@@ -26,6 +27,7 @@ import type {
   ActionResult,
   DecompressActionResult,
   OpenPerkDraftActionResult,
+  RerollPerkDraftActionResult,
   ResolveRandomEventActionResult,
   SelectPerkActionResult,
 } from "../actionResults";
@@ -42,6 +44,7 @@ export interface RunSlice {
   changePlayerName: (name: string) => void;
   advanceWeek: () => WeekRecap;
   openPerkDraftModal: () => OpenPerkDraftActionResult;
+  rerollPerkDraft: () => RerollPerkDraftActionResult;
   selectPerk: (perkId: string) => SelectPerkActionResult;
   resolveRandomEvent: (
     choiceId: RandomEventChoiceId,
@@ -94,9 +97,28 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     }
     set({
       pendingPerkDraft: result.state.pendingPerkDraft,
+      perkDraftRerolled: result.state.perkDraftRerolled,
       isPerkDraftModalOpen: true,
     });
     return { success: true, draft: result.draft };
+  },
+
+  rerollPerkDraft: (): RerollPerkDraftActionResult => {
+    const result = rerollPerkDraftTransition(get());
+    if (!result.ok) {
+      emitFeedback([{ type: "error", code: result.error }]);
+      return { success: false, error: result.error };
+    }
+    set({
+      player: result.state.player,
+      pendingPerkDraft: result.state.pendingPerkDraft,
+      perkDraftRerolled: result.state.perkDraftRerolled,
+    });
+    return {
+      success: true,
+      draft: result.draft,
+      focusSpent: result.focusSpent,
+    };
   },
 
   selectPerk: (perkId: string): SelectPerkActionResult => {

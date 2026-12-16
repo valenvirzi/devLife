@@ -24,11 +24,17 @@ import {
 import { resolveRandomEventChoice } from "./randomEvents";
 import {
   PERKS_POOL,
+  PERK_DRAFT_REROLL_FOCUS_COST,
+  SIDE_HUSTLE_MIN_ENERGY,
   generatePerkDraft,
+  getAggregatedPerkEffects,
   getPerkById,
   openPerkDraft,
+  rerollPerkDraft,
   selectPerk,
 } from "./perks";
+import { decompress, DECOMPRESS_FOCUS_GAIN } from "./decompress";
+import { calculateWeeklyUpkeep } from "./weeklyExpenses";
 import type { Course } from "./interfaces/Course";
 import type { Job } from "./interfaces/Job";
 
@@ -166,9 +172,8 @@ function createSequenceRng(values: number[]): () => number {
 }
 
 describe("Perk pool and deterministic Perk Draft", () => {
-  it("contains 15–18 unique Perks spanning all 3 buckets and both Common and Rare tiers", () => {
-    expect(PERKS_POOL.length).toBeGreaterThanOrEqual(15);
-    expect(PERKS_POOL.length).toBeLessThanOrEqual(18);
+  it("contains >= 26 unique Perks spanning all 3 buckets, trade-offs, and both Common and Rare tiers", () => {
+    expect(PERKS_POOL.length).toBeGreaterThanOrEqual(26);
 
     const ids = new Set(PERKS_POOL.map((perk) => perk.id));
     expect(ids.size).toBe(PERKS_POOL.length);
@@ -181,10 +186,17 @@ describe("Perk pool and deterministic Perk Draft", () => {
     const rarities = new Set(PERKS_POOL.map((perk) => perk.rarity));
     expect(rarities).toEqual(new Set(["common", "rare"]));
 
+    const tradeOffs = PERKS_POOL.filter((perk) => perk.isTradeOff);
+    expect(tradeOffs.length).toBeGreaterThanOrEqual(4);
+
     // Essential named Perks from spec
     expect(getPerkById("lucky_break")?.rarity).toBe("rare");
     expect(getPerkById("negotiator")?.rarity).toBe("rare");
     expect(getPerkById("flow_state")?.rarity).toBe("rare");
+    expect(getPerkById("mentor")?.rarity).toBe("rare");
+    expect(getPerkById("side_hustle")?.rarity).toBe("rare");
+    expect(getPerkById("workaholic")?.isTradeOff).toBe(true);
+    expect(getPerkById("frugal_living")?.isTradeOff).toBe(true);
   });
 
   it("draws 3 distinct eligible Perks deterministically and respects stack limits", () => {
@@ -284,11 +296,7 @@ describe("Perk pool and deterministic Perk Draft", () => {
     // Apply a Career Market perk activating dormant job-search stats
     const marketState = {
       ...afterVitals.state,
-      pendingPerkDraft: [
-        "headhunter_magnet",
-        "organized_tracker",
-        "recruiter_rapport",
-      ],
+      pendingPerkDraft: ["headhunter_magnet", "pipeline_pro", "curated_feed"],
     };
     const afterMarket = selectPerk(marketState, "headhunter_magnet");
     expect(afterMarket.ok).toBe(true);
@@ -514,23 +522,25 @@ describe("Perk mechanical effects across game systems", () => {
     const offers = lookForJobs(afterWideNet.state.player, [], null, () => 0.5);
     expect(offers).toHaveLength(4); // base 3 + 1 from wide_net
 
-    const afterRapport = selectPerk(
+    const afterPipeline = selectPerk(
       {
         ...afterWideNet.state,
-        pendingPerkDraft: ["recruiter_rapport", "iron_will", "lucky_break"],
+        pendingPerkDraft: ["pipeline_pro", "iron_will", "lucky_break"],
       },
-      "recruiter_rapport",
+      "pipeline_pro",
     );
-    expect(afterRapport.ok).toBe(true);
-    if (!afterRapport.ok) return;
+    expect(afterPipeline.ok).toBe(true);
+    if (!afterPipeline.ok) return;
+
+    expect(afterPipeline.state.player.bookmarkedJobsLimit).toBe(6);
 
     const bookmarkedOffer: Job = { ...SAMPLE_JOB, isBookmarked: true };
-    // At roll 0.85: base 0.80 expires it, but recruiter_rapport (0.90) keeps it!
+    // At roll 0.85: base 0.80 expires it, but pipeline_pro (0.90) keeps it!
     expect(expireJobOffers(run.player, [bookmarkedOffer], () => 0.85)).toHaveLength(
       0,
     );
     expect(
-      expireJobOffers(afterRapport.state.player, [bookmarkedOffer], () => 0.85),
+      expireJobOffers(afterPipeline.state.player, [bookmarkedOffer], () => 0.85),
     ).toHaveLength(1);
   });
 
@@ -606,5 +616,158 @@ describe("Perk mechanical effects across game systems", () => {
     }
 
     expect(Object.keys(enPool).sort()).toEqual(Object.keys(esPool).sort());
+  });
+
+  it("aggregates new perk effect modifiers and applies trade-offs and build-defining rares", () => {
+    const effects = getAggregatedPerkEffects({
+      acquiredPerks: [
+        "workaholic",
+        "frugal_living",
+        "frugal_living",
+        "mentor",
+        "side_hustle",
+        "deep_decompress",
+        "scholarship_grant",
+      ],
+    });
+
+    expect(effects.jobStressReduction).toBe(-4);
+    expect(effects.upkeepReductionPercent).toBe(0.5);
+    expect(effects.teamLeadTenureBonus).toBe(1);
+    expect(effects.sideHustleBonusCash).toBe(75);
+    expect(effects.decompressFocusBonus).toBe(10);
+    expect(effects.courseDiscountPercent).toBe(0.25);
+
+    // Workaholic increases job stress on weekly tick
+    const workaholicRun = createInitialRunState();
+    workaholicRun.currentJob = {
+      ...SAMPLE_JOB,
+      statImpact: { focus: 10, energy: 20, learningSkills: 0, softSkills: 0 },
+    };
+    workaholicRun.player.acquiredPerks = ["workaholic"];
+    const { recap: workaholicRecap } = advanceWeek(workaholicRun, () => 0.99);
+    expect(workaholicRecap.jobFocusStress).toBe(14); // 10 - (-4) = 14
+
+    // Frugal Living reduces weekly upkeep
+    const frugalPlayer = {
+      ownedPassiveItemsIds: ["shared_apartment"],
+      acquiredPerks: ["frugal_living"],
+    };
+    const baseUpkeep = calculateWeeklyUpkeep(
+      { ownedPassiveItemsIds: ["shared_apartment"] },
+      [{ id: "shared_apartment", weeklyUpkeep: 40 } as never],
+    );
+    const frugalUpkeep = calculateWeeklyUpkeep(frugalPlayer, [
+      { id: "shared_apartment", weeklyUpkeep: 40 } as never,
+    ]);
+    expect(baseUpkeep).toBe(40);
+    expect(frugalUpkeep).toBe(30); // -25%
+
+    // Side Hustle pays bonus cash when Energy >= SIDE_HUSTLE_MIN_ENERGY
+    const hustleRun = createInitialRunState();
+    hustleRun.player.acquiredPerks = ["side_hustle"];
+    hustleRun.player.currentEnergy = SIDE_HUSTLE_MIN_ENERGY;
+    const { recap: hustlePaid } = advanceWeek(hustleRun, () => 0.99);
+    expect(hustlePaid.sideHustleIncome).toBe(75);
+
+    const lowEnergyHustle = createInitialRunState();
+    lowEnergyHustle.player.acquiredPerks = ["side_hustle"];
+    lowEnergyHustle.player.currentEnergy = SIDE_HUSTLE_MIN_ENERGY - 1;
+    const { recap: hustleSkipped } = advanceWeek(lowEnergyHustle, () => 0.99);
+    expect(hustleSkipped.sideHustleIncome).toBeUndefined();
+
+    // Deep Decompress restores +10 extra Focus
+    const decompressRun = createInitialRunState();
+    decompressRun.player.acquiredPerks = ["deep_decompress"];
+    decompressRun.player.currentFocus = 40;
+    const decompResult = decompress(decompressRun);
+    expect(decompResult.ok).toBe(true);
+    if (decompResult.ok) {
+      expect(decompResult.focusGained).toBe(DECOMPRESS_FOCUS_GAIN + 10);
+    }
+
+    // Scholarship Grant discounts paid Course cost by 25%
+    const paidCourse: Course = { ...SAMPLE_COURSE, id: "paid-js-1", cost: 400 };
+    const scholarRun = createInitialRunState();
+    scholarRun.player.money = 350;
+    scholarRun.player.acquiredPerks = ["scholarship_grant"];
+    const enrolled = enrollInCourse(scholarRun, paidCourse);
+    expect(enrolled.ok).toBe(true);
+    if (enrolled.ok) {
+      expect(enrolled.costPaid).toBe(300);
+      expect(enrolled.state.player.money).toBe(50);
+    }
+
+    // Mentor doubles teamLead growth on Senior+ tenure tick (week 4)
+    const mentorRun = createInitialRunState();
+    mentorRun.currentJob = { ...SAMPLE_JOB, seniorityLevel: "Senior" };
+    mentorRun.player.currentJobTenure = 3; // becomes 4 on advanceWeek
+    mentorRun.player.acquiredPerks = ["mentor"];
+    const { recap: mentorRecap, state: mentorAfter } = advanceWeek(
+      mentorRun,
+      () => 0.99,
+    );
+    expect(mentorRecap.skillsGained.teamLead).toBe(2);
+    expect(mentorAfter.player.skills.specializations.teamLead).toBe(12);
+  });
+
+  it("supports one pure reroll per Perk Draft with Focus cost", () => {
+    const run = createInitialRunState();
+    run.player.pendingUpgrades = 2;
+
+    // Cannot reroll before opening a draft
+    expect(rerollPerkDraft(run, () => 0.5)).toEqual({
+      ok: false,
+      error: "noActiveDraft",
+    });
+
+    const opened = openPerkDraft(run, createSequenceRng([0.05, 0.35, 0.75]));
+    expect(opened.ok).toBe(true);
+    if (!opened.ok) return;
+
+    const firstIds = opened.draft.map((p) => p.id);
+
+    // Fails when Focus is too low
+    const lowFocusState = {
+      ...opened.state,
+      player: {
+        ...opened.state.player,
+        currentFocus: PERK_DRAFT_REROLL_FOCUS_COST - 1,
+      },
+    };
+    expect(rerollPerkDraft(lowFocusState, () => 0.5)).toEqual({
+      ok: false,
+      error: "notEnoughFocus",
+    });
+
+    // Succeeds once, deducts Focus, and draws fresh perks
+    const rerolled = rerollPerkDraft(
+      opened.state,
+      createSequenceRng([0.1, 0.5, 0.9]),
+    );
+    expect(rerolled.ok).toBe(true);
+    if (!rerolled.ok) return;
+
+    expect(rerolled.focusSpent).toBe(PERK_DRAFT_REROLL_FOCUS_COST);
+    expect(rerolled.state.player.currentFocus).toBe(
+      opened.state.player.currentFocus - PERK_DRAFT_REROLL_FOCUS_COST,
+    );
+    expect(rerolled.state.perkDraftRerolled).toBe(true);
+    expect(rerolled.draft).toHaveLength(3);
+    expect(
+      rerolled.draft.some((perk) => firstIds.includes(perk.id)),
+    ).toBe(false);
+
+    // Second reroll on the same draft is blocked
+    expect(rerollPerkDraft(rerolled.state, () => 0.2)).toEqual({
+      ok: false,
+      error: "alreadyRerolled",
+    });
+
+    // Selecting a perk resets perkDraftRerolled for the next draft
+    const selected = selectPerk(rerolled.state, rerolled.draft[0].id);
+    expect(selected.ok).toBe(true);
+    if (!selected.ok) return;
+    expect(selected.state.perkDraftRerolled).toBe(false);
   });
 });

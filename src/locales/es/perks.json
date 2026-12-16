@@ -5,7 +5,13 @@
     "pendingCount_one": "{{count}} mejora disponible",
     "pendingCount_other": "{{count}} mejoras disponibles",
     "chooseOneHint": "Elige 1 de 3",
-    "selectButton": "Elegir Perk"
+    "selectButton": "Elegir Perk",
+    "rerollButton": "Relanzar (-{{cost}} Cognición)",
+    "rerollUsed": "Relanzamiento usado",
+    "rerollNotEnoughFocus": "Requiere {{cost}} de Cognición",
+    "tradeOffBadge": "Compromiso",
+    "buildSummaryTitle": "Build actual ({{count}})",
+    "buildSummaryEmpty": "Sin Perks aún — esta elección inicia tu build."
   },
   "header": {
     "claimUpgradeAria": "Abrir Selección de Perk ({{count}} mejoras pendientes)",
@@ -57,10 +63,30 @@
       "description": "Perfecciona de forma permanente tu ejecución técnica y comunicación en equipo.",
       "effectSummary": "+4 Programación, +2 Hab. Blandas"
     },
+    "workaholic": {
+      "name": "Adicto al Trabajo",
+      "description": "Aumenta tu recuperación semanal de Energía, aunque cada empleo desgasta más tu Cognición.",
+      "effectSummary": "+6 Recup. de Energía/sem, +4 Estrés Laboral"
+    },
+    "tunnel_vision": {
+      "name": "Visión de Túnel",
+      "description": "Concéntrate al máximo en dominar el código a costa de tus habilidades interpersonales.",
+      "effectSummary": "+6 Programación, -2 Hab. Blandas"
+    },
     "polymath_mind": {
       "name": "Mente Polímata",
       "description": "Acelera el progreso en Proyectos Finales y gana XP extra en Tareas, Cursos y Eventos Aleatorios.",
       "effectSummary": "+4 Aprendizaje, +15% de XP"
+    },
+    "mentor": {
+      "name": "Mentor",
+      "description": "Guía a tu equipo y lidera revisiones, duplicando el crecimiento de Team Lead desde Senior.",
+      "effectSummary": "+3 Hab. Blandas, 2× Crecimiento Team Lead"
+    },
+    "deep_decompress": {
+      "name": "Descompresión Profunda",
+      "description": "Convierte cada sesión de Descompresión en un reinicio mental que restaura mucha más Cognición.",
+      "effectSummary": "+10 Cognición extra al Descomprimir"
     },
     "relentless_hunter": {
       "name": "Buscador Incansable",
@@ -77,20 +103,25 @@
       "description": "Afina tus alertas laborales para que aparezcan puestos más acordes a tus habilidades.",
       "effectSummary": "+15% Prob. de Buen Ajuste"
     },
-    "organized_tracker": {
-      "name": "Seguimiento Organizado",
-      "description": "Guarda más Ofertas de Empleo marcadas al mismo tiempo mientras te preparas.",
-      "effectSummary": "+3 Espacios de Marcadores"
+    "pipeline_pro": {
+      "name": "Gestor de Pipeline",
+      "description": "Guarda más Ofertas marcadas y mantén el contacto con reclutadores para que expiren menos.",
+      "effectSummary": "+3 Marcadores, +10% Retención"
     },
-    "recruiter_rapport": {
-      "name": "Afinidad con Reclutadores",
-      "description": "Mantén el contacto activo para que tus Ofertas marcadas expiren con mucha menor frecuencia.",
-      "effectSummary": "+10% Retención de Marcados"
+    "referral_network": {
+      "name": "Red de Referidos",
+      "description": "Apóyate en contactos de confianza para conseguir más entrevistas y mejores ofertas.",
+      "effectSummary": "+6% Contratación, +4% Salario Semanal"
     },
     "headhunter_magnet": {
       "name": "Imán de Headhunters",
       "description": "Los reclutadores te buscan: mejora intentos, cantidad de ofertas y afinidad a la vez.",
       "effectSummary": "+1 Búsqueda, +1 Oferta, +15% Ajuste"
+    },
+    "scholarship_grant": {
+      "name": "Beca de Estudio",
+      "description": "Aprovecha ayudas educativas que reducen el costo de Cursos pagos y afinan tu aprendizaje.",
+      "effectSummary": "+2 Aprendizaje, -25% Costo de Cursos"
     },
     "lucky_break": {
       "name": "Golpe de Suerte",
@@ -107,6 +138,11 @@
       "description": "Entra en concentración profunda con facilidad, reduciendo la Energía que cuestan Tareas y Proyectos.",
       "effectSummary": "-4 Energía por Sesión"
     },
+    "side_hustle": {
+      "name": "Proyecto Paralelo",
+      "description": "Monetiza tu energía sobrante: gana dinero extra al cerrar la Semana con ≥25 de Energía.",
+      "effectSummary": "+$75/sem si sobran ≥25 de Energía"
+    },
     "stress_buffer": {
       "name": "Amortiguador de Estrés",
       "description": "Límites saludables atenúan el desgaste semanal de Cognición en puestos exigentes.",
@@ -121,6 +157,16 @@
       "name": "Estrategia Salarial",
       "description": "Optimiza tus revisiones salariales para aumentar tu sueldo semanal.",
       "effectSummary": "+8% Salario Semanal"
+    },
+    "frugal_living": {
+      "name": "Vida Frugal",
+      "description": "Recorta tu Mantenimiento Semanal en estilo de vida y suscripciones, a cambio de menos recuperación de Cognición.",
+      "effectSummary": "-25% Mantenimiento, -2 Recup. Cognición/sem"
+    },
+    "crunch_habit": {
+      "name": "Hábito de Crunch",
+      "description": "Amplía tu tanque de Energía para sprints intensos sacrificando parte de tu margen mental.",
+      "effectSummary": "+20 Energía Máx., -10 Cognición Máx."
     }
   }
 }

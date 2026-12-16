@@ -28,10 +28,20 @@ export interface PerkEffectModifiers {
   promotionOddsBonusPercent?: number;
   /** Energy cost reduction on Job Task and Course Final Project work sessions. */
   workEnergyCostReduction?: number;
-  /** Weekly job Focus stress reduction (floored at 0). */
+  /** Weekly job Focus stress reduction (negative values increase job stress). */
   jobStressReduction?: number;
   /** Multiplicative weekly salary boost (e.g. 0.08 = +8%). */
   salaryBoostPercent?: number;
+  /** Multiplicative weekly upkeep discount (e.g. 0.25 = -25% Weekly Upkeep, capped at 0.75). */
+  upkeepReductionPercent?: number;
+  /** Bonus cash earned at Week end when Energy >= SIDE_HUSTLE_MIN_ENERGY. */
+  sideHustleBonusCash?: number;
+  /** Multiplier for teamLead specialization growth from Senior+ tenure (1 = normal, 2 = 2x). */
+  teamLeadTenureBonus?: number;
+  /** Extra Focus restored when using Decompress. */
+  decompressFocusBonus?: number;
+  /** Multiplicative discount on paid Course enrollment cost (e.g. 0.25 = -25%, capped at 0.5). */
+  courseDiscountPercent?: number;
 }
 
 export interface PerkDefinition {
@@ -39,6 +49,8 @@ export interface PerkDefinition {
   bucket: PerkBucket;
   rarity: PerkRarity;
   maxStacks: number;
+  /** Marks trade-off perks that combine an upside with a downside. */
+  isTradeOff?: boolean;
   nameKey: string;
   descriptionKey: string;
   effectSummaryKey: string;
@@ -54,4 +66,9 @@ export interface AggregatedPerkEffects {
   workEnergyCostReduction: number;
   jobStressReduction: number;
   salaryBoostPercent: number;
+  upkeepReductionPercent: number;
+  sideHustleBonusCash: number;
+  teamLeadTenureBonus: number;
+  decompressFocusBonus: number;
+  courseDiscountPercent: number;
 }

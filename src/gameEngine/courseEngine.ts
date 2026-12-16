@@ -7,6 +7,7 @@ import { isCourseAvailable } from "./isCourseAvailable";
 import { isCourseCompleted } from "./isCourseCompleted";
 import {
   applyPerkXpBonus,
+  getEffectiveCourseCost,
   getEffectiveWorkEnergyCost,
   rollLuckyBreakCrit,
 } from "./perks";
@@ -68,7 +69,8 @@ export function enrollInCourse<T extends CareerRunState>(
     return { ok: false, error: "courseLocked" };
   }
 
-  if (state.player.money < course.cost) {
+  const effectiveCost = getEffectiveCourseCost(state.player, course.cost);
+  if (state.player.money < effectiveCost) {
     return { ok: false, error: "notEnoughMoney" };
   }
 
@@ -84,14 +86,14 @@ export function enrollInCourse<T extends CareerRunState>(
       ...state,
       player: {
         ...state.player,
-        money: state.player.money - course.cost,
+        money: state.player.money - effectiveCost,
       },
       currentCourse: enrolledCourse,
       currentCourseFinalProject: finalProject,
     },
     course: enrolledCourse,
     finalProject,
-    costPaid: course.cost,
+    costPaid: effectiveCost,
   };
 }
 

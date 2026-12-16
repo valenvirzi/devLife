@@ -13,6 +13,7 @@ import { buildJobFromTemplateAndCompany } from "./jobsGeneration";
 import {
   applyPerkXpBonus,
   getAggregatedPerkEffects,
+  getEffectiveTeamLeadTenureGain,
   getEffectiveWorkEnergyCost,
   rollLuckyBreakCrit,
 } from "./perks";
@@ -851,9 +852,10 @@ export function processWeeklyJobTick<T extends CareerRunState>(
 
       const seniority = nextJob.seniorityLevel.toLowerCase();
       if (seniority === "senior" || seniority === "lead") {
+        const teamLeadGain = getEffectiveTeamLeadTenureGain(nextPlayer, 1);
         nextSpecializations.teamLead =
-          (nextSpecializations.teamLead ?? 10) + 1;
-        skillsGained.teamLead = 1;
+          (nextSpecializations.teamLead ?? 10) + teamLeadGain;
+        skillsGained.teamLead = teamLeadGain;
       }
 
       nextPlayer = {

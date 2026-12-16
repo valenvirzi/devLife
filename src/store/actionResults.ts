@@ -93,6 +93,10 @@ export type OpenPerkDraftActionResult =
   | { success: true; draft: PerkDefinition[] }
   | { success: false; error: PerkDraftErrorCode };
 
+export type RerollPerkDraftActionResult =
+  | { success: true; draft: PerkDefinition[]; focusSpent: number }
+  | { success: false; error: PerkDraftErrorCode };
+
 export type SelectPerkActionResult =
   | { success: true; perk: PerkDefinition; stackCount: number }
   | { success: false; error: PerkDraftErrorCode };
