@@ -1,5 +1,9 @@
 import type { MinigameDefinition } from "./pool";
 import { getBugSquashParams } from "../../components/minigames/bugSquash/score";
+import {
+  clampTier,
+  wordRainDurationFor,
+} from "../../components/minigames/wordRain/score";
 import { getSpotTheBugParams } from "../../components/minigames/spotTheBug/score";
 
 /**
@@ -58,6 +62,17 @@ export const BUG_SQUASH: MinigameDefinition = {
   ],
 };
 
+export const WORD_RAIN: MinigameDefinition = {
+  id: "wordRain",
+  titleKey: "minigames:wordRain.title",
+  rulesKey: "minigames:wordRain.rules",
+  pools: ["finalProject"],
+  durationFor: wordRainDurationFor,
+  difficultyParams: (difficulty) => ({
+    tier: clampTier(difficulty),
+  }),
+};
+
 /** Spot the Bug (Job Task + Final Project pools): find the one lookalike bug in a drifting crowd. */
 export const SPOT_THE_BUG: MinigameDefinition = {
   id: "spotTheBug",
@@ -79,5 +94,6 @@ export const SPOT_THE_BUG: MinigameDefinition = {
 export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   DEBUG_TAP,
   BUG_SQUASH,
+  WORD_RAIN,
   SPOT_THE_BUG,
 ];

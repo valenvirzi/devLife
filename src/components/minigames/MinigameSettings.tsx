@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import type { WordRainInputMode } from "../../gameEngine/interfaces/Persistence";
 import { useGameStore } from "../../store/useGameStore";
 
 interface ToggleRowProps {
@@ -42,6 +43,7 @@ export function MinigameSettings() {
   const setMinigamesEnabled = useGameStore((s) => s.setMinigamesEnabled);
   const setMinigameExtendedTime = useGameStore((s) => s.setMinigameExtendedTime);
   const setMinigameTapAssist = useGameStore((s) => s.setMinigameTapAssist);
+  const setWordRainInputMode = useGameStore((s) => s.setWordRainInputMode);
 
   return (
     <section className="flex flex-col gap-3">
@@ -69,6 +71,30 @@ export function MinigameSettings() {
         disabled={!settings.minigamesEnabled}
         onChange={setMinigameTapAssist}
       />
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
+          <label htmlFor="setting-word-rain-mode" className="font-medium">
+            {t("settings.wordRainMode")}
+          </label>
+          <p id="setting-word-rain-mode-hint" className="text-text-muted text-sm">
+            {t("settings.wordRainModeHint")}
+          </p>
+        </div>
+        <select
+          id="setting-word-rain-mode"
+          aria-describedby="setting-word-rain-mode-hint"
+          className="ui-card border-border bg-surface text-text h-9 shrink-0 rounded-md border px-2 text-sm font-medium"
+          value={settings.wordRainInputMode}
+          disabled={!settings.minigamesEnabled}
+          onChange={(event) =>
+            setWordRainInputMode(event.target.value as WordRainInputMode)
+          }
+        >
+          <option value="auto">{t("settings.wordRainModeAuto")}</option>
+          <option value="type">{t("settings.wordRainModeType")}</option>
+          <option value="tap">{t("settings.wordRainModeTap")}</option>
+        </select>
+      </div>
     </section>
   );
 }

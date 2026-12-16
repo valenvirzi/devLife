@@ -140,7 +140,7 @@ const BugSquash = ({
           wrongTaps: next.wrongTaps,
           spawned: next.spawnedBugs,
         });
-        onFinish(performanceScore, { bugsSquashed: next.squashed });
+        onFinish(performanceScore, { counters: { bugsSquashed: next.squashed } });
         return;
       }
 

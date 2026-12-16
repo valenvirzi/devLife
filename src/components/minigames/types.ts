@@ -2,6 +2,13 @@ import type { ComponentType } from "react";
 import type { FocusedSessionAssist } from "../../gameEngine/minigames/focusedSession";
 import type { MinigameParams } from "../../gameEngine/minigames/pool";
 
+export interface MinigameFinishMeta {
+  /** Optional mode suffix for per-mode best scores (e.g. "type" or "tap"). */
+  modeKey?: string;
+  /** Optional cross-run achievement counter increments. */
+  counters?: Record<string, number>;
+}
+
 /** What the host hands to a minigame component. It owns only input and rendering. */
 export interface MinigameComponentProps {
   params: MinigameParams;
@@ -12,8 +19,8 @@ export interface MinigameComponentProps {
   assist: FocusedSessionAssist;
   /** Course tech key for Final Project rounds. */
   techKey?: string;
-  /** Report a normalized performance in [0, 1] and optional lifetime counter deltas. Call once, at the end of the round. */
-  onFinish: (performance: number, counters?: Record<string, number>) => void;
+  /** Report a normalized performance in [0, 1] and optional finish metadata. Call once, at the end of the round. */
+  onFinish: (performance: number, meta?: MinigameFinishMeta) => void;
 }
 
 export interface MinigameRegistration {

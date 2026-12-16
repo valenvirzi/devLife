@@ -79,7 +79,7 @@ const SpotTheBug = ({
           bugsFound: next.bugsFound,
           targetBugs: next.config.targetBugs,
         });
-        onFinish(performanceScore, { bugsSpotted: next.bugsFound });
+        onFinish(performanceScore, { counters: { bugsSpotted: next.bugsFound } });
         return;
       }
 
@@ -107,7 +107,7 @@ const SpotTheBug = ({
         bugsFound: next.bugsFound,
         targetBugs: next.config.targetBugs,
       });
-      onFinish(performanceScore, { bugsSpotted: next.bugsFound });
+      onFinish(performanceScore, { counters: { bugsSpotted: next.bugsFound } });
     }
   };
 
