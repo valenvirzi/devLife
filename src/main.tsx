@@ -13,6 +13,7 @@ import { startFloaterFeed } from "./feedback/floaterFeed";
 import { startCelebrationFeed } from "./feedback/celebrationFeed";
 import { startAudioFeed } from "./audio/audioFeed";
 import { startHapticsFeed } from "./haptics/hapticsFeed";
+import { registerPwa } from "./pwa/registerPwa";
 
 // Create a new router instance
 const router = createRouter({ routeTree });
@@ -21,6 +22,7 @@ startFloaterFeed();
 startCelebrationFeed();
 startAudioFeed();
 startHapticsFeed();
+registerPwa();
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
