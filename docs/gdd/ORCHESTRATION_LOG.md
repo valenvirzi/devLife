@@ -90,3 +90,5 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-16 07:32 · #47 · issue/47-settings-overhaul · — · dispatched · Wave 16 U7 via antigravity/gemini-4-neon (thought_level: low)
 2026-12-16 07:35 · #46 · issue/46-profile-redesign · #96 · merged · Wave 15 U6 merged (Profile redesign + profileSummary + startingSkills v2 slot + 163L tests); Vercel + checks green
 2026-12-16 07:35 · #27 · issue/27-next-week-forecast · — · dispatched · Wave 16 C7 via antigravity/gemini-4-neon (thought_level: low)
+2026-12-16 07:39 · #47 · issue/47-settings-overhaul · #97 · merged · Wave 16 U7 merged (Settings overhaul + saveTransfer export/import + typed clear-all + 164L tests); Vercel + checks green
+2026-12-16 07:39 · #52 · issue/52-pwa-meta · — · dispatched · Wave 17 Q2 via antigravity/gemini-4-neon (thought_level: low)
