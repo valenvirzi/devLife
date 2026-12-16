@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { CAREER_GOALS } from "../gameEngine/careerLifecycle";
+import { BACKGROUNDS, CHALLENGE_MODIFIERS } from "../gameEngine/runSetup";
 import {
   DEFAULT_GRADE_DISTRIBUTION,
   DEFAULT_SAMPLE_INTERVAL_WEEKS,
@@ -40,6 +41,8 @@ Options:
   --grades <S,A,B,C,F>   Grade weights for Focused Sessions, normalized (default ${SIM_GRADES.map(
     (grade) => `${grade}:${DEFAULT_GRADE_DISTRIBUTION[grade]}`,
   ).join(",")})
+  --background <id>       Background every run starts with (default self-taught)
+  --modifiers <ids>       Comma-separated Challenge Modifiers, e.g. recession,inflation
   --sample-every <weeks>  Weeks between curve samples (default ${DEFAULT_SAMPLE_INTERVAL_WEEKS})
   --out <dir>             Report directory (default ${SIM_REPORT_DIR}/)
   --help                  Show this help
@@ -170,6 +173,34 @@ function parseArgs(argv: string[]): CliOptions {
           readValue(argv, index, flag),
           flag,
         );
+        index += 1;
+        break;
+      }
+      case "--background": {
+        const raw = readValue(argv, index, flag);
+        if (!BACKGROUNDS.some((background) => background.id === raw)) {
+          throw new UsageError(
+            `Unknown background "${raw}". Use one of: ${BACKGROUNDS.map((background) => background.id).join(", ")}.`,
+          );
+        }
+        options.backgroundId = raw;
+        index += 1;
+        break;
+      }
+      case "--modifiers": {
+        const ids = readValue(argv, index, flag)
+          .split(",")
+          .map((id) => id.trim())
+          .filter(Boolean);
+        const unknown = ids.filter(
+          (id) => !CHALLENGE_MODIFIERS.some((modifier) => modifier.id === id),
+        );
+        if (unknown.length > 0) {
+          throw new UsageError(
+            `Unknown modifier(s): ${unknown.join(", ")}.`,
+          );
+        }
+        options.activeModifiers = ids;
         index += 1;
         break;
       }

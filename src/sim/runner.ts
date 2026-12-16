@@ -76,6 +76,8 @@ export interface RunConfig {
   focusedSessionChance?: number;
   gradeDistribution?: Record<SimGrade, number>;
   sampleIntervalWeeks?: number;
+  backgroundId?: string;
+  activeModifiers?: string[];
 }
 
 interface Tracker {
@@ -402,6 +404,8 @@ export function runCareer(config: RunConfig): RunRecord {
   let state: PersistedGameState = createInitialPersistedState({
     playerName: "Sim",
     careerGoalId: config.goal,
+    backgroundId: config.backgroundId,
+    activeModifiers: config.activeModifiers,
     startImmediately: true,
   });
   const tracker = createTracker(state.player.currentFocus);

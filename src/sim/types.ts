@@ -27,6 +27,10 @@ export interface SimOptions {
   /** Grade weights for Focused Sessions; normalized before use. */
   gradeDistribution?: Record<SimGrade, number>;
   sampleIntervalWeeks?: number;
+  /** Background every simulated run starts with (default Self-Taught). */
+  backgroundId?: string;
+  /** Challenge Modifiers active in every simulated run. */
+  activeModifiers?: string[];
 }
 
 export interface WeekSample {

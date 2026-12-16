@@ -373,6 +373,8 @@ export function runSimulation(options: SimOptions): SimReport {
             focusedSessionChance,
             gradeDistribution,
             sampleIntervalWeeks,
+            backgroundId: options.backgroundId,
+            activeModifiers: options.activeModifiers,
           }),
         );
       }
