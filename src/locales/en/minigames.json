@@ -63,5 +63,24 @@
     "rules": "Developer test round. Tap the button until the bar fills.",
     "tap": "Tap",
     "taps": "{{count}} / {{target}}"
+  },
+  "bugSquash": {
+    "title": "Bug Squash",
+    "rules": "Tap bugs crawling across the code before they escape. Don't tap friendly features!",
+    "boardLabel": "Bug Squash code editor",
+    "editorHint": "Tap bugs only",
+    "squashed": "Squashed: {{count}}",
+    "escaped": "Escaped: {{count}}",
+    "wrongTaps": "Wrong: {{count}}",
+    "bugLabel": "Squash bug",
+    "featureLabel": "Friendly feature (do not tap)",
+    "featureChip": "PR approved",
+    "demoTap": "Bug",
+    "demoTapHint": "Tap to squash",
+    "demoAvoidHint": "Let it pass",
+    "variants": {
+      "prodOutage": "Prod Outage",
+      "nightShift": "Night Shift"
+    }
   }
 }

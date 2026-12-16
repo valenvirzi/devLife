@@ -49,6 +49,7 @@ export function feedbackToNotification(
     case "fired":
     case "achievementUnlocked":
     case "minigameResult":
+    case "minigameAction":
     case "weekAdvanced":
     case "runEnded":
     case "progressGained":

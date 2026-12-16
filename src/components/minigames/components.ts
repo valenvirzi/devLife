@@ -1,5 +1,7 @@
 import type { MinigameRegistration } from "./types";
 import DebugTap from "./debugTap/Component";
+import BugSquash from "./bugSquash/Component";
+import BugSquashDemo from "./bugSquash/Demo";
 
 /**
  * Component half of the registry. To add a minigame: add its definition to
@@ -7,4 +9,5 @@ import DebugTap from "./debugTap/Component";
  */
 export const MINIGAME_COMPONENTS: Readonly<Record<string, MinigameRegistration>> = {
   debugTap: { Component: DebugTap },
+  bugSquash: { Component: BugSquash, Demo: BugSquashDemo },
 };
