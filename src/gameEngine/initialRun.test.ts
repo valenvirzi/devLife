@@ -55,6 +55,44 @@ describe("createInitialRunState", () => {
     expect(run.player.completedCoursesIds).toEqual([]);
     expect(run.player.ownedPassiveItemsIds).toEqual([]);
     expect(run.player.ownedConsumableItems).toEqual({});
+    expect(run.backgroundId).toBe("");
+    expect(run.activeModifiers).toEqual([]);
+    expect(run.focusStreak).toBe(0);
+    expect(run.minigameStats).toEqual({
+      rounds: 0,
+      grades: { S: 0, A: 0, B: 0, C: 0, F: 0 },
+      bestStreak: 0,
+    });
+    expect(run.runLog).toEqual([]);
+    expect(run.scheduledEvents).toEqual([]);
+    expect(run.timedUpkeeps).toEqual([]);
+    expect(run.stats).toEqual({
+      decompressCount: 0,
+      consumablesUsed: 0,
+      companiesWorked: [],
+    });
+
+    const meta = createInitialMetaState();
+    expect(meta.settings).toEqual({
+      sfxVolume: 70,
+      musicVolume: 50,
+      masterMuted: false,
+      haptics: true,
+      reduceMotion: false,
+      minigamesEnabled: true,
+      minigameExtendedTime: false,
+      minigameTapAssist: false,
+    });
+    expect(meta.onboarding).toEqual({
+      completedSteps: [],
+      dismissedHints: [],
+      skipped: false,
+    });
+    expect(meta.achievements).toEqual({ unlocked: {}, counters: {} });
+    expect(meta.unlockedBackgrounds).toEqual([]);
+    expect(meta.unlockedModifiers).toEqual([]);
+    expect(meta.unlockedMinigameVariants).toEqual([]);
+    expect(meta.minigameBests).toEqual({});
   });
 
   it("trims custom player names and creates independent run instances", () => {
@@ -101,6 +139,29 @@ describe("resetCareerRunState", () => {
       theme: "monokai",
       hasReadStorageWarning: true,
     };
+    activeState.settings = {
+      sfxVolume: 44,
+      musicVolume: 28,
+      masterMuted: true,
+      haptics: false,
+      reduceMotion: true,
+      minigamesEnabled: false,
+      minigameExtendedTime: true,
+      minigameTapAssist: true,
+    };
+    activeState.onboarding = {
+      completedSteps: ["intro", "first-job"],
+      dismissedHints: ["work-session"],
+      skipped: false,
+    };
+    activeState.achievements = {
+      unlocked: { first_job: "2026-01-01" },
+      counters: { bugs_squashed: 12 },
+    };
+    activeState.unlockedBackgrounds = ["scholar"];
+    activeState.unlockedModifiers = ["hard-mode"];
+    activeState.unlockedMinigameVariants = ["word-rain-typo"];
+    activeState.minigameBests = { bug_squash: 980 };
 
     activeState.player.money = 12500;
     activeState.player.level = 9;
@@ -139,5 +200,21 @@ describe("resetCareerRunState", () => {
     expect(reset.language).toBe("es");
     expect(reset.theme).toBe("monokai");
     expect(reset.hasReadStorageWarning).toBe(true);
+    expect(reset.settings).toEqual(activeState.settings);
+    expect(reset.settings).not.toBe(activeState.settings);
+    expect(reset.onboarding).toEqual(activeState.onboarding);
+    expect(reset.onboarding.completedSteps).not.toBe(
+      activeState.onboarding.completedSteps,
+    );
+    expect(reset.achievements).toEqual(activeState.achievements);
+    expect(reset.achievements.unlocked).not.toBe(
+      activeState.achievements.unlocked,
+    );
+    expect(reset.unlockedBackgrounds).toEqual(["scholar"]);
+    expect(reset.unlockedModifiers).toEqual(["hard-mode"]);
+    expect(reset.unlockedMinigameVariants).toEqual([
+      "word-rain-typo",
+    ]);
+    expect(reset.minigameBests).toEqual({ bug_squash: 980 });
   });
 });

@@ -7,6 +7,16 @@ import type { Player } from "./interfaces/Player";
 import type { RandomEventHistoryState } from "./interfaces/RandomEvent";
 import type { Task } from "./interfaces/Task";
 import type { ThemeId } from "./interfaces/Theme";
+import type {
+  AchievementsState,
+  GameSettings,
+  MinigameStats,
+  OnboardingState,
+  RunLogEntry,
+  RunStats,
+  ScheduledEvent,
+  TimedUpkeep,
+} from "./interfaces/Persistence";
 
 export type SupportedLanguage = "en" | "es";
 
@@ -49,6 +59,14 @@ export interface CareerRunState {
   weeklyExpenses: number;
   randomEvents: RandomEventHistoryState;
   pendingPerkDraft: string[] | null;
+  backgroundId: string;
+  activeModifiers: string[];
+  focusStreak: number;
+  minigameStats: MinigameStats;
+  runLog: RunLogEntry[];
+  scheduledEvents: ScheduledEvent[];
+  timedUpkeeps: TimedUpkeep[];
+  stats: RunStats;
 }
 
 export interface CrossRunMetaState {
@@ -57,6 +75,13 @@ export interface CrossRunMetaState {
   language: SupportedLanguage;
   theme: ThemeId;
   hasReadStorageWarning: boolean;
+  settings: GameSettings;
+  onboarding: OnboardingState;
+  achievements: AchievementsState;
+  unlockedBackgrounds: string[];
+  unlockedModifiers: string[];
+  unlockedMinigameVariants: string[];
+  minigameBests: Record<string, number>;
 }
 
 export type PersistedGameState = CareerRunState & CrossRunMetaState;
@@ -162,6 +187,22 @@ export function createInitialRunState(
       pendingEvent: null,
     },
     pendingPerkDraft: null,
+    backgroundId: "",
+    activeModifiers: [],
+    focusStreak: 0,
+    minigameStats: {
+      rounds: 0,
+      grades: { S: 0, A: 0, B: 0, C: 0, F: 0 },
+      bestStreak: 0,
+    },
+    runLog: [],
+    scheduledEvents: [],
+    timedUpkeeps: [],
+    stats: {
+      decompressCount: 0,
+      consumablesUsed: 0,
+      companiesWorked: [],
+    },
   };
 }
 
@@ -172,6 +213,29 @@ export function createInitialMetaState(): CrossRunMetaState {
     language: DEFAULT_LANGUAGE,
     theme: DEFAULT_THEME,
     hasReadStorageWarning: false,
+    settings: {
+      sfxVolume: 70,
+      musicVolume: 50,
+      masterMuted: false,
+      haptics: true,
+      reduceMotion: false,
+      minigamesEnabled: true,
+      minigameExtendedTime: false,
+      minigameTapAssist: false,
+    },
+    onboarding: {
+      completedSteps: [],
+      dismissedHints: [],
+      skipped: false,
+    },
+    achievements: {
+      unlocked: {},
+      counters: {},
+    },
+    unlockedBackgrounds: [],
+    unlockedModifiers: [],
+    unlockedMinigameVariants: [],
+    minigameBests: {},
   };
 }
 
@@ -202,5 +266,21 @@ export function resetCareerRunState(
     language: state.language,
     theme: state.theme,
     hasReadStorageWarning: state.hasReadStorageWarning,
+    settings: {
+      ...state.settings,
+    },
+    onboarding: {
+      completedSteps: [...state.onboarding.completedSteps],
+      dismissedHints: [...state.onboarding.dismissedHints],
+      skipped: state.onboarding.skipped,
+    },
+    achievements: {
+      unlocked: { ...state.achievements.unlocked },
+      counters: { ...state.achievements.counters },
+    },
+    unlockedBackgrounds: [...state.unlockedBackgrounds],
+    unlockedModifiers: [...state.unlockedModifiers],
+    unlockedMinigameVariants: [...state.unlockedMinigameVariants],
+    minigameBests: { ...state.minigameBests },
   };
 }

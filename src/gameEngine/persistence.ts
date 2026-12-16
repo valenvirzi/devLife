@@ -24,10 +24,20 @@ import type {
 } from "./interfaces/RandomEvent";
 import type { Task } from "./interfaces/Task";
 import type { ThemeId } from "./interfaces/Theme";
+import type {
+  AchievementsState,
+  GameSettings,
+  MinigameStats,
+  OnboardingState,
+  RunLogEntry,
+  RunStats,
+  ScheduledEvent,
+  TimedUpkeep,
+} from "./interfaces/Persistence";
 import { isValidThemeId } from "./themeUnlocks";
 
 export const GAME_STORAGE_KEY = "dev-life-game-state";
-export const PERSISTENCE_VERSION = 1;
+export const PERSISTENCE_VERSION = 2;
 
 export interface StoredEnvelope {
   state: unknown;
@@ -99,6 +109,80 @@ function sanitizeTheme(value: unknown, unlockedThemes: ThemeId[]): ThemeId {
     return value;
   }
   return DEFAULT_THEME;
+}
+
+function sanitizeNonNegativeInteger(value: unknown, fallback = 0): number {
+  return typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= 0
+    ? Math.floor(value)
+    : fallback;
+}
+
+function sanitizeVolume(value: unknown, fallback: number): number {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.min(100, Math.max(0, value))
+    : fallback;
+}
+
+function sanitizeSettings(value: unknown): GameSettings {
+  const fallback = createInitialPersistedState().settings;
+  if (!isRecord(value)) return fallback;
+
+  return {
+    sfxVolume: sanitizeVolume(value.sfxVolume, fallback.sfxVolume),
+    musicVolume: sanitizeVolume(value.musicVolume, fallback.musicVolume),
+    masterMuted:
+      typeof value.masterMuted === "boolean"
+        ? value.masterMuted
+        : fallback.masterMuted,
+    haptics:
+      typeof value.haptics === "boolean" ? value.haptics : fallback.haptics,
+    reduceMotion:
+      typeof value.reduceMotion === "boolean"
+        ? value.reduceMotion
+        : fallback.reduceMotion,
+    minigamesEnabled:
+      typeof value.minigamesEnabled === "boolean"
+        ? value.minigamesEnabled
+        : fallback.minigamesEnabled,
+    minigameExtendedTime:
+      typeof value.minigameExtendedTime === "boolean"
+        ? value.minigameExtendedTime
+        : fallback.minigameExtendedTime,
+    minigameTapAssist:
+      typeof value.minigameTapAssist === "boolean"
+        ? value.minigameTapAssist
+        : fallback.minigameTapAssist,
+  };
+}
+
+function sanitizeOnboarding(value: unknown): OnboardingState {
+  if (!isRecord(value)) {
+    return { completedSteps: [], dismissedHints: [], skipped: false };
+  }
+  return {
+    completedSteps: sanitizeStringArray(value.completedSteps),
+    dismissedHints: sanitizeStringArray(value.dismissedHints),
+    skipped:
+      typeof value.skipped === "boolean" ? value.skipped : false,
+  };
+}
+
+function sanitizeAchievements(value: unknown): AchievementsState {
+  if (!isRecord(value)) return { unlocked: {}, counters: {} };
+
+  const unlocked: Record<string, string> = {};
+  if (isRecord(value.unlocked)) {
+    for (const [id, timestamp] of Object.entries(value.unlocked)) {
+      if (typeof timestamp === "string") unlocked[id] = timestamp;
+    }
+  }
+
+  return {
+    unlocked,
+    counters: sanitizeNumberRecord(value.counters, {}),
+  };
 }
 
 function sanitizeCareerGoalId(value: unknown): CareerGoalId {
@@ -187,6 +271,15 @@ function sanitizeMetaState(raw: Record<string, unknown>): CrossRunMetaState {
       typeof raw.hasReadStorageWarning === "boolean"
         ? raw.hasReadStorageWarning
         : false,
+    settings: sanitizeSettings(raw.settings),
+    onboarding: sanitizeOnboarding(raw.onboarding),
+    achievements: sanitizeAchievements(raw.achievements),
+    unlockedBackgrounds: sanitizeStringArray(raw.unlockedBackgrounds),
+    unlockedModifiers: sanitizeStringArray(raw.unlockedModifiers),
+    unlockedMinigameVariants: sanitizeStringArray(
+      raw.unlockedMinigameVariants,
+    ),
+    minigameBests: sanitizeNumberRecord(raw.minigameBests, {}),
   };
 }
 
@@ -375,11 +468,92 @@ function sanitizeRandomEventState(value: unknown): RandomEventHistoryState {
   };
 }
 
+function sanitizeRunLog(value: unknown): RunLogEntry[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(isRecord)
+    .filter(
+      (entry) =>
+        typeof entry.week === "number" &&
+        Number.isFinite(entry.week) &&
+        typeof entry.type === "string",
+    )
+    .map((entry) => ({
+      ...entry,
+      week: sanitizeNonNegativeInteger(entry.week),
+      type: entry.type as string,
+    }))
+    .slice(-60);
+}
+
+function sanitizeScheduledEvents(value: unknown): ScheduledEvent[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(isRecord)
+    .filter(
+      (entry) =>
+        typeof entry.eventId === "string" &&
+        typeof entry.dueWeek === "number" &&
+        Number.isFinite(entry.dueWeek),
+    )
+    .map((entry) => ({
+      eventId: entry.eventId as string,
+      dueWeek: Math.floor(entry.dueWeek as number),
+    }));
+}
+
+function sanitizeTimedUpkeeps(value: unknown): TimedUpkeep[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(isRecord)
+    .filter(
+      (entry) =>
+        typeof entry.id === "string" &&
+        typeof entry.amount === "number" &&
+        Number.isFinite(entry.amount) &&
+        typeof entry.weeksLeft === "number" &&
+        Number.isFinite(entry.weeksLeft),
+    )
+    .map((entry) => ({
+      id: entry.id as string,
+      amount: entry.amount as number,
+      weeksLeft: sanitizeNonNegativeInteger(entry.weeksLeft),
+    }));
+}
+
+function sanitizeRunStats(value: unknown): RunStats {
+  if (!isRecord(value)) {
+    return {
+      decompressCount: 0,
+      consumablesUsed: 0,
+      companiesWorked: [],
+    };
+  }
+  return {
+    decompressCount: sanitizeNonNegativeInteger(value.decompressCount),
+    consumablesUsed: sanitizeNonNegativeInteger(value.consumablesUsed),
+    companiesWorked: sanitizeStringArray(value.companiesWorked),
+  };
+}
+
+function sanitizeMinigameStats(value: unknown): MinigameStats {
+  const fallback = createInitialRunState().minigameStats;
+  if (!isRecord(value)) return fallback;
+  const rawGrades = isRecord(value.grades) ? value.grades : {};
+  const grades = fallback.grades;
+  for (const grade of ["S", "A", "B", "C", "F"] as const) {
+    grades[grade] = sanitizeNonNegativeInteger(rawGrades[grade]);
+  }
+  return {
+    rounds: sanitizeNonNegativeInteger(value.rounds),
+    grades: { ...grades },
+    bestStreak: sanitizeNonNegativeInteger(value.bestStreak),
+  };
+}
+
 function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
   const player = sanitizePlayer(raw.player);
-  if (!player) {
-    return createInitialRunState();
-  }
+  const normalizedPlayer = player ?? createInitialPlayer();
 
   const isFirstTime =
     typeof raw.isFirstTime === "boolean" ? raw.isFirstTime : true;
@@ -440,7 +614,7 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
       typeof raw.hasRecordedRunScorecard === "boolean"
         ? raw.hasRecordedRunScorecard
         : false,
-    player,
+    player: normalizedPlayer,
     currentWeek:
       typeof raw.currentWeek === "number" && Number.isFinite(raw.currentWeek)
         ? raw.currentWeek
@@ -492,6 +666,15 @@ function sanitizeRunState(raw: Record<string, unknown>): CareerRunState {
       const sanitized = sanitizeStringArray(raw.pendingPerkDraft);
       return sanitized.length > 0 ? sanitized : null;
     })(),
+    backgroundId:
+      typeof raw.backgroundId === "string" ? raw.backgroundId : "",
+    activeModifiers: sanitizeStringArray(raw.activeModifiers),
+    focusStreak: sanitizeNonNegativeInteger(raw.focusStreak),
+    minigameStats: sanitizeMinigameStats(raw.minigameStats),
+    runLog: sanitizeRunLog(raw.runLog),
+    scheduledEvents: sanitizeScheduledEvents(raw.scheduledEvents),
+    timedUpkeeps: sanitizeTimedUpkeeps(raw.timedUpkeeps),
+    stats: sanitizeRunStats(raw.stats),
   };
 }
 
@@ -527,6 +710,14 @@ export function extractPersistedState(
     weeklyExpenses: state.weeklyExpenses,
     randomEvents: state.randomEvents,
     pendingPerkDraft: state.pendingPerkDraft,
+    backgroundId: state.backgroundId,
+    activeModifiers: state.activeModifiers,
+    focusStreak: state.focusStreak,
+    minigameStats: state.minigameStats,
+    runLog: state.runLog,
+    scheduledEvents: state.scheduledEvents,
+    timedUpkeeps: state.timedUpkeeps,
+    stats: state.stats,
 
     // Cross-run Meta state
     careerHistory: state.careerHistory,
@@ -534,6 +725,13 @@ export function extractPersistedState(
     language: state.language,
     theme: state.theme,
     hasReadStorageWarning: state.hasReadStorageWarning,
+    settings: state.settings,
+    onboarding: state.onboarding,
+    achievements: state.achievements,
+    unlockedBackgrounds: state.unlockedBackgrounds,
+    unlockedModifiers: state.unlockedModifiers,
+    unlockedMinigameVariants: state.unlockedMinigameVariants,
+    minigameBests: state.minigameBests,
   };
 }
 
@@ -550,7 +748,7 @@ export function migratePersistedState(
   if (
     typeof persistedVersion !== "number" ||
     Number.isNaN(persistedVersion) ||
-    persistedVersion < PERSISTENCE_VERSION
+    persistedVersion < 1
   ) {
     return {
       ...createInitialRunState(),

@@ -13,6 +13,18 @@ export interface MetaSlice {
   setLanguage: (language: SupportedLanguage) => void;
   setTheme: (themeId: ThemeId) => void;
   unlockAllThemes: () => void;
+  setSfxVolume: (value: number) => void;
+  setMusicVolume: (value: number) => void;
+  setMasterMuted: (muted: boolean) => void;
+  setHaptics: (enabled: boolean) => void;
+  setReduceMotion: (enabled: boolean) => void;
+  setMinigamesEnabled: (enabled: boolean) => void;
+  setMinigameExtendedTime: (enabled: boolean) => void;
+  setMinigameTapAssist: (enabled: boolean) => void;
+}
+
+function sanitizeVolume(value: number): number {
+  return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 70;
 }
 
 export const createMetaSlice: GameSliceCreator<
@@ -34,4 +46,36 @@ export const createMetaSlice: GameSliceCreator<
     }),
 
   unlockAllThemes: () => set({ unlockedThemes: [...ALL_THEME_IDS] }),
+  setSfxVolume: (value) =>
+    set((state) => ({
+      settings: { ...state.settings, sfxVolume: sanitizeVolume(value) },
+    })),
+  setMusicVolume: (value) =>
+    set((state) => ({
+      settings: { ...state.settings, musicVolume: sanitizeVolume(value) },
+    })),
+  setMasterMuted: (muted) =>
+    set((state) => ({
+      settings: { ...state.settings, masterMuted: muted },
+    })),
+  setHaptics: (enabled) =>
+    set((state) => ({
+      settings: { ...state.settings, haptics: enabled },
+    })),
+  setReduceMotion: (enabled) =>
+    set((state) => ({
+      settings: { ...state.settings, reduceMotion: enabled },
+    })),
+  setMinigamesEnabled: (enabled) =>
+    set((state) => ({
+      settings: { ...state.settings, minigamesEnabled: enabled },
+    })),
+  setMinigameExtendedTime: (enabled) =>
+    set((state) => ({
+      settings: { ...state.settings, minigameExtendedTime: enabled },
+    })),
+  setMinigameTapAssist: (enabled) =>
+    set((state) => ({
+      settings: { ...state.settings, minigameTapAssist: enabled },
+    })),
 });
