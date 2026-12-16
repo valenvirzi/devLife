@@ -55,7 +55,9 @@ export type FeedbackEvent =
         | "spotBug"
         | "wrongTap"
         | "match"
-        | "mismatch";
+        | "mismatch"
+        | "deployTap"
+        | "deployShip";
     }
   | { type: "weekAdvanced"; week: number }
   | { type: "skillGained"; skill: string; amount: number }

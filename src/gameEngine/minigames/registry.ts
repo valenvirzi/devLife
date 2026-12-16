@@ -13,6 +13,10 @@ import {
   KEYWORD_GUESS_DURATION_MS,
   KEYWORD_GUESS_PAYOFF_MULTIPLIER,
 } from "../../components/minigames/keywordGuess/score";
+import {
+  deployMashDurationFor,
+  getDeployMashParams,
+} from "../../components/minigames/deployMash/score";
 
 /**
  * The minigame registry. Adding a minigame is one definition here plus one
@@ -127,6 +131,24 @@ export const KEYWORD_GUESS: MinigameDefinition = {
   payoffMultiplier: KEYWORD_GUESS_PAYOFF_MULTIPLIER,
 };
 
+/** Deploy Mash (Job Task pool): mash Deploy to push a draining bar; supports Tap assist. */
+export const DEPLOY_MASH: MinigameDefinition = {
+  id: "deployMash",
+  titleKey: "minigames:deployMash.title",
+  rulesKey: "minigames:deployMash.rules",
+  pools: ["jobTask"],
+  durationFor: deployMashDurationFor,
+  difficultyParams: (difficulty) => {
+    const p = getDeployMashParams(difficulty);
+    return {
+      difficulty: p.difficulty,
+      target: p.target,
+      drainPerSecond: p.drainPerSecond,
+    };
+  },
+  assist: "tapAssist",
+};
+
 export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   DEBUG_TAP,
   BUG_SQUASH,
@@ -134,4 +156,5 @@ export const MINIGAME_DEFINITIONS: readonly MinigameDefinition[] = [
   SPOT_THE_BUG,
   COMMIT_MATCH,
   KEYWORD_GUESS,
+  DEPLOY_MASH,
 ];
