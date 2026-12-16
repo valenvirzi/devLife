@@ -19,4 +19,9 @@ One line per event, newest last: `YYYY-MM-DD HH:MM · #issue · branch · PR · 
 2026-12-15 22:26 · #21 · issue/21-skill-growth-from-doing · #67 · merged · Wave 3 C1 merged (wired skillGained to F5 bus); main tests (495+7 todo)+build green
 2026-12-15 22:27 · #19 · issue/19-motion-foundation · — · dispatched · Wave 4 F4 via GitHub Copilot
 2026-12-15 22:27 · #22 · issue/22-work-sessions-crunch · — · dispatched · Wave 4 C2 via GitHub Copilot
+2026-12-15 22:38 · #19 · issue/19-motion-foundation · #69 · merged · Wave 4 F4 merged; motion tokens + primitives
+2026-12-15 22:38 · #22 · issue/22-work-sessions-crunch · #68 · merged · Wave 4 C2 merged; main tests (500+7 todo)+build green
+2026-12-15 22:38 · sim · main · — · checkpoint · Post-Wave-4 sim (498 runs): lead 78.9%/57w, fin 42.8%/115w, poly 36.8%/110w; no regressions (C3/C4 rebalance next)
+2026-12-15 22:38 · #28 · issue/28-notification-system · — · dispatched · Wave 5 J1 via GitHub Copilot
+2026-12-15 22:38 · #23 · issue/23-early-game-economy-rebalance · — · dispatched · Wave 5 C3 via GitHub Copilot
 
