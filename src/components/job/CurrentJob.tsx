@@ -122,7 +122,7 @@ const CurrentJob = () => {
           {currentJob.statImpact.learningSkills ? (
             <span className="text-xp flex items-center gap-1 font-semibold">
               <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-              +{currentJob.statImpact.learningSkills}% {t("stats.xpBonus")}
+              +{Number(currentJob.statImpact.learningSkills.toFixed(2))}% {t("stats.xpBonus")}
             </span>
           ) : null}
 

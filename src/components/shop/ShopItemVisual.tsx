@@ -10,13 +10,16 @@ import {
   Coffee,
   Footprints,
   Home,
+  Maximize2,
   Package,
   Palmtree,
   Users,
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { ShopItem } from "../../gameEngine/interfaces/Item";
+import Modal from "../modals/Modal";
 
 const ITEM_FALLBACK_ICONS: Record<string, LucideIcon> = {
   "lifestyle-housing-1-shared-room": Home,
@@ -51,6 +54,16 @@ const CATEGORY_ICON_COLORS: Record<ShopItem["category"], string> = {
   consumable: "text-warning bg-warning/15",
 };
 
+const CATEGORY_SPOTLIGHT_COLOR: Record<ShopItem["category"], string> = {
+  energy: "var(--color-energy-stat)",
+  focus: "var(--color-focus-stat)",
+  programming: "var(--color-xp)",
+  soft: "var(--color-accent)",
+  learning: "var(--color-primary)",
+  lifestyle: "var(--color-success)",
+  consumable: "var(--color-warning)",
+};
+
 function normalizeItemImgSrc(imgSrc: string): string {
   const trimmed = imgSrc.trim();
   if (!trimmed) return "";
@@ -76,25 +89,36 @@ function getShopItemFallbackIcon(item: ShopItem): LucideIcon {
 interface ShopItemVisualProps {
   item: ShopItem;
   alt: string;
+  description?: string;
   size?: "card" | "compact";
+  expandable?: boolean;
 }
 
 const ShopItemVisual = ({
   item,
   alt,
+  description,
   size = "card",
+  expandable = false,
 }: ShopItemVisualProps) => {
+  const { t } = useTranslation();
   const normalizedSrc = normalizeItemImgSrc(item.imgSrc);
   const [imgStatus, setImgStatus] = useState<"loading" | "loaded" | "error">(
     normalizedSrc ? "loading" : "error",
   );
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   useEffect(() => {
     setImgStatus(normalizedSrc ? "loading" : "error");
+    setIsLightboxOpen(false);
   }, [normalizedSrc]);
 
   const FallbackIcon = getShopItemFallbackIcon(item);
   const colorClasses = CATEGORY_ICON_COLORS[item.category];
+  const spotlightColor = CATEGORY_SPOTLIGHT_COLOR[item.category];
+  const spotlightStyle = {
+    backgroundImage: `radial-gradient(circle at 50% 45%, color-mix(in srgb, ${spotlightColor} 22%, transparent), transparent 74%)`,
+  };
 
   if (size === "compact") {
     return (
@@ -123,8 +147,9 @@ const ShopItemVisual = ({
     );
   }
 
-  return (
-    <div className="ui-surface relative flex h-28 w-full items-center justify-center overflow-hidden p-2">
+  const canExpand = expandable && imgStatus === "loaded";
+  const stageContent = (
+    <>
       {imgStatus !== "loaded" && (
         <div
           className={`flex h-16 w-16 items-center justify-center rounded-xl ${colorClasses}`}
@@ -140,12 +165,68 @@ const ShopItemVisual = ({
           onError={() => setImgStatus("error")}
           className={
             imgStatus === "loaded"
-              ? "max-h-full max-w-full object-contain"
+              ? `max-h-full max-w-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.28)] transition-transform duration-200 ${
+                  canExpand ? "group-hover:scale-105 group-focus-visible:scale-105" : ""
+                }`
               : "pointer-events-none absolute h-1 w-1 opacity-0"
           }
         />
       )}
-    </div>
+      {canExpand && (
+        <span
+          aria-hidden="true"
+          className="bg-background/75 border-border/70 text-text-muted group-hover:text-text group-hover:border-accent/60 absolute right-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-md border backdrop-blur-xs transition-colors"
+        >
+          <Maximize2 className="h-3.5 w-3.5" />
+        </span>
+      )}
+    </>
+  );
+
+  return (
+    <>
+      {canExpand ? (
+        <button
+          type="button"
+          onClick={() => setIsLightboxOpen(true)}
+          aria-label={t("shop:shop.expandArtworkAria", { name: alt })}
+          style={spotlightStyle}
+          className="ui-surface group hover:border-accent/60 focus-visible:ring-accent relative flex h-36 w-full cursor-zoom-in items-center justify-center overflow-hidden p-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+          {stageContent}
+        </button>
+      ) : (
+        <div
+          style={spotlightStyle}
+          className="ui-surface relative flex h-36 w-full items-center justify-center overflow-hidden p-2.5"
+        >
+          {stageContent}
+        </div>
+      )}
+
+      {isLightboxOpen && normalizedSrc && (
+        <Modal
+          isOpen={isLightboxOpen}
+          onClose={() => setIsLightboxOpen(false)}
+          title={alt}
+          description={description}
+          size="md"
+        >
+          <div
+            style={{
+              backgroundImage: `radial-gradient(circle at 50% 45%, color-mix(in srgb, ${spotlightColor} 26%, transparent), transparent 72%)`,
+            }}
+            className="ui-surface flex items-center justify-center overflow-hidden p-6"
+          >
+            <img
+              src={normalizedSrc}
+              alt={alt}
+              className="max-h-[55vh] w-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]"
+            />
+          </div>
+        </Modal>
+      )}
+    </>
   );
 };
 

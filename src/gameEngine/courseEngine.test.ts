@@ -123,10 +123,10 @@ describe("v1.0 course catalog, Final Project generation, and Lead career track a
       expect(project.description.length).toBeGreaterThan(0);
       const projectIndex = Math.min(Math.floor(course.difficulty - 1), 4);
       expect(project.titleKey).toBe(
-        `courses:finalProjects.${course.category}.${course.tech}.${projectIndex}.title`,
+        `courses:courses.finalProjects.${course.category}.${course.tech}.${projectIndex}.title`,
       );
       expect(project.descriptionKey).toBe(
-        `courses:finalProjects.${course.category}.${course.tech}.${projectIndex}.description`,
+        `courses:courses.finalProjects.${course.category}.${course.tech}.${projectIndex}.description`,
       );
       expect(project.currentProgress).toBe(0);
       expect(project.requiredProgress).toBe(175 * course.difficulty);

@@ -324,7 +324,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
               >
                 <TrendingUp className="h-3 w-3" aria-hidden="true" />
                 {comparison.xpBonusDelta > 0 ? "+" : "-"}
-                {Math.abs(comparison.xpBonusDelta)}% XP
+                {Number(Math.abs(comparison.xpBonusDelta).toFixed(2))}% XP
               </span>
             )}
           </div>
@@ -444,7 +444,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
               {job.statImpact.learningSkills ? (
                 <div className="text-xp flex items-center gap-1.5 text-sm font-semibold">
                   <TrendingUp className="h-4 w-4" aria-hidden="true" />+
-                  {job.statImpact.learningSkills}%
+                  {Number(job.statImpact.learningSkills.toFixed(2))}%
                 </div>
               ) : (
                 <span className="text-text-muted italic">

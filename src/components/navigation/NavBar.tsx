@@ -29,8 +29,8 @@ const NAV_ITEMS = [
   { to: "/shop", label: "shop", icon: ShoppingCart },
 ];
 
-/** A half turn per advance, so the icon reads as a spin each week. */
-const SPIN_DEGREES = 180;
+/** A full turn per advance, so the icon spins and always ends pointing forward. */
+const SPIN_DEGREES = 360;
 const SPIN_SECONDS = 0.15;
 const EASE_OUT = [0.2, 0.8, 0.2, 1] as const;
 /** The active pill glides to its new tab in this long (reduced motion: no glide). */

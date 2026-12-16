@@ -213,8 +213,11 @@ export function calculateStatImpact(
     ),
     energy: Math.round(energyImpact),
     learningSkills:
-      (template.baseStatImpact.learningSkills || 0) +
-      company.learningSkillsBonus,
+      Math.round(
+        ((template.baseStatImpact.learningSkills || 0) +
+          company.learningSkillsBonus) *
+          100,
+      ) / 100,
     softSkills: roundDownTo2(
       (template.baseStatImpact.softSkills || 0) * company.statImpactModifier,
     ),

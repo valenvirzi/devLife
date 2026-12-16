@@ -39,11 +39,17 @@ export function compareJobOffer(
     focusStressDelta: offer.statImpact.focus - currentJob.statImpact.focus,
     energyCostDelta: offer.statImpact.energy - currentJob.statImpact.energy,
     xpBonusDelta:
-      (offer.statImpact.learningSkills ?? 0) -
-      (currentJob.statImpact.learningSkills ?? 0),
+      Math.round(
+        ((offer.statImpact.learningSkills ?? 0) -
+          (currentJob.statImpact.learningSkills ?? 0)) *
+          100,
+      ) / 100,
     softSkillsDelta:
-      (offer.statImpact.softSkills ?? 0) -
-      (currentJob.statImpact.softSkills ?? 0),
+      Math.round(
+        ((offer.statImpact.softSkills ?? 0) -
+          (currentJob.statImpact.softSkills ?? 0)) *
+          100,
+      ) / 100,
   };
 }
 

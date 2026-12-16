@@ -81,6 +81,21 @@ describe("compareJobOffer", () => {
       softSkillsDelta: 0,
     });
   });
+
+  it("rounds decimal xpBonus and softSkills deltas to avoid floating-point artifacts", () => {
+    const current = makeJob({
+      id: "current",
+      statImpact: { focus: 5, energy: 5, learningSkills: 4.8, softSkills: 0.1 },
+    });
+    const offer = makeJob({
+      id: "offer",
+      statImpact: { focus: 5, energy: 5, learningSkills: 7.2, softSkills: 0.3 },
+    });
+
+    const result = compareJobOffer(offer, current);
+    expect(result?.xpBonusDelta).toBe(2.4);
+    expect(result?.softSkillsDelta).toBe(0.2);
+  });
 });
 
 describe("resolveCourseTrackForGap", () => {

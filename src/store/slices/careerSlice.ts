@@ -34,6 +34,7 @@ import {
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
+import i18n from "../../i18n/config";
 
 /** Career & job actions: job market, job tasks, promotions and conversion offers. */
 export interface CareerSlice {
@@ -99,12 +100,22 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
     const { patch, newlyUnlocked } = toAchievementPatch(checked.state);
     set(patch);
     notifyAchievementUnlocks(newlyUnlocked);
-    const acceptedJob = get().availableJobs.find((job) => job.id === jobId);
+    const acceptedJob = result.job;
+    const translatedTitle = acceptedJob.titleKey
+      ? i18n.t(acceptedJob.titleKey, {
+          ...acceptedJob.titleParams,
+          defaultValue: acceptedJob.title,
+        })
+      : acceptedJob.title;
+    const translatedSeniority = i18n.t(
+      `jobs:templates.levels.${acceptedJob.seniorityLevel}`,
+      { defaultValue: acceptedJob.seniorityLevel },
+    );
     emitFeedback([{
       type: "hired",
-      company: acceptedJob?.company ?? "",
-      seniority: acceptedJob?.seniorityLevel ?? "",
-      title: acceptedJob?.title ?? "",
+      company: acceptedJob.company,
+      seniority: translatedSeniority,
+      title: translatedTitle,
     }]);
     return { success: true };
   },
@@ -116,7 +127,7 @@ export const createCareerSlice: GameSliceCreator<CareerSlice> = (set, get) => ({
       return { success: false, error: result.error };
     }
     set({ availableJobs: result.state.availableJobs });
-    emitFeedback([{ type: "jobDeclined", company: get().availableJobs.find((job) => job.id === jobId)?.company ?? "" }]);
+    emitFeedback([{ type: "jobDeclined", company: result.job.company }]);
     return { success: true };
   },
 

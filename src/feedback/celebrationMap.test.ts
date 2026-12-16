@@ -58,7 +58,12 @@ describe("feedbackToReveal", () => {
       { type: "achievementUnlocked", achievementId: "ticketMachine" },
       deps,
     );
-    expect(reveal).toMatchObject({ icon: "achievement" });
+    expect(reveal).toMatchObject({
+      icon: "achievement",
+      title: "Achievement unlocked: Ticket Machine",
+    });
+    expect(reveal?.details[0]).toBe("Complete 10 Job Tasks.");
+    expect(reveal?.details[1]).toContain("Reward:");
     expect(reveal?.actions).toHaveLength(2);
     reveal?.actions[0].onClick();
     expect(deps.equipTheme).toHaveBeenCalledWith("crt-terminal");
@@ -66,9 +71,11 @@ describe("feedbackToReveal", () => {
 
   it("reveals a reward-less achievement with a single Continue action", () => {
     const reveal = feedbackToReveal(
-      { type: "achievementUnlocked", achievementId: "closeCall" },
+      { type: "achievementUnlocked", achievementId: "firstPaycheck" },
       actions(),
     );
+    expect(reveal?.title).toBe("Achievement unlocked: First Paycheck");
+    expect(reveal?.details).toEqual(["Accept your first paid job."]);
     expect(reveal?.actions).toHaveLength(1);
     expect(
       feedbackToReveal({ type: "achievementUnlocked", achievementId: "nope" }, actions()),

@@ -206,7 +206,12 @@ const ShopItemCard = ({ item }: { item: ShopItem }) => {
           )}
         </div>
 
-        <ShopItemVisual item={item} alt={itemName} />
+        <ShopItemVisual
+          item={item}
+          alt={itemName}
+          description={itemDescription}
+          expandable
+        />
 
         <div className="flex flex-col gap-1">
           <h4 className="text-sm leading-snug font-bold">{itemName}</h4>

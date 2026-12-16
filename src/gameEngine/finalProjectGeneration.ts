@@ -7,7 +7,7 @@ export function generateFinalProject(currentCourse: Course): FinalProject {
     4,
   );
   const titleKey =
-    "courses:finalProjects." +
+    "courses:courses.finalProjects." +
     currentCourse.category +
     "." +
     currentCourse.tech +
@@ -15,7 +15,7 @@ export function generateFinalProject(currentCourse: Course): FinalProject {
     projectIndex +
     ".title";
   const descriptionKey =
-    "courses:finalProjects." +
+    "courses:courses.finalProjects." +
     currentCourse.category +
     "." +
     currentCourse.tech +

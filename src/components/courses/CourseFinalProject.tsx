@@ -106,16 +106,28 @@ const CourseFinalProject = () => {
         <div>
           <h3 className="font-semibold">
             {currentCourseFinalProject?.titleKey
-              ? t(currentCourseFinalProject.titleKey, {
-                  defaultValue: currentCourseFinalProject.title,
-                })
+              ? t(
+                  currentCourseFinalProject.titleKey.replace(
+                    /^courses:finalProjects\./,
+                    "courses:courses.finalProjects.",
+                  ),
+                  {
+                    defaultValue: currentCourseFinalProject.title,
+                  },
+                )
               : currentCourseFinalProject?.title}
           </h3>
           <p className="text-text-muted text-xs">
             {currentCourseFinalProject?.descriptionKey
-              ? t(currentCourseFinalProject.descriptionKey, {
-                  defaultValue: currentCourseFinalProject.description,
-                })
+              ? t(
+                  currentCourseFinalProject.descriptionKey.replace(
+                    /^courses:finalProjects\./,
+                    "courses:courses.finalProjects.",
+                  ),
+                  {
+                    defaultValue: currentCourseFinalProject.description,
+                  },
+                )
               : currentCourseFinalProject?.description}
           </p>
         </div>

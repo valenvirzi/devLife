@@ -100,14 +100,14 @@ export function feedbackToReveal(
       const def = getAchievementDefinition(event.achievementId);
       if (!def) return null;
       const details = [
-        i18n.t(`achievements:items.${def.id}.description`),
+        i18n.t(`achievements:achievements.items.${def.id}.description`),
         ...(def.reward ? [describeReward(def.reward)] : []),
       ];
       const themeReward = def.reward?.kind === "theme" ? def.reward.id : null;
       return {
         icon: "achievement",
-        title: i18n.t("achievements:reveal.title", {
-          name: i18n.t(`achievements:items.${def.id}.name`),
+        title: i18n.t("achievements:achievements.reveal.title", {
+          name: i18n.t(`achievements:achievements.items.${def.id}.name`),
         }),
         details,
         confetti: def.tier !== "bronze",
@@ -137,10 +137,10 @@ export function describeReward(reward: AchievementReward): string {
   const name =
     reward.kind === "theme"
       ? i18n.t(THEMES[reward.id].nameKey, { defaultValue: THEMES[reward.id].name })
-      : i18n.t(`achievements:rewardNames.${reward.id}`, {
+      : i18n.t(`achievements:achievements.rewardNames.${reward.id}`, {
           defaultValue: reward.id,
         });
-  return i18n.t(`achievements:rewards.${reward.kind}`, { name });
+  return i18n.t(`achievements:achievements.rewards.${reward.kind}`, { name });
 }
 
 /** Banner bursts for moments in the Tier 2 band. */

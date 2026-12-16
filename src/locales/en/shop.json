@@ -83,7 +83,8 @@
     "resaleRateHint": "50% resale value",
     "downgradeFocusWarning": "Returns to free baseline and applies a one-time -{{focusPenalty}} Focus hit.",
     "previewLostStatsTitle": "Stats lost",
-    "sellUndoHint": "Changed your mind? You can undo the sale from the notification for 5 seconds."
+    "sellUndoHint": "Changed your mind? You can undo the sale from the notification for 5 seconds.",
+    "expandArtworkAria": "Expand {{name}} artwork"
   },
   "items": {
     "lifestyle-housing-1-shared-room": {

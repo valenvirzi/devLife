@@ -37,6 +37,8 @@ export interface Notification extends NotificationInput {
   expiresAt: number;
   durationMs: number;
   pausedAt?: number;
+  /** True while the user is hovering, pressing, or focusing this pill. */
+  userPaused?: boolean;
 }
 
 interface NotificationState {
@@ -86,6 +88,43 @@ function matchesForDedupe(
   return notification.title === input.title;
 }
 
+function syncNotificationPause(
+  notification: Notification,
+  isOccluded: boolean,
+  now: number,
+): Notification {
+  if (notification.durationMs === Number.POSITIVE_INFINITY) {
+    return notification;
+  }
+  const shouldPause = Boolean(notification.userPaused) || isOccluded;
+  if (shouldPause && notification.pausedAt === undefined) {
+    return { ...notification, pausedAt: now };
+  }
+  if (!shouldPause && notification.pausedAt !== undefined) {
+    return {
+      ...notification,
+      expiresAt: notification.expiresAt + (now - notification.pausedAt),
+      pausedAt: undefined,
+    };
+  }
+  return notification;
+}
+
+/**
+ * When the deck is collapsed, only the front (newest) notification is readable;
+ * notifications behind it stay paused until they reach the front or the deck expands.
+ */
+function syncDeckTimers(
+  notifications: Notification[],
+  expanded: boolean,
+  now: number,
+): Notification[] {
+  const lastIndex = notifications.length - 1;
+  return notifications.map((notification, index) =>
+    syncNotificationPause(notification, !expanded && index < lastIndex, now),
+  );
+}
+
 export const useNotificationStore = create<NotificationState>()((set) => ({
   notifications: [],
   expanded: false,
@@ -103,69 +142,94 @@ export const useNotificationStore = create<NotificationState>()((set) => ({
       if (duplicate) {
         const durationMs =
           input.durationMs ?? NOTIFICATION_DURATIONS[input.variant];
+        const updated = state.notifications.map((notification) =>
+          notification.id === duplicate.id
+            ? {
+                ...notification,
+                ...input,
+                count: notification.count + 1,
+                createdAt: now,
+                durationMs,
+                expiresAt: now + durationMs,
+                pausedAt: undefined,
+              }
+            : notification,
+        );
         return {
-          notifications: state.notifications.map((notification) =>
-            notification.id === duplicate.id
-              ? {
-                  ...notification,
-                  ...input,
-                  count: notification.count + 1,
-                  createdAt: now,
-                  durationMs,
-                  expiresAt: now + durationMs,
-                }
-              : notification,
-          ),
+          notifications: syncDeckTimers(updated, state.expanded, now),
         };
       }
 
       const durationMs =
         input.durationMs ?? NOTIFICATION_DURATIONS[input.variant];
+      const next: Notification[] = [
+        ...state.notifications,
+        {
+          ...input,
+          id: crypto.randomUUID(),
+          count: 1,
+          createdAt: now,
+          durationMs,
+          expiresAt: now + durationMs,
+        },
+      ];
       return {
-        notifications: [
-          ...state.notifications,
-          {
-            ...input,
-            id: crypto.randomUUID(),
-            count: 1,
-            createdAt: now,
-            durationMs,
-            expiresAt: now + durationMs,
-          },
-        ],
+        notifications: syncDeckTimers(next, state.expanded, now),
       };
     }),
   removeNotification: (id) =>
-    set((state) => ({
-      notifications: state.notifications.filter(
+    set((state) => {
+      const now = Date.now();
+      const remaining = state.notifications.filter(
         (notification) => notification.id !== id,
-      ),
-    })),
+      );
+      const expanded = remaining.length > 1 ? state.expanded : false;
+      return {
+        expanded,
+        notifications: syncDeckTimers(remaining, expanded, now),
+      };
+    }),
   pauseNotification: (id) =>
-    set((state) => ({
-      notifications: state.notifications.map((notification) =>
-        notification.id === id &&
-        notification.durationMs !== Number.POSITIVE_INFINITY &&
-        notification.pausedAt === undefined
-          ? { ...notification, pausedAt: Date.now() }
-          : notification,
-      ),
-    })),
+    set((state) => {
+      const now = Date.now();
+      const lastIndex = state.notifications.length - 1;
+      return {
+        notifications: state.notifications.map((notification, index) => {
+          if (notification.id !== id) return notification;
+          const isOccluded = !state.expanded && index < lastIndex;
+          return syncNotificationPause(
+            { ...notification, userPaused: true },
+            isOccluded,
+            now,
+          );
+        }),
+      };
+    }),
   resumeNotification: (id) =>
-    set((state) => ({
-      notifications: state.notifications.map((notification) =>
-        notification.id === id && notification.pausedAt !== undefined
-          ? {
-              ...notification,
-              expiresAt:
-                notification.expiresAt + (Date.now() - notification.pausedAt),
-              pausedAt: undefined,
-            }
-          : notification,
-      ),
-    })),
+    set((state) => {
+      const now = Date.now();
+      const lastIndex = state.notifications.length - 1;
+      return {
+        notifications: state.notifications.map((notification, index) => {
+          if (notification.id !== id) return notification;
+          const isOccluded = !state.expanded && index < lastIndex;
+          return syncNotificationPause(
+            { ...notification, userPaused: false },
+            isOccluded,
+            now,
+          );
+        }),
+      };
+    }),
   toggleExpanded: () =>
-    set((state) => ({ expanded: !state.expanded })),
+    set((state) => {
+      const now = Date.now();
+      const expanded = !state.expanded;
+      return {
+        expanded,
+        notifications: syncDeckTimers(state.notifications, expanded, now),
+      };
+    }),
   pruneExpired: (now = Date.now()) =>
     set((state) => {
       const remaining = state.notifications.filter(
@@ -173,9 +237,14 @@ export const useNotificationStore = create<NotificationState>()((set) => ({
           notification.pausedAt !== undefined ||
           notification.expiresAt > now,
       );
-      return remaining.length === state.notifications.length
-        ? state
-        : { notifications: remaining };
+      if (remaining.length === state.notifications.length) {
+        return state;
+      }
+      const expanded = remaining.length > 1 ? state.expanded : false;
+      return {
+        expanded,
+        notifications: syncDeckTimers(remaining, expanded, now),
+      };
     }),
 }));
 

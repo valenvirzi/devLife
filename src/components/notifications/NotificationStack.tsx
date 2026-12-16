@@ -102,6 +102,24 @@ function NotificationPill({
   const paused = notification.pausedAt !== undefined;
   const hasCountdown = Number.isFinite(notification.durationMs);
   const isReward = notification.variant === "reward";
+  // Snapshot how much of the countdown already elapsed before this pill mounted
+  // (e.g. if it was partially shown, then covered by a newer notification).
+  const [countdownSeed, setCountdownSeed] = useState(() => ({
+    createdAt: notification.createdAt,
+    elapsedMs: hasCountdown
+      ? Math.max(
+          0,
+          notification.durationMs -
+            Math.max(
+              0,
+              notification.expiresAt - (notification.pausedAt ?? Date.now()),
+            ),
+        )
+      : 0,
+  }));
+  if (countdownSeed.createdAt !== notification.createdAt) {
+    setCountdownSeed({ createdAt: notification.createdAt, elapsedMs: 0 });
+  }
 
   const dismiss = () => removeNotification(notification.id);
 
@@ -194,6 +212,7 @@ function NotificationPill({
           style={{
             backgroundColor: color,
             animationDuration: `${notification.durationMs}ms`,
+            animationDelay: `-${countdownSeed.elapsedMs}ms`,
             animationPlayState: paused ? "paused" : "running",
           }}
         />
