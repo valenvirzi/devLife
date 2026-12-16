@@ -38,6 +38,7 @@ Today one tap = one progress increment equal to a skill stat, so a task takes 8�
 - **Work Session**: one action. It spends the activity's Energy cost and adds `sessionProgress`. The balance pass sets the numbers so a Job Task takes **3–6 sessions** and a Final Project **3–8**, scaling with skill so a strong player needs fewer.
   - Job Task progress scales with `programmingSkills` and the job's track skill match.
   - Final Project progress scales with `learningSkills` and the course tech skill.
+  - New Job Tasks use 100 / 200 / 300 required progress for difficulty 1 / 2 / 3. New Final Projects keep `100 * difficulty` required progress. Existing in-progress saves keep their original progress and required-progress values; all session calculations read the stored values, so old work remains completable without a persistence migration.
 - **Crunch** (long-press or a secondary "Work ×N" control): runs as many sessions as Energy allows, up to completion, in one action. The result is shown as one summary ("4 sessions · +312 progress · −40⚡"). Crunch never runs a Focused Session.
 - **Focused Session**: an optional minigame round that costs the same Energy plus a little Focus, and adds bonus progress by grade. See [`03-minigames.md`](03-minigames.md).
 - All three go through the same engine entry points (`workOnJobTask`, `workOnCourseFinalProject`) and the `bonusProgress` seam (ADR-0001/0005). Crits from the Lucky Break perk apply per session.
