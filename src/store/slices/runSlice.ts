@@ -38,6 +38,7 @@ import {
   type GameSliceCreator,
 } from "./shared";
 import { emitFeedback } from "../../feedback/feedbackBus";
+import { IDLE_WEEK_PRESENTATION } from "../../week/weekPresentation";
 
 /** Run & week actions: the weekly loop, career lifecycle and perk drafts. */
 export interface RunSlice {
@@ -184,6 +185,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
       return {
         ...resetCareerRunState(state, options),
         lastWeekRecap: null,
+        weekPresentation: IDLE_WEEK_PRESENTATION,
         isPerkDraftModalOpen: false,
       };
     }),
@@ -195,6 +197,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     set((state) => ({
       ...startNewCareerTransition(state, options),
       lastWeekRecap: null,
+      weekPresentation: IDLE_WEEK_PRESENTATION,
       isPerkDraftModalOpen: false,
     })),
 
@@ -202,6 +205,7 @@ export const createRunSlice: GameSliceCreator<RunSlice & CareerRunState> = (
     set((state) => ({
       ...enterCareerSetupTransition(state),
       lastWeekRecap: null,
+      weekPresentation: IDLE_WEEK_PRESENTATION,
       isPerkDraftModalOpen: false,
     })),
 
