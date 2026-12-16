@@ -240,7 +240,7 @@ describe("fixed-term contracts and Conversion Offers", () => {
     expect(state.player.experience).toBe(13); // Preserved & incremented
     expect(state.pendingConversionOffer).not.toBeNull();
     expect(state.pendingConversionOffer?.offeredJob.seniorityLevel).toBe(
-      "Trainee",
+      "trainee",
     );
     expect(state.pendingConversionOffer?.offeredJob.company).toBe("EchoTech");
     expect(state.pendingConversionOffer?.offeredJob.duration).toBe(26);
@@ -261,7 +261,7 @@ describe("fixed-term contracts and Conversion Offers", () => {
     expect(accepted.ok).toBe(true);
     if (!accepted.ok) return;
     expect(accepted.state.pendingConversionOffer).toBeNull();
-    expect(accepted.state.currentJob?.seniorityLevel).toBe("Trainee");
+    expect(accepted.state.currentJob?.seniorityLevel).toBe("trainee");
     expect(accepted.state.currentJob?.company).toBe("EchoTech");
     expect(accepted.state.currentJobTask).not.toBeNull();
     expect(accepted.state.player.currentJobTenure).toBe(0);
@@ -371,7 +371,7 @@ describe("evaluatePromotionReadiness and requestPromotion", () => {
 
     expect(denied.cooldownWeeks).toBe(PROMOTION_COOLDOWN_WEEKS);
     expect(denied.state.promotionCooldownWeeks).toBe(4);
-    expect(denied.state.currentJob?.seniorityLevel).toBe("Junior");
+    expect(denied.state.currentJob?.seniorityLevel).toBe("jr");
 
     const blockedRetry = requestPromotion(denied.state, () => 0);
     expect(blockedRetry.ok).toBe(false);
@@ -388,7 +388,7 @@ describe("evaluatePromotionReadiness and requestPromotion", () => {
     expect(approved.ok).toBe(true);
     if (!approved.ok || !approved.approved) return;
 
-    expect(approved.state.currentJob?.seniorityLevel).toBe("Mid-Level");
+    expect(approved.state.currentJob?.seniorityLevel).toBe("mid");
     expect(approved.state.currentJob?.company).toBe("Capital Trust Co.");
     // Base Mid salary at Capital Trust Co. (600 * 1.3 = 780); experience raise pushes it above 780!
     expect(approved.promotedJob.salary).toBeGreaterThan(780);
