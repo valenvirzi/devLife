@@ -7,6 +7,35 @@
     "step4": "Completa tareas para ganar experiencia",
     "step5": "Aprende nuevas habilidades a través de cursos",
     "step6": "Progresa en tu carrera profesional y gana más dinero",
+    "settings": {
+      "title": "Tutorial",
+      "description": "Marcas guía y consejos de una sola vez para jugadores nuevos.",
+      "skip": "Omitir tutorial",
+      "skipped": "El tutorial está omitido.",
+      "replay": "Repetir tutorial"
+    },
+    "coach": {
+      "skip": "Omitir tutorial",
+      "gotIt": "Entendido",
+      "next": "Vamos",
+      "welcome": "Bienvenido a DevLife. Sube la escalera hacia tu meta profesional, una semana a la vez. Primero, busca un trabajo.",
+      "searchJobs": "Abre Trabajos y busca ofertas.",
+      "searchJobsHere": "Toca Buscar para ver ofertas. Tienes unas pocas búsquedas por semana.",
+      "applyJob": "Elige una oferta y postúlate. El anillo de Probabilidad de contratación muestra tus chances.",
+      "workTask": "Trabaja en tu Tarea. Cada sesión gasta Energía y llena la barra de progreso antes de la fecha límite.",
+      "advanceWeek": "¿Listo por ahora? Avanza la semana para cobrar, recuperarte y ver el resumen.",
+      "focusDecompress": "Te queda poca Cognición. Descomprime para recuperarlo antes de que llegue a cero.",
+      "levelUp": "¡Subiste de nivel! Gasta tu mejora en una ventaja para hacerte más fuerte.",
+      "randomEvent": "De vez en cuando aparecen Eventos Aleatorios. Lee las opciones: cada una cuesta algo.",
+      "courses": "Los cursos enseñan las habilidades que pide tu próximo trabajo. Elige uno para empezar."
+    },
+    "hints": {
+      "burnout": "Aviso de Burnout: pasar demasiado tiempo con la Cognición en cero termina tu partida. Descomprime o descansa.",
+      "debt": "Estás en deuda. Si sigues sin dinero demasiadas semanas, la partida termina. Gana más o recorta gastos.",
+      "missedDeadline": "Perdiste una fecha límite. Tres faltas te cuestan el trabajo, así que termina las tareas a tiempo.",
+      "promotionReady": "Estás listo para un ascenso. Pídelo desde la pestaña Trabajos para obtener un aumento.",
+      "focusedSession": "Las Sesiones de Enfoque son un minijuego rápido: mejor nota, más progreso."
+    },
     "letsGo": "¡Vamos!"
   }
 }

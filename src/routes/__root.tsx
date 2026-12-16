@@ -16,6 +16,7 @@ import ConversionOfferModal from "../components/job/ConversionOfferModal";
 import RandomEventModal from "../components/events/RandomEventModal";
 import PerkDraftModal from "../components/perks/PerkDraftModal";
 import WeekRecapDisplay from "../components/week/WeekRecapDisplay";
+import CoachMarkLayer from "../components/onboarding/CoachMarkLayer";
 import { useGameStore } from "../store/useGameStore";
 
 export const Route = createRootRoute({
@@ -52,6 +53,7 @@ function RootComponent() {
           )}
           <FloaterLayer />
           <CelebrationLayer />
+          {runStatus !== "setup" && <CoachMarkLayer />}
           <NotificationStack />
           <RevealOverlay />
           {/* <TanStackRouterDevtools position="bottom-right" /> */}

@@ -7,6 +7,35 @@
     "step4": "Complete tasks to earn experience",
     "step5": "Learn new skills through courses",
     "step6": "Climb the career ladder and earn more money",
-    "letsGo": "Let's Go!"
+    "letsGo": "Let's Go!",
+    "settings": {
+      "title": "Tutorial",
+      "description": "Coach marks and one-time hints for new players.",
+      "skip": "Skip tutorial",
+      "skipped": "The tutorial is skipped.",
+      "replay": "Replay tutorial"
+    },
+    "coach": {
+      "skip": "Skip tour",
+      "gotIt": "Got it",
+      "next": "Let's go",
+      "welcome": "Welcome to DevLife. Climb the ladder toward your career goal, one week at a time. First, find a job.",
+      "searchJobs": "Open Jobs and search for offers.",
+      "searchJobsHere": "Tap Search to see job offers. You get a few searches per week.",
+      "applyJob": "Pick an offer and apply. The Hire Chance ring shows how likely you are to get it.",
+      "workTask": "Work your Job Task. Each session spends Energy and fills the progress bar before the deadline.",
+      "advanceWeek": "Done for now? Advance the week to get paid, recover and see the recap.",
+      "focusDecompress": "Focus is running low. Decompress to win it back before it hits zero.",
+      "levelUp": "Level up! Spend your upgrade on a perk to get stronger.",
+      "randomEvent": "Random Events pop up now and then. Read the choices: each one trades something.",
+      "courses": "Courses teach the skills your next job asks for. Pick one to start."
+    },
+    "hints": {
+      "burnout": "Burnout warning: Focus at zero for too long ends your run. Decompress or rest.",
+      "debt": "You are in debt. Stay broke for too many weeks and the run ends. Earn or cut costs.",
+      "missedDeadline": "You missed a deadline. Three strikes cost you the job, so finish tasks on time.",
+      "promotionReady": "You are ready for a promotion. Request it from the Jobs tab for a raise.",
+      "focusedSession": "Focused Sessions are a quick minigame: a better grade means more progress."
+    }
   }
 }

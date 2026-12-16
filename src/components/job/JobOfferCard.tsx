@@ -353,6 +353,7 @@ const JobOfferCard = ({ job }: { job: Job }) => {
           <Pressable
             type="button"
             disabled={isUnavailable}
+            data-tour="apply-job"
             onClick={handleApply}
             className={`flex w-full items-center justify-center gap-2 px-4 py-3 font-bold ${
               isUnavailable

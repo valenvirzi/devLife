@@ -60,12 +60,21 @@ Redesign: **"This Week" agenda first.**
 
 Sections: **Game** (language, minigames on/off, extended minigame time, fast-advance hint), **Look** (theme gallery with unlock hints, reduce motion), **Sound & haptics** (master, SFX, haptics, tap assist for Deploy Mash), **Data** (export save as a JSON file, import with validation through `persistence.ts`, reset run, clear all with a typed confirmation), **Help** (replay tutorial, storage warning text, version).
 
-## Onboarding [new]
+## Onboarding [live]
 
 Goal: a first-time player accepts a job, works a task, advances a week and understands Focus within ~3 minutes, with no wall of text.
 
 - **Coach marks:** state-driven, one at a time, pointing at the real UI with a spotlight cutout and one sentence of copy. Sequence: welcome + goal → search jobs → apply (explain Hire Chance) → work a task (sessions, Energy) → advance week (recap) → Focus & Decompress (first time Focus < 60) → first level-up → first Random Event → courses. Each step completes on the player *doing* the action, not on reading.
 - **Contextual hints** after the sequence, fired once per trigger: first Burnout warning, first debt, first missed deadline, first promotion readiness, first Focused Session.
+
+**As built (#48):** the pure 
+extOnboardingStep(state, onboarding) (src/gameEngine/onboarding.ts) picks what to show; CoachMarkLayer only places it. Progress lives in the v2 onboarding slot (completedSteps, dismissedHints, skipped), no version bump.
+- **Core steps** (welcome, search, apply, work a task, advance week) are strictly ordered. Each completes when the state shows the action done, except *welcome*, which takes a button. A run already underway skips *welcome*.
+- **Conditional steps** wait for a trigger and never block the others: Focus < 60 (Decompress), a pending upgrade (level-up), an event already seen (Random Event, explained after it is resolved), and Courses.
+- **Hints** fire once each after the core steps, ahead of the conditional steps: Burnout warning, debt, a missed deadline, promotion ready (evaluatePromotionReadiness, no cooldown), first Focused Session round.
+- **Never blocks:** the cutout ignores the pointer, and the layer hides behind every blocking modal (Random Event, recap warning, Scorecard, Conversion Offer, Perk Draft) and while the week sequence plays. It re-measures on resize, scroll and every 400 ms (route changes).
+- **Settings:** *Skip tutorial* and *Replay tutorial*. Every coach mark also has a *Skip tour* link.
+- Copy is in 	utorial.json (en + es).
 - Skip-all and Replay (Settings). Progress lives in meta state (`onboarding`, schema v2), so it is per-device, not per-run.
 - Copy goes in `locales/*/tutorial.json` (the file exists but is unused).
 
