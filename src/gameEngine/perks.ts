@@ -12,9 +12,15 @@ import type { Player } from "./interfaces/Player";
 import { clampStatValue } from "./playerStatsFunctions";
 
 export const PERK_DRAFT_SIZE = 3;
+export const PERK_DRAFT_REROLL_FOCUS_COST = 10;
+export const SIDE_HUSTLE_MIN_ENERGY = 25;
 export const MIN_WORK_ENERGY_COST = 5;
 export const MAX_CRIT_CHANCE = 0.6;
 export const MAX_JOB_EXPIRATION_REDUCTION = 0.2;
+export const MAX_UPKEEP_REDUCTION = 0.75;
+export const MAX_COURSE_DISCOUNT = 0.5;
+export const MIN_VITAL_MAX = 20;
+export const MIN_VITAL_RECOVERY = 1;
 
 export const PERK_RARITY_WEIGHTS: Readonly<Record<PerkRarity, number>> = {
   common: 70,
@@ -26,6 +32,7 @@ function makePerk(config: {
   bucket: PerkBucket;
   rarity: PerkRarity;
   maxStacks: number;
+  isTradeOff?: boolean;
   statModifiers?: PerkStatModifiers;
   effectModifiers?: PerkEffectModifiers;
 }): PerkDefinition {
@@ -38,7 +45,7 @@ function makePerk(config: {
 }
 
 export const PERKS_POOL: readonly PerkDefinition[] = [
-  // --- Bucket 1: Vitals & Growth (6) ---
+  // --- Bucket 1: Vitals & Growth (10) ---
   makePerk({
     id: "deep_reserves",
     bucket: "vitalsGrowth",
@@ -75,6 +82,23 @@ export const PERKS_POOL: readonly PerkDefinition[] = [
     statModifiers: { programmingSkills: 4, softSkills: 2 },
   }),
   makePerk({
+    id: "workaholic",
+    bucket: "vitalsGrowth",
+    rarity: "common",
+    maxStacks: 2,
+    isTradeOff: true,
+    statModifiers: { energyRecovery: 6 },
+    effectModifiers: { jobStressReduction: -4 },
+  }),
+  makePerk({
+    id: "tunnel_vision",
+    bucket: "vitalsGrowth",
+    rarity: "common",
+    maxStacks: 2,
+    isTradeOff: true,
+    statModifiers: { programmingSkills: 6, softSkills: -2 },
+  }),
+  makePerk({
     id: "polymath_mind",
     bucket: "vitalsGrowth",
     rarity: "rare",
@@ -82,8 +106,23 @@ export const PERKS_POOL: readonly PerkDefinition[] = [
     statModifiers: { learningSkills: 4 },
     effectModifiers: { xpGainBonusPercent: 0.15 },
   }),
+  makePerk({
+    id: "mentor",
+    bucket: "vitalsGrowth",
+    rarity: "rare",
+    maxStacks: 1,
+    statModifiers: { softSkills: 3 },
+    effectModifiers: { teamLeadTenureBonus: 1 },
+  }),
+  makePerk({
+    id: "deep_decompress",
+    bucket: "vitalsGrowth",
+    rarity: "rare",
+    maxStacks: 1,
+    effectModifiers: { decompressFocusBonus: 10 },
+  }),
 
-  // --- Bucket 2: Career Market (6) ---
+  // --- Bucket 2: Career Market (7) ---
   makePerk({
     id: "relentless_hunter",
     bucket: "careerMarket",
@@ -106,18 +145,24 @@ export const PERKS_POOL: readonly PerkDefinition[] = [
     statModifiers: { goodFitChance: 0.15 },
   }),
   makePerk({
-    id: "organized_tracker",
+    id: "pipeline_pro",
     bucket: "careerMarket",
     rarity: "common",
     maxStacks: 2,
-    statModifiers: { bookmarkedJobsLimit: 3 },
+    statModifiers: {
+      bookmarkedJobsLimit: 3,
+      jobExpirationReductionFactor: 0.1,
+    },
   }),
   makePerk({
-    id: "recruiter_rapport",
+    id: "referral_network",
     bucket: "careerMarket",
     rarity: "common",
     maxStacks: 2,
-    statModifiers: { jobExpirationReductionFactor: 0.1 },
+    effectModifiers: {
+      interviewOddsBonusPercent: 6,
+      salaryBoostPercent: 0.04,
+    },
   }),
   makePerk({
     id: "headhunter_magnet",
@@ -130,8 +175,16 @@ export const PERKS_POOL: readonly PerkDefinition[] = [
       goodFitChance: 0.15,
     },
   }),
+  makePerk({
+    id: "scholarship_grant",
+    bucket: "careerMarket",
+    rarity: "rare",
+    maxStacks: 1,
+    statModifiers: { learningSkills: 2 },
+    effectModifiers: { courseDiscountPercent: 0.25 },
+  }),
 
-  // --- Bucket 3: Luck & Efficiency (6) ---
+  // --- Bucket 3: Luck & Efficiency (9) ---
   makePerk({
     id: "lucky_break",
     bucket: "luckEfficiency",
@@ -157,6 +210,13 @@ export const PERKS_POOL: readonly PerkDefinition[] = [
     effectModifiers: { workEnergyCostReduction: 4 },
   }),
   makePerk({
+    id: "side_hustle",
+    bucket: "luckEfficiency",
+    rarity: "rare",
+    maxStacks: 2,
+    effectModifiers: { sideHustleBonusCash: 75 },
+  }),
+  makePerk({
     id: "stress_buffer",
     bucket: "luckEfficiency",
     rarity: "common",
@@ -177,6 +237,23 @@ export const PERKS_POOL: readonly PerkDefinition[] = [
     rarity: "common",
     maxStacks: 2,
     effectModifiers: { salaryBoostPercent: 0.08 },
+  }),
+  makePerk({
+    id: "frugal_living",
+    bucket: "luckEfficiency",
+    rarity: "common",
+    maxStacks: 2,
+    isTradeOff: true,
+    statModifiers: { focusRecovery: -2 },
+    effectModifiers: { upkeepReductionPercent: 0.25 },
+  }),
+  makePerk({
+    id: "crunch_habit",
+    bucket: "luckEfficiency",
+    rarity: "common",
+    maxStacks: 2,
+    isTradeOff: true,
+    statModifiers: { energyMax: 20, focusMax: -10 },
   }),
 ];
 
@@ -240,6 +317,11 @@ export function getAggregatedPerkEffects(
     workEnergyCostReduction: 0,
     jobStressReduction: 0,
     salaryBoostPercent: 0,
+    upkeepReductionPercent: 0,
+    sideHustleBonusCash: 0,
+    teamLeadTenureBonus: 0,
+    decompressFocusBonus: 0,
+    courseDiscountPercent: 0,
   };
 
   for (const perkId of player.acquiredPerks ?? []) {
@@ -268,6 +350,21 @@ export function getAggregatedPerkEffects(
     if (mods.salaryBoostPercent) {
       aggregated.salaryBoostPercent += mods.salaryBoostPercent;
     }
+    if (mods.upkeepReductionPercent) {
+      aggregated.upkeepReductionPercent += mods.upkeepReductionPercent;
+    }
+    if (mods.sideHustleBonusCash) {
+      aggregated.sideHustleBonusCash += mods.sideHustleBonusCash;
+    }
+    if (mods.teamLeadTenureBonus) {
+      aggregated.teamLeadTenureBonus += mods.teamLeadTenureBonus;
+    }
+    if (mods.decompressFocusBonus) {
+      aggregated.decompressFocusBonus += mods.decompressFocusBonus;
+    }
+    if (mods.courseDiscountPercent) {
+      aggregated.courseDiscountPercent += mods.courseDiscountPercent;
+    }
   }
 
   aggregated.xpGainBonusPercent =
@@ -278,8 +375,66 @@ export function getAggregatedPerkEffects(
   );
   aggregated.salaryBoostPercent =
     Math.round(aggregated.salaryBoostPercent * 1000) / 1000;
+  aggregated.upkeepReductionPercent = Math.min(
+    MAX_UPKEEP_REDUCTION,
+    Math.max(0, Math.round(aggregated.upkeepReductionPercent * 1000) / 1000),
+  );
+  aggregated.courseDiscountPercent = Math.min(
+    MAX_COURSE_DISCOUNT,
+    Math.max(0, Math.round(aggregated.courseDiscountPercent * 1000) / 1000),
+  );
 
   return aggregated;
+}
+
+export function getEffectiveWeeklyUpkeep(
+  player: Pick<Player, "acquiredPerks">,
+  baseUpkeep: number,
+): number {
+  const safeBase = Math.max(0, baseUpkeep);
+  if (safeBase === 0) return 0;
+
+  const { upkeepReductionPercent } = getAggregatedPerkEffects(player);
+  if (upkeepReductionPercent <= 0) return safeBase;
+
+  return Math.max(0, Math.round(safeBase * (1 - upkeepReductionPercent)));
+}
+
+export function getEffectiveSideHustleIncome(
+  player: Pick<Player, "acquiredPerks" | "currentEnergy">,
+): number {
+  if (player.currentEnergy < SIDE_HUSTLE_MIN_ENERGY) return 0;
+  const { sideHustleBonusCash } = getAggregatedPerkEffects(player);
+  return Math.max(0, sideHustleBonusCash);
+}
+
+export function getEffectiveCourseCost(
+  player: Pick<Player, "acquiredPerks">,
+  baseCost: number,
+): number {
+  const safeBase = Math.max(0, baseCost);
+  if (safeBase === 0) return 0;
+
+  const { courseDiscountPercent } = getAggregatedPerkEffects(player);
+  if (courseDiscountPercent <= 0) return safeBase;
+
+  return Math.max(0, Math.round(safeBase * (1 - courseDiscountPercent)));
+}
+
+export function getEffectiveDecompressFocusGain(
+  player: Pick<Player, "acquiredPerks">,
+  baseGain: number,
+): number {
+  const { decompressFocusBonus } = getAggregatedPerkEffects(player);
+  return Math.max(0, baseGain + decompressFocusBonus);
+}
+
+export function getEffectiveTeamLeadTenureGain(
+  player: Pick<Player, "acquiredPerks">,
+  baseGain: number = 1,
+): number {
+  const { teamLeadTenureBonus } = getAggregatedPerkEffects(player);
+  return Math.max(0, baseGain + teamLeadTenureBonus);
 }
 
 export function getEffectiveWorkEnergyCost(
@@ -396,7 +551,10 @@ export type PerkDraftErrorCode =
   | "noEligiblePerks"
   | "unknownPerk"
   | "perkNotInDraft"
-  | "perkMaxStacksReached";
+  | "perkMaxStacksReached"
+  | "noActiveDraft"
+  | "alreadyRerolled"
+  | "notEnoughFocus";
 
 export type OpenPerkDraftResult<T extends CareerRunState = CareerRunState> =
   | {
@@ -409,6 +567,25 @@ export type OpenPerkDraftResult<T extends CareerRunState = CareerRunState> =
       error: Extract<
         PerkDraftErrorCode,
         "noPendingUpgrades" | "noEligiblePerks"
+      >;
+    };
+
+export type RerollPerkDraftResult<T extends CareerRunState = CareerRunState> =
+  | {
+      ok: true;
+      state: T;
+      draft: PerkDefinition[];
+      focusSpent: number;
+    }
+  | {
+      ok: false;
+      error: Extract<
+        PerkDraftErrorCode,
+        | "noPendingUpgrades"
+        | "noActiveDraft"
+        | "alreadyRerolled"
+        | "notEnoughFocus"
+        | "noEligiblePerks"
       >;
     };
 
@@ -461,6 +638,70 @@ export function openPerkDraft<T extends CareerRunState>(
     state: {
       ...state,
       pendingPerkDraft: draft.map((perk) => perk.id),
+      perkDraftRerolled: false,
+    },
+  };
+}
+
+export function rerollPerkDraft<T extends CareerRunState>(
+  state: T,
+  rng: () => number = Math.random,
+): RerollPerkDraftResult<T> {
+  if (state.player.pendingUpgrades <= 0) {
+    return { ok: false, error: "noPendingUpgrades" };
+  }
+
+  if (!state.pendingPerkDraft || state.pendingPerkDraft.length === 0) {
+    return { ok: false, error: "noActiveDraft" };
+  }
+
+  if (state.perkDraftRerolled) {
+    return { ok: false, error: "alreadyRerolled" };
+  }
+
+  if (state.player.currentFocus < PERK_DRAFT_REROLL_FOCUS_COST) {
+    return { ok: false, error: "notEnoughFocus" };
+  }
+
+  const eligible = getEligiblePerks(state.player);
+  if (eligible.length === 0) {
+    return { ok: false, error: "noEligiblePerks" };
+  }
+
+  const currentDraftSet = new Set(state.pendingPerkDraft);
+  const freshPool = eligible.filter((perk) => !currentDraftSet.has(perk.id));
+  const poolToDrawFrom =
+    freshPool.length >= Math.min(PERK_DRAFT_SIZE, eligible.length)
+      ? freshPool
+      : eligible;
+
+  const draft = generatePerkDraft(
+    state.player,
+    rng,
+    PERK_DRAFT_SIZE,
+    poolToDrawFrom,
+  );
+  if (draft.length === 0) {
+    return { ok: false, error: "noEligiblePerks" };
+  }
+
+  const nextFocus = clampStatValue(
+    state.player.currentFocus - PERK_DRAFT_REROLL_FOCUS_COST,
+    state.player.focusMax,
+  );
+
+  return {
+    ok: true,
+    draft,
+    focusSpent: state.player.currentFocus - nextFocus,
+    state: {
+      ...state,
+      player: {
+        ...state.player,
+        currentFocus: nextFocus,
+      },
+      pendingPerkDraft: draft.map((perk) => perk.id),
+      perkDraftRerolled: true,
     },
   };
 }
@@ -473,15 +714,27 @@ function applyPerkStatModifiers(
     return player;
   }
 
-  const nextEnergyMax = player.energyMax + (mods.energyMax ?? 0);
+  const nextEnergyMax = Math.max(
+    MIN_VITAL_MAX,
+    player.energyMax + (mods.energyMax ?? 0),
+  );
   const nextCurrentEnergy = mods.energyMax
-    ? clampStatValue(player.currentEnergy + mods.energyMax, nextEnergyMax)
-    : player.currentEnergy;
+    ? clampStatValue(
+        player.currentEnergy + Math.max(0, mods.energyMax),
+        nextEnergyMax,
+      )
+    : clampStatValue(player.currentEnergy, nextEnergyMax);
 
-  const nextFocusMax = player.focusMax + (mods.focusMax ?? 0);
+  const nextFocusMax = Math.max(
+    MIN_VITAL_MAX,
+    player.focusMax + (mods.focusMax ?? 0),
+  );
   const nextCurrentFocus = mods.focusMax
-    ? clampStatValue(player.currentFocus + mods.focusMax, nextFocusMax)
-    : player.currentFocus;
+    ? clampStatValue(
+        player.currentFocus + Math.max(0, mods.focusMax),
+        nextFocusMax,
+      )
+    : clampStatValue(player.currentFocus, nextFocusMax);
 
   const nextGoodFitChance = Math.min(
     1,
@@ -510,12 +763,23 @@ function applyPerkStatModifiers(
     currentEnergy: nextCurrentEnergy,
     focusMax: nextFocusMax,
     currentFocus: nextCurrentFocus,
-    energyRecovery: player.energyRecovery + (mods.energyRecovery ?? 0),
-    focusRecovery: player.focusRecovery + (mods.focusRecovery ?? 0),
-    programmingSkills:
+    energyRecovery: Math.max(
+      MIN_VITAL_RECOVERY,
+      player.energyRecovery + (mods.energyRecovery ?? 0),
+    ),
+    focusRecovery: Math.max(
+      MIN_VITAL_RECOVERY,
+      player.focusRecovery + (mods.focusRecovery ?? 0),
+    ),
+    programmingSkills: Math.max(
+      0,
       player.programmingSkills + (mods.programmingSkills ?? 0),
-    softSkills: player.softSkills + (mods.softSkills ?? 0),
-    learningSkills: player.learningSkills + (mods.learningSkills ?? 0),
+    ),
+    softSkills: Math.max(0, player.softSkills + (mods.softSkills ?? 0)),
+    learningSkills: Math.max(
+      0,
+      player.learningSkills + (mods.learningSkills ?? 0),
+    ),
     maxJobSearchTries: player.maxJobSearchTries + (mods.maxJobSearchTries ?? 0),
     maxJobSearchResults:
       player.maxJobSearchResults + (mods.maxJobSearchResults ?? 0),
@@ -570,6 +834,7 @@ export function selectPerk<T extends CareerRunState>(
       ...state,
       player: nextPlayer,
       pendingPerkDraft: null,
+      perkDraftRerolled: false,
     },
   };
 }

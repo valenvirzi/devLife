@@ -1,4 +1,5 @@
 import type { CareerRunState } from "./initialRun";
+import { getEffectiveDecompressFocusGain } from "./perks";
 import { clampStatValue } from "./playerStatsFunctions";
 
 export const DECOMPRESS_ENERGY_COST = 25;
@@ -37,8 +38,12 @@ export function decompress<T extends CareerRunState>(
     player.currentEnergy - DECOMPRESS_ENERGY_COST,
     player.energyMax,
   );
+  const focusGainAmount = getEffectiveDecompressFocusGain(
+    player,
+    DECOMPRESS_FOCUS_GAIN,
+  );
   const nextFocus = clampStatValue(
-    player.currentFocus + DECOMPRESS_FOCUS_GAIN,
+    player.currentFocus + focusGainAmount,
     player.focusMax,
   );
 

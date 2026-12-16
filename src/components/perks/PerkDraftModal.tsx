@@ -1,12 +1,24 @@
 import { motion } from "motion/react";
-import { Briefcase, HeartPulse, Sparkles, Star } from "lucide-react";
+import {
+  Briefcase,
+  HeartPulse,
+  RefreshCw,
+  Scale,
+  Sparkles,
+  Star,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type {
   PerkBucket,
   PerkDefinition,
 } from "../../gameEngine/interfaces/Perk";
-import { getPerkById, getPerkStackCount } from "../../gameEngine/perks";
+import {
+  PERK_DRAFT_REROLL_FOCUS_COST,
+  getAcquiredPerkStacks,
+  getPerkById,
+  getPerkStackCount,
+} from "../../gameEngine/perks";
 import { FEEDBACK_ANCHORS } from "../../feedback/feedbackAnchors";
 import { useCelebrationStore } from "../../feedback/celebrationStore";
 import { useGameStore } from "../../store/useGameStore";
@@ -38,6 +50,9 @@ const PerkDraftModal = () => {
     (state) => state.isPerkDraftModalOpen,
   );
   const pendingPerkDraft = useGameStore((state) => state.pendingPerkDraft);
+  const perkDraftRerolled = useGameStore(
+    (state) => state.perkDraftRerolled ?? false,
+  );
   const player = useGameStore((state) => state.player);
   const runStatus = useGameStore((state) => state.runStatus);
   const hasActiveScorecard = useGameStore(
@@ -46,6 +61,7 @@ const PerkDraftModal = () => {
   const closePerkDraftModal = useGameStore(
     (state) => state.closePerkDraftModal,
   );
+  const rerollPerkDraft = useGameStore((state) => state.rerollPerkDraft);
   const selectPerk = useGameStore((state) => state.selectPerk);
   const addFlight = useCelebrationStore((state) => state.addFlight);
   const reduceMotion = useReducedMotion();
@@ -98,6 +114,23 @@ const PerkDraftModal = () => {
     }, PICK_COMMIT_MS);
   };
 
+  const acquiredStacks = getAcquiredPerkStacks(player);
+  const totalAcquired = player.acquiredPerks?.length ?? 0;
+  const hasEnoughFocusToReroll =
+    player.currentFocus >= PERK_DRAFT_REROLL_FOCUS_COST;
+  const canReroll =
+    !perkDraftRerolled && hasEnoughFocusToReroll && pickedId === null;
+
+  const rerollLabel = perkDraftRerolled
+    ? t("perks:modal.rerollUsed")
+    : !hasEnoughFocusToReroll
+      ? t("perks:modal.rerollNotEnoughFocus", {
+          cost: PERK_DRAFT_REROLL_FOCUS_COST,
+        })
+      : t("perks:modal.rerollButton", {
+          cost: PERK_DRAFT_REROLL_FOCUS_COST,
+        });
+
   return (
     <Modal
       isOpen={true}
@@ -108,13 +141,29 @@ const PerkDraftModal = () => {
     >
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-          <span className="bg-xp/15 text-xp border-xp/40 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1">
-            <Sparkles className="h-3.5 w-3.5 shrink-0" />
-            {t("perks:modal.pendingCount", { count: player.pendingUpgrades })}
-          </span>
-          <span className="text-text-muted">
-            {t("perks:modal.chooseOneHint")}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="bg-xp/15 text-xp border-xp/40 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              {t("perks:modal.pendingCount", { count: player.pendingUpgrades })}
+            </span>
+            <span className="text-text-muted">
+              {t("perks:modal.chooseOneHint")}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => rerollPerkDraft()}
+            disabled={!canReroll}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
+              canReroll
+                ? "bg-focus/10 text-focus border-focus/40 hover:bg-focus/20 cursor-pointer"
+                : "border-border text-text-muted cursor-not-allowed opacity-60"
+            }`}
+          >
+            <RefreshCw className="h-3.5 w-3.5 shrink-0" />
+            {rerollLabel}
+          </button>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -201,16 +250,24 @@ const PerkDraftModal = () => {
                     )}
                     <div className="flex flex-col gap-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold tracking-wide uppercase">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 ${
-                            isRare
-                              ? "bg-warning/15 text-warning border-warning/50"
-                              : "bg-xp/15 text-xp border-xp/40"
-                          }`}
-                        >
-                          {isRare && <Star className="h-3 w-3 shrink-0" />}
-                          {t(`perks:rarity.${perk.rarity}`)}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 ${
+                              isRare
+                                ? "bg-warning/15 text-warning border-warning/50"
+                                : "bg-xp/15 text-xp border-xp/40"
+                            }`}
+                          >
+                            {isRare && <Star className="h-3 w-3 shrink-0" />}
+                            {t(`perks:rarity.${perk.rarity}`)}
+                          </span>
+                          {perk.isTradeOff && (
+                            <span className="bg-danger/10 text-danger border-danger/40 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px]">
+                              <Scale className="h-2.5 w-2.5 shrink-0" />
+                              {t("perks:modal.tradeOffBadge")}
+                            </span>
+                          )}
+                        </div>
 
                         {perk.maxStacks > 1 && (
                           <span className="text-text-muted font-mono text-[10px]">
@@ -258,6 +315,37 @@ const PerkDraftModal = () => {
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="ui-surface flex flex-col gap-2 p-3">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+            <span className="text-text">
+              {t("perks:modal.buildSummaryTitle", { count: totalAcquired })}
+            </span>
+          </div>
+          {acquiredStacks.length === 0 ? (
+            <p className="text-text-muted text-xs">
+              {t("perks:modal.buildSummaryEmpty")}
+            </p>
+          ) : (
+            <div className="flex flex-wrap gap-1.5">
+              {acquiredStacks.map(({ perk, stacks }) => (
+                <span
+                  key={perk.id}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+                    perk.rarity === "rare"
+                      ? "bg-warning/10 text-warning border-warning/40"
+                      : "bg-xp/10 text-xp border-xp/30"
+                  }`}
+                >
+                  {t(perk.nameKey)}
+                  {stacks > 1 && (
+                    <span className="font-mono text-[10px]">×{stacks}</span>
+                  )}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </Modal>

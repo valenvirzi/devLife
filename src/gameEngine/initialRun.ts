@@ -59,6 +59,7 @@ export interface CareerRunState {
   weeklyExpenses: number;
   randomEvents: RandomEventHistoryState;
   pendingPerkDraft: string[] | null;
+  perkDraftRerolled?: boolean;
   backgroundId: string;
   activeModifiers: string[];
   focusStreak: number;
