@@ -228,7 +228,7 @@ export function workOnCourseFinalProject<T extends CareerRunState>(
     });
 
     totalProgressAdded += nextProgress - currentProject.currentProgress;
-    totalBonusProgress += Math.max(0, bonusProgress);
+    totalBonusProgress += safeBonus;
     totalCritBonus += critBonus;
     sessionsCompleted += 1;
     if (wasCritical) critSessions += 1;

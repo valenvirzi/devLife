@@ -568,7 +568,7 @@ export function workOnJobTask<T extends CareerRunState>(
     );
 
     totalProgressAdded += nextProgress - currentTask.currentProgress;
-    totalBonusProgress += Math.max(0, bonusProgress);
+    totalBonusProgress += safeBonus;
     totalCritBonus += critBonus;
     sessionsCompleted += 1;
     if (wasCritical) critSessions += 1;
