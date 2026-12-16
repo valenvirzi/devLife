@@ -5,11 +5,16 @@ import {
   KEYWORD_GUESS_MAX_LENGTH,
   KEYWORD_GUESS_MIN_LENGTH,
   VOCABULARY_TECHS,
+  createCrossTechDecoy,
+  createSymbolOrCaseTrap,
+  createTypoDecoy,
+  generateWordRainDecoy,
   getGuessAnswers,
   getValidGuesses,
   getVocabulary,
   hasVocabulary,
 } from "./codeVocabulary";
+import { createSeededRng } from "../gameEngine/minigames/pool";
 import {
   FRAMEWORKS,
   LANGUAGES,
@@ -64,5 +69,47 @@ describe("codeVocabulary", () => {
     expect(getVocabulary("cobol")).toBe(CODE_VOCABULARY.javaScript);
     expect(getVocabulary()).toBe(CODE_VOCABULARY.javaScript);
     expect(GENERAL_SYMBOLS.length).toBeGreaterThan(8);
+  });
+});
+
+describe("Word Rain decoy generator", () => {
+  it.each(VOCABULARY_TECHS)(
+    "never produces a valid keyword for %s across tiers and seeds",
+    (tech) => {
+      const valid = new Set(CODE_VOCABULARY[tech].keywords);
+      const rng = createSeededRng(42);
+      const kinds = new Set<string>();
+
+      for (let tier = 1; tier <= 5; tier++) {
+        for (let i = 0; i < 40; i++) {
+          const decoy = generateWordRainDecoy(tech, tier, rng);
+          expect(decoy.text.length).toBeGreaterThan(0);
+          expect(valid.has(decoy.text), `${tech} tier ${tier}: ${decoy.text}`).toBe(
+            false,
+          );
+          kinds.add(decoy.kind);
+        }
+      }
+
+      expect(kinds.has("typo")).toBe(true);
+      expect(kinds.has("crossTech")).toBe(true);
+      expect(kinds.has("symbolTrap")).toBe(true);
+    },
+  );
+
+  it("individual decoy helpers produce non-valid typos, cross-tech words, and symbol/case traps", () => {
+    const rng = createSeededRng(1337);
+    const reactValid = new Set(CODE_VOCABULARY.react.keywords);
+
+    const typo = createTypoDecoy("useEffect", 5, rng, reactValid);
+    expect(typo).not.toBeNull();
+    expect(typo).not.toBe("useEffect");
+    expect(reactValid.has(typo!)).toBe(false);
+
+    const cross = createCrossTechDecoy("react", rng);
+    expect(reactValid.has(cross)).toBe(false);
+
+    const trap = createSymbolOrCaseTrap("python", rng);
+    expect(new Set(CODE_VOCABULARY.python.keywords).has(trap)).toBe(false);
   });
 });
